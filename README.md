@@ -1,3 +1,11 @@
+<p align="center">
+  <a href="https://t.me/YoshiCatQuintaBot">
+    <img src="assets/divulgacao/Yoshi_Cat_brinde_quinta.png" alt="YoshiCat e a Quinta do Moscatel" width="320">
+  </a>
+</p>
+
+<p align="center">Joga no Telegram · Play on Telegram · Juega en Telegram</p>
+
 # YoshiCat e a Quinta do Moscatel
 
 Um jogo para o Telegram (Mini App) feito só com JavaScript, HTML e CSS, sem bibliotecas nem passo de compilação. O YoshiCat, um gato de chapéu de cowboy, devolve a vida à Quinta do Moscatel, em Setúbal: planta a vinha, faz Moscatel na adega e defende a quinta dos porcos Fygmo e Fygmo2, com a ajuda do cão Chizo. Está em português, inglês e espanhol.
