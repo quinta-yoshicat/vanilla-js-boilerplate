@@ -37,7 +37,7 @@ Para publicar uma imagem no canal público `@YoshiCatQuintaCanal`:
 
 1. Envia ao bot, em conversa privada, uma **foto** com a legenda `/publicar`, ou uma imagem enviada **como ficheiro** (documento PNG ou JPEG) com a mesma legenda.
 2. O bot confirma, com `getChatMember`, que quem enviou é dono ou administrador do canal. Se não for, responde só "Sem permissão." e não faz mais nada. Se não conseguir verificar, responde "Não consegui verificar. Tenta daqui a pouco." e também não publica.
-3. Se for, publica a mesma imagem no canal, com o `file_id` recebido: `sendPhoto` para uma foto e `sendDocument` para um ficheiro (que assim chega ao canal tal como foi enviado, sem compressão) com a legenda «YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.» e dois botões de ligação: «Jogar» (`https://t.me/YoshiCatQuintaBot`) e «GitHub» (`https://github.com/quinta-yoshicat`).
+3. Se for, publica a mesma imagem no canal, com o `file_id` recebido: `sendPhoto` para uma foto e `sendDocument` para um ficheiro (que assim chega ao canal tal como foi enviado, sem compressão), com a legenda «YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.» e dois botões de ligação: «Jogar» (`https://t.me/YoshiCatQuintaBot`) e «GitHub» (`https://github.com/quinta-yoshicat`).
 4. Responde "Publicado." ou o erro, em poucas palavras.
 
 A imagem não é guardada (nem no repositório nem na D1). Para isto funcionar, o bot tem de ser **administrador do canal** com permissão para publicar mensagens. Não são precisos segredos novos.
