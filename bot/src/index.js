@@ -1,4 +1,5 @@
 // Worker do bot do Telegram do YoshiCat.
+// Também publica no canal público uma foto enviada com /publicar, mas só se vier do dono ou de um administrador do canal.
 // Só fica registado quem escrever /ligar (chat_id + avisos_ligados na D1).
 // /parar e /apagar apagam o registo. O despertador (Cron) envia um aviso diário às 10h de Lisboa,
 // em lotes de até 25 pessoas por execução, e nunca duas vezes no mesmo dia (ultimo_aviso_dia).
@@ -16,6 +17,16 @@ const TEXTOS_AVISO = [
   "O YoshiCat deixou-te um recado na Quinta. Passa por lá! 🐱\nPara parar: /parar",
   "O sol está bom para as uvas hoje. ☀️ Vem espreitar!\nPara parar: /parar",
   "Um cafezinho e cinco minutos na Quinta? 🍇\nPara parar: /parar",
+];
+
+// Publicação no canal (/publicar): canal, legenda e botões (só ligações).
+const CANAL = "@YoshiCatQuintaCanal";
+const LEGENDA_CANAL = "YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.";
+const BOTOES_CANAL = [
+  [
+    { text: "Jogar", url: "https://t.me/YoshiCatQuintaBot" },
+    { text: "GitHub", url: "https://github.com/quinta-yoshicat" },
+  ],
 ];
 
 const DIAS_SEMANA = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
@@ -98,9 +109,66 @@ function lerComando(texto) {
   return primeira.split("@")[0].toLowerCase();
 }
 
+// Chamada simples à API do Telegram; devolve o JSON da resposta ({ ok, result, description }).
+async function chamarTelegram(env, metodo, corpo) {
+  const resposta = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${metodo}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(corpo),
+  });
+  return resposta.json();
+}
+
+// /publicar (foto com a legenda "/publicar"): só o dono ou um administrador do canal pode publicar.
+// A foto não é guardada: usa-se o file_id da foto recebida.
+async function publicarNoCanal(env, mensagem) {
+  const chatId = mensagem.chat.id;
+  let resposta;
+  try {
+    const quem = mensagem.from && mensagem.from.id;
+    if (!Number.isSafeInteger(quem)) {
+      resposta = "Sem permissão.";
+    } else {
+      const membro = await chamarTelegram(env, "getChatMember", { chat_id: CANAL, user_id: quem });
+      if (!membro.ok) {
+        console.error("Não foi possível verificar o membro do canal");
+        resposta = "Não consegui verificar. Tenta daqui a pouco.";
+      } else if (!["creator", "administrator"].includes(membro.result && membro.result.status)) {
+        resposta = "Sem permissão.";
+      } else {
+        // O Telegram envia a mesma foto em vários tamanhos; o último é o maior.
+        const fotos = mensagem.photo;
+        const foto = fotos[fotos.length - 1];
+        const publicada = await chamarTelegram(env, "sendPhoto", {
+          chat_id: CANAL,
+          photo: foto.file_id,
+          caption: LEGENDA_CANAL,
+          reply_markup: { inline_keyboard: BOTOES_CANAL },
+        });
+        if (publicada.ok) {
+          resposta = "Publicado.";
+        } else {
+          console.error("O Telegram recusou a publicação no canal");
+          resposta = `Não consegui publicar: ${String(publicada.description || "erro").slice(0, 100)}`;
+        }
+      }
+    }
+  } catch {
+    console.error("Erro ao publicar no canal");
+    resposta = MSG_ERRO;
+  }
+  await enviarMensagem(env, chatId, resposta);
+}
+
 async function tratarMensagem(env, mensagem) {
   const chatId = mensagem.chat.id;
   let resposta;
+
+  // Foto com a legenda /publicar (o comando vem na legenda e não em "text").
+  if (Array.isArray(mensagem.photo) && mensagem.photo.length > 0 && lerComando(mensagem.caption) === "/publicar") {
+    await publicarNoCanal(env, mensagem);
+    return;
+  }
 
   try {
     // Todas as queries usam sempre o chat_id de quem enviou a mensagem (nunca um valor do texto).
