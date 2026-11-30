@@ -109,6 +109,44 @@ function lerComando(texto) {
   return primeira.split("@")[0].toLowerCase();
 }
 
+// Verifica o webhook e, só se estiver vazio ou apontar para outro sítio, regista-o de novo.
+// Devolve o texto simples da página. Nunca inclui o token, o segredo nem o URL do webhook.
+async function verificarWebhook(env, request) {
+  const url = new URL(request.url);
+  const meuEndereco = `${url.origin}${url.pathname}`;
+  let estado;
+  let erro = "";
+  try {
+    const info = await chamarTelegram(env, "getWebhookInfo", {});
+    if (!info.ok) {
+      estado = "erro";
+    } else {
+      erro = typeof info.result.last_error_message === "string" ? info.result.last_error_message : "";
+      if (info.result.url === meuEndereco) {
+        estado = "ok";
+      } else {
+        const registo = await chamarTelegram(env, "setWebhook", {
+          url: meuEndereco,
+          secret_token: env.WEBHOOK_SECRET,
+          allowed_updates: ["message"],
+        });
+        estado = registo.ok ? "reparado" : "erro";
+        // Um erro antigo já não vale depois de um registo novo.
+        if (registo.ok) erro = "";
+      }
+    }
+  } catch {
+    console.error("Erro ao verificar o webhook");
+    estado = "erro";
+  }
+  let texto = `YoshiCat bot ativo. Webhook: ${estado}`;
+  if (erro) {
+    // Só o texto do erro, sem ligações, e curto.
+    texto += `. Último erro: ${erro.replace(/https?:\/\/\S+/gi, "[ligação]").slice(0, 200)}`;
+  }
+  return texto;
+}
+
 // Chamada simples à API do Telegram; devolve o JSON da resposta ({ ok, result, description }).
 async function chamarTelegram(env, metodo, corpo) {
   const resposta = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${metodo}`, {
@@ -119,9 +157,23 @@ async function chamarTelegram(env, metodo, corpo) {
   return resposta.json();
 }
 
-// /publicar (foto com a legenda "/publicar"): só o dono ou um administrador do canal pode publicar.
-// A foto não é guardada: usa-se o file_id da foto recebida.
-async function publicarNoCanal(env, mensagem) {
+// Imagem para publicar: foto normal (sendPhoto) ou ficheiro PNG/JPEG enviado como documento (sendDocument,
+// que mantém o ficheiro tal como foi enviado). Devolve null se a mensagem não tiver uma imagem aceite.
+function imagemParaPublicar(mensagem) {
+  if (Array.isArray(mensagem.photo) && mensagem.photo.length > 0) {
+    // O Telegram envia a mesma foto em vários tamanhos; o último é o maior.
+    return { metodo: "sendPhoto", campo: "photo", fileId: mensagem.photo[mensagem.photo.length - 1].file_id };
+  }
+  const doc = mensagem.document;
+  if (doc && ["image/png", "image/jpeg"].includes(doc.mime_type) && typeof doc.file_id === "string") {
+    return { metodo: "sendDocument", campo: "document", fileId: doc.file_id };
+  }
+  return null;
+}
+
+// /publicar (foto, ou ficheiro PNG/JPEG, com a legenda "/publicar"): só o dono ou um administrador do canal
+// pode publicar. A imagem não é guardada: usa-se o file_id recebido.
+async function publicarNoCanal(env, mensagem, imagem) {
   const chatId = mensagem.chat.id;
   let resposta;
   try {
@@ -136,12 +188,9 @@ async function publicarNoCanal(env, mensagem) {
       } else if (!["creator", "administrator"].includes(membro.result && membro.result.status)) {
         resposta = "Sem permissão.";
       } else {
-        // O Telegram envia a mesma foto em vários tamanhos; o último é o maior.
-        const fotos = mensagem.photo;
-        const foto = fotos[fotos.length - 1];
-        const publicada = await chamarTelegram(env, "sendPhoto", {
+        const publicada = await chamarTelegram(env, imagem.metodo, {
           chat_id: CANAL,
-          photo: foto.file_id,
+          [imagem.campo]: imagem.fileId,
           caption: LEGENDA_CANAL,
           reply_markup: { inline_keyboard: BOTOES_CANAL },
         });
@@ -164,10 +213,13 @@ async function tratarMensagem(env, mensagem) {
   const chatId = mensagem.chat.id;
   let resposta;
 
-  // Foto com a legenda /publicar (o comando vem na legenda e não em "text").
-  if (Array.isArray(mensagem.photo) && mensagem.photo.length > 0 && lerComando(mensagem.caption) === "/publicar") {
-    await publicarNoCanal(env, mensagem);
-    return;
+  // Imagem (foto ou ficheiro PNG/JPEG) com a legenda /publicar (o comando vem na legenda e não em "text").
+  if (lerComando(mensagem.caption) === "/publicar") {
+    const imagem = imagemParaPublicar(mensagem);
+    if (imagem) {
+      await publicarNoCanal(env, mensagem, imagem);
+      return;
+    }
   }
 
   try {
@@ -273,7 +325,9 @@ export default {
     }
 
     if (request.method === "GET") {
-      return new Response("YoshiCat bot ativo");
+      return new Response(await verificarWebhook(env, request), {
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+      });
     }
 
     if (request.method === "POST") {
