@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://t.me/YoshiCatQuintaBot">
-    <img src="assets/divulgacao/Yoshi_Cat_brinde_quinta.png" alt="YoshiCat e a Quinta do Moscatel" width="320">
+    <img src="assets/divulgacao/Yoshi_Cat_brinde_quinta.jpg" alt="YoshiCat e a Quinta do Moscatel" width="320">
   </a>
 </p>
 
