@@ -4,7 +4,7 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 
 ## O que faz
 
-- Num pedido `GET`, mostra apenas `YoshiCat bot ativo` (serve para confirmar que o Worker está no ar).
+- Num pedido `GET`, mostra uma só linha de texto simples e verifica o webhook (ver «Webhook» abaixo): `YoshiCat bot ativo. Webhook: ok`, `Webhook: reparado` ou `Webhook: erro`. Serve para confirmar que o Worker está no ar.
 - Num pedido `POST` (o Telegram a avisar de uma mensagem nova), verifica primeiro o cabeçalho secreto do webhook, com uma comparação de tempo constante. Se faltar ou não bater certo, responde `403` e não faz mais nada.
 - Só trata conversas privadas. Grupos e o resto são ignorados.
 - **Ninguém fica registado só por escrever ao bot.** O registo só acontece com o comando `/ligar`.
@@ -16,16 +16,28 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 - `/parar` — desliga os avisos e apaga o registo.
 - `/apagar` — apaga o registo do nosso servidor (o progresso do jogo fica só no telemóvel e na conta do Telegram).
 - `/estado` — diz se os avisos estão ligados ou desligados (só lê, não grava nada).
-- `/publicar` (na legenda de uma foto) — publica a foto no canal, só para o dono ou administradores do canal (ver abaixo).
+- `/publicar` (na legenda de uma foto ou de um ficheiro PNG/JPEG) — publica a imagem no canal, só para o dono ou administradores do canal (ver abaixo).
 - Qualquer outra mensagem (incluindo `/start`) — responde "Olá, guardião! 🐱🍇" com uma explicação curta dos comandos. Não regista ninguém.
+
+## Webhook (verificação e reparação)
+
+Se o webhook ficar desligado ou apontar para outro sítio, o bot deixa de responder às mensagens (os avisos das 10h continuam a sair, porque não dependem dele). Para isso se resolver sozinho, cada `GET` ao Worker faz isto:
+
+1. Chama `getWebhookInfo`.
+2. Se o webhook estiver vazio ou apontar para outro endereço, regista-o com `setWebhook`: `url` = o endereço do próprio pedido (o do Worker), `secret_token` = `WEBHOOK_SECRET` e `allowed_updates` só com `message`. Só chama o `setWebhook` quando é preciso; se o endereço já estiver certo, só faz o `getWebhookInfo`.
+3. Mostra o resultado numa só linha: `YoshiCat bot ativo. Webhook: ok`, `Webhook: reparado` ou `Webhook: erro`. Se o `getWebhookInfo` tiver `last_error_message`, acrescenta `. Último erro: ...` com esse texto (curto e sem ligações).
+
+A página nunca mostra o token, o segredo nem o endereço do webhook. Para reparar, basta abrir o endereço do Worker uma vez.
+
+Atenção: abre sempre o endereço que queres usar para o bot (por exemplo o `workers.dev`). Se o Worker também responder noutro domínio, abrir esse outro endereço passa o webhook para lá.
 
 ## Publicar no canal (`/publicar`)
 
 Para publicar uma imagem no canal público `@YoshiCatQuintaCanal`:
 
-1. Envia ao bot, em conversa privada, uma **foto** com a legenda `/publicar`.
+1. Envia ao bot, em conversa privada, uma **foto** com a legenda `/publicar`, ou uma imagem enviada **como ficheiro** (documento PNG ou JPEG) com a mesma legenda.
 2. O bot confirma, com `getChatMember`, que quem enviou é dono ou administrador do canal. Se não for, responde só "Sem permissão." e não faz mais nada. Se não conseguir verificar, responde "Não consegui verificar. Tenta daqui a pouco." e também não publica.
-3. Se for, publica a mesma foto no canal (`sendPhoto`, com o `file_id` da foto recebida) com a legenda «YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.» e dois botões de ligação: «Jogar» (`https://t.me/YoshiCatQuintaBot`) e «GitHub» (`https://github.com/quinta-yoshicat`).
+3. Se for, publica a mesma imagem no canal, com o `file_id` recebido: `sendPhoto` para uma foto e `sendDocument` para um ficheiro (que assim chega ao canal tal como foi enviado, sem compressão) com a legenda «YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.» e dois botões de ligação: «Jogar» (`https://t.me/YoshiCatQuintaBot`) e «GitHub» (`https://github.com/quinta-yoshicat`).
 4. Responde "Publicado." ou o erro, em poucas palavras.
 
 A imagem não é guardada (nem no repositório nem na D1). Para isto funcionar, o bot tem de ser **administrador do canal** com permissão para publicar mensagens. Não são precisos segredos novos.
