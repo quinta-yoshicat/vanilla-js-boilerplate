@@ -16,7 +16,19 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 - `/parar` — desliga os avisos e apaga o registo.
 - `/apagar` — apaga o registo do nosso servidor (o progresso do jogo fica só no telemóvel e na conta do Telegram).
 - `/estado` — diz se os avisos estão ligados ou desligados (só lê, não grava nada).
+- `/publicar` (na legenda de uma foto) — publica a foto no canal, só para o dono ou administradores do canal (ver abaixo).
 - Qualquer outra mensagem (incluindo `/start`) — responde "Olá, guardião! 🐱🍇" com uma explicação curta dos comandos. Não regista ninguém.
+
+## Publicar no canal (`/publicar`)
+
+Para publicar uma imagem no canal público `@YoshiCatQuintaCanal`:
+
+1. Envia ao bot, em conversa privada, uma **foto** com a legenda `/publicar`.
+2. O bot confirma, com `getChatMember`, que quem enviou é dono ou administrador do canal. Se não for, responde só "Sem permissão." e não faz mais nada. Se não conseguir verificar, responde "Não consegui verificar. Tenta daqui a pouco." e também não publica.
+3. Se for, publica a mesma foto no canal (`sendPhoto`, com o `file_id` da foto recebida) com a legenda «YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.» e dois botões de ligação: «Jogar» (`https://t.me/YoshiCatQuintaBot`) e «GitHub» (`https://github.com/quinta-yoshicat`).
+4. Responde "Publicado." ou o erro, em poucas palavras.
+
+A imagem não é guardada (nem no repositório nem na D1). Para isto funcionar, o bot tem de ser **administrador do canal** com permissão para publicar mensagens. Não são precisos segredos novos.
 
 Os comandos funcionam também com o nome do bot (por exemplo `/parar@nome_do_bot`) e em maiúsculas ou minúsculas. Todos atuam sempre e só sobre a conversa de quem enviou a mensagem.
 
