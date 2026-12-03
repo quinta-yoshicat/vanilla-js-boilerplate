@@ -47,6 +47,8 @@ for f in scripts/verificar-*.js; do node "$f" || echo "FALHOU $f"; done
 
 Cada um imprime `OK` ou o que falhou. O que cada um verifica está em `scripts/LEIAME.md`.
 
+O GitHub corre estes testes automaticamente em cada pull request (`.github/workflows/testes.yml`); o teste das festas (`verificar-festas.js`, cerca de 14 minutos) é o único que fica de fora e só corre quando a pull request mexe nas festas, ou à mão no separador Actions.
+
 ## A pasta `js/`
 
 Os ficheiros carregam pela ordem do `index.html` (`state.js` e `i18n.js` primeiro, `main.js` por último).

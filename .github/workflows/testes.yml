@@ -1,0 +1,130 @@
+# Corre os testes (scripts/verificar-*.js) em cada pull request para a master. Só lê o código: não publica nada
+# (a publicação do site é a static.yml, que não é tocada por este ficheiro).
+name: Testes
+
+on:
+  pull_request:
+    branches: ["master"]
+  # Também se pode correr à mão, no separador Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo na mesma PR cancela a corrida anterior.
+concurrency:
+  group: testes-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout (histórico completo)
+        uses: actions/checkout@v5
+        with:
+          # O verificar-escutar-porta.js lê o commit b2ea33f e o verificar-paineis-baixos.js lê origin/master:
+          # com um clone superficial falhavam (ou saltavam a comparação em silêncio).
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Confirmar o histórico e o origin/master
+        shell: bash
+        run: |
+          echo "Clone superficial: $(git rev-parse --is-shallow-repository)"
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            echo "::error::O clone é superficial: os testes que leem o histórico do git não são fiáveis."
+            exit 1
+          fi
+          if git rev-parse --verify --quiet origin/master >/dev/null; then
+            echo "origin/master existe: $(git rev-parse --short origin/master)"
+          else
+            echo "origin/master não existe neste checkout: a ir buscar a master."
+            git fetch --no-tags origin master:refs/remotes/origin/master
+          fi
+          # É isto que o verificar-paineis-baixos.js lê para comparar o CSS com o master.
+          git show origin/master:index.html >/dev/null
+          echo "origin/master:index.html lê-se: o verificar-paineis-baixos.js compara mesmo."
+          # E isto é o que o verificar-escutar-porta.js lê (a versão de js/proteger.js antes do passo de escutar).
+          git show b2ea33f:js/proteger.js >/dev/null
+          echo "b2ea33f existe: o verificar-escutar-porta.js compara mesmo."
+          node --version
+
+      - name: Correr os testes (menos o das festas)
+        shell: bash
+        run: |
+          falhas=()
+          total=0
+          for f in scripts/verificar-*.js; do
+            n=$(basename "$f")
+            # O das festas demora cerca de 14 minutos e pede muita memória: tem o seu próprio job.
+            if [ "$n" = "verificar-festas.js" ]; then continue; fi
+            total=$((total + 1))
+            echo "::group::$n"
+            if node "$f"; then
+              echo "OK $n"
+            else
+              echo "::error::FALHOU $n"
+              falhas+=("$n")
+            fi
+            echo "::endgroup::"
+          done
+          echo "Testes corridos: $total. Falharam: ${#falhas[@]}."
+          if [ "${#falhas[@]}" -gt 0 ]; then
+            echo "Os que falharam:"
+            printf ' - %s\n' "${falhas[@]}"
+            exit 1
+          fi
+
+  festas:
+    name: festas
+    runs-on: ubuntu-latest
+    # Não bloqueia o job «testes»: são jobs separados, sem «needs».
+    timeout-minutes: 60
+    steps:
+      - name: Checkout (histórico completo)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # O verificar-festas.js só interessa quando se mexe nas festas. À mão (workflow_dispatch) corre sempre.
+      - name: Ver se a PR mexe nas festas
+        id: mudou
+        shell: bash
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          CABECA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "Corrida à mão: o teste das festas corre."
+            echo "corre=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          alterados=$(git diff --name-only "$BASE" "$CABECA")
+          echo "Ficheiros alterados na PR:"
+          echo "$alterados"
+          if echo "$alterados" | grep -Eq '^(js/festas\.js|dados/pacotes/festa_[^/]*|scripts/verificar-festas\.js)$'; then
+            echo "A PR mexe nas festas: o teste das festas corre."
+            echo "corre=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A PR não mexe nas festas: o teste das festas não corre."
+            echo "corre=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: steps.mudou.outputs.corre == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Correr o verificar-festas.js
+        if: steps.mudou.outputs.corre == 'true'
+        # O próprio teste volta a arrancar-se com --max-old-space-size=12288 (cerca de 14 minutos).
+        run: node scripts/verificar-festas.js
