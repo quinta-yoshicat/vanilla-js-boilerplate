@@ -312,6 +312,8 @@ function lagarMesaClique() {
     lagarOcupado = false;
   }
   lagarDesenhar();
+  // Pôr a mesa gasta bens: o sinal do cartão da Quinta (js/objetivos.js) pode ter de se apagar.
+  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();
 }
 
 // ---------------------------------------------------------------------

@@ -344,9 +344,30 @@ function atualizarResumoQuinta() {
 //   'prova'     a Prova às cegas de hoje ainda pode ser jogada: provaPodeJogar() (nível 6+, ainda não provou hoje, dia
 //               de Lisboa; js/prova.js); nunca em modo de teste (?prova=1, provaModoTeste) nem com uma prova a decorrer
 //               (provaEmCurso, js/prova-jogo.js). Começar ou acabar a prova redesenha o sinal (atualizarResumoQuinta).
+//   'mesa'      alguma das 7 mesas pode ser posta hoje: quintaMesaPronta() (nível atingido, os 3 bens na Despensa e ainda não
+//               feita hoje). Um só sinal para todas; sempre por último.
 // Em modo de teste (visitaEmModoTeste: parâmetros no endereço) devolve []. Cada leitura isolada: se falhar, não conta.
 // ---------------------------------------------------------------------
-const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova'];
+const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova', 'mesa'];
+
+// Alguma mesa pode ser posta hoje? Só lê. Cada mesa tem a sua leitura isolada (uma que falhe não esconde as outras) e usa o dia que já
+// usa hoje: a da vindima o do Lagar (lagarDiaDeHoje), as da Estrada o da Estrada (estradaDiaDeHoje). «Pronta» é o ok === true do
+// estado da própria mesa, que já exclui o nível por atingir, os bens em falta, «já hoje» e o relógio atrás (dia_anterior).
+// A Mesa da vindima só conta com o seu cartão visível: o do Lagar no Explorar (ecraDesbloqueado('lagar'), como explorarSitiosVisiveis).
+function quintaMesaPronta() {
+  const mesas = [
+    function () { return typeof lagarMesaEstado === 'function' && typeof lagarDiaDeHoje === 'function' && typeof ecraDesbloqueado === 'function' && ecraDesbloqueado('lagar') && lagarMesaEstado(state, lagarDiaDeHoje()).ok === true; },
+    function () { return typeof estradaMesaPalmelaEstado === 'function' && estradaMesaPalmelaEstado(state, estradaDiaDeHoje()).ok === true; },
+    function () { return typeof estradaMesaAzeitaoEstado === 'function' && estradaMesaAzeitaoEstado(state, estradaDiaDeHoje()).ok === true; },
+    function () { return typeof estradaMesaSesimbraEstado === 'function' && estradaMesaSesimbraEstado(state, estradaDiaDeHoje()).ok === true; },
+    function () { return typeof estradaMesaSadoEstado === 'function' && estradaMesaSadoEstado(state, estradaDiaDeHoje()).ok === true; },
+    function () { return typeof estradaMesaAlcacerEstado === 'function' && estradaMesaAlcacerEstado(state, estradaDiaDeHoje()).ok === true; },
+    function () { return typeof estradaMesaMontadoEstado === 'function' && estradaMesaMontadoEstado(state, estradaDiaDeHoje()).ok === true; }
+  ];
+  let pronta = false;
+  mesas.forEach(function (ler) { try { if (ler() === true) pronta = true; } catch (e) { /* esta mesa não conta */ } });
+  return pronta;
+}
 
 function quintaPendentes() {
   const tem = {};
@@ -389,6 +410,7 @@ function quintaPendentes() {
     if (typeof provaEmCurso === 'function' && provaEmCurso()) return false;
     return provaPodeJogar(state, provaDiaDeHoje(), false).ok === true;
   });
+  tentar('mesa', quintaMesaPronta);
   return QUINTA_PENDENTES_ORDEM.filter(function (k) { return tem[k] === true; });
 }
 

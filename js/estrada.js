@@ -238,6 +238,8 @@ function estradaTrocarClique(vizinhoId) {
     estradaOcupado = false;
   }
   estradaDesenhar();
+  // Receber um bem pode deixar uma mesa pronta: o sinal do cartão da Quinta (js/objetivos.js) acende logo.
+  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();
 }
 
 // ---------------------------------------------------------------------
