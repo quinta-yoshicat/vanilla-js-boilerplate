@@ -1088,6 +1088,22 @@ const ESTRADA_MESA_PALMELA = {
   imagem: 'assets/ecras/mesa_palmela.jpg'
 };
 
+// A MESA DE ALCÁCER (nível 18, a chegada da Dona Fernanda): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com a
+// mesma regra das outras mesas (despensaMesaVindima, js/despensa.js).
+//   nivelMinimo  só existe a partir deste nível (também para um jogador antigo)
+//   bens         1 de cada, da Despensa (só sobe "entregues"; "recebidos" e o capítulo 7 não mudam)
+//   reputacao    +16 de Reputação, 1 vez por dia (dia de Lisboa; a marca é state.lagar.mesaAlcacerDia, independente das outras mesas)
+//   imagem       a foto que se vê na ação (sem assalto dos porcos: esse é só do Lagar)
+// O sal do Sado também o gastam a mesa da vindima e a de Sesimbra: o stock é partilhado (quem gasta primeiro fica com ele).
+// Se mudares os bens, muda também o texto "estrada.mesaAlcacerPedido" (js/i18n.js).
+const ESTRADA_MESA_ALCACER = {
+  nivelMinimo: 18,
+  bens: [{ bem: 'pinhao_alcacer', n: 1 }, { bem: 'arroz_sado', n: 1 }, { bem: 'sal_sado', n: 1 }],
+  reputacao: 16,
+  campo: 'mesaAlcacerDia',
+  imagem: 'assets/ecras/mesa_alcacer.jpg'
+};
+
 // O MOINHO DE MARÉ DA MOURISCA (nível 10): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com uma espera em
 // vez de bens (o mesmo padrão de cooldown da Vinha, js/vinha.js: guarda-se o carimbo Date.now() e vê-se quanto falta). Não gasta nada
 // e não tem assalto dos porcos. O estado é state.moinho { fechadoEm, dia } (js/state.js).
