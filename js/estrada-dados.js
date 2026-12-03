@@ -1104,6 +1104,22 @@ const ESTRADA_MESA_ALCACER = {
   imagem: 'assets/ecras/mesa_alcacer.jpg'
 };
 
+// A MESA DO MONTADO (nível 19, a chegada do Sr. Anselmo): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com a
+// mesma regra das outras mesas (despensaMesaVindima, js/despensa.js).
+//   nivelMinimo  só existe a partir deste nível (também para um jogador antigo)
+//   bens         1 de cada, da Despensa (só sobe "entregues"; "recebidos" e o capítulo 7 não mudam)
+//   reputacao    +17 de Reputação, 1 vez por dia (dia de Lisboa; a marca é state.lagar.mesaMontadoDia, independente das outras mesas)
+//   imagem       a foto que se vê na ação (sem assalto dos porcos: esse é só do Lagar)
+// O castelão de Palmela também o gasta a Mesa de Palmela, e as ervas da Arrábida a Mesa de Azeitão: o stock é partilhado (quem gasta primeiro fica com ele).
+// Se mudares os bens, muda também o texto "estrada.mesaMontadoPedido" (js/i18n.js).
+const ESTRADA_MESA_MONTADO = {
+  nivelMinimo: 19,
+  bens: [{ bem: 'cortica_montado', n: 1 }, { bem: 'castelao_palmela', n: 1 }, { bem: 'ervas_arrabida', n: 1 }],
+  reputacao: 17,
+  campo: 'mesaMontadoDia',
+  imagem: 'assets/ecras/mesa_montado.jpg'
+};
+
 // O MOINHO DE MARÉ DA MOURISCA (nível 10): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com uma espera em
 // vez de bens (o mesmo padrão de cooldown da Vinha, js/vinha.js: guarda-se o carimbo Date.now() e vê-se quanto falta). Não gasta nada
 // e não tem assalto dos porcos. O estado é state.moinho { fechadoEm, dia } (js/state.js).

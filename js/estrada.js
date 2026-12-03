@@ -27,6 +27,9 @@
 // A "Mesa de Alcácer" (nível 18, ESTRADA_MESA_ALCACER em js/estrada-dados.js): a mesma coisa, copiada da Mesa de Palmela, com o campo
 // state.lagar.mesaAlcacerDia. Só o clique (estradaMesaAlcacerClique) a põe e grava, UMA vez. Não tem assalto dos porcos.
 //
+// A "Mesa do Montado" (nível 19, ESTRADA_MESA_MONTADO em js/estrada-dados.js): a mesma coisa, copiada da Mesa de Alcácer, com o campo
+// state.lagar.mesaMontadoDia. Só o clique (estradaMesaMontadoClique) a põe e grava, UMA vez. Não tem assalto dos porcos.
+//
 // O "Moinho de Maré da Mourisca" (nível 10, ESTRADA_MOINHO_MARE em js/estrada-dados.js): mais uma ação do mesmo bloco, mas com uma espera de 6 horas
 // em vez de bens (o padrão de cooldown da Vinha, js/vinha.js: carimbo Date.now() em state.moinho.fechadoEm e carimboCorrigirFuturo, js/tempo.js)
 // e 1 recompensa por dia (state.moinho.dia, com a mesma proteção contra o relógio atrás da Mesa do Sado). Não gasta nada nem tem assalto dos
@@ -254,6 +257,8 @@ let estradaMesaPalmelaResultado = null; // { dia, reputacaoGanha }
 let estradaMesaPalmelaOcupado = false;
 let estradaMesaAlcacerResultado = null; // { dia, reputacaoGanha }
 let estradaMesaAlcacerOcupado = false;
+let estradaMesaMontadoResultado = null; // { dia, reputacaoGanha }
+let estradaMesaMontadoOcupado = false;
 let estradaMoinhoResultado = null; // { dia, tipo: 'fechou' | 'soltou', reputacaoGanha }
 let estradaMoinhoOcupado = false;
 
@@ -280,7 +285,7 @@ function estradaNomeBem(bemId) {
 //   senão, havendo bens: o botão "Oferecer {bem}".
 // Só com a visita de hoje já tocada e a Estrada desbloqueada; sem bens e sem oferta feita, não mostra nada.
 function estradaOfertaHtml() {
-  return estradaOfertaVisitaHtml() + estradaMoinhoHtml() + estradaMesaSadoHtml() + estradaMesaAzeitaoHtml() + estradaMesaSesimbraHtml() + estradaMesaPalmelaHtml() + estradaMesaAlcacerHtml();
+  return estradaOfertaVisitaHtml() + estradaMoinhoHtml() + estradaMesaSadoHtml() + estradaMesaAzeitaoHtml() + estradaMesaSesimbraHtml() + estradaMesaPalmelaHtml() + estradaMesaAlcacerHtml() + estradaMesaMontadoHtml();
 }
 
 // A oferta à visita de hoje (o que está descrito acima, sem as mesas nem o moinho).
@@ -724,6 +729,83 @@ function estradaMesaAlcacerClique() {
     }
   } finally {
     estradaMesaAlcacerOcupado = false;
+  }
+  // Redesenha o cartão da Quinta (a barra de cima já foi atualizada).
+  if (typeof atualizarCartaoNivelQuinta === 'function') atualizarCartaoNivelQuinta();
+  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();
+  if (typeof atualizarLinhaVisitaQuinta === 'function') atualizarLinhaVisitaQuinta();
+}
+
+// ---------------------------------------------------------------------
+// A MESA DO MONTADO (nível 19). Copiada da Mesa de Alcácer (e, antes dela, da mesa da vindima: lagarMesaEstado, lagarTextoMesa e lagarMesaClique em js/lagar.js).
+// ---------------------------------------------------------------------
+
+function estradaMesaMontadoReceita() {
+  return { bens: ESTRADA_MESA_MONTADO.bens, reputacao: ESTRADA_MESA_MONTADO.reputacao, campo: ESTRADA_MESA_MONTADO.campo, nivelMinimo: ESTRADA_MESA_MONTADO.nivelMinimo };
+}
+
+// Só lê. O estado da Mesa do Montado neste dia: { ok, motivo, faltam } com
+//   motivo null | 'nivel_insuficiente' | 'dia_anterior' | 'ja_hoje' | 'faltam_bens'  e  faltam = ids dos bens que faltam na Despensa.
+// Não altera nada (a regra a sério, que gasta, é despensaMesaVindima em js/despensa.js).
+function estradaMesaMontadoEstado(estado, dia) {
+  const receita = estradaMesaMontadoReceita();
+  if (!despensaMesaNivelOk(estado, receita)) return { ok: false, motivo: 'nivel_insuficiente', faltam: [] };
+  const ultima = despensaMesaDia(estado, receita.campo);
+  if (ultima !== null && dia < ultima) return { ok: false, motivo: 'dia_anterior', faltam: [] };
+  if (ultima !== null && dia === ultima) return { ok: false, motivo: 'ja_hoje', faltam: [] };
+  const faltam = receita.bens.filter(function (b) { return despensaQuantos(estado, b.bem) < b.n; }).map(function (b) { return b.bem; });
+  if (faltam.length > 0) return { ok: false, motivo: 'faltam_bens', faltam: faltam };
+  return { ok: true, motivo: null, faltam: [] };
+}
+
+function estradaMesaMontadoTexto(m) {
+  if (m.motivo === 'ja_hoje') return t('estrada.mesaMontadoJaHoje');
+  if (m.motivo === 'dia_anterior') return t('estrada.mesaMontadoRelogio');
+  if (m.motivo === 'faltam_bens') {
+    const nomes = m.faltam.map(function (id) { return estradaNomeBem(id); }).join(', ');
+    return t('estrada.mesaMontadoFalta').replace('{bens}', nomes) + ' ' + t('estrada.mesaMontadoOnde');
+  }
+  return '';
+}
+
+// O que se vê no cartão da Quinta (só lê; '' antes do nível 19): a foto, o que a mesa pede e dá, o botão (apagado se não se pode) e,
+// por baixo, a mensagem: o agradecimento logo depois de a pôr, "já puseste hoje", o que falta na Despensa ou o relógio atrás.
+function estradaMesaMontadoHtml() {
+  if (typeof despensaMesaNivelOk !== 'function' || !despensaMesaNivelOk(state, estradaMesaMontadoReceita())) return '';
+  const dia = estradaDiaDeHoje();
+  const m = estradaMesaMontadoEstado(state, dia);
+  const res = estradaMesaMontadoResultado;
+  const feitaAgora = !!res && res.dia === dia && m.motivo === 'ja_hoje';
+  const texto = feitaAgora ? '' : estradaMesaMontadoTexto(m);
+  return '<div class="mini-bloco mesa-montado">' +
+    '<img class="mesa-montado-img" src="' + ESTRADA_MESA_MONTADO.imagem + '" alt="' + cadernoEscapar(t('estrada.mesaMontadoAlt')) + '" loading="lazy">' +
+    '<p class="oferta-linha">' + cadernoEscapar(t('estrada.mesaMontadoDesc').replace('{pedido}', t('estrada.mesaMontadoPedido')).replace('{rep}', ESTRADA_MESA_MONTADO.reputacao)) + '</p>' +
+    (feitaAgora ? '<div class="oferta-resultado"><p>' + cadernoEscapar(t('estrada.mesaMontadoOk').replace('{rep}', res.reputacaoGanha)) + '</p></div>' : '') +
+    (texto ? '<p class="oferta-linha">' + cadernoEscapar(texto) + '</p>' : '') +
+    '<button type="button" class="btn-pill pill-main oferta-botao mesa-montado-botao" onclick="estradaMesaMontadoClique()"' + (m.ok ? '' : ' disabled') + '>' +
+      cadernoEscapar(t('estrada.mesaMontadoBtn')) + '</button>' +
+  '</div>';
+}
+
+// O ÚNICO sítio que põe a Mesa do Montado e grava (a regra é despensaMesaVindima, em js/despensa.js). Toque no botão: desativa-o logo
+// (clique duplo), põe a mesa e, se correu bem, grava UMA vez e atualiza a barra de cima. Se recusou, não grava.
+function estradaMesaMontadoClique() {
+  if (estradaMesaMontadoOcupado) return;
+  estradaMesaMontadoOcupado = true;
+  try {
+    const botao = document.querySelector('.mesa-montado-botao');
+    if (botao) botao.disabled = true;
+    const dia = estradaDiaDeHoje();
+    const r = despensaMesaVindima(state, dia, estradaMesaMontadoReceita());
+    if (r.ok) {
+      saveState(state);
+      updateStatsDisplays();
+      estradaMesaMontadoResultado = { dia: dia, reputacaoGanha: r.reputacaoGanha };
+      if (typeof vibrar === 'function') vibrar('sucesso');
+      if (typeof tocarSom === 'function') tocarSom('objetivoCumprido'); // a mesa não é objetivo do dia: não há outro "ding"
+    }
+  } finally {
+    estradaMesaMontadoOcupado = false;
   }
   // Redesenha o cartão da Quinta (a barra de cima já foi atualizada).
   if (typeof atualizarCartaoNivelQuinta === 'function') atualizarCartaoNivelQuinta();
