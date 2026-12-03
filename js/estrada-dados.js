@@ -1057,6 +1057,21 @@ const ESTRADA_MESA_AZEITAO = {
   imagem: 'assets/ecras/mesa_azeitao.jpg'
 };
 
+// A MESA DE SESIMBRA (nível 15, a chegada do Sr. Zeferino): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com a
+// mesma regra das outras mesas (despensaMesaVindima, js/despensa.js).
+//   nivelMinimo  só existe a partir deste nível (também para um jogador antigo)
+//   bens         1 de cada, da Despensa (só sobe "entregues"; "recebidos" e o capítulo 7 não mudam)
+//   reputacao    +14 de Reputação, 1 vez por dia (dia de Lisboa; a marca é state.lagar.mesaSesimbraDia, independente das outras mesas)
+//   imagem       a foto que se vê na ação (sem assalto dos porcos: esse é só do Lagar)
+// Se mudares os bens, muda também o texto "estrada.mesaSesimbraPedido" (js/i18n.js).
+const ESTRADA_MESA_SESIMBRA = {
+  nivelMinimo: 15,
+  bens: [{ bem: 'peixe_espada_sesimbra', n: 1 }, { bem: 'mel_sesimbra', n: 1 }, { bem: 'sal_sado', n: 1 }],
+  reputacao: 14,
+  campo: 'mesaSesimbraDia',
+  imagem: 'assets/ecras/mesa_sesimbra.jpg'
+};
+
 // O MOINHO DE MARÉ DA MOURISCA (nível 10): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com uma espera em
 // vez de bens (o mesmo padrão de cooldown da Vinha, js/vinha.js: guarda-se o carimbo Date.now() e vê-se quanto falta). Não gasta nada
 // e não tem assalto dos porcos. O estado é state.moinho { fechadoEm, dia } (js/state.js).

@@ -432,6 +432,19 @@ dadosAcrescentar('enciclopedia', {
   }
 });
 
+// Pacote «Peixe-espada preto» (nível 15): a 4.ª entrada do nível 15 (o máximo), com imagem (a mesma da ação «Mesa de Sesimbra», na Estrada). Fora do capítulo 15, que continua a pedir as 3 de Sesimbra.
+dadosAcrescentar('enciclopedia', {
+  id: 'peixe_espada_preto',
+  imagem: 'assets/ecras/mesa_sesimbra.jpg',
+  nivelMinimo: 15,
+  titulo: { pt: 'O Peixe-espada Preto', en: 'The Black Scabbardfish', es: 'El Pez Sable Negro' },
+  texto: {
+    pt: 'O peixe-espada preto é uma das espécies mais importantes da pesca local e uma referência da gastronomia de Sesimbra. O espinhel (palangre), a que os pescadores chamam «aparelho», é uma das artes de pesca mais tradicionais de Sesimbra. A Câmara Municipal de Sesimbra tem organizado semanas gastronómicas dedicadas ao peixe-espada preto, para dar a conhecer a espécie capturada pelos barcos sesimbrenses.',
+    en: 'The black scabbardfish is one of the most important species in local fishing and a reference in Sesimbra\'s gastronomy. The longline (espinhel, or palangre), which the fishermen call the "aparelho", is one of the most traditional fishing methods in Sesimbra. The Sesimbra Municipal Council has organised gastronomic weeks dedicated to the black scabbardfish, to make known the species caught by the boats of Sesimbra.',
+    es: 'El pez sable negro es una de las especies más importantes de la pesca local y una referencia de la gastronomía de Sesimbra. El palangre (espinhel), al que los pescadores llaman «aparelho», es una de las artes de pesca más tradicionales de Sesimbra. El Ayuntamiento de Sesimbra ha organizado semanas gastronómicas dedicadas al pez sable negro, para dar a conocer la especie capturada por los barcos de Sesimbra.'
+  }
+});
+
 // Nível 16, «Moscatel de Setúbal»: as 3 histórias que o capítulo 16 (dados/capitulos.js) pede. Sem imagem.
 dadosAcrescentar('enciclopedia', {
   id: 'setubal_forte',

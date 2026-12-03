@@ -138,6 +138,8 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
     // A Torta de Azeitão: uma 4.ª entrada de nível 14 (o máximo por nível), a seguir às 3 de Azeitão (o capítulo 14 continua a pedir só essas 3); leva a imagem mesa_azeitao.jpg, a mesma da ação «Mesa de Azeitão» da Estrada.
     { nome: 'Torta de Azeitão', nivel: 14, ids: ['torta_azeitao_doce'], imagens: { torta_azeitao_doce: 'assets/ecras/mesa_azeitao.jpg' } },
     { nome: 'Sesimbra', nivel: 15, ids: ['sesimbra_castelo', 'sesimbra_vila', 'sesimbra_espichel'], imagens: { sesimbra_vila: 'assets/ecras/sesimbra_vila.jpg' } },
+    // O Peixe-espada Preto: uma 4.ª entrada de nível 15, a seguir às 3 de Sesimbra (o capítulo 15 continua a pedir só essas 3); leva a imagem mesa_sesimbra.jpg, a mesma da ação «Mesa de Sesimbra» da Estrada.
+    { nome: 'Peixe-espada Preto', nivel: 15, ids: ['peixe_espada_preto'], imagens: { peixe_espada_preto: 'assets/ecras/mesa_sesimbra.jpg' } },
     { nome: 'Setúbal', nivel: 16, ids: ['setubal_forte', 'setubal_roxo', 'setubal_familias'], imagens: { setubal_roxo: 'assets/ecras/moscatel_roxo_com_uvas.jpg' } },
     { nome: 'Alcácer', nivel: 17, ids: ['sal_alcacer', 'sal_setubal', 'sal_redura'], imagens: { sal_alcacer: 'assets/ecras/sal_alcacer.jpg', sal_setubal: 'assets/ecras/sal_setubal.jpg', sal_redura: 'assets/ecras/sal_redura.jpg' } },
     { nome: 'Comporta', nivel: 18, ids: ['arroz_arrozais', 'arroz_carolino', 'arroz_consumo'], imagens: { arroz_arrozais: 'assets/ecras/arrozal_personagens.jpg', arroz_carolino: 'assets/ecras/arrozal_2.jpg' } },
@@ -146,7 +148,7 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
   ];
   const TODOS = GRUPOS.reduce(function (t, g) { return t.concat(g.ids); }, []);
   ok(real.avisos.length === 0, '(f) carregar o jogo com dados/ não devia avisar nada: ' + real.avisos);
-  ok(real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()') === TODOS.join(), '(f) de dados/ só deviam vir as histórias da Cave de Reserva, da Coleção, da Arrábida, do Sado, de Palmela (com a da Festa das Vindimas), de Azeitão (com a da Torta de Azeitão), de Sesimbra, de Setúbal, de Alcácer, da Comporta, do Montado e de Bocage, por ordem: ' + real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()'));
+  ok(real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()') === TODOS.join(), '(f) de dados/ só deviam vir as histórias da Cave de Reserva, da Coleção, da Arrábida, do Sado, de Palmela (com a da Festa das Vindimas), de Azeitão (com a da Torta de Azeitão), de Sesimbra (com a do Peixe-espada Preto), de Setúbal, de Alcácer, da Comporta, do Montado e de Bocage, por ordem: ' + real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()'));
   const dasTresLinguas = real.ev('JSON.stringify({ pt: ENCYCLOPEDIA_ENTRIES.pt.slice(0, 32), en: ENCYCLOPEDIA_ENTRIES.en.slice(0, 32), es: ENCYCLOPEDIA_ENTRIES.es.slice(0, 32) })');
   ok(['pt', 'en', 'es'].every(function (l) { return real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '[32].id') === 'janeiras' && real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '[33].id') === 'santosPopulares'; }), '(f) a 33.ª e a 34.ª entradas de hoje, nas 3 línguas, são a «janeiras» (Reis) e a «santosPopulares», logo a seguir às 32 de antes');
   ok(crypto.createHash('sha256').update(dasTresLinguas).digest('hex') === IMPRESSAO_DIGITAL_DE_HOJE, '(f) com dados/ as 32 entradas de antes da festa dos Reis ficam idênticas às da master, nas 3 línguas');
@@ -182,6 +184,20 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
       ok(!!e && e.titulo === TORTA[l].titulo && e.texto === TORTA[l].texto && e.nivelMinimo === 14 && e.imagem === 'assets/ecras/mesa_azeitao.jpg', '(f) torta_azeitao_doce (' + l + '): título, texto, nível mínimo 14 e imagem exatos');
       ok(!!e && Object.keys(e).sort().join() === 'id,imagem,nivelMinimo,texto,titulo', '(f) torta_azeitao_doce (' + l + '): só id, imagem, nivelMinimo, titulo e texto: ' + (e && Object.keys(e)));
       ok(!!e && e.texto.indexOf('\n') === -1 && !/[<>&]|https?:|www\.|e-konomista|wikipedia|visitlisboa|noponto|\bbot\b|bots\b|\bIA\b|Mestre|Yoshi_Cat|\bdocument\b/i.test(e.titulo + ' ' + e.texto), '(f) torta_azeitao_doce (' + l + '): um só parágrafo, sem < > &, links, fontes, «Mestre», bots nem IA');
+    });
+  }
+  // O Peixe-espada Preto: título e texto exatos nas 3 línguas, um só parágrafo, só os factos pedidos, sem fontes nem links no jogo.
+  {
+    const PEIXE = {
+      pt: { titulo: 'O Peixe-espada Preto', texto: 'O peixe-espada preto é uma das espécies mais importantes da pesca local e uma referência da gastronomia de Sesimbra. O espinhel (palangre), a que os pescadores chamam «aparelho», é uma das artes de pesca mais tradicionais de Sesimbra. A Câmara Municipal de Sesimbra tem organizado semanas gastronómicas dedicadas ao peixe-espada preto, para dar a conhecer a espécie capturada pelos barcos sesimbrenses.' },
+      en: { titulo: 'The Black Scabbardfish', texto: 'The black scabbardfish is one of the most important species in local fishing and a reference in Sesimbra\'s gastronomy. The longline (espinhel, or palangre), which the fishermen call the "aparelho", is one of the most traditional fishing methods in Sesimbra. The Sesimbra Municipal Council has organised gastronomic weeks dedicated to the black scabbardfish, to make known the species caught by the boats of Sesimbra.' },
+      es: { titulo: 'El Pez Sable Negro', texto: 'El pez sable negro es una de las especies más importantes de la pesca local y una referencia de la gastronomía de Sesimbra. El palangre (espinhel), al que los pescadores llaman «aparelho», es una de las artes de pesca más tradicionales de Sesimbra. El Ayuntamiento de Sesimbra ha organizado semanas gastronómicas dedicadas al pez sable negro, para dar a conocer la especie capturada por los barcos de Sesimbra.' }
+    };
+    LINGUAS.forEach(function (l) {
+      const e = real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '.filter(function (e) { return e.id === "peixe_espada_preto"; })[0]');
+      ok(!!e && e.titulo === PEIXE[l].titulo && e.texto === PEIXE[l].texto && e.nivelMinimo === 15 && e.imagem === 'assets/ecras/mesa_sesimbra.jpg', '(f) peixe_espada_preto (' + l + '): título, texto, nível mínimo 15 e imagem exatos');
+      ok(!!e && Object.keys(e).sort().join() === 'id,imagem,nivelMinimo,texto,titulo', '(f) peixe_espada_preto (' + l + '): só id, imagem, nivelMinimo, titulo e texto: ' + (e && Object.keys(e)));
+      ok(!!e && e.texto.indexOf('\n') === -1 && !/[<>&]|https?:|www\.|visitsesimbra|sesimbra\.pt|rcaap|\bbot\b|bots\b|\bIA\b|Mestre|Yoshi_Cat|\bdocument\b/i.test(e.titulo + ' ' + e.texto), '(f) peixe_espada_preto (' + l + '): um só parágrafo, sem < > &, links, fontes, «Mestre», bots nem IA');
     });
   }
   const codigo = fs.readFileSync(path.join(RAIZ, 'dados', 'enciclopedia.js'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();

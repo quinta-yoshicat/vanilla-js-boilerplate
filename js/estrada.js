@@ -18,6 +18,9 @@
 // A "Mesa de Azeitão" (nível 14, ESTRADA_MESA_AZEITAO em js/estrada-dados.js): a mesma coisa, copiada da Mesa do Sado, com o campo
 // state.lagar.mesaAzeitaoDia. Só o clique (estradaMesaAzeitaoClique) a põe e grava, UMA vez. Não tem assalto dos porcos.
 //
+// A "Mesa de Sesimbra" (nível 15, ESTRADA_MESA_SESIMBRA em js/estrada-dados.js): a mesma coisa, copiada da Mesa de Azeitão, com o campo
+// state.lagar.mesaSesimbraDia. Só o clique (estradaMesaSesimbraClique) a põe e grava, UMA vez. Não tem assalto dos porcos.
+//
 // O "Moinho de Maré da Mourisca" (nível 10, ESTRADA_MOINHO_MARE em js/estrada-dados.js): mais uma ação do mesmo bloco, mas com uma espera de 6 horas
 // em vez de bens (o padrão de cooldown da Vinha, js/vinha.js: carimbo Date.now() em state.moinho.fechadoEm e carimboCorrigirFuturo, js/tempo.js)
 // e 1 recompensa por dia (state.moinho.dia, com a mesma proteção contra o relógio atrás da Mesa do Sado). Não gasta nada nem tem assalto dos
@@ -239,6 +242,8 @@ let estradaMesaSadoResultado = null; // { dia, reputacaoGanha }
 let estradaMesaSadoOcupado = false;
 let estradaMesaAzeitaoResultado = null; // { dia, reputacaoGanha }
 let estradaMesaAzeitaoOcupado = false;
+let estradaMesaSesimbraResultado = null; // { dia, reputacaoGanha }
+let estradaMesaSesimbraOcupado = false;
 let estradaMoinhoResultado = null; // { dia, tipo: 'fechou' | 'soltou', reputacaoGanha }
 let estradaMoinhoOcupado = false;
 
@@ -265,7 +270,7 @@ function estradaNomeBem(bemId) {
 //   senão, havendo bens: o botão "Oferecer {bem}".
 // Só com a visita de hoje já tocada e a Estrada desbloqueada; sem bens e sem oferta feita, não mostra nada.
 function estradaOfertaHtml() {
-  return estradaOfertaVisitaHtml() + estradaMoinhoHtml() + estradaMesaSadoHtml() + estradaMesaAzeitaoHtml();
+  return estradaOfertaVisitaHtml() + estradaMoinhoHtml() + estradaMesaSadoHtml() + estradaMesaAzeitaoHtml() + estradaMesaSesimbraHtml();
 }
 
 // A oferta à visita de hoje (o que está descrito acima, sem as mesas nem o moinho).
@@ -478,6 +483,83 @@ function estradaMesaAzeitaoClique() {
     }
   } finally {
     estradaMesaAzeitaoOcupado = false;
+  }
+  // Redesenha o cartão da Quinta (a barra de cima já foi atualizada).
+  if (typeof atualizarCartaoNivelQuinta === 'function') atualizarCartaoNivelQuinta();
+  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();
+  if (typeof atualizarLinhaVisitaQuinta === 'function') atualizarLinhaVisitaQuinta();
+}
+
+// ---------------------------------------------------------------------
+// A MESA DE SESIMBRA (nível 15). Copiada da Mesa de Azeitão (e, antes dela, da mesa da vindima: lagarMesaEstado, lagarTextoMesa e lagarMesaClique em js/lagar.js).
+// ---------------------------------------------------------------------
+
+function estradaMesaSesimbraReceita() {
+  return { bens: ESTRADA_MESA_SESIMBRA.bens, reputacao: ESTRADA_MESA_SESIMBRA.reputacao, campo: ESTRADA_MESA_SESIMBRA.campo, nivelMinimo: ESTRADA_MESA_SESIMBRA.nivelMinimo };
+}
+
+// Só lê. O estado da Mesa de Sesimbra neste dia: { ok, motivo, faltam } com
+//   motivo null | 'nivel_insuficiente' | 'dia_anterior' | 'ja_hoje' | 'faltam_bens'  e  faltam = ids dos bens que faltam na Despensa.
+// Não altera nada (a regra a sério, que gasta, é despensaMesaVindima em js/despensa.js).
+function estradaMesaSesimbraEstado(estado, dia) {
+  const receita = estradaMesaSesimbraReceita();
+  if (!despensaMesaNivelOk(estado, receita)) return { ok: false, motivo: 'nivel_insuficiente', faltam: [] };
+  const ultima = despensaMesaDia(estado, receita.campo);
+  if (ultima !== null && dia < ultima) return { ok: false, motivo: 'dia_anterior', faltam: [] };
+  if (ultima !== null && dia === ultima) return { ok: false, motivo: 'ja_hoje', faltam: [] };
+  const faltam = receita.bens.filter(function (b) { return despensaQuantos(estado, b.bem) < b.n; }).map(function (b) { return b.bem; });
+  if (faltam.length > 0) return { ok: false, motivo: 'faltam_bens', faltam: faltam };
+  return { ok: true, motivo: null, faltam: [] };
+}
+
+function estradaMesaSesimbraTexto(m) {
+  if (m.motivo === 'ja_hoje') return t('estrada.mesaSesimbraJaHoje');
+  if (m.motivo === 'dia_anterior') return t('estrada.mesaSesimbraRelogio');
+  if (m.motivo === 'faltam_bens') {
+    const nomes = m.faltam.map(function (id) { return estradaNomeBem(id); }).join(', ');
+    return t('estrada.mesaSesimbraFalta').replace('{bens}', nomes) + ' ' + t('estrada.mesaSesimbraOnde');
+  }
+  return '';
+}
+
+// O que se vê no cartão da Quinta (só lê; '' antes do nível 15): a foto, o que a mesa pede e dá, o botão (apagado se não se pode) e,
+// por baixo, a mensagem: o agradecimento logo depois de a pôr, "já puseste hoje", o que falta na Despensa ou o relógio atrás.
+function estradaMesaSesimbraHtml() {
+  if (typeof despensaMesaNivelOk !== 'function' || !despensaMesaNivelOk(state, estradaMesaSesimbraReceita())) return '';
+  const dia = estradaDiaDeHoje();
+  const m = estradaMesaSesimbraEstado(state, dia);
+  const res = estradaMesaSesimbraResultado;
+  const feitaAgora = !!res && res.dia === dia && m.motivo === 'ja_hoje';
+  const texto = feitaAgora ? '' : estradaMesaSesimbraTexto(m);
+  return '<div class="mini-bloco mesa-sesimbra">' +
+    '<img class="mesa-sesimbra-img" src="' + ESTRADA_MESA_SESIMBRA.imagem + '" alt="' + cadernoEscapar(t('estrada.mesaSesimbraAlt')) + '" loading="lazy">' +
+    '<p class="oferta-linha">' + cadernoEscapar(t('estrada.mesaSesimbraDesc').replace('{pedido}', t('estrada.mesaSesimbraPedido')).replace('{rep}', ESTRADA_MESA_SESIMBRA.reputacao)) + '</p>' +
+    (feitaAgora ? '<div class="oferta-resultado"><p>' + cadernoEscapar(t('estrada.mesaSesimbraOk').replace('{rep}', res.reputacaoGanha)) + '</p></div>' : '') +
+    (texto ? '<p class="oferta-linha">' + cadernoEscapar(texto) + '</p>' : '') +
+    '<button type="button" class="btn-pill pill-main oferta-botao mesa-sesimbra-botao" onclick="estradaMesaSesimbraClique()"' + (m.ok ? '' : ' disabled') + '>' +
+      cadernoEscapar(t('estrada.mesaSesimbraBtn')) + '</button>' +
+  '</div>';
+}
+
+// O ÚNICO sítio que põe a Mesa de Sesimbra e grava (a regra é despensaMesaVindima, em js/despensa.js). Toque no botão: desativa-o logo
+// (clique duplo), põe a mesa e, se correu bem, grava UMA vez e atualiza a barra de cima. Se recusou, não grava.
+function estradaMesaSesimbraClique() {
+  if (estradaMesaSesimbraOcupado) return;
+  estradaMesaSesimbraOcupado = true;
+  try {
+    const botao = document.querySelector('.mesa-sesimbra-botao');
+    if (botao) botao.disabled = true;
+    const dia = estradaDiaDeHoje();
+    const r = despensaMesaVindima(state, dia, estradaMesaSesimbraReceita());
+    if (r.ok) {
+      saveState(state);
+      updateStatsDisplays();
+      estradaMesaSesimbraResultado = { dia: dia, reputacaoGanha: r.reputacaoGanha };
+      if (typeof vibrar === 'function') vibrar('sucesso');
+      if (typeof tocarSom === 'function') tocarSom('objetivoCumprido'); // a mesa não é objetivo do dia: não há outro "ding"
+    }
+  } finally {
+    estradaMesaSesimbraOcupado = false;
   }
   // Redesenha o cartão da Quinta (a barra de cima já foi atualizada).
   if (typeof atualizarCartaoNivelQuinta === 'function') atualizarCartaoNivelQuinta();
