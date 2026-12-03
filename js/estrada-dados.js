@@ -1072,6 +1072,22 @@ const ESTRADA_MESA_SESIMBRA = {
   imagem: 'assets/ecras/mesa_sesimbra.jpg'
 };
 
+// A MESA DE PALMELA (nível 13, a chegada da Dona Lurdes): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com a
+// mesma regra das outras mesas (despensaMesaVindima, js/despensa.js).
+//   nivelMinimo  só existe a partir deste nível (também para um jogador antigo)
+//   bens         1 de cada, da Despensa (só sobe "entregues"; "recebidos" e o capítulo 7 não mudam)
+//   reputacao    +13 de Reputação, 1 vez por dia (dia de Lisboa; a marca é state.lagar.mesaPalmelaDia, independente das outras mesas)
+//   imagem       a foto que se vê na ação (sem assalto dos porcos: esse é só do Lagar)
+// O queijo de Azeitão também o gastam a mesa da vindima e a de Azeitão, e o choco do Sado a mesa do Sado: o stock é partilhado (quem gasta primeiro fica com ele).
+// Se mudares os bens, muda também o texto "estrada.mesaPalmelaPedido" (js/i18n.js).
+const ESTRADA_MESA_PALMELA = {
+  nivelMinimo: 13,
+  bens: [{ bem: 'castelao_palmela', n: 1 }, { bem: 'choco_sado', n: 1 }, { bem: 'queijo_azeitao', n: 1 }],
+  reputacao: 13,
+  campo: 'mesaPalmelaDia',
+  imagem: 'assets/ecras/mesa_palmela.jpg'
+};
+
 // O MOINHO DE MARÉ DA MOURISCA (nível 10): outra ação do bloco da oferta às visitas (estradaOfertaHtml, js/estrada.js), com uma espera em
 // vez de bens (o mesmo padrão de cooldown da Vinha, js/vinha.js: guarda-se o carimbo Date.now() e vê-se quanto falta). Não gasta nada
 // e não tem assalto dos porcos. O estado é state.moinho { fechadoEm, dia } (js/state.js).
