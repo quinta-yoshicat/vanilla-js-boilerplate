@@ -67,9 +67,9 @@ function correr(spec) {
   const IMGS = spec.imagens || {}; // entradas deste nível com imagem que já existia em assets/ecras (id -> caminho); as outras ficam sem imagem
   const FOTOS_EXTRA = spec.fotosExtra || {}; // fala (1 a 4) -> foto, além da fala 1
   const FOTOS_TODAS = [FOTO].concat(Object.keys(FOTOS_EXTRA).map(function (k) { return FOTOS_EXTRA[k]; }));
-  const EXTRA = spec.extra || []; // entradas deste nível a mais do que as 3 do capítulo (a 4.ª do nível 14: torta_azeitao_doce), logo a seguir às 3
-  // grupos anteriores de nivelMinimo (5, 6, 11, 12, ..., N - 1); ao grupo de Palmela (nível 13) junta-se a 4.ª entrada, a da Festa das Vindimas de Palmela, e ao de Azeitão (nível 14) a 4.ª, a da Torta de Azeitão (ficam a seguir às 3, fora do capítulo)
-  const GRUPOS = GRUPOS_NIVEIS_5_6.concat(spec.grupos.map(function (g) { return g.indexOf('palmela_castelo') !== -1 ? g.concat(['festa_vindimas_palmela']) : g.indexOf('azeitao_queijo') !== -1 ? g.concat(['torta_azeitao_doce']) : g; }));
+  const EXTRA = spec.extra || []; // entradas deste nível a mais do que as 3 do capítulo (a 4.ª dos níveis 14 e 15: torta_azeitao_doce e peixe_espada_preto), logo a seguir às 3
+  // grupos anteriores de nivelMinimo (5, 6, 11, 12, ..., N - 1); ao grupo de Palmela (nível 13) junta-se a 4.ª entrada, a da Festa das Vindimas de Palmela, e ao de Azeitão (nível 14) a 4.ª, a da Torta de Azeitão, e ao de Sesimbra (nível 15) a 4.ª, a do Peixe-espada Preto (ficam a seguir às 3, fora do capítulo)
+  const GRUPOS = GRUPOS_NIVEIS_5_6.concat(spec.grupos.map(function (g) { return g.indexOf('palmela_castelo') !== -1 ? g.concat(['festa_vindimas_palmela']) : g.indexOf('azeitao_queijo') !== -1 ? g.concat(['torta_azeitao_doce']) : g.indexOf('sesimbra_castelo') !== -1 ? g.concat(['peixe_espada_preto']) : g; }));
   const TODOS_ANT = GRUPOS.reduce(function (t, g) { return t.concat(g); }, []);
   const ATE_M = ENTRADAS_ORIGEM + TODOS_ANT.length; // entradas visíveis no nível M
   const ATE_N = ATE_M + 3 + EXTRA.length;
@@ -79,8 +79,8 @@ function correr(spec) {
   function js(o) { return JSON.stringify(o); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   function nivelEsperado(rep) { let n = 1; LIMIARES.forEach(function (m, i) { if (rep >= m) n = i + 1; }); return n; }
-  // Quantas entradas da Enciclopédia vê um jogador do nível n (os níveis 5 e 6 juntam 3 cada, o 7 junta 4, o 8 e o 9 juntam 3 cada, o 10 junta 2 e cada pacote de nível 11, 12, ... junta 3; a partir do 13 conta mais 1, a da Festa das Vindimas de Palmela, e a partir do 14 mais 1, a da Torta de Azeitão).
-  function entradasNoNivel(n) { return ENTRADAS_ORIGEM + (n >= 5 ? 3 : 0) + (n >= 6 ? 3 : 0) + (n >= 7 ? 4 : 0) + (n >= 8 ? 3 : 0) + (n >= 9 ? 3 : 0) + (n >= 10 ? 2 : 0) + 3 * Math.max(0, Math.min(n, M) - 10) + (Math.min(n, M) >= 13 ? 1 : 0) + (Math.min(n, M) >= 14 ? 1 : 0); }
+  // Quantas entradas da Enciclopédia vê um jogador do nível n (os níveis 5 e 6 juntam 3 cada, o 7 junta 4, o 8 e o 9 juntam 3 cada, o 10 junta 2 e cada pacote de nível 11, 12, ... junta 3; a partir do 13 conta mais 1, a da Festa das Vindimas de Palmela, e a partir do 14 mais 1, a da Torta de Azeitão, e a partir do 15 mais 1, a do Peixe-espada Preto).
+  function entradasNoNivel(n) { return ENTRADAS_ORIGEM + (n >= 5 ? 3 : 0) + (n >= 6 ? 3 : 0) + (n >= 7 ? 4 : 0) + (n >= 8 ? 3 : 0) + (n >= 9 ? 3 : 0) + (n >= 10 ? 2 : 0) + 3 * Math.max(0, Math.min(n, M) - 10) + (Math.min(n, M) >= 13 ? 1 : 0) + (Math.min(n, M) >= 14 ? 1 : 0) + (Math.min(n, M) >= 15 ? 1 : 0); }
 
   // Abre o jogo REAL com a pasta dados/ (ou outra) e os ganchos de teste.
   function abrir(opcoes) {

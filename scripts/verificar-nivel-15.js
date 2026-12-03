@@ -41,6 +41,7 @@ correr({
     }
   ],
   ids: ['sesimbra_castelo', 'sesimbra_vila', 'sesimbra_espichel'],
+  extra: ['peixe_espada_preto'], // a 4.ª entrada do nível 15, além das 3 do capítulo (O Peixe-espada Preto, com imagem; fora do capítulo 15): os seus textos exatos estão em verificar-enciclopedia-dados.js
   enc: {
     sesimbra_castelo: {
       titulo: { pt: 'Castelo de Sesimbra', en: 'Sesimbra Castle', es: 'Castillo de Sesimbra' },

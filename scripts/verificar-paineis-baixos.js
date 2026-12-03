@@ -115,13 +115,14 @@ function suite(fontes) {
     // E as do «Ver cenário» (o olho da Quinta, js/cenario.js: seletores com «cenario»), que também não são de ecrã baixo.
     const semCenarioSo = function (x) { return normal(x.replace(/[^{}]*cenario[^{}]*\{[^{}]*\}/g, '')); };
     // E as da «Mesa do Sado» (a foto em faixa no bloco da oferta, js/estrada.js: seletores com «mesa-sado»), que também não são de ecrã baixo.
-    // E as do «Moinho de Maré da Mourisca» (a foto a 100% da largura no mesmo bloco, js/estrada.js: seletores com «moinho-mare») e da «Mesa de Azeitão» (seletores com «mesa-azeitao»), pelo mesmo motivo.
-    const semCenario = function (x) { return normal(semCenarioSo(x).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*moinho-mare[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-azeitao[^{}]*\{[^{}]*\}/g, '')); };
-    ok(semCenario(semProva(M.fora)) === semCenario(semProva(fora)), '(c) o CSS de fora do bloco é igual ao do master (origin/master), tirando as regras da Prova às cegas, do «Ver cenário», da «Mesa do Sado», da «Mesa de Azeitão» e do «Moinho de Maré»');
+    // E as do «Moinho de Maré da Mourisca» (a foto a 100% da largura no mesmo bloco, js/estrada.js: seletores com «moinho-mare») da «Mesa de Azeitão» (seletores com «mesa-azeitao») e da «Mesa de Sesimbra» (seletores com «mesa-sesimbra»), pelo mesmo motivo.
+    const semCenario = function (x) { return normal(semCenarioSo(x).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*moinho-mare[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-azeitao[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-sesimbra[^{}]*\{[^{}]*\}/g, '')); };
+    ok(semCenario(semProva(M.fora)) === semCenario(semProva(fora)), '(c) o CSS de fora do bloco é igual ao do master (origin/master), tirando as regras da Prova às cegas, do «Ver cenário», da «Mesa do Sado», da «Mesa de Azeitão», da «Mesa de Sesimbra» e do «Moinho de Maré»');
     ok(semCenarioSo(fora) !== fora || !/cenario/.test(fora), '(c) (as regras do «Ver cenário» saem mesmo da comparação)');
     ok(semCenario(fora) !== semCenarioSo(fora) || !/mesa-sado/.test(fora), '(c) (as regras da «Mesa do Sado» saem mesmo da comparação)');
     ok(!/moinho-mare/.test(fora) || semCenario(fora) !== semCenarioSo(fora).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, ''), '(c) (as regras do «Moinho de Maré» saem mesmo da comparação)');
     ok(!/mesa-azeitao/.test(fora) || semCenario(fora) !== semCenarioSo(fora).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*moinho-mare[^{}]*\{[^{}]*\}/g, ''), '(c) (as regras da «Mesa de Azeitão» saem mesmo da comparação)');
+    ok(!/mesa-sesimbra/.test(fora) || semCenario(fora) !== semCenarioSo(fora).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*moinho-mare[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-azeitao[^{}]*\{[^{}]*\}/g, ''), '(c) (as regras da «Mesa de Sesimbra» saem mesmo da comparação)');
     ok(semProva(fora) !== fora || !/prova/.test(fora), '(c) (as regras da prova saem mesmo da comparação)');
   }
 
