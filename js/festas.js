@@ -268,11 +268,11 @@ const FESTAS_CONFIG = [
   },
   {
     id: 'vindimas',
-    // Datas fixas pelo calendário de Portugal (mês 0 = janeiro): de 5 a 11 de setembro.
-    // Datas provisórias: datas a confirmar na Câmara de Palmela.
+    // Janela FIXA do jogo pelo calendário de Portugal (mês 0 = janeiro): de 5 a 11 de setembro, dia grande a 5. As datas oficiais
+    // da festa mudam todos os anos; o jogo usa sempre esta janela e os textos dizem só «início de setembro» (sem dias).
     inicio: { mes: 8, dia: 5 },       // 5 de setembro
     fim: { mes: 8, dia: 11 },         // 11 de setembro
-    diaGrande: { mes: 8, dia: 5 },    // 5 de setembro (datas a confirmar na Câmara de Palmela)
+    diaGrande: { mes: 8, dia: 5 },    // 5 de setembro
     // Entrada da Enciclopédia que abre ao entrar na festa (está em dados/enciclopedia.js; nível mínimo 13).
     entradaEnciclopedia: 'festa_vindimas_palmela',
     // Como na Feira de Sant'Iago: cada imagem (também a da faixa e a do dia grande, menuComReserva) só aparece depois de se saber
@@ -1401,7 +1401,7 @@ const FESTAS_STRINGS = {
   },
   vindimas: {
     pt: {
-      faixa: 'Há Festa das Vindimas de Palmela na Quinta! De 5 a 11 de setembro.',
+      faixa: 'Há Festa das Vindimas de Palmela na Quinta! No início de setembro.',
       titulo: 'A Festa das Vindimas de Palmela',
       subtitulo: 'Cortejo, mosto novo e arraial em Palmela. A Dona Lurdes, a vindimadora, leva-te a ver a festa.',
       diaGrandeAviso: 'Hoje é o dia grande da Festa das Vindimas! Os prémios contam a dobrar.',
@@ -1440,7 +1440,7 @@ const FESTAS_STRINGS = {
       arraialDerrota: 'O arraial não correu como esperavas, mas amanhã há mais música.'
     },
     en: {
-      faixa: 'There is a Palmela Harvest Festival on the Quinta! From 5 to 11 September.',
+      faixa: 'There is a Palmela Harvest Festival on the Quinta! In early September.',
       titulo: 'The Palmela Harvest Festival',
       subtitulo: 'A parade, new must and a street party in Palmela. Dona Lurdes, the grape picker, takes you to see the festival.',
       diaGrandeAviso: 'Today is the big day of the Harvest Festival! Prizes count double.',
@@ -1479,7 +1479,7 @@ const FESTAS_STRINGS = {
       arraialDerrota: 'The street party did not go as you hoped, but tomorrow there will be more music.'
     },
     es: {
-      faixa: '¡Hay Fiesta de las Vendimias de Palmela en la Quinta! Del 5 al 11 de septiembre.',
+      faixa: '¡Hay Fiesta de las Vendimias de Palmela en la Quinta! A principios de septiembre.',
       titulo: 'La Fiesta de las Vendimias de Palmela',
       subtitulo: 'Desfile, mosto nuevo y arraial en Palmela. Dona Lurdes, la vendimiadora, te lleva a ver la fiesta.',
       diaGrandeAviso: '¡Hoy es el día grande de la Fiesta de las Vendimias! Los premios cuentan el doble.',

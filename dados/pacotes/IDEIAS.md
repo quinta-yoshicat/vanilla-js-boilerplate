@@ -16,7 +16,7 @@ Estados: `ideia` → `aprovada` → `em PR` → `feita`. Quando uma ideia passa 
 | ideia_08 | Pinhas e pinhão | cultura | cultura_pinhao | feita | #244 |
 | ideia_09 | Castanhas | cultura | castanhas | feita | #245 |
 | ideia_10 | Feira de Sant'Iago | festa | feira_santiago | feita | #247, parte 2 de 2 (festa) |
-| ideia_11 | Festa das Vindimas de Palmela | festa | festa_vindimas_palmela | feita | #256 (datas por confirmar) |
+| ideia_11 | Festa das Vindimas de Palmela | festa | festa_vindimas_palmela | feita | #256 (datas oficiais variáveis; o jogo usa uma janela fixa de 5 a 11 de setembro) |
 | ideia_12 | Moinho de Maré da Mourisca | cultura | moinho_mare_mourisca | feita | #260 |
 | ideia_13 | Torta de Azeitão | cultura | torta_azeitao | feita | #262 |
 | ideia_14 | Peixe-espada preto | cultura | peixe_espada_preto | em PR | |
