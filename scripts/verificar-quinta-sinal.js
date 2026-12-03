@@ -17,7 +17,11 @@
 //      (14 px + 2 px), sem cortar nem sair da caixa;
 //  (f) a Prova às cegas (PR 3): 'prova' só quando provaPodeJogar() diz que sim (nível 6+, ainda não provou hoje),
 //      nunca em modo de teste nem com uma prova a decorrer, sempre por último; começar e acabar a prova redesenham o
-//      sinal, e o dia novo também (quintaSinalVerDia); «Prova às cegas» nas 3 línguas, numa linha.
+//      sinal, e o dia novo também (quintaSinalVerDia); «Prova às cegas» nas 3 línguas, numa linha;
+//  (h) «Mesa para pôr» (quintaMesaPronta): um só sinal para as 7 mesas (vindima, Palmela, Azeitão, Sesimbra, Sado, Alcácer e
+//      Montado), por último; acende com o nível, os 3 bens na Despensa e a mesa por pôr hoje; apaga ao pôr a mesa e volta no
+//      dia seguinte; uma mesa que falha não esconde as outras; a da vindima só conta com o cartão do Lagar visível; receber
+//      um bem (Trocar, na Estrada) redesenha o sinal; textos nas 3 línguas.
 //
 // Depois de passar, aplica "mutações" (estraga cada regra de propósito) e confirma que o teste as apanha.
 // Uso: node scripts/verificar-quinta-sinal.js     Sai com 0 se estiver tudo OK e 1 se alguma verificação falhar.
@@ -27,13 +31,14 @@ const vm = require('vm');
 
 const RAIZ = path.join(__dirname, '..');
 const LER = function (f) { return fs.readFileSync(path.join(RAIZ, f), 'utf8'); };
-const FICHEIROS = ['state.js', 'i18n.js', 'niveis.js', 'personagens.js', 'historia.js', 'capitulos.js', 'objetivos.js', 'visitas.js', 'alambique.js', 'festas.js', 'estrada-dados.js', 'despensa.js', 'estrada.js', 'encomendas.js'];
+const FICHEIROS = ['state.js', 'i18n.js', 'niveis.js', 'personagens.js', 'historia.js', 'capitulos.js', 'objetivos.js', 'visitas.js', 'alambique.js', 'festas.js', 'estrada-dados.js', 'despensa.js', 'estrada.js', 'encomendas.js', 'lagar.js'];
 const FONTES = {};
 FICHEIROS.forEach(function (f) { FONTES[f] = LER('js/' + f); });
 FONTES['index.html'] = LER('index.html');
 // A Prova às cegas (PR 3): só se carrega nos casos da secção (f), para os de antes ficarem como estavam.
 ['prova.js', 'dados.js', 'prova-jogo.js'].forEach(function (f) { FONTES[f] = LER('js/' + f); });
 FONTES['provas.js'] = LER('dados/provas.js');
+FONTES['dados-niveis.js'] = LER('dados/niveis.js');
 const J = JSON.stringify;
 const SEM_FESTA = '2026-07-15', SAO_MARTINHO = '2026-11-11';
 
@@ -83,10 +88,11 @@ function suite(fontes) {
       var REGRAS_DESCANSO_CAVE = { diasMinimos: 99 };
       function garrafaPorDias(d) { return { nomeKey: 'adega.garrafaJovem', dias: d }; } function caveReservaAberta() { return true; } function garrafaQueMaisDescansou() { return null; }
       function cadernoEscapar(s) { return String(s); }
+      function definirFundo() {} function atualizarDialogo() {} function applyTranslations() {}
       function festaAtual() { return null; } function festaTemTarefaPorFazerHoje() { return false; } // o js/festas.js real substitui-as
     `, cx);
-    ['historia.js', 'capitulos.js', 'objetivos.js', 'visitas.js', 'alambique.js', 'festas.js', 'estrada-dados.js', 'despensa.js', 'estrada.js', 'encomendas.js'].forEach(carregar);
-    if (o.prova) ['prova.js', 'dados.js', 'provas.js', 'prova-jogo.js'].forEach(carregar);
+    ['historia.js', 'capitulos.js', 'objetivos.js', 'visitas.js', 'alambique.js', 'festas.js', 'estrada-dados.js', 'despensa.js', 'estrada.js', 'encomendas.js', 'lagar.js', 'dados.js', 'dados-niveis.js'].forEach(carregar); // os níveis 11 a 20 vêm de dados/niveis.js (as mesas pedem os níveis 13 a 19)
+    if (o.prova) ['prova.js', 'provas.js', 'prova-jogo.js'].forEach(carregar);
     vm.runInContext(`
       saveState = function () { SAVES++; };
       state = defaultState();
@@ -228,6 +234,7 @@ function suite(fontes) {
         ok(typeof v === 'string' && v.length >= 3 && v.length <= 10, '(e) ' + l + ': quinta.sinal.' + k + ' curto (deu ' + J(v) + ')');
       });
       ok(typeof T['quinta.sinal.prova'] === 'string' && T['quinta.sinal.prova'].length >= 3 && T['quinta.sinal.prova'].length <= 14, '(e) ' + l + ': quinta.sinal.prova curto (deu ' + J(T['quinta.sinal.prova']) + ')');
+      ok(typeof T['quinta.sinal.mesa'] === 'string' && T['quinta.sinal.mesa'].length >= 3 && T['quinta.sinal.mesa'].length <= 14, '(e) ' + l + ': quinta.sinal.mesa curto (deu ' + J(T['quinta.sinal.mesa']) + ')');
       ok(typeof T['quinta.sinal.aria'] === 'string' && T['quinta.sinal.aria'].indexOf('{lista}') !== -1, '(e) ' + l + ': quinta.sinal.aria com {lista}');
     });
     const css = fontes['index.html'].replace(/\n\s*/g, ' ');
@@ -241,7 +248,7 @@ function suite(fontes) {
     [320, 360, 430].forEach(function (w) {
       const dentro = Math.min(w, 480) * 0.6 - 20 - 2 - 24;
       let maior = 0, qual = '';
-      ['pt', 'en', 'es'].forEach(function (l) { ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova'].forEach(function (k) {
+      ['pt', 'en', 'es'].forEach(function (l) { ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova', 'mesa'].forEach(function (k) {
         const s = g.ev('TRANSLATIONS.' + l + "['quinta.sinal." + k + "']") + ' +3';
         const larg = s.length * 11 * 0.62 + 8 + 5;
         if (larg > maior) { maior = larg; qual = s; }
@@ -252,7 +259,7 @@ function suite(fontes) {
 
   // ---------------------------------------------------------------- (f) a Prova às cegas (PR 3)
   {
-    ok(abrir().json('QUINTA_PENDENTES_ORDEM').join() === 'visita,encomenda,oferta,festa,moinho,prova', '(f) a ordem: visita, encomenda, oferta, festa, moinho, prova (a prova por último)');
+    ok(abrir().json('QUINTA_PENDENTES_ORDEM').join() === 'visita,encomenda,oferta,festa,moinho,prova,mesa', '(f) a ordem: visita, encomenda, oferta, festa, moinho, prova, mesa (a mesa por último, depois da prova)');
     ok(abrir({ prova: true, tocada: true }).ev("TRANSLATIONS.pt['quinta.sinal.prova']") === 'Prova às cegas', '(f) PT: «Prova às cegas»');
     // só a prova por tratar: visita tocada, encomenda recusada, sem bagaceira nem festa
     const so = function (rep, o) { const g = abrir(Object.assign({ prova: true, tocada: true, reputacao: rep }, o || {})); g.ev('encomendaRecusar(state, encomendaDiaDeHoje(), false); var __res = 0, __resOrig = atualizarResumoQuinta; atualizarResumoQuinta = function () { __res++; __resOrig(); };'); return g; };
@@ -337,6 +344,121 @@ function suite(fontes) {
     r.ev('estradaMoinhoRelogio()');
     ok(r.ev('__res') === 1, '(g) relógio: depois disso não redesenha mais');
   }
+  // ---------------------------------------------------------------- (h) «Mesa para pôr»
+  {
+    const NOMES = ['vindima', 'palmela', 'azeitao', 'sesimbra', 'sado', 'alcacer', 'montado'];
+    const base = abrir();
+    const repCache = {};
+    const repDoNivel = function (n) { if (repCache[n] === undefined) repCache[n] = base.ev('(function (n) { var r = 0; while (nivelPelaReputacao(r) < n) r++; return r; })(' + n + ')'); return repCache[n]; };
+    const MESAS = NOMES.map(function (nome) {
+      const cfg = nome === 'vindima' ? 'LAGAR_CONFIG.mesa' : 'ESTRADA_MESA_' + nome.toUpperCase();
+      return { nome: nome, nivel: nome === 'vindima' ? 8 : base.ev(cfg + '.nivelMinimo'), bens: base.json(cfg + '.bens'), campo: nome === 'vindima' ? 'mesaDia' : base.ev(cfg + '.campo'), cfg: cfg };
+    });
+    ok(MESAS.map(function (m) { return m.nivel; }).join() === '8,13,14,15,16,18,19', '(h) os níveis das 7 mesas: ' + MESAS.map(function (m) { return m.nivel; }).join());
+    // Um jogador sem mais nada por tratar (visita tocada, encomenda recusada): só se mexe nos bens e no nível.
+    const mk = function (rep, bens, o) {
+      const g = abrir(Object.assign({ tocada: true, reputacao: rep }, o || {}));
+      g.ev('encomendaRecusar(state, encomendaDiaDeHoje(), false); state.despensa.ofertaDia = __dia; var __res = 0, __resOrig = atualizarResumoQuinta; atualizarResumoQuinta = function () { __res++; return __resOrig.apply(this, arguments); };'); // sem encomenda nem oferta de bens por tratar: só a mesa
+      g.dar = function (lista, n) { g.ev('(function (l, n) { state.despensa.recebidos = state.despensa.recebidos || {}; l.forEach(function (b) { state.despensa.recebidos[b.bem] = (state.despensa.recebidos[b.bem] || 0) + n; }); })(' + J(lista) + ', ' + (n || 1) + ')'); };
+      if (bens) g.dar(bens);
+      return g;
+    };
+    const tem = function (g) { return g.p().indexOf('mesa') !== -1; };
+
+    // acende com o nível e os 3 bens; não sem o nível, sem cada um dos bens, nem depois de feita hoje
+    MESAS.forEach(function (m) {
+      const rep = repDoNivel(m.nivel), abaixo = repDoNivel(m.nivel) - 1;
+      ok(tem(mk(rep, m.bens)), '(h) ' + m.nome + ': com o nível ' + m.nivel + ' e os 3 bens, «mesa»');
+      ok(!tem(mk(abaixo, m.bens)), '(h) ' + m.nome + ': um ponto de Reputação abaixo do nível ' + m.nivel + ', sem «mesa»');
+      ok(!tem(mk(rep, null)), '(h) ' + m.nome + ': sem bens, sem «mesa»');
+      m.bens.forEach(function (b) {
+        ok(!tem(mk(rep, m.bens.filter(function (x) { return x.bem !== b.bem; }))), '(h) ' + m.nome + ': sem ' + b.bem + ', sem «mesa»');
+      });
+      const feita = mk(rep, m.bens); feita.ev('state.lagar.' + m.campo + ' = __dia;');
+      ok(!tem(feita), '(h) ' + m.nome + ': já feita hoje, sem «mesa»');
+      const atras = mk(rep, m.bens); atras.ev('state.lagar.' + m.campo + ' = "2026-07-16";');
+      ok(!tem(atras), '(h) ' + m.nome + ': relógio atrás (a mesa foi posta «amanhã»), sem «mesa» (dia_anterior)');
+      const ontem = mk(rep, m.bens); ontem.ev('state.lagar.' + m.campo + ' = "2026-07-14";');
+      ok(tem(ontem), '(h) ' + m.nome + ': a mesa de ontem não conta, «mesa»');
+    });
+    // um jogador antigo tem a porta aberta mas não salta o nível da mesa
+    const velho = mk(0, MESAS[6].bens); velho.ev('state.acesso.jogadorAntigo = true;');
+    ok(!tem(velho), '(h) jogador antigo sem o nível 19 (Reputação 0): sem «mesa» do Montado');
+
+    // um só sinal: com várias mesas prontas, uma só «mesa»; por último, depois da prova
+    const todas = mk(repDoNivel(19), MESAS.reduce(function (l, m) { return l.concat(m.bens); }, []));
+    ok(todas.p().filter(function (k) { return k === 'mesa'; }).length === 1, '(h) com as 7 mesas prontas, uma só «mesa»');
+    ok(J(todas.p().slice(-1)) === J(['mesa']), '(h) a «mesa» fica no fim: ' + J(todas.p()));
+    const com = abrir({ prova: true, dia: SAO_MARTINHO, reputacao: repDoNivel(19) });
+    com.dar = function (l) { com.ev('state.despensa.recebidos = state.despensa.recebidos || {}; ' + J(l) + '.forEach(function (b) { state.despensa.recebidos[b.bem] = 1; })'); };
+    com.dar(MESAS[6].bens);
+    ok(J(com.p().slice(-3)) === J(['festa', 'prova', 'mesa']) && com.p()[0] === 'visita', '(h) com visita, festa e prova também por tratar, a «mesa» vem depois da prova: ' + J(com.p()));
+
+    // a linha e os textos
+    const g = mk(repDoNivel(19), MESAS[6].bens);
+    const sinal = g.sinal();
+    ok(sinal.hidden === false && />Mesa para pôr<\/span>$/.test(sinal.innerHTML) && sinal.getAttribute('aria-label') === 'Por tratar no cartão da Quinta: Mesa para pôr', '(h) a linha: «● Mesa para pôr»: ' + sinal.innerHTML);
+    ok(g.ev("TRANSLATIONS.pt['quinta.sinal.mesa']") === 'Mesa para pôr' && g.ev("TRANSLATIONS.en['quinta.sinal.mesa']") === 'Table to set' && g.ev("TRANSLATIONS.es['quinta.sinal.mesa']") === 'Mesa por poner', '(h) PT «Mesa para pôr», EN «Table to set», ES «Mesa por poner»');
+    const s0 = g.ev('SAVES'), antes = g.ev('JSON.stringify(state)'); g.p(); g.sinal();
+    ok(g.ev('SAVES') === s0 && g.ev('JSON.stringify(state)') === antes, '(h) calcular o sinal da mesa só lê: não grava nem muda o estado');
+
+    // apaga ao pôr a mesa (pelo clique de sempre, que redesenha o resumo) e volta no dia seguinte
+    ['estradaMesaMontadoClique', 'estradaMesaSadoClique', 'estradaMesaAzeitaoClique', 'estradaMesaSesimbraClique', 'estradaMesaPalmelaClique', 'estradaMesaAlcacerClique', 'lagarMesaClique'].forEach(function (clique) {
+      const m = MESAS.filter(function (x) { return x.nome === (clique === 'lagarMesaClique' ? 'vindima' : clique.replace('estradaMesa', '').replace('Clique', '').toLowerCase()); })[0];
+      const x = mk(repDoNivel(m.nivel), null);
+      x.dar(m.bens, 2); // bens para dois dias
+      x.ev('atualizarResumoQuinta()');
+      const r0 = x.ev('__res');
+      ok(x.els['quinta-sinal'].hidden === false && /Mesa para pôr/.test(x.els['quinta-sinal'].innerHTML), '(h) ' + m.nome + ': o sinal «Mesa para pôr» está aceso');
+      x.ev(clique + '()');
+      ok(x.ev('state.lagar.' + m.campo) === x.ev('__dia') && !tem(x) && x.els['quinta-sinal'].hidden === true && x.ev('__res') > r0, '(h) ' + m.nome + ': ao pôr a mesa o sinal apaga-se logo (o clique redesenha o resumo)');
+      x.dia('2026-07-16'); x.ev('quintaSinalVerDia()');
+      ok(tem(x) && x.els['quinta-sinal'].hidden === false && /Mesa para pôr$/.test(x.els['quinta-sinal'].getAttribute('aria-label') || ''), '(h) ' + m.nome + ': no dia seguinte (ainda com bens) o sinal volta (aria-label: ' + x.els['quinta-sinal'].getAttribute('aria-label') + ')');
+    });
+
+    // uma mesa que falha não esconde as outras
+    const f = mk(repDoNivel(19), MESAS[6].bens);
+    ['lagarMesaEstado', 'estradaMesaPalmelaEstado', 'estradaMesaAzeitaoEstado', 'estradaMesaSesimbraEstado', 'estradaMesaSadoEstado', 'estradaMesaAlcacerEstado'].forEach(function (fn) {
+      f.ev(fn + ' = function () { throw new Error("falhou"); };');
+    });
+    let rebentou = false, lista = null;
+    try { lista = f.p(); } catch (e) { rebentou = true; }
+    ok(!rebentou && lista.indexOf('mesa') !== -1, '(h) com as outras 6 mesas a falhar, a do Montado acende na mesma');
+    const f2 = mk(repDoNivel(19), MESAS[0].bens);
+    f2.ev('estradaMesaMontadoEstado = function () { throw new Error("falhou"); }; estradaMesaSadoEstado = function () { return null; };');
+    ok(tem(f2), '(h) a Mesa do Montado a falhar (e a do Sado a dar nada) não esconde a da vindima');
+    const f3 = mk(repDoNivel(19), MESAS[6].bens);
+    MESAS.forEach(function (m, i) { if (i !== 6) f3.ev((m.nome === 'vindima' ? 'lagarMesaEstado' : 'estradaMesa' + m.nome.charAt(0).toUpperCase() + m.nome.slice(1) + 'Estado') + ' = undefined;'); });
+    ok(tem(f3), '(h) as outras mesas nem existirem não rebenta nem esconde a do Montado');
+
+    // a Mesa da vindima só conta com o cartão do Lagar visível (o mesmo ecraDesbloqueado('lagar') do Explorar)
+    const v = MESAS[0];
+    ok(v.nivel === 8 && base.ev("NIVEL_NECESSARIO_POR_ECRA.lagar") === 8, '(h) o cartão do Lagar abre no nível 8, como a mesa');
+    const semCartao = mk(repDoNivel(8) - 1, v.bens);
+    ok(semCartao.ev("ecraDesbloqueado('lagar')") === false && semCartao.ev('lagarMesaEstado(state, __dia).ok') === true && !tem(semCartao), '(h) Mesa da vindima sem o cartão do Lagar visível (nível 7): a mesa até estaria pronta, mas não conta');
+    const comCartao = mk(repDoNivel(8), v.bens);
+    ok(comCartao.ev("ecraDesbloqueado('lagar')") === true && tem(comCartao), '(h) com o cartão do Lagar visível (nível 8): conta');
+    const antigo = mk(0, v.bens); antigo.ev('state.acesso.jogadorAntigo = true;');
+    ok(antigo.ev("ecraDesbloqueado('lagar')") === true && tem(antigo), '(h) jogador antigo: o cartão do Lagar está visível e a mesa da vindima conta');
+
+    // receber bens (Trocar, na Estrada) redesenha o sinal: acende logo
+    const t = mk(repDoNivel(19), null, { reputacao: repDoNivel(19) });
+    t.dar(MESAS[6].bens.filter(function (b) { return b.bem !== 'cortica_montado'; }), 1);
+    t.ev('state.uvas = 1000; atualizarResumoQuinta();');
+    ok(!tem(t) && t.els['quinta-sinal'].hidden === true, '(h) premissa: falta a cortiça do Montado, sem «mesa»');
+    const r1 = t.ev('__res');
+    t.ev("estradaTrocarClique('sr_anselmo')");
+    ok(t.ev('despensaQuantos(state, "cortica_montado")') === 1 && tem(t) && t.els['quinta-sinal'].hidden === false && /Mesa para pôr/.test(t.els['quinta-sinal'].innerHTML) && t.ev('__res') > r1, '(h) depois de Trocar (recebe a cortiça), o sinal acende logo (o clique redesenha o resumo)');
+    // gastar um bem a oferecê-lo a uma visita também redesenha (já o fazia): a mesa deixa de estar pronta e o sinal apaga-se
+    const o = mk(repDoNivel(19), MESAS[6].bens);
+    o.ev('atualizarResumoQuinta(); state.despensa.entregues = state.despensa.entregues || {}; state.despensa.entregues.cortica_montado = 1; atualizarResumoQuinta();');
+    ok(!tem(o), '(h) sem um dos bens (gasto), o sinal apaga-se ao redesenhar');
+    // o sinal só usa as regras das mesas (não repete o nível, os bens nem o dia)
+    const oTudo = fontes['objetivos.js'].replace(/\/\/.*$/gm, '');
+    const corpo = (/function quintaMesaPronta\(\) \{[\s\S]*?\n\}\n/.exec(oTudo) || [''])[0];
+    ok(/lagarMesaEstado\(state, lagarDiaDeHoje\(\)\)/.test(corpo) && (corpo.match(/estradaMesa\w+Estado\(state, estradaDiaDeHoje\(\)\)/g) || []).length === 6 && !/despensaQuantos|nivelPelaReputacao|\.bens/.test(corpo), '(h) quintaMesaPronta usa o estado de cada mesa (a da vindima com o dia do Lagar, as 6 da Estrada com o da Estrada) e não repete as contas');
+    ok(/tentar\('mesa', quintaMesaPronta\)/.test(oTudo), '(h) quintaPendentes usa quintaMesaPronta');
+  }
   return falhas;
 }
 
@@ -364,8 +486,9 @@ const MUTACOES = [
   ['oferta sem o bem da Estrada', 'objetivos.js', "bem = typeof estradaOfertaPendente === 'function' && estradaOfertaPendente() === true;", 'bem = false;'],
   ['festa com tudo feito', 'objetivos.js', 'return !!festa && festaTemTarefaPorFazerHoje(festa) === true;', 'return !!festa;'],
   ['festa fechada conta', 'objetivos.js', "    if (typeof ecraDesbloqueado === 'function' && !ecraDesbloqueado('festa')) return false;\n    const festa", '    const festa'],
-  ['ordem trocada', 'objetivos.js', "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova'];", "const QUINTA_PENDENTES_ORDEM = ['festa', 'visita', 'encomenda', 'oferta', 'moinho', 'prova'];"],
-  ['a prova antes da festa', 'objetivos.js', "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova'];", "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'moinho', 'prova', 'festa'];"],
+  ['ordem trocada', 'objetivos.js', "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova', 'mesa'];", "const QUINTA_PENDENTES_ORDEM = ['festa', 'visita', 'encomenda', 'oferta', 'moinho', 'prova', 'mesa'];"],
+  ['a prova antes da festa', 'objetivos.js', "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova', 'mesa'];", "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'moinho', 'prova', 'mesa', 'festa'];"],
+  ['a mesa antes da prova', 'objetivos.js', "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'prova', 'mesa'];", "const QUINTA_PENDENTES_ORDEM = ['visita', 'encomenda', 'oferta', 'festa', 'moinho', 'mesa', 'prova'];"],
   ['a prova sempre por tratar', 'objetivos.js', '    return provaPodeJogar(state, provaDiaDeHoje(), false).ok === true;', '    return true;'],
   ['a prova em modo de teste', 'objetivos.js', "    if (typeof provaModoTeste === 'function' && provaModoTeste()) return false;\n", ''],
   ['a prova a decorrer conta', 'objetivos.js', "    if (typeof provaEmCurso === 'function' && provaEmCurso()) return false;\n", ''],
@@ -390,8 +513,26 @@ const MUTACOES = [
   ['o moinho conta ao fechar a comporta', 'estrada.js', "Date.now()).fase === 'soltar'; } catch (e) { return false; }", "Date.now()).ok === true; } catch (e) { return false; }"],
   ['a espera a acabar não redesenha o resumo', 'estrada.js', "    if (acabou && typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();\n", ''],
   ['texto do moinho em falta (ES)', 'i18n.js', "    'quinta.sinal.moinho': 'Molino',\n", ''],
-  ['texto comprido de mais (EN)', 'i18n.js', "'quinta.sinal.festa': 'Festival',", "'quinta.sinal.festa': 'Festival of the season',"]
+  ['texto comprido de mais (EN)', 'i18n.js', "'quinta.sinal.festa': 'Festival',", "'quinta.sinal.festa': 'Festival of the season',"],
+  // A mesa para pôr
+  ['a mesa sempre por pôr', 'objetivos.js', "  tentar('mesa', quintaMesaPronta);", "  tentar('mesa', function () { return true; });"],
+  ['a mesa nunca acende', 'objetivos.js', "  tentar('mesa', quintaMesaPronta);", "  tentar('mesa', function () { return false; });"],
+  ['uma mesa que falha esconde as outras', 'objetivos.js', "  mesas.forEach(function (ler) { try { if (ler() === true) pronta = true; } catch (e) { /* esta mesa não conta */ } });", "  mesas.forEach(function (ler) { if (ler() === true) pronta = true; });"],
+  ['a Mesa da vindima sem o cartão do Lagar', 'objetivos.js', "typeof ecraDesbloqueado === 'function' && ecraDesbloqueado('lagar') && lagarMesaEstado(", "lagarMesaEstado("],
+  ['a Mesa da vindima usa o dia da Estrada', 'objetivos.js', 'lagarMesaEstado(state, lagarDiaDeHoje()).ok === true', "lagarMesaEstado(state, '2000-01-01').ok === true"],
+  ['o relógio atrás conta como pronta', 'objetivos.js', 'estradaMesaSadoEstado(state, estradaDiaDeHoje()).ok === true', "(estradaMesaSadoEstado(state, estradaDiaDeHoje()).ok === true || estradaMesaSadoEstado(state, estradaDiaDeHoje()).motivo === 'dia_anterior')"],
+  ['Trocar não atualiza o sinal', 'estrada.js', "  estradaDesenhar();\n  // Receber um bem pode deixar uma mesa pronta: o sinal do cartão da Quinta (js/objetivos.js) acende logo.\n  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();\n}", "  estradaDesenhar();\n}"],
+  ['pôr a Mesa da vindima não atualiza o sinal', 'lagar.js', "  lagarDesenhar();\n  // Pôr a mesa gasta bens: o sinal do cartão da Quinta (js/objetivos.js) pode ter de se apagar.\n  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();\n}", "  lagarDesenhar();\n}"],
+  ['texto da mesa em falta (EN)', 'i18n.js', "    'quinta.sinal.mesa': 'Table to set',\n", ''],
+  ['texto da mesa em falta (ES)', 'i18n.js', "    'quinta.sinal.mesa': 'Mesa por poner',\n", ''],
+  ['texto da mesa comprido de mais (PT)', 'i18n.js', "'quinta.sinal.mesa': 'Mesa para pôr',", "'quinta.sinal.mesa': 'Há uma mesa para pôr na Quinta',"]
 ];
+// Uma mutação por mesa: a mesa passa a contar sempre (sem bens, sem nível), por isso o teste tem de a apanhar.
+[['lagarMesaEstado(state, lagarDiaDeHoje()).ok === true', 'vindima'], ['estradaMesaPalmelaEstado(state, estradaDiaDeHoje()).ok === true', 'Palmela'], ['estradaMesaAzeitaoEstado(state, estradaDiaDeHoje()).ok === true', 'Azeitão'],
+ ['estradaMesaSesimbraEstado(state, estradaDiaDeHoje()).ok === true', 'Sesimbra'], ['estradaMesaSadoEstado(state, estradaDiaDeHoje()).ok === true', 'Sado'], ['estradaMesaAlcacerEstado(state, estradaDiaDeHoje()).ok === true', 'Alcácer'],
+ ['estradaMesaMontadoEstado(state, estradaDiaDeHoje()).ok === true', 'Montado']].forEach(function (x) {
+  MUTACOES.push(['a mesa de ' + x[1] + ' conta sempre', 'objetivos.js', x[0], 'true']);
+});
 MUTACOES.forEach(function (m) {
   const f = mutar(m[1], m[2], m[3]);
   if (!f) { impossiveis++; return; }
