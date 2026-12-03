@@ -126,7 +126,7 @@ const cap7 = "capituloEstaCumprido(CAPITULOS_CONFIG.filter(function (c) { return
   const depois = JSON.parse(g.estado());
   const esperado = JSON.parse(JSON.stringify(antes));
   esperado.despensa.entregues = { torta_azeitao: 1, queijo_azeitao: 1, ervas_arrabida: 1 };
-  esperado.reputacao = REP14 + 13; esperado.lagar = { ultimoDia: null, dias: 0, mesaDia: null, mesaSadoDia: null, mesaAzeitaoDia: '2026-10-09', mesaSesimbraDia: null, mesaPalmelaDia: null, assaltoDia: null };
+  esperado.reputacao = REP14 + 13; esperado.lagar = { ultimoDia: null, dias: 0, mesaDia: null, mesaSadoDia: null, mesaAzeitaoDia: '2026-10-09', mesaSesimbraDia: null, mesaPalmelaDia: null, mesaAlcacerDia: null, assaltoDia: null };
   ok(JSON.stringify(depois) === JSON.stringify(esperado), 'só mudam entregues, Reputação e lagar.mesaAzeitaoDia (nem uvas, nem ultimoDia, nem dias, nem mesaDia, nem mesaSadoDia, nem primeiraTroca, nem hoje)');
   // Uma vez por dia: a 2.ª no mesmo dia é recusada sem alterar nada, mesmo com stock.
   const a = g.estado();
@@ -249,7 +249,7 @@ const cap7 = "capituloEstaCumprido(CAPITULOS_CONFIG.filter(function (c) { return
   const r = mesa(k, '2026-10-09', "{ bens: [{ bem: 'torta_azeitao', n: 2 }, { bem: 'queijo_azeitao', n: 1 }], reputacao: 13, campo: 'mesaAzeitaoDia', nivelMinimo: 14 }");
   ok(!r.ok && r.motivo === 'faltam_bens' && JSON.stringify(r.faltam) === JSON.stringify(['torta_azeitao']) && k.estado() === antes, 'n = 2 com 1 em stock: falta só a torta e nada se gasta (nem o queijo)');
   // despensaMesaDia só lê os três campos das mesas.
-  const d = abrir(cheia(1, REP14, { lagar: { ultimoDia: '2026-10-05', dias: 2, mesaDia: '2026-10-06', mesaSadoDia: '2026-10-09', mesaAzeitaoDia: '2026-10-07', mesaSesimbraDia: null, mesaPalmelaDia: null, assaltoDia: '2026-10-08' } }));
+  const d = abrir(cheia(1, REP14, { lagar: { ultimoDia: '2026-10-05', dias: 2, mesaDia: '2026-10-06', mesaSadoDia: '2026-10-09', mesaAzeitaoDia: '2026-10-07', mesaSesimbraDia: null, mesaPalmelaDia: null, mesaAlcacerDia: null, assaltoDia: '2026-10-08' } }));
   ok(d.ev('despensaMesaDia(state)') === '2026-10-06' && d.ev("despensaMesaDia(state, 'mesaDia')") === '2026-10-06' && d.ev("despensaMesaDia(state, 'mesaAzeitaoDia')") === '2026-10-07' && d.ev("despensaMesaDia(state, 'mesaSadoDia')") === '2026-10-09', 'despensaMesaDia: sem campo é a da vindima; com campo é a desse campo');
   ok(d.ev("despensaMesaDia(state, 'assaltoDia')") === null && d.ev("despensaMesaDia(state, 'ultimoDia')") === null && d.ev("despensaMesaDia(state, '__proto__')") === null, 'despensaMesaDia: outros campos devolvem null');
 }
@@ -258,15 +258,15 @@ const cap7 = "capituloEstaCumprido(CAPITULOS_CONFIG.filter(function (c) { return
 {
   const g = abrir(cheia(1));
   g.ev('state.lagar = null');
-  ok(mesa(g, '2026-10-09').ok === true && JSON.stringify(g.json('state.lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":"2026-10-09","mesaSesimbraDia":null,"mesaPalmelaDia":null,"assaltoDia":null}', 'state.lagar null: recria-se com mesaAzeitaoDia');
+  ok(mesa(g, '2026-10-09').ok === true && JSON.stringify(g.json('state.lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":"2026-10-09","mesaSesimbraDia":null,"mesaPalmelaDia":null,"mesaAlcacerDia":null,"assaltoDia":null}', 'state.lagar null: recria-se com mesaAzeitaoDia');
   const h = abrir(cheia(1));
   h.ev("state.lagar = { ultimoDia: '2026-10-05', dias: 2, mesaDia: '2026-10-06' }"); // save da mesa da vindima, sem mesaSadoDia nem mesaAzeitaoDia
   ok(mesa(h, '2026-10-09').ok === true && JSON.stringify(h.json('state.lagar')) === '{"ultimoDia":"2026-10-05","dias":2,"mesaDia":"2026-10-06","mesaAzeitaoDia":"2026-10-09"}', 'lagar sem mesaAzeitaoDia: mantém o resto e acrescenta-o');
   const velho = abrir({ reputacao: 1600, uvas: 5, lagar: { ultimoDia: '2026-10-05', dias: 2, mesaDia: '2026-10-06' } });
-  ok(JSON.stringify(velho.json('state.lagar')) === '{"ultimoDia":"2026-10-05","dias":2,"mesaDia":"2026-10-06","mesaSadoDia":null,"mesaAzeitaoDia":null,"mesaSesimbraDia":null,"mesaPalmelaDia":null,"assaltoDia":null}' && velho.ev('state.reputacao') === 1600 && velho.ev('state.uvas') === 5, 'save da mesa da vindima ganha mesaAzeitaoDia null e o resto fica');
-  ok(JSON.stringify(velho.json('mergeDeep(defaultState(), { reputacao: 5 }).lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":null,"mesaSesimbraDia":null,"mesaPalmelaDia":null,"assaltoDia":null}', 'estado da nuvem sem lagar ganha o valor por omissão');
-  ok(JSON.stringify(velho.json('mergeDeep(defaultState(), { lagar: { mesaAzeitaoDia: "2026-10-01" } }).lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":"2026-10-01","mesaSesimbraDia":null,"mesaPalmelaDia":null,"assaltoDia":null}', 'estado da nuvem com mesaAzeitaoDia mantém-no');
-  ok(JSON.stringify(abrir().json('state.lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":null,"mesaSesimbraDia":null,"mesaPalmelaDia":null,"assaltoDia":null}', 'jogo novo: mesaAzeitaoDia null');
+  ok(JSON.stringify(velho.json('state.lagar')) === '{"ultimoDia":"2026-10-05","dias":2,"mesaDia":"2026-10-06","mesaSadoDia":null,"mesaAzeitaoDia":null,"mesaSesimbraDia":null,"mesaPalmelaDia":null,"mesaAlcacerDia":null,"assaltoDia":null}' && velho.ev('state.reputacao') === 1600 && velho.ev('state.uvas') === 5, 'save da mesa da vindima ganha mesaAzeitaoDia null e o resto fica');
+  ok(JSON.stringify(velho.json('mergeDeep(defaultState(), { reputacao: 5 }).lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":null,"mesaSesimbraDia":null,"mesaPalmelaDia":null,"mesaAlcacerDia":null,"assaltoDia":null}', 'estado da nuvem sem lagar ganha o valor por omissão');
+  ok(JSON.stringify(velho.json('mergeDeep(defaultState(), { lagar: { mesaAzeitaoDia: "2026-10-01" } }).lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":"2026-10-01","mesaSesimbraDia":null,"mesaPalmelaDia":null,"mesaAlcacerDia":null,"assaltoDia":null}', 'estado da nuvem com mesaAzeitaoDia mantém-no');
+  ok(JSON.stringify(abrir().json('state.lagar')) === '{"ultimoDia":null,"dias":0,"mesaDia":null,"mesaSadoDia":null,"mesaAzeitaoDia":null,"mesaSesimbraDia":null,"mesaPalmelaDia":null,"mesaAlcacerDia":null,"assaltoDia":null}', 'jogo novo: mesaAzeitaoDia null');
   // lagarEstado repara um valor estranho; um valor estranho em mesaAzeitaoDia conta como nunca.
   const e = abrir(cheia(1)); e.ev("state.lagar.mesaAzeitaoDia = 12345");
   ok(mesa(e, '2026-10-09').ok === true, 'mesaAzeitaoDia inválido conta como nunca');
@@ -310,14 +310,14 @@ const cap7 = "capituloEstaCumprido(CAPITULOS_CONFIG.filter(function (c) { return
   const corpoDe = function (nome) { const m = new RegExp('function ' + nome + '\\([^)]*\\) \\{[\\s\\S]*?\\n\\}\\n').exec(src); return m ? m[0] : ''; };
   const clique = corpoDe('estradaMesaAzeitaoClique');
   ok(clique !== '', 'existe estradaMesaAzeitaoClique em js/estrada.js');
-  ok((src.match(/despensaMesaVindima\(/g) || []).length === 4 && clique.indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaSadoClique').indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaSesimbraClique').indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaPalmelaClique').indexOf('despensaMesaVindima(') !== -1, 'só os quatro cliques (estradaMesaSadoClique, estradaMesaAzeitaoClique, estradaMesaSesimbraClique e estradaMesaPalmelaClique) chamam despensaMesaVindima');
+  ok((src.match(/despensaMesaVindima\(/g) || []).length === 5 && clique.indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaSadoClique').indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaSesimbraClique').indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaPalmelaClique').indexOf('despensaMesaVindima(') !== -1 && corpoDe('estradaMesaAlcacerClique').indexOf('despensaMesaVindima(') !== -1, 'só os cinco cliques (estradaMesaSadoClique, estradaMesaAzeitaoClique, estradaMesaSesimbraClique, estradaMesaPalmelaClique e estradaMesaAlcacerClique) chamam despensaMesaVindima');
   ok((clique.match(/saveState\(state\)/g) || []).length === 1 && clique.indexOf('updateStatsDisplays()') !== -1, 'o clique grava UMA vez e atualiza a barra de cima');
   ok(/if \(botao\) botao\.disabled = true;/.test(clique) && /estradaMesaAzeitaoOcupado/.test(clique), 'o clique apaga o botão e tem a guarda contra o clique duplo');
   ['estradaMesaAzeitaoReceita', 'estradaMesaAzeitaoEstado', 'estradaMesaAzeitaoTexto', 'estradaMesaAzeitaoHtml'].forEach(function (f) {
     ok(!/saveState|updateStatsDisplays|despensaMesaVindima|despensaRegistar|despensaEstado/.test(corpoDe(f)), f + ' só lê (não grava, não gasta, não atualiza a barra)');
   });
   ok(!/assalto|Assalto|lagarAssalto/.test(src), 'estrada.js não tem assalto dos porcos (esse é só do Lagar)');
-  ok(/function estradaOfertaHtml\(\) \{\s*return estradaOfertaVisitaHtml\(\) \+ estradaMoinhoHtml\(\) \+ estradaMesaSadoHtml\(\) \+ estradaMesaAzeitaoHtml\(\) \+ estradaMesaSesimbraHtml\(\) \+ estradaMesaPalmelaHtml\(\);\s*\}/.test(src), 'a Mesa de Azeitão está no bloco da oferta (estradaOfertaHtml, a seguir ao Moinho de Maré e à Mesa do Sado)');
+  ok(/function estradaOfertaHtml\(\) \{\s*return estradaOfertaVisitaHtml\(\) \+ estradaMoinhoHtml\(\) \+ estradaMesaSadoHtml\(\) \+ estradaMesaAzeitaoHtml\(\) \+ estradaMesaSesimbraHtml\(\) \+ estradaMesaPalmelaHtml\(\) \+ estradaMesaAlcacerHtml\(\);\s*\}/.test(src), 'a Mesa de Azeitão está no bloco da oferta (estradaOfertaHtml, a seguir ao Moinho de Maré e à Mesa do Sado)');
   ok(/definirFundo/.test(src) === false, 'a ação não troca o fundo do ecrã (a imagem vê-se no próprio bloco)');
   const vis = ler(path.join(RAIZ, 'js', 'visitas.js'));
   ok(/if \(!r\.visita\) \{ container\.innerHTML = ofertaBloco\(\) \+ encomendaBloco\(\); return; \}/.test(vis), 'js/visitas.js mostra o bloco também nos dias sem visita (a mesa não depende da visita)');

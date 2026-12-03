@@ -24,6 +24,9 @@
 // A "Mesa de Palmela" (nível 13, ESTRADA_MESA_PALMELA em js/estrada-dados.js): a mesma coisa, copiada da Mesa de Sesimbra, com o campo
 // state.lagar.mesaPalmelaDia. Só o clique (estradaMesaPalmelaClique) a põe e grava, UMA vez. Não tem assalto dos porcos.
 //
+// A "Mesa de Alcácer" (nível 18, ESTRADA_MESA_ALCACER em js/estrada-dados.js): a mesma coisa, copiada da Mesa de Palmela, com o campo
+// state.lagar.mesaAlcacerDia. Só o clique (estradaMesaAlcacerClique) a põe e grava, UMA vez. Não tem assalto dos porcos.
+//
 // O "Moinho de Maré da Mourisca" (nível 10, ESTRADA_MOINHO_MARE em js/estrada-dados.js): mais uma ação do mesmo bloco, mas com uma espera de 6 horas
 // em vez de bens (o padrão de cooldown da Vinha, js/vinha.js: carimbo Date.now() em state.moinho.fechadoEm e carimboCorrigirFuturo, js/tempo.js)
 // e 1 recompensa por dia (state.moinho.dia, com a mesma proteção contra o relógio atrás da Mesa do Sado). Não gasta nada nem tem assalto dos
@@ -249,6 +252,8 @@ let estradaMesaSesimbraResultado = null; // { dia, reputacaoGanha }
 let estradaMesaSesimbraOcupado = false;
 let estradaMesaPalmelaResultado = null; // { dia, reputacaoGanha }
 let estradaMesaPalmelaOcupado = false;
+let estradaMesaAlcacerResultado = null; // { dia, reputacaoGanha }
+let estradaMesaAlcacerOcupado = false;
 let estradaMoinhoResultado = null; // { dia, tipo: 'fechou' | 'soltou', reputacaoGanha }
 let estradaMoinhoOcupado = false;
 
@@ -275,7 +280,7 @@ function estradaNomeBem(bemId) {
 //   senão, havendo bens: o botão "Oferecer {bem}".
 // Só com a visita de hoje já tocada e a Estrada desbloqueada; sem bens e sem oferta feita, não mostra nada.
 function estradaOfertaHtml() {
-  return estradaOfertaVisitaHtml() + estradaMoinhoHtml() + estradaMesaSadoHtml() + estradaMesaAzeitaoHtml() + estradaMesaSesimbraHtml() + estradaMesaPalmelaHtml();
+  return estradaOfertaVisitaHtml() + estradaMoinhoHtml() + estradaMesaSadoHtml() + estradaMesaAzeitaoHtml() + estradaMesaSesimbraHtml() + estradaMesaPalmelaHtml() + estradaMesaAlcacerHtml();
 }
 
 // A oferta à visita de hoje (o que está descrito acima, sem as mesas nem o moinho).
@@ -642,6 +647,83 @@ function estradaMesaPalmelaClique() {
     }
   } finally {
     estradaMesaPalmelaOcupado = false;
+  }
+  // Redesenha o cartão da Quinta (a barra de cima já foi atualizada).
+  if (typeof atualizarCartaoNivelQuinta === 'function') atualizarCartaoNivelQuinta();
+  if (typeof atualizarResumoQuinta === 'function') atualizarResumoQuinta();
+  if (typeof atualizarLinhaVisitaQuinta === 'function') atualizarLinhaVisitaQuinta();
+}
+
+// ---------------------------------------------------------------------
+// A MESA DE ALCÁCER (nível 18). Copiada da Mesa de Palmela (e, antes dela, da mesa da vindima: lagarMesaEstado, lagarTextoMesa e lagarMesaClique em js/lagar.js).
+// ---------------------------------------------------------------------
+
+function estradaMesaAlcacerReceita() {
+  return { bens: ESTRADA_MESA_ALCACER.bens, reputacao: ESTRADA_MESA_ALCACER.reputacao, campo: ESTRADA_MESA_ALCACER.campo, nivelMinimo: ESTRADA_MESA_ALCACER.nivelMinimo };
+}
+
+// Só lê. O estado da Mesa de Alcácer neste dia: { ok, motivo, faltam } com
+//   motivo null | 'nivel_insuficiente' | 'dia_anterior' | 'ja_hoje' | 'faltam_bens'  e  faltam = ids dos bens que faltam na Despensa.
+// Não altera nada (a regra a sério, que gasta, é despensaMesaVindima em js/despensa.js).
+function estradaMesaAlcacerEstado(estado, dia) {
+  const receita = estradaMesaAlcacerReceita();
+  if (!despensaMesaNivelOk(estado, receita)) return { ok: false, motivo: 'nivel_insuficiente', faltam: [] };
+  const ultima = despensaMesaDia(estado, receita.campo);
+  if (ultima !== null && dia < ultima) return { ok: false, motivo: 'dia_anterior', faltam: [] };
+  if (ultima !== null && dia === ultima) return { ok: false, motivo: 'ja_hoje', faltam: [] };
+  const faltam = receita.bens.filter(function (b) { return despensaQuantos(estado, b.bem) < b.n; }).map(function (b) { return b.bem; });
+  if (faltam.length > 0) return { ok: false, motivo: 'faltam_bens', faltam: faltam };
+  return { ok: true, motivo: null, faltam: [] };
+}
+
+function estradaMesaAlcacerTexto(m) {
+  if (m.motivo === 'ja_hoje') return t('estrada.mesaAlcacerJaHoje');
+  if (m.motivo === 'dia_anterior') return t('estrada.mesaAlcacerRelogio');
+  if (m.motivo === 'faltam_bens') {
+    const nomes = m.faltam.map(function (id) { return estradaNomeBem(id); }).join(', ');
+    return t('estrada.mesaAlcacerFalta').replace('{bens}', nomes) + ' ' + t('estrada.mesaAlcacerOnde');
+  }
+  return '';
+}
+
+// O que se vê no cartão da Quinta (só lê; '' antes do nível 18): a foto, o que a mesa pede e dá, o botão (apagado se não se pode) e,
+// por baixo, a mensagem: o agradecimento logo depois de a pôr, "já puseste hoje", o que falta na Despensa ou o relógio atrás.
+function estradaMesaAlcacerHtml() {
+  if (typeof despensaMesaNivelOk !== 'function' || !despensaMesaNivelOk(state, estradaMesaAlcacerReceita())) return '';
+  const dia = estradaDiaDeHoje();
+  const m = estradaMesaAlcacerEstado(state, dia);
+  const res = estradaMesaAlcacerResultado;
+  const feitaAgora = !!res && res.dia === dia && m.motivo === 'ja_hoje';
+  const texto = feitaAgora ? '' : estradaMesaAlcacerTexto(m);
+  return '<div class="mini-bloco mesa-alcacer">' +
+    '<img class="mesa-alcacer-img" src="' + ESTRADA_MESA_ALCACER.imagem + '" alt="' + cadernoEscapar(t('estrada.mesaAlcacerAlt')) + '" loading="lazy">' +
+    '<p class="oferta-linha">' + cadernoEscapar(t('estrada.mesaAlcacerDesc').replace('{pedido}', t('estrada.mesaAlcacerPedido')).replace('{rep}', ESTRADA_MESA_ALCACER.reputacao)) + '</p>' +
+    (feitaAgora ? '<div class="oferta-resultado"><p>' + cadernoEscapar(t('estrada.mesaAlcacerOk').replace('{rep}', res.reputacaoGanha)) + '</p></div>' : '') +
+    (texto ? '<p class="oferta-linha">' + cadernoEscapar(texto) + '</p>' : '') +
+    '<button type="button" class="btn-pill pill-main oferta-botao mesa-alcacer-botao" onclick="estradaMesaAlcacerClique()"' + (m.ok ? '' : ' disabled') + '>' +
+      cadernoEscapar(t('estrada.mesaAlcacerBtn')) + '</button>' +
+  '</div>';
+}
+
+// O ÚNICO sítio que põe a Mesa de Alcácer e grava (a regra é despensaMesaVindima, em js/despensa.js). Toque no botão: desativa-o logo
+// (clique duplo), põe a mesa e, se correu bem, grava UMA vez e atualiza a barra de cima. Se recusou, não grava.
+function estradaMesaAlcacerClique() {
+  if (estradaMesaAlcacerOcupado) return;
+  estradaMesaAlcacerOcupado = true;
+  try {
+    const botao = document.querySelector('.mesa-alcacer-botao');
+    if (botao) botao.disabled = true;
+    const dia = estradaDiaDeHoje();
+    const r = despensaMesaVindima(state, dia, estradaMesaAlcacerReceita());
+    if (r.ok) {
+      saveState(state);
+      updateStatsDisplays();
+      estradaMesaAlcacerResultado = { dia: dia, reputacaoGanha: r.reputacaoGanha };
+      if (typeof vibrar === 'function') vibrar('sucesso');
+      if (typeof tocarSom === 'function') tocarSom('objetivoCumprido'); // a mesa não é objetivo do dia: não há outro "ding"
+    }
+  } finally {
+    estradaMesaAlcacerOcupado = false;
   }
   // Redesenha o cartão da Quinta (a barra de cima já foi atualizada).
   if (typeof atualizarCartaoNivelQuinta === 'function') atualizarCartaoNivelQuinta();
