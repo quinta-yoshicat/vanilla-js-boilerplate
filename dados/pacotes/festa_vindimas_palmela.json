@@ -2,13 +2,16 @@
   "id": "festa_vindimas_palmela",
   "nome": "Festa das Vindimas de Palmela",
   "estado": "feita",
-  "nota": "Datas por confirmar: 5 a 11 de setembro, dia grande a 5 de setembro, são provisórias (datas a confirmar na Câmara de Palmela). A bênção do primeiro mosto e a eleição da Rainha das Vindimas vêm de uma fonte não oficial. A entrada da Enciclopédia não traz ano de início, datas exatas nem outros factos além destes.",
+  "nota": "As datas oficiais mudam todos os anos (2018: 30 ago a 4 set; 2021: 2 a 12 set; 2025: 4 a 9 set, segundo a agenda da Câmara Municipal de Palmela). O jogo usa a janela fixa de 5 a 11 de setembro e os textos dizem só «início de setembro». A bênção do primeiro mosto e a eleição da Rainha das Vindimas vêm de uma fonte não oficial. A entrada da Enciclopédia não traz ano de início, datas exatas nem outros factos além destes.",
   "terras": {
     "Festa das Vindimas de Palmela": ["Palmela"]
   },
   "fontes": [
     "Visit Portugal, Palmela (início de setembro, cortejos e espetáculos): https://www.visitportugal.com/pt-pt/content/palmela",
-    "Setúbal (cópia de segurança), Vindimas de Palmela (bênção do primeiro mosto e Rainha das Vindimas; fonte não oficial): https://setubal-backup.pages.dev/docs/festivals/vindimas-palmela/"
+    "Setúbal (cópia de segurança), Vindimas de Palmela (bênção do primeiro mosto e Rainha das Vindimas; fonte não oficial): https://setubal-backup.pages.dev/docs/festivals/vindimas-palmela/",
+    "Câmara Municipal de Palmela, agenda de eventos, Festa das Vindimas: https://www.cm-palmela.pt/viver/cultura/agenda-de-eventos/evento/festa-das-vindimas-92",
+    "e-konomista, Festa das Vindimas: https://www.e-konomista.pt/festa-vindimas/",
+    "Viral Agenda, Festa das Vindimas: https://www.viralagenda.com/pt/events/1674298/festa-das-vindimas"
   ],
   "ids": {
     "enciclopedia": [

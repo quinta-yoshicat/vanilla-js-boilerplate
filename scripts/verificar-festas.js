@@ -1928,7 +1928,7 @@ function suite(fontes) {
   }
 
 
-  // ---------------- N. Festa das Vindimas de Palmela: 5 a 11 de setembro (datas provisórias, a confirmar na Câmara de Palmela), dia grande 5/9, Cortejo, Mosto e Arraial ----------------
+  // ---------------- N. Festa das Vindimas de Palmela: janela fixa de 5 a 11 de setembro (as datas oficiais mudam todos os anos; os textos dizem só «início de setembro»), dia grande 5/9, Cortejo, Mosto e Arraial ----------------
   {
     const quando = function (mes, d, hhmm, ano) { return Date.parse((ano || 2027) + '-' + String(mes).padStart(2, '0') + '-' + String(d).padStart(2, '0') + 'T' + (hhmm || '12:00') + ':00Z'); }; // Lisboa no verão = UTC+1
     const set = function (d, hhmm, ano) { return quando(9, d, hhmm, ano); };
@@ -1936,7 +1936,7 @@ function suite(fontes) {
     const sg = g.json("FESTAS_CONFIG.filter(function (f) { return f.id === 'vindimas'; })[0]");
     ok(!!sg, 'Vindimas: existe em FESTAS_CONFIG');
     if (sg) {
-      ok(JSON.stringify([sg.inicio, sg.fim, sg.diaGrande]) === JSON.stringify([{ mes: 8, dia: 5 }, { mes: 8, dia: 11 }, { mes: 8, dia: 5 }]) && sg.movel === undefined && sg.diasGrandes === undefined, 'Vindimas: datas fixas (provisórias) de 5 a 11 de setembro, dia grande a 5 de setembro');
+      ok(JSON.stringify([sg.inicio, sg.fim, sg.diaGrande]) === JSON.stringify([{ mes: 8, dia: 5 }, { mes: 8, dia: 11 }, { mes: 8, dia: 5 }]) && sg.movel === undefined && sg.diasGrandes === undefined, 'Vindimas: janela fixa de 5 a 11 de setembro, dia grande a 5 de setembro');
       ok(sg.recompensas.multiplicadorDiaGrande === 2 && sg.entradaEnciclopedia === 'festa_vindimas_palmela', 'Vindimas: dia grande a dobrar e abre a entrada festa_vindimas_palmela ao entrar');
       ok(JSON.stringify(sg.tarefas.map(function (x) { return [x.id, x.onde, x.regra, x.btn, x.cenasSemRepetir === true, JSON.stringify(x.premio), x.entradaEnciclopedia || ''].join('|'); })) === JSON.stringify([
         'cortejo|festa|cena_do_dia|btnCortejo|true|{"reputacao":5}|', 'mosto|festa|gastar_gotas|btnMosto|false|{"custoGotas":30,"reputacao":12}|', 'arraial|festa|cena_do_dia|btnArraial|true|{"reputacao":6}|']), 'Vindimas: cortejo (escolha, +5), mosto (30 Gotas, +12) e arraial (escolha, +6); as tarefas não abrem entradas');
@@ -2169,9 +2169,23 @@ function suite(fontes) {
       ok(pt && /início de setembro/.test(pt.texto) && /cortejos, espetáculos e arraial/.test(pt.texto) && /bênção do primeiro mosto/.test(pt.texto) && /Rainha das Vindimas/.test(pt.texto) && /Dona Lurdes/.test(pt.texto), 'Vindimas PT: a entrada só diz os factos permitidos (início de setembro, cortejos, espetáculos, arraial, bênção do primeiro mosto, Rainha) e fecha com a Dona Lurdes');
       ok(en && /early September/.test(en.texto) && /parades, shows and a street party/.test(en.texto) && /blessing of the first must/.test(en.texto) && /Harvest Queen/.test(en.texto), 'Vindimas EN: a entrada diz os mesmos factos');
       ok(es && /principios de septiembre/.test(es.texto) && /desfiles, espectáculos y arraial/.test(es.texto) && /bendición del primer mosto/.test(es.texto) && /Reina de las Vendimias/.test(es.texto), 'Vindimas ES: a entrada diz os mesmos factos');
+      // A faixa da Quinta: sem dias nem números (as datas oficiais mudam todos os anos; a janela do jogo é fixa), só «início de setembro».
+      const FX = g.json("FESTAS_STRINGS.vindimas");
+      ['pt', 'en', 'es'].forEach(function (l) {
+        const fx = FX[l] && FX[l].faixa;
+        ok(typeof fx === 'string' && !/\d/.test(fx) && !/\b(de\s+)?(setembro|september|septiembre)\s+\d|\d\s+(de\s+)?(setembro|september|septiembre)/i.test(fx) && !/\b(from|to|de|del|al|a)\s+\d/i.test(fx), 'Vindimas ' + l + ': a faixa não traz dias nem números: ' + fx);
+        ok(!/mestre|master|maestro|\bbot\b|\bIA\b|\bAI\b/i.test(fx || ''), 'Vindimas ' + l + ': a faixa sem Mestre, bot nem IA');
+      });
+      ok(FX.pt.faixa === 'Há Festa das Vindimas de Palmela na Quinta! No início de setembro.' && /início de setembro/.test(FX.pt.faixa), 'Vindimas PT: a faixa diz «início de setembro»');
+      ok(FX.en.faixa === 'There is a Palmela Harvest Festival on the Quinta! In early September.' && /early September/.test(FX.en.faixa), 'Vindimas EN: a faixa diz «early September»');
+      ok(FX.es.faixa === '¡Hay Fiesta de las Vendimias de Palmela en la Quinta! A principios de septiembre.' && /principios de septiembre/.test(FX.es.faixa), 'Vindimas ES: a faixa diz «principios de septiembre»');
       ok(E.pt.filter(function (x) { return x.nivelMinimo === 13; }).map(function (x) { return x.id; }).join() === 'palmela_castelo,palmela_capelo,palmela_castelao,festa_vindimas_palmela', 'Vindimas: o nível 13 fica com 4 entradas (as 3 de Palmela e a da festa)');
       ok(/ids: \['palmela_castelo', 'palmela_capelo', 'palmela_castelao'\] \}\],/.test(fs.readFileSync(path.join(RAIZ, 'dados', 'capitulos.js'), 'utf8')), 'Vindimas: o capítulo 13 continua a pedir só as 3 histórias de Palmela (a entrada da festa não conta)');
-      ok(/datas a confirmar na Câmara de Palmela/.test(fs.readFileSync(path.join(RAIZ, 'js', 'festas.js'), 'utf8')), 'Vindimas: o código diz «datas a confirmar na Câmara de Palmela»');
+      const festasFonte = fs.readFileSync(path.join(RAIZ, 'js', 'festas.js'), 'utf8');
+      ok(/Janela FIXA do jogo[\s\S]{0,200}mudam todos os anos[\s\S]{0,200}início de setembro/.test(festasFonte) && !/datas a confirmar|Datas provisórias/.test(festasFonte), 'Vindimas: o código diz que é uma janela fixa (as datas oficiais mudam todos os anos) e já não «datas provisórias»');
+      const pacoteVindimas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'pacotes', 'festa_vindimas_palmela.json'), 'utf8'));
+      ok(/mudam todos os anos/.test(pacoteVindimas.nota) && /2018: 30 ago a 4 set/.test(pacoteVindimas.nota) && /janela fixa de 5 a 11 de setembro/.test(pacoteVindimas.nota) && !/por confirmar|provisórias/.test(pacoteVindimas.nota), 'Vindimas: a nota do pacote diz que as datas oficiais mudam todos os anos e que o jogo usa a janela fixa');
+      ok(['cm-palmela.pt/viver/cultura/agenda-de-eventos/evento/festa-das-vindimas-92', 'e-konomista.pt/festa-vindimas/', 'viralagenda.com/pt/events/1674298/festa-das-vindimas'].every(function (u) { return pacoteVindimas.fontes.some(function (f) { return f.indexOf(u) !== -1; }); }), 'Vindimas: o pacote tem as 3 fontes novas das datas');
       const larguraJpeg = function (b) { let i = 2; while (i < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i + 1]; if (m >= 0xC0 && m <= 0xC3) return b.readUInt16BE(i + 7); i += 2 + b.readUInt16BE(i + 2); } return 0; };
       ['festa', 'cortejo', 'mosto', 'arraial'].forEach(function (x) {
         const c = path.join(RAIZ, 'assets', 'ecras', 'vindimas_palmela_' + x + '.jpg');
@@ -2401,7 +2415,11 @@ const MUTACOES = [
   ['Vindimas: a festa passa a acabar a 12 de setembro', 'festas.js', "fim: { mes: 8, dia: 11 },         // 11 de setembro", "fim: { mes: 8, dia: 12 },         // 12 de setembro"],
   ['Vindimas: cena do arraial com a opção certa trocada', 'festas.js', "'Dizer-lhe que é um voto cada, como todos.'], correta: 2 }", "'Dizer-lhe que é um voto cada, como todos.'], correta: 1 }"],
   ['Vindimas: EN sem o aviso do dia grande', 'festas.js', "      diaGrandeAviso: 'Today is the big day of the Harvest Festival! Prizes count double.',\n", ''],
-  ['Vindimas: touros no texto da festa', 'festas.js', "faixa: 'Há Festa das Vindimas de Palmela na Quinta! De 5 a 11 de setembro.'", "faixa: 'Há touros na Festa das Vindimas de Palmela! De 5 a 11 de setembro.'"]
+  ['Vindimas: touros no texto da festa', 'festas.js', "faixa: 'Há Festa das Vindimas de Palmela na Quinta! No início de setembro.'", "faixa: 'Há touros na Festa das Vindimas de Palmela! No início de setembro.'"],
+  ['Vindimas: a faixa PT volta a ter os dias', 'festas.js', "faixa: 'Há Festa das Vindimas de Palmela na Quinta! No início de setembro.'", "faixa: 'Há Festa das Vindimas de Palmela na Quinta! De 5 a 11 de setembro.'"],
+  ['Vindimas: a faixa EN volta a ter os dias', 'festas.js', "faixa: 'There is a Palmela Harvest Festival on the Quinta! In early September.'", "faixa: 'There is a Palmela Harvest Festival on the Quinta! From 5 to 11 September.'"],
+  ['Vindimas: a faixa ES volta a ter os dias', 'festas.js', "faixa: '¡Hay Fiesta de las Vendimias de Palmela en la Quinta! A principios de septiembre.'", "faixa: '¡Hay Fiesta de las Vendimias de Palmela en la Quinta! Del 5 al 11 de septiembre.'"],
+  ['Vindimas: a faixa PT sem «início de setembro»', 'festas.js', "Há Festa das Vindimas de Palmela na Quinta! No início de setembro.", "Há Festa das Vindimas de Palmela na Quinta!"]
 ];
 MUTACOES.forEach(function (m) {
   const f = mutar(m[1], m[2], m[3]);
