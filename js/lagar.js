@@ -16,6 +16,7 @@
 //   mesaSesimbraDia o mesmo para a "Mesa de Sesimbra" (nível 15), também na Estrada
 //   mesaPalmelaDia o mesmo para a "Mesa de Palmela" (nível 13), também na Estrada
 //   mesaAlcacerDia o mesmo para a "Mesa de Alcácer" (nível 18), também na Estrada
+//   mesaMontadoDia o mesmo para a "Mesa do Montado" (nível 19), também na Estrada
 //
 // "Pôr a mesa da vindima": uma vez por dia, gasta LAGAR_CONFIG.mesa.bens da Despensa (só sobe "entregues";
 // "recebidos", que o capítulo 7 lê, nunca muda) e dá LAGAR_CONFIG.mesa.reputacao. A regra está em
@@ -68,7 +69,7 @@ function lagarInteiro(n) {
 // Repara state.lagar em memória (uma nuvem ou um save estranho podem trazer null ou outro tipo).
 function lagarEstado(estado) {
   let l = estado.lagar;
-  if (!l || typeof l !== 'object' || Array.isArray(l)) l = estado.lagar = { ultimoDia: null, dias: 0, mesaDia: null, mesaSadoDia: null, mesaAzeitaoDia: null, mesaSesimbraDia: null, mesaPalmelaDia: null, mesaAlcacerDia: null, assaltoDia: null };
+  if (!l || typeof l !== 'object' || Array.isArray(l)) l = estado.lagar = { ultimoDia: null, dias: 0, mesaDia: null, mesaSadoDia: null, mesaAzeitaoDia: null, mesaSesimbraDia: null, mesaPalmelaDia: null, mesaAlcacerDia: null, mesaMontadoDia: null, assaltoDia: null };
   if (typeof l.ultimoDia !== 'string' || !LAGAR_DIA_REGEX.test(l.ultimoDia)) l.ultimoDia = null;
   l.dias = lagarInteiro(l.dias);
   if (typeof l.mesaDia !== 'string' || !LAGAR_DIA_REGEX.test(l.mesaDia)) l.mesaDia = null;
@@ -77,6 +78,7 @@ function lagarEstado(estado) {
   if (typeof l.mesaSesimbraDia !== 'string' || !LAGAR_DIA_REGEX.test(l.mesaSesimbraDia)) l.mesaSesimbraDia = null;
   if (typeof l.mesaPalmelaDia !== 'string' || !LAGAR_DIA_REGEX.test(l.mesaPalmelaDia)) l.mesaPalmelaDia = null;
   if (typeof l.mesaAlcacerDia !== 'string' || !LAGAR_DIA_REGEX.test(l.mesaAlcacerDia)) l.mesaAlcacerDia = null;
+  if (typeof l.mesaMontadoDia !== 'string' || !LAGAR_DIA_REGEX.test(l.mesaMontadoDia)) l.mesaMontadoDia = null;
   if (typeof l.assaltoDia !== 'string' || !LAGAR_DIA_REGEX.test(l.assaltoDia)) l.assaltoDia = null;
   return l;
 }
