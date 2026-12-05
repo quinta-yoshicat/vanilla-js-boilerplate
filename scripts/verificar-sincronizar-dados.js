@@ -10,6 +10,9 @@
 //   - só js/*.js, dados/pacotes/*.json e dados/LEIAME.md mudados: não contam;
 //   - o que entrou entretanto no ramo da base não conta como mudança da PR (git merge-base);
 //   - base que não existe e argumentos errados: código 2;
+//   - o instantâneo de ids (dados/ids-publicados.json): um id novo que o jogo carrega e não está lá falha (e o --aplicar acrescenta-o, no fim, sem
+//     mexer nos outros); um id do instantâneo que o jogo já não carrega falha (e o --aplicar nunca o tira); o instantâneo não pode encolher em
+//     relação ao da base; em falta, mal formado ou com um tipo desconhecido falha (o --aplicar cria o que falta, mas não repara um ficheiro mal formado);
 //   - o passo da CI (.github/workflows/testes.yml) corre o --verificar com a base da PR, antes do ciclo dos testes.
 // Depois de passar, o script ESTRAGA as regras do sincronizar-dados.js de propósito (mutantes) e confirma que cada estrago faz
 // falhar pelo menos um cenário: se um mutante passar, este teste falha.
@@ -38,6 +41,12 @@ const INDEX = [
   '</body></html>',
   ''
 ].join('\n');
+// O instantâneo de ids, escrito como o script o escreve (um id por linha). Os objetivos ficam vazios: o jogo ainda não os carrega.
+function snapshot(ids) {
+  const o = {};
+  ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'].forEach(function (t) { o[t] = (ids && ids[t]) || []; });
+  return JSON.stringify(o, null, 2) + '\n';
+}
 function palavra(id) { return "dadosAcrescentar('palavras', { id: '" + id + "', palavra: '" + id + "', explicacao: { pt: 'a', en: 'b', es: 'c' } });\n"; }
 const FICHEIROS = {
   'index.html': INDEX,
@@ -45,6 +54,7 @@ const FICHEIROS = {
   'dados/visitas.js': "// visitas\ndadosAcrescentar('visitas', { id: 'v_um', personagem: 'marisa', reputacao: 1, texto: { pt: 'a', en: 'b', es: 'c' } });\n",
   'dados/palavras.js': '// palavras\n' + palavra('p_um') + palavra('p_dois'),
   'dados/objetivos.js': "// objetivos\ndadosAcrescentar('objetivos', { id: 'obj_tres', tipo: 'colher', alvo: 3, texto: { pt: 'Colhe 3 vezes', en: 'Harvest 3 times', es: 'Cosecha 3 veces' } });\n",
+  'dados/ids-publicados.json': snapshot({ visitas: ['v_um'], palavras: ['p_um', 'p_dois'] }),
   'dados/pacotes/x.json': '{ "id": "x" }\n',
   'dados/LEIAME.md': '# dados\n'
 };
@@ -74,6 +84,14 @@ function correr(script, dir, args) {
   const r = spawnSync(process.execPath, [script, '--raiz', dir].concat(args || ['--verificar']).concat(args && args.indexOf('--base') !== -1 ? [] : ['--base', 'master']), { encoding: 'utf8', timeout: 60000 });
   return { codigo: r.status, saida: (r.stdout || '') + (r.stderr || '') };
 }
+// Acrescenta uma palavra a dados/palavras.js e, como faria o --aplicar, ao instantâneo (no fim).
+function acrescentarPalavra(dir, id, comInstantaneo) {
+  escrever(dir, 'dados/palavras.js', ler(dir, 'dados/palavras.js') + palavra(id));
+  if (comInstantaneo === false) return;
+  const o = JSON.parse(ler(dir, 'dados/ids-publicados.json'));
+  o.palavras.push(id);
+  escrever(dir, 'dados/ids-publicados.json', JSON.stringify(o, null, 2) + '\n');
+}
 function subirV(dir, ficheiro, v) {
   const t = ler(dir, 'index.html');
   escrever(dir, 'index.html', t.replace(new RegExp('(dados/' + ficheiro.replace('.', '\\.') + ')\\?v=\\d+'), '$1?v=' + v));
@@ -87,7 +105,7 @@ const CENARIOS = [
   }],
   ['ficheiro mudado sem subir o ?v= (commit)', function (S, ok) {
     const dir = novoRepo();
-    escrever(dir, 'dados/palavras.js', ler(dir, 'dados/palavras.js') + palavra('p_tres'));
+    acrescentarPalavra(dir, 'p_tres');
     commit(dir, 'palavra');
     const r = correr(S, dir);
     ok(r.codigo === 1, 'sem subir o ?v= devia falhar (1): ' + r.codigo);
@@ -101,7 +119,7 @@ const CENARIOS = [
   }],
   ['?v= subido à mão', function (S, ok) {
     const dir = novoRepo();
-    escrever(dir, 'dados/palavras.js', ler(dir, 'dados/palavras.js') + palavra('p_tres'));
+    acrescentarPalavra(dir, 'p_tres');
     subirV(dir, 'palavras.js', 12);
     commit(dir, 'palavra');
     const r = correr(S, dir);
@@ -109,7 +127,7 @@ const CENARIOS = [
   }],
   ['?v= mais baixo que o da base', function (S, ok) {
     const dir = novoRepo();
-    escrever(dir, 'dados/palavras.js', ler(dir, 'dados/palavras.js') + palavra('p_tres'));
+    acrescentarPalavra(dir, 'p_tres');
     subirV(dir, 'palavras.js', 10);
     commit(dir, 'palavra');
     const r = correr(S, dir);
@@ -117,7 +135,7 @@ const CENARIOS = [
   }],
   ['--aplicar sobe só o que mudou e a segunda corrida não muda nada', function (S, ok) {
     const dir = novoRepo();
-    escrever(dir, 'dados/palavras.js', ler(dir, 'dados/palavras.js') + palavra('p_tres'));
+    acrescentarPalavra(dir, 'p_tres', false);
     commit(dir, 'palavra');
     const r1 = correr(S, dir, ['--aplicar']);
     ok(r1.codigo === 0, '--aplicar devia acabar em OK: ' + r1.codigo + ' ' + r1.saida);
@@ -128,10 +146,13 @@ const CENARIOS = [
     ok(r2.codigo === 0 && ler(dir, 'index.html') === depois && /Nada para subir/.test(r2.saida), 'a segunda corrida não devia mudar nada: ' + r2.saida);
     const r3 = correr(S, dir, ['--verificar']);
     ok(r3.codigo === 0, 'depois do --aplicar o --verificar devia dar OK (sem commitar): ' + r3.saida);
+    // O instantâneo: o id novo vai para o fim, os outros ficam como estavam.
+    ok(ler(dir, 'dados/ids-publicados.json') === snapshot({ visitas: ['v_um'], palavras: ['p_um', 'p_dois', 'p_tres'] }), '--aplicar devia acrescentar p_tres ao fim do instantâneo e não mexer nos outros: ' + ler(dir, 'dados/ids-publicados.json'));
+    ok(/instantâneo atualizado/.test(r1.saida) && !/instantâneo atualizado/.test(r2.saida), 'o --aplicar diz que atualizou o instantâneo, e a segunda corrida não');
   }],
   ['--aplicar não mexe no ?v= que já está acima', function (S, ok) {
     const dir = novoRepo();
-    escrever(dir, 'dados/palavras.js', ler(dir, 'dados/palavras.js') + palavra('p_tres'));
+    acrescentarPalavra(dir, 'p_tres');
     subirV(dir, 'palavras.js', 15);
     commit(dir, 'palavra');
     const r = correr(S, dir, ['--aplicar']);
@@ -222,6 +243,54 @@ const CENARIOS = [
     const r = correr(S, dir);
     ok(r.codigo === 0, 'um objetivo novo (outro id) devia dar OK: ' + r.codigo + ' ' + r.saida);
   }],
+  ['id novo que o jogo carrega e não está no instantâneo', function (S, ok) {
+    const dir = novoRepo();
+    acrescentarPalavra(dir, 'p_tres', false);
+    subirV(dir, 'palavras.js', 12);
+    commit(dir, 'palavra sem instantâneo');
+    const r = correr(S, dir);
+    ok(r.codigo === 1 && /o id novo «p_tres» \(palavras\) não está no instantâneo/.test(r.saida) && r.saida.indexOf(COMANDO) !== -1, 'um id novo fora do instantâneo devia falhar e dizer o comando: ' + r.codigo + ' ' + r.saida);
+  }],
+  ['id do instantâneo que o jogo já não carrega', function (S, ok) {
+    const dir = novoRepo();
+    const o = JSON.parse(ler(dir, 'dados/ids-publicados.json'));
+    o.palavras.push('p_fantasma');
+    escrever(dir, 'dados/ids-publicados.json', JSON.stringify(o, null, 2) + '\n');
+    commit(dir, 'id a mais no instantâneo');
+    const r = correr(S, dir);
+    ok(r.codigo === 1 && /o id «p_fantasma» \(palavras\) está no instantâneo, mas o jogo já não o carrega/.test(r.saida), 'um id do instantâneo que o jogo não carrega devia falhar: ' + r.codigo + ' ' + r.saida);
+    const antes = ler(dir, 'dados/ids-publicados.json');
+    const a = correr(S, dir, ['--aplicar']);
+    ok(a.codigo === 1 && ler(dir, 'dados/ids-publicados.json') === antes, '--aplicar nunca tira um id do instantâneo: ' + a.codigo);
+  }],
+  ['o instantâneo encolheu em relação ao da base', function (S, ok) {
+    const dir = novoRepo();
+    // O id sai do ficheiro e do instantâneo ao mesmo tempo: o jogo e o instantâneo concordam, mas o da base tinha-o.
+    escrever(dir, 'dados/palavras.js', '// palavras\n' + palavra('p_um'));
+    subirV(dir, 'palavras.js', 12);
+    escrever(dir, 'dados/ids-publicados.json', snapshot({ visitas: ['v_um'], palavras: ['p_um'] }));
+    commit(dir, 'encolher');
+    const r = correr(S, dir);
+    ok(r.codigo === 1 && /o id «p_dois» \(palavras\) estava no instantâneo da base e já não está\. O instantâneo só cresce/.test(r.saida), 'um instantâneo mais pequeno que o da base devia falhar: ' + r.codigo + ' ' + r.saida);
+  }],
+  ['instantâneo em falta: o --aplicar cria-o com o que o jogo carrega', function (S, ok) {
+    const dir = novoRepo();
+    fs.rmSync(path.join(dir, 'dados/ids-publicados.json'));
+    const r = correr(S, dir);
+    ok(r.codigo === 1 && /ids-publicados\.json: não existe/.test(r.saida), 'sem instantâneo devia falhar: ' + r.codigo + ' ' + r.saida);
+    const a = correr(S, dir, ['--aplicar']);
+    ok(a.codigo === 0 && ler(dir, 'dados/ids-publicados.json') === snapshot({ visitas: ['v_um'], palavras: ['p_um', 'p_dois'] }), '--aplicar devia criar o instantâneo com os ids que o jogo carrega: ' + a.codigo + ' ' + a.saida);
+  }],
+  ['instantâneo mal formado: o --aplicar não o repara', function (S, ok) {
+    ['isto não é json', '{"palavras":["p_um","p_dois"]}', JSON.stringify({ visitas: ['v_um'], palavras: ['p_um', 'p_dois'], niveis: [], historias: [], capitulos: [], enciclopedia: [], provas: [], objetivos: [], extra: [] }), JSON.stringify({ visitas: ['v_um'], palavras: ['p_um', 'p_um'], niveis: [], historias: [], capitulos: [], enciclopedia: [], provas: [], objetivos: [] })].forEach(function (texto, i) {
+      const dir = novoRepo();
+      escrever(dir, 'dados/ids-publicados.json', texto);
+      const r = correr(S, dir);
+      ok(r.codigo === 1 && /ids-publicados\.json: /.test(r.saida), 'o instantâneo mal formado (' + i + ') devia falhar: ' + r.codigo + ' ' + r.saida);
+      const a = correr(S, dir, ['--aplicar']);
+      ok(a.codigo === 1 && ler(dir, 'dados/ids-publicados.json') === texto, 'o --aplicar não devia reescrever um instantâneo mal formado (' + i + ')');
+    });
+  }],
   ['só js/, pacotes e LEIAME mudados', function (S, ok) {
     const dir = novoRepo();
     escrever(dir, 'js/dados.js', '// o jogo mudou\n');
@@ -299,6 +368,14 @@ try {
     ['o --aplicar não escreve', 'if (feitas.length) fs.writeFileSync(caminho, html);', 'void 0;'],
     ['as falhas saem com 0', "' falha.' : ' falhas.'));\n    return 1;", "' falha.' : ' falhas.'));\n    return 0;"],
     ['a base em falta sai com 0', "console.error('Erro: ' + base.erro); return 2; }", "console.error('Erro: ' + base.erro); return 0; }"],
+    ['o id do instantâneo que o jogo já não carrega passa', "if (!noJogo.has(id)) falhas.push(", 'if (false) falhas.push('],
+    ['o id novo fora do instantâneo passa', "if (!noSnap.has(id)) falhas.push(", 'if (false) falhas.push('],
+    ['o instantâneo pode encolher', 'if (baseSnap.ids) TIPOS.forEach(', 'if (false) TIPOS.forEach('],
+    ['o --aplicar não escreve o instantâneo', 'fs.writeFileSync(path.join(a.raiz, INSTANTANEO), r.instantaneoNovo);', 'void 0;'],
+    ['o --aplicar tira ids do instantâneo', 'snap.ids[t].concat(doJogo[t].filter(function (id) { return snap.ids[t].indexOf(id) === -1; }))', 'doJogo[t]'],
+    ['o instantâneo em falta passa', "if (snap.erro) {\n    falhas.push(", "if (false) {\n    falhas.push("],
+    ['o instantâneo com tipos a mais passa', "if (TIPOS.indexOf(k) === -1) return { erro:", "if (false) return { erro:"],
+    ['os ids repetidos no instantâneo passam', "if (new Set(l).size !== l.length) return", "if (false) return"],
     ['os argumentos errados saem com 0', "console.error('Erro: ' + a.erro + '\\nUso: node scripts/sincronizar-dados.js --verificar|--aplicar [--base <ramo>]');\n    return 2;", "console.error('Erro: ' + a.erro + '\\nUso: node scripts/sincronizar-dados.js --verificar|--aplicar [--base <ramo>]');\n    return 0;"]
   ];
   MUTANTES.forEach(function (m, i) {

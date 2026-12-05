@@ -5,9 +5,9 @@
 //
 // Prova:
 //  (a) o cartão: só a partir do nível 4 (jogador antigo vê-o logo); cartões no Perfil por nível: 6 (níveis 1 e 2), 7 (3), 8 (4 e 5) e 9 (6 em
-//      diante); ordem Conquistas, Caderno, Palavras, Coleção; mostra só o total («54»), o nome «Palavras» (Words, Palabras) e abre goTo('palavras');
+//      diante); ordem Conquistas, Caderno, Palavras, Coleção; mostra só o total (o do instantâneo), o nome «Palavras» (Words, Palabras) e abre goTo('palavras');
 //      o ícone é um balão desenhado com traços (path, traço 1.6, 26 px, sem <text>);
-//  (b) o ecrã: um cartão por palavra (as 54), por ordem alfabética, com a palavra em título e a explicação por baixo com a 1.ª letra em maiúscula
+//  (b) o ecrã: um cartão por palavra (todas), por ordem alfabética, com a palavra em título e a explicação por baixo com a 1.ª letra em maiúscula
 //      (nas 3 línguas), o título e o subtítulo do ecrã e o botão Voltar; os textos existem em PT, EN e ES;
 //  (c) a palavra e a explicação passam SEMPRE por escaparHtml(): «<b>x</b>&» sai escapado (e nunca como HTML);
 //  (d) só lê: abrir o Perfil e o ecrã não grava (nem localStorage, nem saveState), não muda o state e não fala com a nuvem;
@@ -29,8 +29,16 @@ let falhas = 0;
 function ok(cond, msg) { if (!cond) { falhas++; console.log('FALHA: ' + msg); } }
 function ler(f) { return fs.readFileSync(path.join(RAIZ, f), 'utf8'); }
 
-// Os 54 pela ordem alfabética (as palavras; os ids provam-se em scripts/verificar-palavras.js).
-const PALAVRAS = ['água ruça', 'aguardente vínica', 'alambique', 'alvará', 'apicultor', 'arrozal', 'bacelo', 'bagaceira', 'bagaço', 'caldeação', 'cardo', 'casta', 'choco', 'coalho', 'colhereiro', 'colmeia', 'covo', 'cristalizador', 'curtimenta', 'desbóia', 'DOP', 'entrecasco', 'estuário', 'feirante', 'flor de sal', 'fortificar', 'galga', 'jeropiga', 'lagar', 'magusto', 'Manteigadas', 'maquia', 'marnoto', 'míldio', 'miolo', 'molheiro', 'montado', 'mosto', 'néctar', 'oídio', 'ouriço', 'pinha', 'pinhal', 'pousio', 'redura', 'regadio', 'roaz', 'rosmaninho', 'seira', 'soro', 'souto', 'tiradia', 'torna-viagem', 'vinho generoso'];
+// As palavras pela ordem alfabética, tal como estão em dados/palavras.js (que está por ordem alfabética: prova-o scripts/verificar-palavras.js, que
+// prova também os ids e o total). O total vem do instantâneo de ids (dados/ids-publicados.json), não está escrito aqui.
+const instantaneo = require('./_ids-publicados');
+const TOTAL = instantaneo.total('palavras');
+const PALAVRAS = (function () {
+  const l = [];
+  vm.runInContext(ler('dados/palavras.js'), vm.createContext({ dadosAcrescentar: function (t, e) { l.push(e.palavra); return true; } }), { filename: 'dados/palavras.js' });
+  return l;
+})();
+ok(PALAVRAS.length === TOTAL, 'dados/palavras.js devia ter ' + TOTAL + ' palavras (o instantâneo), tem ' + PALAVRAS.length);
 
 // Abre o jogo e acrescenta-lhe o Perfil e o que ele desenha; "saves" conta as gravações (saveState) e "guardado" é o localStorage simulado.
 function abrir() {
@@ -72,7 +80,7 @@ function chaves(h) { return (h.match(/class="stat-label" data-i18n="[a-z.]+"/g) 
   ok(chaves(perfil(g)).join() === 'stat.uvas,stat.gotas,stat.reputacao,stat.garrafas,stat.conhecimento,perfil.conquistas,perfil.caderno,perfil.palavras,colecao.title', 'a ordem dos cartões devia ser Conquistas, Caderno, Palavras, Coleção: ' + chaves(perfil(g)).join());
   // O cartão: total, nome nas 3 línguas, abre o ecrã, ícone de traço.
   const card = g.ev('palavrasCartaoPerfil()');
-  ok(/<div class="stat-value">54<\/div>/.test(card), 'o cartão devia mostrar só o total («54»): ' + card.slice(0, 200));
+  ok(new RegExp('<div class="stat-value">' + TOTAL + '<\/div>').test(card), 'o cartão devia mostrar só o total («' + TOTAL + '»): ' + card.slice(0, 200));
   ok(!/\d+ \/ \d+/.test(card), 'o cartão não devia ter «n / total» (não há palavras descobertas)');
   ok(card.indexOf("onclick=\"goTo('palavras')\"") !== -1 && card.indexOf('role="button"') !== -1 && card.indexOf('tabindex="0"') !== -1 && card.indexOf("goTo('palavras')\"") !== -1, 'o cartão devia abrir goTo(\'palavras\') (com role e tabindex, como o Caderno)');
   ok(/onkeydown="if \(event\.key === 'Enter'\) goTo\('palavras'\)"/.test(card), 'o cartão devia abrir também com Enter');
@@ -101,11 +109,11 @@ function chaves(h) { return (h.match(/class="stat-label" data-i18n="[a-z.]+"/g) 
     const h = g.el('palavras-container').innerHTML;
     const titulos = (h.match(/<h3>[^<]*<\/h3>/g) || []).map(function (x) { return x.replace(/<\/?h3>/g, ''); });
     const textos = (h.match(/<h3>[^<]*<\/h3><p>[^<]*<\/p>/g) || []).map(function (x) { return /<p>([^<]*)<\/p>/.exec(x)[1]; });
-    ok((h.match(/class="encyclopedia-card"/g) || []).length === 54, l + ': devia haver um cartão por palavra (54)');
+    ok((h.match(/class="encyclopedia-card"/g) || []).length === TOTAL, l + ': devia haver um cartão por palavra (' + TOTAL + ')');
     ok(titulos.join() === PALAVRAS.join(), l + ': as palavras deviam vir por ordem alfabética: ' + titulos.join());
-    ok(textos.length === 54 && textos.every(function (t) { return t.length > 10 && t.charAt(0) === t.charAt(0).toUpperCase() && t.charAt(0) !== t.charAt(0).toLowerCase(); }), l + ': cada explicação devia começar com letra maiúscula: ' + textos.map(function (t) { return t.charAt(0); }).join(''));
+    ok(textos.length === TOTAL && textos.every(function (t) { return t.length > 10 && t.charAt(0) === t.charAt(0).toUpperCase() && t.charAt(0) !== t.charAt(0).toLowerCase(); }), l + ': cada explicação devia começar com letra maiúscula: ' + textos.map(function (t) { return t.charAt(0); }).join(''));
     ok(h.indexOf('class="topcard"') !== -1 && h.indexOf('data-i18n="palavras.title"') !== -1, l + ': devia ter o topcard com o título');
-    ok(/class="mini-sub">54 · /.test(h), l + ': o subtítulo devia levar o total («54 · ...»)');
+    ok(h.indexOf('class="mini-sub">' + TOTAL + ' · ') !== -1, l + ': o subtítulo devia levar o total («' + TOTAL + ' · ...»)');
     ok(h.indexOf('class="scroll-panel encyclopedia-grid"') !== -1, l + ': devia usar a lista que desliza do Caderno e da Enciclopédia');
     ok(h.indexOf('onclick="voltarEcraAnterior()"') !== -1 && h.indexOf('data-i18n="nav.voltar"') !== -1, l + ': devia ter o botão Voltar');
     ok(h.indexOf('<h3>' + 'DOP' + '</h3>') !== -1, l + ': «DOP» devia aparecer como palavra');
@@ -157,13 +165,14 @@ function chaves(h) { return (h.match(/class="stat-label" data-i18n="[a-z.]+"/g) 
   nivel(g, 6, false);
   const guardadoAntes = JSON.stringify(g.guardado);
   const estadoAntes = g.ev('JSON.stringify(state)');
+  const idsAntes = g.ev('JSON.stringify(PALAVRAS_DA_QUINTA.map(function (p) { return p.id; }))');
   g.ev('renderPalavras(); palavrasCartaoPerfil(); palavrasOrdenadas(); palavrasResumo(); palavrasTotal(); palavrasInicialMaiuscula("x");');
   LINGUAS.forEach(function (l) { g.ev("currentLang = '" + l + "'; renderPalavras();"); });
   ok(g.ev('__saves') === 0, 'desenhar o ecrã das palavras e o cartão não devia chamar saveState()');
   ok(JSON.stringify(g.guardado) === guardadoAntes, 'desenhar o ecrã das palavras e o cartão não devia escrever no localStorage');
   ok(g.ev('JSON.stringify(state)') === estadoAntes, 'desenhar o ecrã das palavras e o cartão não devia mudar o state');
   ok(g.ev("typeof nuvemGuardarEstado") === 'undefined' && g.ev("typeof nuvemGravarJa") === 'undefined', 'a nuvem nem está carregada neste teste (nada a chamar)');
-  ok(g.ev('JSON.stringify(PALAVRAS_DA_QUINTA.map(function (p) { return p.id; }))') === JSON.stringify(['agua_ruca', 'aguardente_vinica', 'alambique', 'alvara', 'apicultor', 'arrozal', 'bacelo', 'bagaceira', 'bagaco', 'caldeacao', 'cardo', 'casta', 'choco', 'coalho', 'colhereiro', 'colmeia', 'covo', 'cristalizador', 'curtimenta', 'desboia', 'dop', 'entrecasco', 'estuario', 'feirante', 'flor_de_sal', 'fortificar', 'galga', 'jeropiga', 'lagar', 'magusto', 'manteigadas', 'maquia', 'marnoto', 'mildio', 'miolo', 'molheiro', 'montado', 'mosto', 'nectar', 'oidio', 'ourico', 'pinha', 'pinhal', 'pousio', 'redura', 'regadio', 'roaz', 'rosmaninho', 'seira', 'soro', 'souto', 'tiradia', 'torna_viagem', 'vinho_generoso']), 'desenhar não devia mexer na lista de palavras');
+  ok(g.ev('JSON.stringify(PALAVRAS_DA_QUINTA.map(function (p) { return p.id; }))') === idsAntes && instantaneo.igual(JSON.parse(idsAntes), instantaneo.ids('palavras')), 'desenhar não devia mexer na lista de palavras (e a lista é a do instantâneo de ids)');
 }
 
 // (e) os sítios do costume

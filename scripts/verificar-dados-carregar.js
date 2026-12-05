@@ -5,8 +5,8 @@
 //    "objetivos" ainda não suportado) são IGNORADAS com um console.warn, sem lançar erro e sem mudar nada;
 // 3) uma entrada que já existe nunca é substituída;
 // 4) o index.html carrega js/palavras.js (a lista do glossário), o dados.js e os 7 ficheiros de dados/ depois das listas e antes do main.js, e
-//    os ficheiros de dados/ só trazem o que está combinado: as visitas marisa_5 e henrique_5 e os pacotes dos níveis 11 a 20 (nível,
-//    história, 3 histórias da Enciclopédia e capítulo cada) e as 54 palavras do glossário (tipo 'palavras'); objetivos.js só tem comentários; as listas de origem ficam iguais.
+//    os ficheiros de dados/ só trazem o que o instantâneo de ids (dados/ids-publicados.json) diz, e as listas de origem ficam iguais
+//    (os totais vêm do instantâneo, não estão escritos aqui).
 // As entradas de teste vivem só no ambiente simulado (módulo vm); nada fica no jogo.
 //
 // Uso: node scripts/verificar-dados-carregar.js
@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const { abrirJogo, FICHEIROS_DE_DADOS } = require('./_jogo-vm');
+const instantaneo = require('./_ids-publicados');   // os ids que dados/ traz (dados/ids-publicados.json): sem totais nem listas escritos à mão
 
 const RAIZ = path.join(__dirname, '..');
 const JS_DIR = process.env.JS_DIR || path.join(RAIZ, 'js');
@@ -56,46 +57,14 @@ const TEXTO = function (pt) { return { pt: pt, en: pt + ' (en)', es: pt + ' (es)
   ok(ev('PALAVRAS_DA_QUINTA.length') === 0 && ev('palavrasTotal()') === 0 && ev('palavrasResumo()') === '0' && ev('palavrasOrdenadas().length') === 0 && ev('DADOS_ACRESCENTADOS.palavras.length') === 0, 'sem a pasta dados/ o glossário devia estar vazio (a lista começa vazia)');
 }
 
-// O que dados/ traz de verdade, ficheiro a ficheiro (os ids pela ordem em que aparecem): a visita marisa_5 e os pacotes dos
-// níveis 11 («Moscatel da Arrábida»), 12 («Moscatel do Sado»), 13 («Moscatel de Palmela»), 14 («Moscatel de Azeitão»), 15 («Moscatel de Sesimbra»), 16 («Moscatel de Setúbal»), 17 («Moscatel de Alcácer»), 18 («Moscatel da Comporta»), 19 («Moscatel do Montado») e 20 («Moscatel do Poeta»), cada um
-// com nível, história, 3 histórias da Enciclopédia e capítulo (mais as 18 histórias soltas da Enciclopédia dos níveis 5 a 10, sem nível nem capítulo). Os outros testes de dados (verificar-nivel-11/12/13/14/15/16/17/18/19/20.js, verificar-enciclopedia-dados.js)
-// provam o conteúdo; aqui prova-se que nada mais entra por dados/ (cada nível novo acrescenta aqui os seus ids).
-const IDS_CAVE = ['cave_idade_rotulo', 'cave_varias_colheitas', 'cave_estufa']; // nível 5
-const IDS_COLECAO = ['colecao_cores_do_tempo', 'colecao_colheitas_antigas', 'colecao_cem_anos']; // nível 6
-const IDS_ARRABIDA = ['arrabida_biosfera', 'arrabida_plantas', 'arrabida_mar'];
-const IDS_SADO = ['sado_reserva', 'sado_golfinhos', 'sado_troia'];
-const IDS_PALMELA = ['palmela_castelo', 'palmela_capelo', 'palmela_castelao'];
-const IDS_VINDIMAS = ['festa_vindimas_palmela'];   // festa «Vindimas de Palmela» (nível mínimo 13; leva a imagem vindimas_palmela_festa.jpg; fica a seguir às 3 de Palmela, mas o capítulo 13 continua a pedir só as 3 de Palmela)
-const IDS_AZEITAO = ['azeitao_queijo', 'azeitao_adega', 'azeitao_palacio'];
-const IDS_TORTA = ['torta_azeitao_doce'];   // «A Torta de Azeitão» (nível mínimo 14; leva a imagem mesa_azeitao.jpg; fica a seguir às 3 de Azeitão, mas o capítulo 14 continua a pedir só as 3 de Azeitão)
-const IDS_SESIMBRA = ['sesimbra_castelo', 'sesimbra_vila', 'sesimbra_espichel'];
-const IDS_PEIXE = ['peixe_espada_preto'];   // «O Peixe-espada Preto» (nível mínimo 15; leva a imagem mesa_sesimbra.jpg; fica a seguir às 3 de Sesimbra, mas o capítulo 15 continua a pedir só as 3 de Sesimbra)
-const IDS_SETUBAL = ['setubal_forte', 'setubal_roxo', 'setubal_familias'];
-const IDS_ALCACER = ['sal_alcacer', 'sal_setubal', 'sal_redura'];
-const IDS_COMPORTA = ['arroz_arrozais', 'arroz_carolino', 'arroz_consumo'];
-const IDS_MONTADO = ['sobreiro_cortica', 'sobreiro_assobiador', 'sobreiro_rolha'];
-const IDS_BOCAGE = ['bocage_poeta', 'bocage_casa', 'bocage_dia'];
-const IDS_MOINHO = ['moinho_mare_mourisca'];   // pacote «Moinho de Maré da Mourisca» (nível mínimo 10; leva a imagem moinho_mare_a.jpg), a seguir à da Feira de Sant\'Iago (a última do grupo dos níveis 5 a 10, antes da Arrábida)
-const IDS_ARROZ = ['arroz_agua', 'arroz_aves'];   // PR 6 dos pacotes: «Cultura do Arroz» (nível mínimo 9; as duas levam imagem: arroz_agua e arroz_aves)
-const IDS_QUEIJO = ['azeitao_coalho'];   // PR 7 dos pacotes: «Cultura do Queijo de Azeitão» (nível mínimo 7; leva a imagem estrada_amelia, que já existia)
-const IDS_SOUTO = ['souto'];   // PR 9 dos pacotes: «Castanhas» (nível mínimo 8; leva a imagem souto_castanheiros.jpg)
-const IDS_FEIRA = ['feira_santiago'];   // PR 10 dos pacotes: «Feira de Sant\'Iago», parte 1 de 2 (nível mínimo 7; sem imagem, feira_santiago.jpg está «por_criar»)
-const IDS_PINHA = ['pinha_tres_anos'];   // PR 8 dos pacotes: «Cultura das Pinhas e do Pinhão» (nível mínimo 8; leva a imagem estrada_sr_albano, que já existia)
-const IDS_CHOCO = ['pesca_choco_sado'];   // PR 5 dos pacotes: «Pesca do choco e golfinhos» (nível mínimo 9, sem imagem)
-const IDS_MEL = ['mel_arrabida'];   // PR 4 dos pacotes: «Cultura do Mel (Arrábida)» (nível mínimo 7; leva a imagem mel_arrabida.jpg)
-const IDS_SAL = ['salina_marnoto'];   // PR 3 dos pacotes: «Cultura do Sal» (nível mínimo 7)
-const IDS_CORTICA = ['tirada_da_cortica'];   // PR 2 dos pacotes: «Cultura da Cortiça» (nível mínimo 10)
-const IDS_AZEITE = ['azeite_do_olival_ao_lagar'];   // PR 1 dos pacotes: «Cultura da Azeitona» (nível mínimo 8)
-// As 54 palavras do glossário (dados/palavras.js), por ordem alfabética; o conteúdo prova-o scripts/verificar-palavras.js.
-const IDS_PALAVRAS = ['agua_ruca', 'aguardente_vinica', 'alambique', 'alvara', 'apicultor', 'arrozal', 'bacelo', 'bagaceira', 'bagaco', 'caldeacao', 'cardo', 'casta', 'choco', 'coalho', 'colhereiro', 'colmeia', 'covo', 'cristalizador', 'curtimenta', 'desboia', 'dop', 'entrecasco', 'estuario', 'feirante', 'flor_de_sal', 'fortificar', 'galga', 'jeropiga', 'lagar', 'magusto', 'manteigadas', 'maquia', 'marnoto', 'mildio', 'miolo', 'molheiro', 'montado', 'mosto', 'nectar', 'oidio', 'ourico', 'pinha', 'pinhal', 'pousio', 'redura', 'regadio', 'roaz', 'rosmaninho', 'seira', 'soro', 'souto', 'tiradia', 'torna_viagem', 'vinho_generoso'];
-const ESPERADO_EM_DADOS = {
-  'visitas.js': ['marisa_5', 'henrique_5', 'valentim_5', 'henrique_6'], 'niveis.js': ['nivel_11', 'nivel_12', 'nivel_13', 'nivel_14', 'nivel_15', 'nivel_16', 'nivel_17', 'nivel_18', 'nivel_19', 'nivel_20'],
-  'historias.js': ['historia_11', 'historia_12', 'historia_13', 'historia_14', 'historia_15', 'historia_16', 'historia_17', 'historia_18', 'historia_19', 'historia_20'], 'capitulos.js': ['cap11', 'cap12', 'cap13', 'cap14', 'cap15', 'cap16', 'cap17', 'cap18', 'cap19', 'cap20'],
-  'objetivos.js': [], 'enciclopedia.js': IDS_CAVE.concat(IDS_COLECAO, IDS_AZEITE, IDS_CORTICA, IDS_SAL, IDS_MEL, IDS_CHOCO, IDS_ARROZ, IDS_QUEIJO, IDS_PINHA, IDS_SOUTO, IDS_FEIRA, IDS_MOINHO, IDS_ARRABIDA, IDS_SADO, IDS_PALMELA, IDS_VINDIMAS, IDS_AZEITAO, IDS_TORTA, IDS_SESIMBRA, IDS_PEIXE, IDS_SETUBAL, IDS_ALCACER, IDS_COMPORTA, IDS_MONTADO, IDS_BOCAGE),
-  'palavras.js': IDS_PALAVRAS,
-  // A Prova às cegas (js/prova.js): 5 descrições e a linha que ensina, por cor (Jovem, Dourado, Âmbar, Cobre).
-  'provas.js': ['jovem', 'dourado', 'ambar', 'cobre'].reduce(function (l, c) { return l.concat([1, 2, 3, 4, 5].map(function (i) { return 'prova_' + c + '_' + i; }), ['prova_ensino_' + c]); }, [])
-};
+// O que dados/ traz de verdade vem do instantâneo dados/ids-publicados.json (scripts/_ids-publicados.js), que o
+// scripts/sincronizar-dados.js --aplicar mantém: por isso uma PR que só acrescenta entradas não obriga a mexer aqui. Os outros testes de
+// dados (verificar-nivel-11/12/13/14/15/16/17/18/19/20.js, verificar-enciclopedia-dados.js, verificar-palavras.js...) provam o conteúdo;
+// aqui prova-se que nada mais entra por dados/ além do que o instantâneo diz (cada ficheiro tem só as entradas que ele lista, sem olhar à ordem).
+const ESPERADO_EM_DADOS = {};
+FICHEIROS_DE_DADOS.forEach(function (f) { ESPERADO_EM_DADOS[f] = instantaneo.ficheiro(f); });
+// Quantos há no jogo de origem (sem dados/): as listas de código, que não mudam com os dados.
+const ORIGEM = { visitas: 12, niveis: 10, capitulos: 10, enciclopedia: 34, grupoC: 5, historias: [2, 3, 4, 5, 6, 7, 8, 9, 10] };
 
 // ----- 0b. Com a pasta dados/ real: só as visitas marisa_5 e henrique_5 e o pacote do nível 11 vêm de lá; o jogo de origem fica igual -----
 {
@@ -103,14 +72,14 @@ const ESPERADO_EM_DADOS = {
   const real = abrirJogo({ jsDir: JS_DIR, explorar: true, aoAvisar: function (m) { avisos2.push(m); } });
   ok(avisos2.length === 0, 'carregar o jogo com a pasta dados/ não devia avisar nada: ' + avisos2);
   const idsDe = function (tipo) { return real.ev('DADOS_ACRESCENTADOS.' + tipo + '.map(function (v) { return v.id; }).join()'); };
-  ok(idsDe('visitas') === 'marisa_5,henrique_5,valentim_5,henrique_6', 'de dados/ só deviam vir as visitas marisa_5, henrique_5, valentim_5 e henrique_6, por esta ordem: ' + idsDe('visitas'));
-  ok(idsDe('niveis') === 'nivel_11,nivel_12,nivel_13,nivel_14,nivel_15,nivel_16,nivel_17,nivel_18,nivel_19,nivel_20' && idsDe('historias') === 'historia_11,historia_12,historia_13,historia_14,historia_15,historia_16,historia_17,historia_18,historia_19,historia_20' && idsDe('capitulos') === 'cap11,cap12,cap13,cap14,cap15,cap16,cap17,cap18,cap19,cap20', 'de dados/ só deviam vir os pacotes dos níveis 11 a 20 (nivel_N, historia_N, capN)');
-  ok(idsDe('enciclopedia') === IDS_CAVE.concat(IDS_COLECAO, IDS_AZEITE, IDS_CORTICA, IDS_SAL, IDS_MEL, IDS_CHOCO, IDS_ARROZ, IDS_QUEIJO, IDS_PINHA, IDS_SOUTO, IDS_FEIRA, IDS_MOINHO, IDS_ARRABIDA, IDS_SADO, IDS_PALMELA, IDS_VINDIMAS, IDS_AZEITAO, IDS_TORTA, IDS_SESIMBRA, IDS_PEIXE, IDS_SETUBAL, IDS_ALCACER, IDS_COMPORTA, IDS_MONTADO, IDS_BOCAGE).join(), 'de dados/ só deviam vir as 3 histórias da Cave de Reserva (nível 5), as 3 da Coleção (nível 6), a da Azeitona, a da Cortiça, a do Sal, a do Mel, a do Choco, as 2 do Arroz, a do Queijo de Azeitão, a das Pinhas, a do Souto e a da Feira de Sant\'Iago (nível 7), a do Moinho de Maré da Mourisca (nível 10), as 3 da Arrábida, as 3 do Sado, as 3 de Palmela, a da Festa das Vindimas de Palmela, as 3 de Azeitão, a da Torta de Azeitão, as 3 de Sesimbra, a do Peixe-espada Preto, as 3 de Setúbal, as 3 de Alcácer (o sal do Sado), as 3 da Comporta (o arroz do Sado), as 3 do Montado (o sobreiro e a cortiça) e as 3 de Bocage (o poeta de Setúbal), por esta ordem: ' + idsDe('enciclopedia'));
-  ok(idsDe('objetivos') === '', 'dados/ não devia trazer objetivos');
-  ok(idsDe('palavras') === IDS_PALAVRAS.join(), 'de dados/ só deviam vir as 54 palavras do glossário: ' + idsDe('palavras'));
-  ok(real.ev('PALAVRAS_DA_QUINTA.map(function (p) { return p.id; }).join()') === IDS_PALAVRAS.join() && real.ev('palavrasTotal()') === 54, 'com dados/ as 54 palavras deviam ficar em PALAVRAS_DA_QUINTA (por ordem de entrada) e palavrasTotal() devia ser 54');
-  ok(real.ev('VISITAS.length') === 16 && real.ev('NIVEIS_CONFIG.length') === 20 && real.ev('CAPITULOS_CONFIG.length') === 20 && real.ev('OBJETIVOS_GRUPO_C.length') === 5, 'com dados/ devia haver 16 visitas, 20 níveis, 20 capítulos e os 5 do Grupo C');
-  ok(Object.keys(real.ev('HISTORIA_NIVEIS')).join() === '2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20' && real.ev('ENCYCLOPEDIA_ENTRIES.pt.length') === 85, 'com dados/ devia haver histórias dos níveis 2 a 20 e 85 entradas da Enciclopédia (34 de origem + 51 de dados/)');
+  const mesmos = function (tipo) { return instantaneo.igual(idsDe(tipo) === '' ? [] : idsDe(tipo).split(','), instantaneo.ids(tipo)); };
+  ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'].forEach(function (t) {
+    ok(mesmos(t), 'de dados/ só deviam vir os ids de ' + t + ' do instantâneo (dados/ids-publicados.json): ' + idsDe(t));
+  });
+  ok(instantaneo.total('objetivos') === 0, 'dados/ ainda não traz objetivos (o jogo ainda não os suporta): se isto mudou, o instantâneo tem de os ter e este teste de os provar');
+  ok(real.ev('PALAVRAS_DA_QUINTA.map(function (p) { return p.id; }).join()') === idsDe('palavras') && real.ev('palavrasTotal()') === instantaneo.total('palavras'), 'com dados/ as palavras do instantâneo deviam ficar em PALAVRAS_DA_QUINTA (por ordem de entrada) e palavrasTotal() devia ser ' + instantaneo.total('palavras'));
+  ok(real.ev('VISITAS.length') === ORIGEM.visitas + instantaneo.total('visitas') && real.ev('NIVEIS_CONFIG.length') === ORIGEM.niveis + instantaneo.total('niveis') && real.ev('CAPITULOS_CONFIG.length') === ORIGEM.capitulos + instantaneo.total('capitulos') && real.ev('OBJETIVOS_GRUPO_C.length') === ORIGEM.grupoC, 'com dados/ devia haver ' + (ORIGEM.visitas + instantaneo.total('visitas')) + ' visitas, ' + (ORIGEM.niveis + instantaneo.total('niveis')) + ' níveis, ' + (ORIGEM.capitulos + instantaneo.total('capitulos')) + ' capítulos e os 5 do Grupo C');
+  ok(Object.keys(real.ev('HISTORIA_NIVEIS')).length === ORIGEM.historias.length + instantaneo.total('historias') && real.ev('ENCYCLOPEDIA_ENTRIES.pt.length') === ORIGEM.enciclopedia + instantaneo.total('enciclopedia'), 'com dados/ devia haver ' + (ORIGEM.historias.length + instantaneo.total('historias')) + ' histórias de nível e ' + (ORIGEM.enciclopedia + instantaneo.total('enciclopedia')) + ' entradas da Enciclopédia (' + ORIGEM.enciclopedia + ' de origem + ' + instantaneo.total('enciclopedia') + ' de dados/)');
   ok(real.ev('JSON.stringify(VISITAS.slice(0, 12))') === ev('JSON.stringify(VISITAS)'), 'as 12 visitas de origem (e a sua ordem) deviam ficar iguais com dados/');
   ok(real.ev('JSON.stringify(NIVEIS_CONFIG.slice(0, 10))') === ev('JSON.stringify(NIVEIS_CONFIG)'), 'os 10 níveis de origem deviam ficar iguais com dados/');
   ok(real.ev('JSON.stringify(CAPITULOS_CONFIG.slice(0, 10))') === ev('JSON.stringify(CAPITULOS_CONFIG)'), 'os 10 capítulos de origem deviam ficar iguais com dados/');
@@ -287,10 +256,10 @@ const ESPERADO_EM_DADOS = {
     const codigo = fs.readFileSync(path.join(RAIZ, 'dados', f), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();
     const esperados = ESPERADO_EM_DADOS[f];
     ok(Array.isArray(esperados), 'dados/' + f + ': falta dizer o que devia ter neste teste');
-    // Cada ficheiro tem só as chamadas esperadas, pela ordem, e mais nada fora delas.
+    // Cada ficheiro tem só as chamadas esperadas (os ids do instantâneo), sem olhar à ordem, e mais nada fora delas.
     const pedacos = codigo.split('dadosAcrescentar(').slice(1);
     const ids = pedacos.map(function (p) { const m = /\bid: '([a-z0-9_]+)'/.exec(p); return m ? m[1] : '?'; });
-    ok(ids.join() === (esperados || []).join(), 'dados/' + f + ' devia ter só as entradas ' + JSON.stringify(esperados) + ', tem ' + JSON.stringify(ids));
+    ok(instantaneo.igual(ids, esperados || []), 'dados/' + f + ' devia ter só as entradas ' + JSON.stringify(esperados) + ', tem ' + JSON.stringify(ids));
     ok(codigo === '' || /^dadosAcrescentar\(/.test(codigo), 'dados/' + f + ' devia começar numa chamada dadosAcrescentar: ' + codigo.slice(0, 60));
   });
   // O dados.js não toca em mais nada do jogo: só as 4 listas, pelo dadosAcrescentar.

@@ -59,7 +59,7 @@ const FALAS = [
 const IDS = ['arrabida_biosfera', 'arrabida_plantas', 'arrabida_mar'];
 const IMG = { arrabida_biosfera: 'assets/ecras/arrabida_colina.jpg' }; // só a arrabida_biosfera leva imagem (já existia); as outras duas, sem imagem
 // As 18 histórias dos níveis 5 a 10 (3 de nível 5, 3 de nível 6, 4 de nível 7, 3 de nível 8, 3 de nível 9 e 2 de nível 10, dos pacotes das culturas e da feira; a seguir às 34 de origem e antes destas 3): também têm nivelMinimo, por isso entram na prioridade do Explorar.
-const IDS_5_6 = ['cave_idade_rotulo', 'cave_varias_colheitas', 'cave_estufa', 'colecao_cores_do_tempo', 'colecao_colheitas_antigas', 'colecao_cem_anos', 'azeite_do_olival_ao_lagar', 'tirada_da_cortica', 'salina_marnoto', 'mel_arrabida', 'pesca_choco_sado', 'arroz_agua', 'arroz_aves', 'azeitao_coalho', 'pinha_tres_anos', 'souto', 'feira_santiago', 'moinho_mare_mourisca'];
+const IDS_5_6 = require('./_ids-publicados').soltas();   // as histórias soltas (níveis 5 a 10 e as que vierem): do instantâneo de ids, dados/ids-publicados.json
 const ATE_10 = 34 + IDS_5_6.length; // entradas visíveis no nível 10
 const ATE_11 = ATE_10 + IDS.length;
 const ENC = {
@@ -152,7 +152,7 @@ function idsAbertos(g) { return g.ev('state.encyclopedia.unlocked.slice()'); }
   ok(g.ev('NIVEL_NECESSARIO_POR_ECRA.roxo') === 10 && g.ev('Math.max.apply(null, Object.keys(NIVEL_NECESSARIO_POR_ECRA).map(function (k) { return NIVEL_NECESSARIO_POR_ECRA[k]; }))') === 10, '(i) nenhum ecrã novo: o mais alto continua a abrir no nível 10');
   ok(g.ev('NIVEIS_CONFIG[10].id') === 'nivel_11' && g.ev('NIVEIS_CONFIG[10].min') === 3650 && g.ev('CAPITULOS_CONFIG[10].id') === 'cap11' && g.ev('CAPITULOS_CONFIG[10].nivel') === 11, '(i) nivel_11 (3650) e cap11 (nível 11)');
   ok(JSON.stringify(g.ev('DADOS_ACRESCENTADOS.enciclopedia.slice(' + IDS_5_6.length + ', ' + (IDS_5_6.length + 3) + ').map(function (e) { return e.id; })')) === JSON.stringify(IDS) && JSON.stringify(g.ev('ENCYCLOPEDIA_ENTRIES.pt.slice(' + ATE_10 + ', ' + ATE_11 + ').map(function (e) { return e.id; })')) === JSON.stringify(IDS), '(i) as 3 entradas, por esta ordem, logo a seguir às 33 de hoje e às 6 dos níveis 5 e 6: ' + IDS);
-  ok(JSON.stringify(g.ev('ENCYCLOPEDIA_ENTRIES.pt.slice(34, ' + ATE_10 + ').map(function (e) { return e.id; })')) === JSON.stringify(IDS_5_6), '(i) as 6 dos níveis 5 e 6, por esta ordem, logo a seguir às 33 de hoje: ' + IDS_5_6);
+  ok(JSON.stringify(g.ev('ENCYCLOPEDIA_ENTRIES.pt.slice(34, ' + ATE_10 + ').map(function (e) { return e.id; })').slice().sort()) === JSON.stringify(IDS_5_6.slice().sort()), '(i) as soltas dos níveis 5 a 10 (instantâneo de ids), logo a seguir às 34 de hoje e antes das da Arrábida: ' + IDS_5_6);
   ok(g.ev('JSON.stringify(CAPITULOS_CONFIG[10].criterio)') === js([{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: IDS }]), '(i) o critério do cap11 é temIds nos 3 ids: ' + g.ev('JSON.stringify(CAPITULOS_CONFIG[10].criterio)'));
   ok(fs.existsSync(path.join(RAIZ, FOTO)), '(i) a foto da fala 1 existe em ' + FOTO);
   ok(!fs.existsSync(path.join(RAIZ, 'arrabida_colina.jpg')), '(i) não devia haver cópia da foto na raiz do repositório');
@@ -336,7 +336,7 @@ LINGUAS.forEach(function (l) {
       g.ev('state.acesso.jogadorAntigo = true;');
       ecras.forEach(function (e) { ok(g.ev("ecraDesbloqueado('" + e + "')") === true, '(g) jogador antigo: o ecrã ' + e + ' aberto com ' + onde); });
       // O jogador antigo não salta o nível mínimo das histórias novas.
-      if (n < 11) ok(g.ev('encyclopediaEntries().length') === 34 + (n >= 5 ? 3 : 0) + (n >= 6 ? 3 : 0) + (n >= 7 ? 4 : 0) + (n >= 8 ? 3 : 0) + (n >= 9 ? 3 : 0) + (n >= 10 ? 2 : 0), '(g) jogador antigo abaixo do 11: continua sem as 3 da Arrábida (nem as dos níveis 5 e 6 antes do 5 e do 6) com ' + onde);
+      if (n < 11) ok(g.ev('encyclopediaEntries().length') === 34 + IDS_5_6.filter(function (id) { return g.ev('ENCYCLOPEDIA_ENTRIES.pt.filter(function (e) { return e.id === ' + js(id) + '; })[0].nivelMinimo') <= n; }).length, '(g) jogador antigo abaixo do 11: continua sem as 3 da Arrábida (nem as dos níveis 5 e 6 antes do 5 e do 6) com ' + onde);
       g.ev('state.acesso.jogadorAntigo = false;');
     });
     // Mensagem de ecrã trancado no nível 10: o nome do nível 11 não aparece (nenhum ecrã o pede).
