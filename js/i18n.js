@@ -707,6 +707,7 @@ const TRANSLATIONS = {
     'lingua.pt': '🇵🇹 Português',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
+    'lingua.fr': '🇫🇷 Français',
     'lingua.confirmado': 'Idioma alterado.'
   },
 
@@ -1385,6 +1386,7 @@ const TRANSLATIONS = {
     'lingua.pt': '🇵🇹 Português',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
+    'lingua.fr': '🇫🇷 Français',
     'lingua.confirmado': 'Language changed.'
   },
 
@@ -2063,11 +2065,28 @@ const TRANSLATIONS = {
     'lingua.pt': '🇵🇹 Português',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
+    'lingua.fr': '🇫🇷 Français',
     'lingua.confirmado': 'Idioma cambiado.'
+  },
+  // Francês: opcional até estar completo (ver LINGUA_FR_ATIVA). Só o nome da língua, igual em todas.
+  fr: {
+    'lingua.fr': '🇫🇷 Français'
   }
 };
 
-let currentLang = (state.lang && TRANSLATIONS[state.lang]) ? state.lang : 'pt';
+// Francês (fr): língua OPCIONAL, escondida enquanto não estiver completa. É a única constante que a liga:
+// com false o botão não aparece e o jogo não aceita 'fr' (nem por parâmetro de endereço). Um save que
+// já traga state.lang = 'fr' NÃO é reposto: só se lê como português enquanto o francês estiver desligado.
+// TRANSLATIONS.fr só traz as chaves que existirem também em pt; onde falte uma, cai para o português.
+const LINGUA_FR_ATIVA = false;
+
+function linguaDisponivel(lang) {
+  if (typeof lang !== 'string' || !TRANSLATIONS[lang]) return false;
+  if (lang === 'fr') return LINGUA_FR_ATIVA === true;
+  return true;
+}
+
+let currentLang = linguaDisponivel(state.lang) ? state.lang : 'pt';
 
 function t(key) {
   const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pt;
@@ -2102,14 +2121,14 @@ function applyTranslations() {
   });
 }
 
-const LOCALE_DO_IDIOMA = { pt: 'pt-PT', en: 'en-GB', es: 'es-ES' };
+const LOCALE_DO_IDIOMA = { pt: 'pt-PT', en: 'en-GB', es: 'es-ES', fr: 'fr-FR' };
 
 function localeAtual() {
   return LOCALE_DO_IDIOMA[currentLang] || 'pt-PT';
 }
 
 function setLanguage(lang) {
-  if (!TRANSLATIONS[lang]) return;
+  if (!linguaDisponivel(lang)) return;
   currentLang = lang;
   state.lang = lang;
   saveState(state);
@@ -2120,6 +2139,7 @@ function setLanguage(lang) {
 }
 
 function selecionarLingua(lang) {
+  if (!linguaDisponivel(lang)) return;
   setLanguage(lang);
   showMessage(t('lingua.confirmado'));
   goTo('home');
@@ -2127,4 +2147,6 @@ function selecionarLingua(lang) {
 
 function renderLinguaScreen() {
   applyTranslations();
+  const botaoFr = document.getElementById('btn-lingua-fr');
+  if (botaoFr) botaoFr.hidden = !LINGUA_FR_ATIVA;
 }
