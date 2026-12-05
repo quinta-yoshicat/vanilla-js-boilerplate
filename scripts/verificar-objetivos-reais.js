@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Os 3 objetivos reais de dados/objetivos.js (dia_ervas_3, dia_regar_2, dia_explorar_2), com o jogo real em vm, simulando um dia:
+// O objetivo real de dados/objetivos.js (dia_explorar_2), com o jogo real em vm, simulando um dia:
 // 1) entram no jogo com o evento, o alvo e o texto nas 3 línguas (o número do alvo em algarismos, o YoshiCat, sem «Mestre», «bot» nem «IA»);
 // 2) entram no sorteio com o mesmo peso que os de código (um bilhete cada) e só quando o evento é possível hoje;
 // 3) o contador sobe a cada ação, chega ao alvo e dá +2 de Reputação uma só vez;
@@ -16,8 +16,6 @@ let falhas = 0;
 function ok(cond, msg) { if (!cond) { falhas++; console.log('FALHA: ' + msg); } }
 
 const ESPERADOS = {
-  dia_ervas_3: { evento: 'vinha_ervas', alvo: 3, grupo: 'A' },
-  dia_regar_2: { evento: 'vinha_regar', alvo: 2, grupo: 'A' },
   dia_explorar_2: { evento: 'explorar_descobrir', alvo: 2, grupo: 'B' }
 };
 const IDS = Object.keys(ESPERADOS);
@@ -44,7 +42,7 @@ IDS.forEach(function (id) {
     ok(texto.length <= 100, id + ' (' + l + '): texto curto (' + texto.length + ')');
   });
 });
-ok(ev('OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).filter(function (o) { return o.dados === true; }).length') === IDS.length, 'só estes 3 objetivos de dados existem');
+ok(ev('OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).filter(function (o) { return o.dados === true; }).length') === IDS.length, 'só este objetivo de dados existe');
 // O alvo cabe no máximo do evento (senão seria impossível).
 IDS.forEach(function (id) { ok(ESPERADOS[id].alvo <= ev('objetivoAlvoMaximo(' + JSON.stringify(ESPERADOS[id].evento) + ')'), id + ': o alvo cabe no máximo do evento'); });
 
@@ -52,7 +50,7 @@ IDS.forEach(function (id) { ok(ESPERADOS[id].alvo <= ev('objetivoAlvoMaximo(' + 
 ev('state.vinha.fase = "crescendo"; state.vinha.pontosCuidado = 0; state.vinha.adubo = 0');
 ev('function ecraDesbloqueado() { return true; } function entradasBloqueadas() { return [1, 2, 3]; } function vitoriasProtegerComPremioRestantesHoje() { return 0; }');
 const a = ev('OBJETIVOS_POOL_A.filter(function (o) { return o.elegivel(); }).map(function (o) { return o.id; })');
-ok(a.join() === 'vinha_ervas,vinha_regar,dia_ervas_3,dia_regar_2', 'sorteio A: os 2 de código e os 2 de dados: ' + a);
+ok(a.join() === 'vinha_ervas,vinha_regar', 'sorteio A: só os de código (nenhum objetivo de dados da Vinha): ' + a);
 const b = ev('OBJETIVOS_POOL_B.filter(function (o) { return o.elegivel(); }).map(function (o) { return o.id; })');
 ok(b.indexOf('explorar_descobrir') !== -1 && b.indexOf('dia_explorar_2') !== -1, 'sorteio B: Explorar de código e de dados: ' + b);
 // Peso igual: percorrendo todos os bilhetes, cada um sai uma vez.
@@ -86,9 +84,9 @@ IDS.forEach(function (id) {
   ev('marcarObjetivoCumprido(' + JSON.stringify(e.evento) + ')');
   ok(ev('state.objetivos.lista[0].n') === e.alvo && ev('state.reputacao') === 102, id + ': depois de cumprido não paga outra vez');
 });
-// Os 3 juntos no mesmo dia (um de cada grupo): +2 cada, +5 e o selo.
-ev('state.objetivos.dia = diaLisboaDeHoje(); state.objetivos.lista = [{ id: "dia_ervas_3", cumprido: false }, { id: "dia_explorar_2", cumprido: false }, { id: "dia_regar_2", cumprido: false }]; state.objetivos.bonusDiaDado = false; state.objetivos.selosTotal = 0; state.reputacao = 100');
-ev('["vinha_ervas","vinha_ervas","vinha_ervas","explorar_descobrir","explorar_descobrir","vinha_regar","vinha_regar"].forEach(function (x) { marcarObjetivoCumprido(x); })');
+// Os 3 do dia juntos (este e dois de código): +2 cada, +5 e o selo.
+ev('state.objetivos.dia = diaLisboaDeHoje(); state.objetivos.lista = [{ id: "vinha_ervas", cumprido: false }, { id: "dia_explorar_2", cumprido: false }, { id: "vinha_regar", cumprido: false }]; state.objetivos.bonusDiaDado = false; state.objetivos.selosTotal = 0; state.reputacao = 100');
+ev('["vinha_ervas","explorar_descobrir","explorar_descobrir","vinha_regar"].forEach(function (x) { marcarObjetivoCumprido(x); })');
 ok(ev('state.reputacao') === 100 + 6 + 5 && ev('state.objetivos.selosTotal') === 1 && ev('state.objetivos.bonusDiaDado') === true, 'os 3 cumpridos: +2 cada, +5 e 1 selo (Reputação ' + ev('state.reputacao') + ')');
 
 console.log(falhas === 0 ? 'OK' : falhas + ' verificação(ões) falharam');
