@@ -7,6 +7,8 @@
 // +5 Reputação extra e +1 "selo do dia" — os selos nunca se perdem,
 // mesmo que um dia fique incompleto.
 //
+// Os objetivos também podem vir de dados/objetivos.js (ver «OBJETIVOS DE DADOS» mais abaixo); com esse ficheiro vazio nada muda.
+//
 // Nunca se escolhe um objetivo impossível hoje: cada candidato só entra
 // no sorteio se a sua condição (elegivel()) for verdadeira NESTE
 // MOMENTO. Os "cooldowns" próprios de cada ação (ex: Regar 3h) não
@@ -138,6 +140,77 @@ function objetivoTemDados(id) {
   return typeof valor === 'string' && valor.trim() !== '';
 }
 
+// --- OBJETIVOS DE DADOS (dados/objetivos.js; formato e exemplo em dados/LEIAME.md) ---------------------------------
+// Um objetivo escrito só em dados liga-se a um objetivo que já existe: o seu «evento» (um id do grupo A ou B, ex.: 'vinha_regar').
+//   { id, evento, alvo (inteiro de 1 a 10), texto: { pt, en, es } }   (o texto traz o número do alvo, em algarismos)
+// Entra na lista do grupo do evento (A ou B), com o MESMO peso que os de código (uma entrada, um bilhete no sorteio), e só se
+// o elegivel() do evento original for verdadeiro (para Proteger e Explorar, com o alvo ainda possível hoje). Cada vez que o
+// evento acontece (marcarObjetivoCumprido(evento), que as outras partes do jogo já chamam), o objetivo de dados sobe um «n» na
+// sua linha de state.objetivos.lista; ao chegar ao alvo fica cumprido, com a recompensa de sempre (+2; +5 e o selo pelos três).
+// Os objetivos de código não mudam. Sem entradas em dados/objetivos.js nada disto faz nada.
+const OBJETIVOS_ALVO_MAXIMO = 10;
+// Eventos que só se podem fazer uma vez por dia (ou por ciclo da Vinha e do lote da Adega): o alvo só pode ser 1 (senão
+// o objetivo seria impossível).
+const OBJETIVOS_ALVO_MAXIMO_POR_EVENTO = {
+  vinha_cavar: 1, vinha_plantar: 1, vinha_colher: 1, adega_fortificar: 1, adega_engarrafar: 1,
+  reserva_visitar: 1, colecao_arrumar: 1, prova_jogar: 1
+};
+// Os eventos que um objetivo de dados pode usar: os ids de código das listas A e B tal como estão AGORA (antes de entrar
+// qualquer objetivo de dados). Fora daqui ficam as tarefas das festas, o tempo (tempo_*) e as mesas.
+const OBJETIVOS_EVENTOS_DADOS = OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).map(function (o) { return o.id; });
+// Quantos objetivos de dados já entraram nas listas (para a primeira geração do dia, mais abaixo).
+let objetivosDadosTotal = 0;
+
+// O alvo máximo de um evento (1 a 10).
+function objetivoAlvoMaximo(evento) {
+  return Object.prototype.hasOwnProperty.call(OBJETIVOS_ALVO_MAXIMO_POR_EVENTO, evento) ? OBJETIVOS_ALVO_MAXIMO_POR_EVENTO[evento] : OBJETIVOS_ALVO_MAXIMO;
+}
+
+// A entrada de código (não de dados) deste evento, ou null.
+function objetivoBaseDoEvento(evento) {
+  const listas = [OBJETIVOS_POOL_A, OBJETIVOS_POOL_B];
+  for (let i = 0; i < listas.length; i++) {
+    for (let j = 0; j < listas[i].length; j++) {
+      if (listas[i][j].id === evento && listas[i][j].dados !== true) return listas[i][j];
+    }
+  }
+  return null;
+}
+
+// A entrada deste id, só se for um objetivo de dados; senão null.
+function objetivoDeDados(id) {
+  const e = objetivoEntrada(id);
+  return e && e.dados === true ? e : null;
+}
+
+// Hoje pode cumprir-se? A regra do evento original; Proteger e Explorar também precisam de que ainda caibam «alvo» vezes hoje.
+function objetivoDeDadosElegivel(entrada) {
+  try {
+    const base = objetivoBaseDoEvento(entrada.evento);
+    if (!base || !base.elegivel()) return false;
+    if (entrada.evento === 'proteger_vencer') return vitoriasProtegerComPremioRestantesHoje() >= entrada.alvo;
+    if (entrada.evento === 'explorar_descobrir') return entradasBloqueadas().length >= entrada.alvo;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Chamada por js/dados.js (dadosAcrescentar('objetivos', ...)) depois de conferir a entrada: junta-a à lista do grupo do evento.
+function objetivoRegistarDeDados(e) {
+  const noA = OBJETIVOS_POOL_A.some(function (o) { return o.id === e.evento && o.dados !== true; });
+  const entrada = {
+    id: e.id,
+    dados: true,
+    evento: e.evento,
+    alvo: e.alvo,
+    texto: { pt: e.texto.pt, en: e.texto.en, es: e.texto.es },
+    elegivel: function () { return objetivoDeDadosElegivel(entrada); }
+  };
+  (noA ? OBJETIVOS_POOL_A : OBJETIVOS_POOL_B).push(entrada);
+  objetivosDadosTotal += 1;
+}
+
 // Os objetivos de state.objetivos.lista que se mostram e contam (os sem dados são
 // ignorados ao ler; nada se apaga do estado nem da nuvem).
 function objetivosComDados() {
@@ -246,9 +319,28 @@ function gerarObjetivosDoDia() {
 // se entra na Quinta ou se marca um objetivo — assim um dia novo é
 // detetado mesmo que o jogo fique aberto a passar da meia-noite.
 function garantirObjetivosDoDia() {
+  objetivosRegenerarComDados();
   if (diaLisboaMudou(diaLisboaDeHoje(), state.objetivos.dia)) {
     gerarObjetivosDoDia();
   }
+}
+
+// PRIMEIRA GERAÇÃO DO DIA E OS OBJETIVOS DE DADOS. Este ficheiro corre garantirObjetivosDoDia() ao carregar (no fim), ANTES de
+// js/dados.js e dos ficheiros de dados/ entrarem: nesse momento ainda não há objetivos de dados nas listas. Quando o dia mudou
+// e a lista foi gerada ali, guarda-se essa lista (objetivosListaDoCarregar); na chamada seguinte (já com os dados carregados),
+// se há objetivos de dados e essa MESMA lista ainda está intacta (o jogador não cumpriu nem avançou nada, e o estado não foi
+// trocado, p. ex. pela nuvem), gera-se uma só vez outra vez, agora com todas as listas. Nos outros casos nada muda: uma lista
+// já guardada para hoje, ou já mexida, nunca se refaz. Sem objetivos de dados nunca se volta a sortear (o sorteio é o de sempre).
+let objetivosListaDoCarregar = null;
+function objetivosRegenerarComDados() {
+  const lista = objetivosListaDoCarregar;
+  if (lista === null) return;
+  objetivosListaDoCarregar = null;
+  if (objetivosDadosTotal === 0) return;
+  if (state.objetivos.lista !== lista) return;
+  const intacta = lista.every(function (o) { return o && o.cumprido !== true && !(o.n > 0); });
+  if (!intacta || state.objetivos.bonusDiaDado) return;
+  gerarObjetivosDoDia();
 }
 
 // Chamada pelas outras partes do jogo (Vinha, Adega, Proteger, Explorar,
@@ -262,15 +354,33 @@ function marcarObjetivoCumprido(id, opcoes) {
   garantirObjetivosDoDia();
   const lista = state.objetivos.lista;
   let mudouAlgo = false;
+  let avancouDados = false;
 
   for (let i = 0; i < lista.length; i++) {
     if (lista[i].id === id && !lista[i].cumprido) {
       lista[i].cumprido = true;
       state.reputacao += OBJETIVO_RECOMPENSA_PONTOS;
       mudouAlgo = true;
+    } else if (lista[i] && !lista[i].cumprido) {
+      // Um objetivo de dados que conta este evento: sobe o «n» (um save antigo não o tem: começa em 0); ao chegar ao alvo,
+      // cumpre-se como os outros. Um id de dados que já não exista não é objetivoDeDados(): fica como está no save.
+      const d = objetivoDeDados(lista[i].id);
+      if (d && d.evento === id) {
+        const antes = Number.isInteger(lista[i].n) && lista[i].n > 0 ? lista[i].n : 0;
+        lista[i].n = antes + 1;
+        avancouDados = true;
+        if (lista[i].n >= d.alvo) {
+          lista[i].cumprido = true;
+          state.reputacao += OBJETIVO_RECOMPENSA_PONTOS;
+          mudouAlgo = true;
+        }
+      }
     }
   }
-  if (!mudouAlgo) return false;
+  if (!mudouAlgo) {
+    if (avancouDados) saveState(state);   // só o progresso («n»); sem som, sem ding
+    return false;
+  }
 
   const visiveis = objetivosComDados();
   const todosCumpridos = visiveis.length > 0 && visiveis.every(function (o) { return o.cumprido; });
@@ -496,4 +606,10 @@ function objetivosBotoesDoEcra(estado, ecra, hoje) {
 
 // Gera os objetivos do dia logo ao abrir o jogo (não só ao entrar na
 // Quinta), para uma ação feita antes de lá passar também contar.
-garantirObjetivosDoDia();
+// Se a lista foi gerada agora (dia novo), guarda-se para a poder refazer uma vez quando os objetivos de dados entrarem
+// (ver objetivosRegenerarComDados()).
+{
+  const diaAntesDeCarregar = state.objetivos.dia;
+  garantirObjetivosDoDia();
+  if (state.objetivos.dia !== diaAntesDeCarregar) objetivosListaDoCarregar = state.objetivos.lista;
+}
