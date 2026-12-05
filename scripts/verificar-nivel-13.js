@@ -113,6 +113,8 @@ function abrir(opcoes) {
   const avisos = [];
   const g = abrirJogo({ jsDir: JS_DIR, dadosDir: o.dadosDir === undefined ? DADOS_DIR : o.dadosDir, explorar: true, ecraReal: true, estadoGuardado: o.estadoGuardado, aoAvisar: function (m) { avisos.push(m); } });
   g.avisos = avisos;
+  // Sem objetivos do dia: com a Reputação a 1 do nível seguinte, os +2 de um objetivo cumprido (ex.: dia_explorar_2) subiam o nível a meio do teste.
+  g.ev('state.objetivos.lista = [];');
   g.ev(`
     var FALAS = []; var dialogoFila = []; var TIMEOUTS = [];
     mostrarFalas = function (m, n) { var l = Array.isArray(m) ? m : [m]; FALAS.push({ m: l, n: n }); dialogoFila = l; document.getElementById('app-dialogue').hidden = false; };

@@ -1,3 +1,15 @@
 // Ficheiro de dados — ver dados/LEIAME.md («Objetivos do dia»). Cada entrada acrescenta-se com dadosAcrescentar('objetivos', { id, evento, alvo, texto: { pt, en, es } }) (js/dados.js).
 // Um objetivo liga-se a um evento que o jogo já conta (ex.: vinha_regar) e tem um alvo de 1 a 10; o texto traz o número do alvo.
-// Este ficheiro fica vazio por agora: com ele vazio o jogo é igual ao de sempre.
+// O alvo e o texto de um id publicado nunca mudam (quem quiser outro alvo cria outro id).
+
+// Grupo Ação, alvo 2: Explorar não tem espera nem limite por dia; só entra no sorteio se houver 2 entradas por descobrir.
+dadosAcrescentar('objetivos', {
+  id: 'dia_explorar_2',
+  evento: 'explorar_descobrir',
+  alvo: 2,
+  texto: {
+    pt: 'Descobre 2 entradas novas em Explorar: o YoshiCat quer ver quem as encontra primeiro.',
+    en: 'Discover 2 new entries in Explore: YoshiCat wants to see who finds them first.',
+    es: 'Descubre 2 entradas nuevas en Explorar: el YoshiCat quiere ver quién las encuentra primero.'
+  }
+});
