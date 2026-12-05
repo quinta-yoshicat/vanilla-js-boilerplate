@@ -42,7 +42,10 @@
 // ---------------------------------------------------------------------
 
 const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'];
+// pt, en e es são obrigatórias em toda a entrada nova. O francês (fr) é OPCIONAL até estar completo:
+// se a entrada o trouxer aceita-se (texto não vazio), mas nunca se exige; onde falte, cai para o português.
 const DADOS_LINGUAS = ['pt', 'en', 'es'];
+const DADOS_LINGUA_OPCIONAL = 'fr';
 const DADOS_FORMATO_ID = /^[a-z0-9_]+$/;
 const DADOS_CONDICOES_VISITA = ['estacao', 'fase', 'festa', 'garrafa', 'cave'];
 const DADOS_ESTACOES = ['inverno', 'primavera', 'verao', 'outono'];
@@ -73,6 +76,7 @@ function dadosMotivoTexto3(texto, rotulo) {
   for (let i = 0; i < DADOS_LINGUAS.length; i++) {
     if (!dadosTemTexto(texto[DADOS_LINGUAS[i]])) return 'falta ' + rotulo + ' em ' + DADOS_LINGUAS[i];
   }
+  if (texto[DADOS_LINGUA_OPCIONAL] !== undefined && !dadosTemTexto(texto[DADOS_LINGUA_OPCIONAL])) return rotulo + ' em ' + DADOS_LINGUA_OPCIONAL + ' (opcional) devia ser um texto não vazio';
   return null;
 }
 
@@ -250,11 +254,24 @@ function dadosInserirEnciclopedia(e) {
     nova.nivelMinimo = e.nivelMinimo;
     ENCYCLOPEDIA_ENTRIES[l].push(nova);
   });
+  // fr opcional: só entra se a entrada trouxer título e texto em fr e o jogo já tiver a lista fr.
+  if (Array.isArray(ENCYCLOPEDIA_ENTRIES.fr) && dadosTemTexto(e.titulo.fr) && dadosTemTexto(e.texto.fr)) {
+    const nova = { id: e.id };
+    if (e.meses !== undefined) nova.meses = e.meses.slice();
+    if (e.estacao !== undefined) nova.estacao = e.estacao;
+    if (e.manual !== undefined) nova.manual = true;
+    if (e.imagem !== undefined) nova.imagem = e.imagem;
+    nova.titulo = e.titulo.fr;
+    nova.texto = e.texto.fr;
+    nova.nivelMinimo = e.nivelMinimo;
+    ENCYCLOPEDIA_ENTRIES.fr.push(nova);
+  }
 }
 
 // A palavra entra uma vez, com as 3 explicações (a palavra é igual nas 3 línguas) e o nivel só se vier.
 function dadosInserirPalavra(e) {
   const p = { id: e.id, palavra: e.palavra, explicacao: { pt: e.explicacao.pt, en: e.explicacao.en, es: e.explicacao.es } };
+  if (e.explicacao.fr !== undefined) p.explicacao.fr = e.explicacao.fr;
   if (e.nivel !== undefined) p.nivel = e.nivel;
   PALAVRAS_DA_QUINTA.push(p);
 }
@@ -290,6 +307,7 @@ function dadosMotivoProva(e) {
 
 function dadosInserirProva(e) {
   const texto = { pt: e.texto.pt, en: e.texto.en, es: e.texto.es };
+  if (e.texto.fr !== undefined) texto.fr = e.texto.fr;
   if (e.ensino === true) PROVA_ENSINO[e.cor] = { id: e.id, texto: texto };
   else PROVA_DESCRICOES.push({ id: e.id, cor: e.cor, texto: texto });
 }
