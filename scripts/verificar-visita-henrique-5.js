@@ -27,7 +27,7 @@ ok(ev('visitaPorId("henrique_5") !== null'), 'henrique_5 devia existir no jogo (
 ok(ev('visitaPorId("henrique_5").personagem') === 'henrique' && ev('visitaPorId("henrique_5").reputacao') === 2, 'henrique_5: personagem henrique, reputação 2');
 ok(ev('JSON.stringify(visitaPorId("henrique_5").condicao)') === '{"tipo":"cave"}', 'henrique_5: condição cave');
 ok(ev('Object.keys(visitaPorId("henrique_5")).sort().join()') === 'condicao,id,personagem,reputacao,texto', 'henrique_5: só id, personagem, reputacao, condicao e texto: ' + ev('Object.keys(visitaPorId("henrique_5")).join()'));
-ok(ev('VISITAS[VISITAS.length - 3].id') === 'henrique_5' && ev('VISITAS.map(function (v) { return v.id; }).indexOf("henrique_5")') === ev('VISITAS.map(function (v) { return v.id; }).indexOf("marisa_5")') + 1, 'henrique_5 devia vir logo a seguir à marisa_5');
+ok(ev('VISITAS.map(function (v) { return v.id; }).indexOf("henrique_5")') === ev('VISITAS.map(function (v) { return v.id; }).indexOf("marisa_5")') + 1, 'henrique_5 devia vir logo a seguir à marisa_5');
 
 // Textos pedidos, escritos aqui à parte (não lidos de dados/).
 const TEXTOS = {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // As visitas valentim_5 (verão, a tirada da cortiça) e henrique_6 (inverno, a maquia do azeite), vindas de dados/visitas.js.
 // Prova: existem com os campos certos; são possíveis só na sua estação e só do nível 4 em diante; o verão deixa de ficar sem
-// visitas; os totais (16 visitas; por estação: inverno 2, primavera 2, verão 1); o texto sai nas 3 línguas, sem «[por escrever]»,
+// visitas; os totais (as visitas do instantâneo mais as 12 de origem; por estação: pelo menos inverno 2, primavera 2, verão 1); o texto sai nas 3 línguas, sem «[por escrever]»,
 // sem «Mestre», «bot» nem «IA».
 // Uso: node scripts/verificar-visitas-cortica-azeite.js   (JS_DIR=pasta corre sobre outra versão dos js/)
 // Sai com código 0 se estiver tudo OK e 1 se alguma verificação falhar.
@@ -18,7 +18,9 @@ const ctx = function (nivel, estacao) { return JSON.stringify({ nivel: nivel, es
 const possivel = function (id, nivel, estacao) { return ev('visitaCondicaoOk(visitaPorId(' + JSON.stringify(id) + '), ' + ctx(nivel, estacao) + ')'); };
 
 // Campos.
-ok(ev('VISITAS.length') === 16, 'devia haver 16 visitas, há ' + ev('VISITAS.length'));
+// 12 visitas de origem (código) + as de dados/ (o total vem do instantâneo de ids, dados/ids-publicados.json)
+const VISITAS_ESPERADAS = 12 + require('./_ids-publicados').total('visitas');
+ok(ev('VISITAS.length') === VISITAS_ESPERADAS, 'devia haver ' + VISITAS_ESPERADAS + ' visitas, há ' + ev('VISITAS.length'));
 [['valentim_5', 'valentim', 'verao'], ['henrique_6', 'henrique', 'inverno']].forEach(function (v) {
   const id = v[0];
   ok(ev('visitaPorId(' + JSON.stringify(id) + ') !== null'), id + ' devia existir no jogo (vem de dados/visitas.js)');
@@ -36,7 +38,7 @@ ok(/ESTACAO_DO_MES = \[[^\]]*'verao'/.test(estacoesJs) && estacoesJs.indexOf("'v
 
 // Totais por estação: o verão deixa de ficar sem visitas.
 const porEstacao = JSON.parse(ev('JSON.stringify(VISITAS.reduce(function (m, v) { if (v.condicao && v.condicao.tipo === "estacao") m[v.condicao.valor] = (m[v.condicao.valor] || 0) + 1; return m; }, {}))'));
-ok(JSON.stringify(porEstacao) === JSON.stringify({ inverno: 2, primavera: 2, verao: 1 }), 'visitas por estação: inverno 2, primavera 2, verão 1: ' + JSON.stringify(porEstacao));
+ok((porEstacao.inverno || 0) >= 2 && (porEstacao.primavera || 0) >= 2 && (porEstacao.verao || 0) >= 1, 'visitas por estação: pelo menos inverno 2, primavera 2, verão 1 (uma visita nova de dados/ pode acrescentar mais): ' + JSON.stringify(porEstacao));
 function saiu(id, nivel, estacao) {
   for (let n = 0; n < 80; n++) {
     const dia = '2026-07-' + String(1 + n % 28).padStart(2, '0') + '#' + n;

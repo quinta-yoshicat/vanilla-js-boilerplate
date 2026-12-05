@@ -42,7 +42,7 @@ Forma de cada tipo (os textos são sempre `{ pt, en, es }`):
    ```
 
 2. **Conferir**: `node scripts/verificar-dados.js --estrito` tem de dar `OK`.
-3. **Sincronizar o `index.html`**: `node scripts/sincronizar-dados.js --aplicar`. Sobe sozinho o `?v=` (a linha `<script src="dados/xxx.js?v=N">` do `index.html`, que passa a `?v=N+1`; ex.: `dados/visitas.js?v=2` passa a `?v=3`) de CADA ficheiro de `dados/` que a PR mudou em relação ao `master`, para os aparelhos não ficarem com a versão antiga em cache e verem a entrada nova. Só mexe nessas linhas: nunca nas dos ficheiros que não mudaram, nem nas dos `js/`. Não faz commit: confere com `git diff index.html` (tem de haver uma linha mudada por cada ficheiro de `dados/` mudado) e inclui-o no teu commit. Se um ficheiro de `dados/` é novo, a linha `<script>` tem de ser juntada à mão, pela ordem certa (o script não a inventa). A CI corre o mesmo script em modo `--verificar` (só lê) em cada PR e falha com o comando que resolve, por isso um esquecimento já não passa em silêncio. Ver «Sincronização de `dados/`» mais abaixo.
+3. **Sincronizar**: `node scripts/sincronizar-dados.js --aplicar`. Faz duas coisas, nenhuma no jogo. (a) Sobe sozinho o `?v=` (a linha `<script src="dados/xxx.js?v=N">` do `index.html`, que passa a `?v=N+1`; ex.: `dados/visitas.js?v=2` passa a `?v=3`) de CADA ficheiro de `dados/` que a PR mudou em relação ao `master`, para os aparelhos não ficarem com a versão antiga em cache e verem a entrada nova. Só mexe nessas linhas: nunca nas dos ficheiros que não mudaram, nem nas dos `js/`. (b) Acrescenta ao instantâneo `dados/ids-publicados.json` os ids novos que o jogo passa a carregar (ver «Instantâneo de ids» mais abaixo): é isso que faz os testes de `dados/` aceitarem a entrada nova sem lhes mexer. Não faz commit: confere com `git diff index.html dados/ids-publicados.json` e inclui os dois no teu commit. Se um ficheiro de `dados/` é novo, a linha `<script>` tem de ser juntada à mão, pela ordem certa (o script não a inventa). A CI corre o mesmo script em modo `--verificar` (só lê) em cada PR e falha com o comando que resolve, por isso um esquecimento já não passa em silêncio. Ver «Sincronização de `dados/`» mais abaixo.
 4. **Abrir a PR.**
 
 ## O que já está testado
@@ -183,7 +183,7 @@ Um pacote é o que uma PR acrescenta a `dados/` (ex.: «Cultura da Azeitona»), 
 | `dados/pacotes/_base.json` | os ids que já existiam antes dos pacotes (só serve para o validador saber o que não é «órfão») |
 | `dados/pacotes/<id>.json` | um pacote real: o nome do ficheiro é o `id` do pacote |
 
-Cada PR de um pacote: (1) cria `dados/pacotes/<id>.json` a partir do modelo; (2) acrescenta as entradas aos ficheiros de `dados/`; (3) atualiza `IDEIAS.md`; (4) atualiza os totais fixos dos testes (`ESPERADO_EM_DADOS` em `verificar-dados-carregar.js`, as contagens da Enciclopédia e das palavras); (5) corre `node scripts/sincronizar-dados.js --aplicar` (sobe o `?v=` de cada ficheiro de `dados/` mudado); (6) corre `node scripts/verificar-pacote.js`.
+Cada PR de um pacote: (1) cria `dados/pacotes/<id>.json` a partir do modelo; (2) acrescenta as entradas aos ficheiros de `dados/`; (3) atualiza `IDEIAS.md`; (4) corre `node scripts/sincronizar-dados.js --aplicar` (sobe o `?v=` de cada ficheiro de `dados/` mudado e acrescenta os ids novos ao instantâneo `dados/ids-publicados.json`); os testes de `dados/` já não têm totais escritos à mão: leem o instantâneo (ver «Instantâneo de ids»); (5) corre `node scripts/verificar-pacote.js`.
 
 Efeito no jogo de uma entrada com `nivelMinimo` baixo (ex.: `azeite_do_olival_ao_lagar`, 8): o Explorar entrega-a primeiro a todos os jogadores desse nível ou superior, e por isso os capítulos `temIds` dos níveis seguintes podem pedir mais um clique. Os testes dos níveis 11 a 20 já a contam (`GRUPOS_NIVEIS_5_6` em `scripts/_pacote-nivel.js` e a lista `IDS_5_6` de `verificar-nivel-11/12/13.js`); as entradas ficam no ficheiro logo a seguir às da Coleção, pela ordem em que entraram (não pela ordem dos níveis: desde a PR 255 estão repartidas pelos níveis 7 a 10, só no `nivelMinimo`).
 
@@ -191,22 +191,37 @@ Imagens e sons: enquanto não existem, ficam `por_criar` no pacote e a entrada *
 
 ## Sincronização de `dados/` (`scripts/sincronizar-dados.js`)
 
-O script só trata dos ficheiros `dados/*.js` e do `index.html`; nunca dos `js/*.js`, e não muda nada no jogo. Compara a pasta `dados/` de agora com a do ramo para onde a PR vai (por omissão `origin/master`, no ponto onde a tua branch se separou dele; o que entrou entretanto no `master` não conta como mudança tua) e confere quatro regras:
+O script só trata dos ficheiros `dados/*.js` e do `index.html`; nunca dos `js/*.js`, e não muda nada no jogo. Compara a pasta `dados/` de agora com a do ramo para onde a PR vai (por omissão `origin/master`, no ponto onde a tua branch se separou dele; o que entrou entretanto no `master` não conta como mudança tua) e confere oito regras:
 
 1. cada ficheiro de `dados/*.js` mudado (ou novo) está carregado no `index.html` por uma linha `<script src="dados/xxx.js?v=N">`;
 2. o `?v=N` dessa linha subiu em relação ao do `master`;
 3. nenhum id publicado desapareceu: os ids que o `master` tinha em cada tipo (visitas, níveis, histórias, capítulos, Enciclopédia, palavras, provas, objetivos) continuam todos lá. Um id publicado não se apaga nem se renomeia (partia os saves de quem já o tem);
-4. nos objetivos, o alvo e o texto de um id publicado nunca mudam. O número do alvo está escrito no próprio texto; quem quiser outro alvo cria outro id.
+4. nos objetivos, o alvo e o texto de um id publicado nunca mudam. O número do alvo está escrito no próprio texto; quem quiser outro alvo cria outro id;
+5. o instantâneo `dados/ids-publicados.json` existe e está bem formado;
+6. todos os ids do instantâneo ainda existem (o jogo real continua a carregá-los);
+7. todos os ids que o jogo carrega de `dados/` estão no instantâneo;
+8. o instantâneo só cresce em relação ao do `master`.
 
 ```
 node scripts/sincronizar-dados.js --verificar      # só lê (é o que a CI corre); sai com 1 se alguma regra falhar
-node scripts/sincronizar-dados.js --aplicar        # sobe o ?v= que falta no index.html e volta a verificar; não faz commit
+node scripts/sincronizar-dados.js --aplicar        # sobe o ?v= que falta no index.html, acrescenta os ids novos ao instantâneo e volta a verificar; não faz commit
 node scripts/sincronizar-dados.js --verificar --base origin/outro_ramo   # outra base
 ```
 
-O `--aplicar` só resolve a regra 2, e só muda o número do `?v=`. Se correr duas vezes seguidas, a segunda não muda nada, e não toca num `?v=` que já esteja acima do do `master`. As outras regras são decisões de quem escreve a PR: o script diz o que está mal (ficheiro e id) e sai com 1. Sem o `origin/master` no clone, tenta ir buscá-lo; se não conseguir, sai com 2 e pede uma base com `--base`. Se duas PRs mexerem no mesmo ficheiro de `dados/`, o `?v=` dá conflito ao juntar: quem vem depois resolve o conflito e volta a correr o `--aplicar`.
+O `--aplicar` só resolve a regra 2 (só muda o número do `?v=`) e a 7 (só acrescenta ids ao instantâneo, e cria o ficheiro se faltar). Se correr duas vezes seguidas, a segunda não muda nada, e não toca num `?v=` que já esteja acima do do `master`. As outras regras são decisões de quem escreve a PR: o script diz o que está mal (ficheiro e id) e sai com 1. Sem o `origin/master` no clone, tenta ir buscá-lo; se não conseguir, sai com 2 e pede uma base com `--base`. Se duas PRs mexerem no mesmo ficheiro de `dados/`, o `?v=` dá conflito ao juntar: quem vem depois resolve o conflito e volta a correr o `--aplicar`.
 
 Na CI é o passo «Sincronização dos dados (?v= e ids)» de `.github/workflows/testes.yml`, antes do ciclo dos testes. Em corridas à mão (sem ramo de base) só avisa. O teste do próprio script é `scripts/verificar-sincronizar-dados.js`.
+
+## Instantâneo de ids (`dados/ids-publicados.json`)
+
+É a lista, por tipo (`visitas`, `niveis`, `historias`, `capitulos`, `enciclopedia`, `palavras`, `provas`, `objetivos`), dos ids que o jogo REAL carrega de `dados/` (o que o `js/dados.js` aceita, sem os que ignora com aviso). **Só cresce: nunca se tira um id** (um id publicado pode estar guardado no save de um jogador). Não é lido pelo jogo (é um `.json`, que o `index.html` não carrega); serve o `scripts/sincronizar-dados.js` e os testes.
+
+- **Quem o mantém:** `node scripts/sincronizar-dados.js --aplicar`, que acrescenta ao FIM da lista de cada tipo os ids novos e não mexe nos outros. Nunca se escreve à mão (se se escrever, o `--verificar` confere-o contra o jogo).
+- **O que o `--verificar` (e a CI) confere:** todos os ids do instantâneo ainda existem; todos os ids novos de `dados/` estão no instantâneo; o instantâneo da base (o `master`) está contido no de agora (só cresce); e o ficheiro existe e está bem formado (um objeto com uma lista de textos por tipo, sem ids repetidos nem tipos desconhecidos). O `--aplicar` cria o ficheiro se faltar, mas não repara um mal formado.
+- **O que isto resolve:** os testes de `dados/` já não têm totais nem listas de ids escritos à mão. Leem o instantâneo, por `scripts/_ids-publicados.js` (`ids(tipo)`, `total(tipo)`, `ficheiro(f)`, `soltas()`, `soltasAteNivel(n)`). Uma PR que só acrescenta entradas em `dados/` corre `--aplicar` e nenhum teste falha por causa dos totais. Ficaram a ler dele: `verificar-dados-carregar.js` (o que cada ficheiro traz e os totais das listas), `verificar-palavras.js` e `verificar-palavras-ecra.js` (o total de palavras), `verificar-visitas-cortica-azeite.js` (o total de visitas), `verificar-capitulo-enciclopedia.js` (o total do pacote de teste), `verificar-enciclopedia-dados.js` (as entradas novas só têm de cumprir a forma de uma entrada) e os dos níveis, `verificar-nivel-11/12/13.js` e `scripts/_pacote-nivel.js` (os testes dos níveis 14 a 20), que contam as histórias «soltas» (as que não são de um pacote de nível 11 a 20) a partir dele.
+- **O que continua escrito à mão, de propósito** (conteúdo já publicado, que não muda): o texto exato das palavras já aprovadas (`ESPERADAS` em `verificar-palavras.js`), o conteúdo e a ordem das entradas da Enciclopédia já publicadas (`GRUPOS` em `verificar-enciclopedia-dados.js`), os ids dos pacotes dos níveis 11 a 20 (`PACOTES_DE_NIVEL` em `scripts/_ids-publicados.js`) e o que depende do código (mesas, festas e mecânicas do jogo, e o número de entradas de origem: 12 visitas, 10 níveis, 10 capítulos, 34 entradas da Enciclopédia).
+- **Uma história solta nova** (`nivelMinimo` abaixo de 11) tem de ficar no ficheiro `dados/enciclopedia.js` dentro do grupo das soltas (a seguir às da Coleção, antes das da Arrábida): os testes dos níveis comparam posições. As palavras novas ficam por ordem alfabética em `dados/palavras.js`.
+- **Conflitos:** duas PRs que acrescentam ids ao mesmo tipo dão conflito no fim da mesma lista. Quem vem depois resolve o conflito (fica com os ids dos dois) e volta a correr `--aplicar`.
 
 ## Como se confere
 

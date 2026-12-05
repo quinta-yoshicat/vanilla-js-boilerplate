@@ -3,7 +3,7 @@
 // (nunca os js/*.js): não muda nada no jogo.
 //
 // Compara a pasta dados/ de agora (a árvore de trabalho) com a de uma «base» (o ramo para onde a PR vai, por omissão
-// origin/master) e confere quatro regras:
+// origin/master) e confere oito regras:
 //   1. todo o ficheiro dados/*.js mudado (ou novo) está carregado no index.html por um <script src="dados/ficheiro.js?v=N">;
 //   2. o ?v=N desse ficheiro subiu em relação ao da base (sem isso, quem já abriu o jogo continua a ver a versão antiga em cache);
 //   3. nenhum id publicado desapareceu: os ids que a base tinha em cada tipo (visitas, níveis, histórias, ...) continuam todos lá
@@ -13,11 +13,13 @@
 //
 // Uso:
 //   node scripts/sincronizar-dados.js --verificar [--base <ramo>]   só lê (é o que a CI corre); sai com 1 se alguma regra falhar
-//   node scripts/sincronizar-dados.js --aplicar [--base <ramo>]     sobe o ?v= que falta no index.html e volta a verificar; não faz commit
+//   node scripts/sincronizar-dados.js --aplicar [--base <ramo>]     sobe o ?v= que falta no index.html, acrescenta ao instantâneo os ids
+//                                                                   novos (nunca tira nenhum) e volta a verificar; não faz commit
 //   --raiz <pasta>   corre sobre outro repositório (é o que o teste usa); por omissão, o deste projeto
 //
-// O --aplicar só sabe resolver a regra 2 (e só mexe no número do ?v= que já existe). As outras (ficheiro sem linha no index.html,
-// id apagado, alvo ou texto mudados) são decisões de quem escreve a PR: o script diz o que está mal e sai com 1.
+// O --aplicar só sabe resolver a regra 2 (só mexe no número do ?v= que já existe) e a 7 (só acrescenta ids ao instantâneo). As outras
+// (ficheiro sem linha no index.html, id apagado, alvo ou texto mudados) são decisões de quem escreve a PR: o script diz o que está mal
+// e sai com 1.
 // A base é o ponto onde a branch se separou do ramo (git merge-base), por isso o que entrou entretanto no ramo não conta como mudança.
 // Códigos de saída: 0 = tudo certo, 1 = alguma regra falha, 2 = não foi possível ler a base (sem git, sem o ramo, sem rede).
 // Sem dependências: só Node e git.
@@ -27,6 +29,9 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 
 const COMANDO_APLICAR = 'node scripts/sincronizar-dados.js --aplicar';
+const INSTANTANEO = 'dados/ids-publicados.json';
+// Os tipos de dados/ (a ordem em que ficam escritos no instantâneo).
+const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'];
 
 function lerArgumentos(argv) {
   const r = { modo: null, base: null, raiz: path.join(__dirname, '..'), erro: null };
@@ -129,8 +134,42 @@ function juntarEntradas(lista) {
   return r;
 }
 
-// Faz as quatro verificações. Devolve { falhas: [texto], porAplicar: [{ ficheiro, de, para }] }.
+// Os ids que o jogo REAL carrega de dados/ (por tipo, pela ordem de carga): js/ deste projeto, dados/ do repositório indicado.
+function idsDoJogo(raiz) {
+  const { abrirJogo } = require('./_jogo-vm');
+  const jogo = abrirJogo({ jsDir: path.join(__dirname, '..', 'js'), dadosDir: path.join(raiz, 'dados'), explorar: true });
+  const lido = JSON.parse(jogo.ev('JSON.stringify(DADOS_ACRESCENTADOS)'));
+  const r = {};
+  TIPOS.forEach(function (t) { r[t] = (lido[t] || []).map(function (e) { return e.id; }); });
+  return r;
+}
+
+// Lê um instantâneo (texto). Devolve { ids } (por tipo) ou { erro }.
+function lerInstantaneo(texto) {
+  if (texto === null) return { erro: 'não existe' };
+  let o;
+  try { o = JSON.parse(texto); } catch (e) { return { erro: 'não é JSON válido (' + e.message + ')' }; }
+  if (o === null || typeof o !== 'object' || Array.isArray(o)) return { erro: 'devia ser um objeto com uma lista de ids por tipo' };
+  const ids = {};
+  for (const k of Object.keys(o)) if (TIPOS.indexOf(k) === -1) return { erro: 'tipo desconhecido «' + k + '» (os tipos são ' + TIPOS.join(', ') + ')' };
+  for (const t of TIPOS) {
+    const l = o[t];
+    if (!Array.isArray(l) || !l.every(function (x) { return typeof x === 'string' && x !== ''; })) return { erro: 'falta a lista de ids de «' + t + '» (uma lista de textos)' };
+    if (new Set(l).size !== l.length) return { erro: 'há ids repetidos em «' + t + '»' };
+    ids[t] = l.slice();
+  }
+  return { ids: ids };
+}
+
+function textoInstantaneo(ids) {
+  const o = {};
+  TIPOS.forEach(function (t) { o[t] = ids[t]; });
+  return JSON.stringify(o, null, 2) + '\n';
+}
+
+// Faz as verificações. Devolve { falhas: [texto], porAplicar: [{ ficheiro, de, para }], instantaneoNovo: texto ou null }.
 // porAplicar: o que o --aplicar consegue resolver (subir o número do ?v= que já está no index.html).
+// instantaneoNovo: o texto que o instantâneo devia ter (o de agora mais os ids novos), se for diferente do que lá está.
 function verificar(raiz, commit) {
   const falhas = [];
   const porAplicar = [];
@@ -189,7 +228,46 @@ function verificar(raiz, commit) {
       }
     });
   });
-  return { falhas: falhas, porAplicar: porAplicar };
+
+  // Regras 5 a 8: o instantâneo de ids.
+  let instantaneoNovo = null;
+  const textoAgora = lerAgora(raiz, INSTANTANEO);
+  const snap = lerInstantaneo(textoAgora);
+  let doJogo = null;
+  try { doJogo = idsDoJogo(raiz); } catch (e) { falhas.push('não consegui abrir o jogo para ler os ids de dados/ (' + e.message + ').'); }
+  if (snap.erro) {
+    falhas.push(INSTANTANEO + ': ' + snap.erro + '. Corre: ' + COMANDO_APLICAR + (textoAgora === null ? '' : ' (não repara um ficheiro mal formado: corrige-o à mão)'));
+  } else if (doJogo) {
+    TIPOS.forEach(function (t) {
+      const noJogo = new Set(doJogo[t]);
+      const noSnap = new Set(snap.ids[t]);
+      snap.ids[t].forEach(function (id) {
+        if (!noJogo.has(id)) falhas.push(INSTANTANEO + ': o id «' + id + '» (' + t + ') está no instantâneo, mas o jogo já não o carrega de dados/. Um id publicado não se tira.');
+      });
+      doJogo[t].forEach(function (id) {
+        if (!noSnap.has(id)) falhas.push(INSTANTANEO + ': o id novo «' + id + '» (' + t + ') não está no instantâneo. Corre: ' + COMANDO_APLICAR);
+      });
+    });
+    // O que o instantâneo devia ter: o que tem, mais os ids novos (pela ordem de carga). Nunca tira nenhum.
+    const novo = {};
+    TIPOS.forEach(function (t) { novo[t] = snap.ids[t].concat(doJogo[t].filter(function (id) { return snap.ids[t].indexOf(id) === -1; })); });
+    const t = textoInstantaneo(novo);
+    if (t !== textoAgora) instantaneoNovo = t;
+  } else if (textoAgora === null) {
+    falhas.push(INSTANTANEO + ': não existe.');
+  }
+  if (!snap.erro) {
+    // O instantâneo só cresce: o da base não pode ter ids que o de agora não tem.
+    const baseSnap = lerInstantaneo(lerNaBase(raiz, commit, INSTANTANEO));
+    if (baseSnap.ids) TIPOS.forEach(function (t) {
+      baseSnap.ids[t].forEach(function (id) {
+        if (snap.ids[t].indexOf(id) === -1) falhas.push(INSTANTANEO + ': o id «' + id + '» (' + t + ') estava no instantâneo da base e já não está. O instantâneo só cresce.');
+      });
+    });
+  } else if (textoAgora === null && doJogo) {
+    instantaneoNovo = textoInstantaneo(doJogo);   // ainda não existe: o --aplicar cria-o com o que o jogo carrega
+  }
+  return { falhas: falhas, porAplicar: porAplicar, instantaneoNovo: instantaneoNovo };
 }
 
 // Sobe os ?v= no index.html (só o número; o resto do ficheiro fica byte a byte igual). Devolve a lista do que mudou.
@@ -221,6 +299,10 @@ function principal(argv) {
   let r = verificar(a.raiz, base.commit);
   if (a.modo === '--aplicar') {
     const feitas = aplicar(a.raiz, r.porAplicar);
+    if (r.instantaneoNovo !== null) {
+      fs.writeFileSync(path.join(a.raiz, INSTANTANEO), r.instantaneoNovo);
+      console.log(INSTANTANEO + ': instantâneo atualizado (só se acrescentam ids).');
+    }
     feitas.forEach(function (p) { console.log('index.html: dados/' + p.ficheiro + ' passou de ?v=' + (p.de === null ? '(nada)' : p.de) + ' para ?v=' + p.para); });
     if (!feitas.length) console.log('Nada para subir no index.html.');
     r = verificar(a.raiz, base.commit);
@@ -230,7 +312,7 @@ function principal(argv) {
     console.log(r.falhas.length + (r.falhas.length === 1 ? ' falha.' : ' falhas.'));
     return 1;
   }
-  console.log('OK: os ficheiros de dados/ estão sincronizados com o index.html e com a base.');
+  console.log('OK: os ficheiros de dados/ estão sincronizados com o index.html, com o instantâneo de ids e com a base.');
   return 0;
 }
 

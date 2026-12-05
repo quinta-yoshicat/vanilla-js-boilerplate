@@ -20,6 +20,7 @@ const path = require('path');
 const crypto = require('crypto');
 const vm = require('vm');
 const { abrirJogo } = require('./_jogo-vm');
+const instantaneo = require('./_ids-publicados');   // os ids de dados/ (dados/ids-publicados.json): as entradas novas só entram no instantâneo, sem mexer aqui
 
 const RAIZ = path.join(__dirname, '..');
 const JS_DIR = process.env.JS_DIR || path.join(RAIZ, 'js');
@@ -146,15 +147,25 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
     { nome: 'Montado', nivel: 19, ids: ['sobreiro_cortica', 'sobreiro_assobiador', 'sobreiro_rolha'], imagens: { sobreiro_assobiador: 'assets/ecras/sobreiro_assobiador.jpg', sobreiro_rolha: 'assets/ecras/cortica.jpg' } },
     { nome: 'Bocage', nivel: 20, ids: ['bocage_poeta', 'bocage_casa', 'bocage_dia'], imagens: { bocage_casa: 'assets/ecras/casa_bocage.jpg' } }
   ];
+  // GRUPOS são as entradas já publicadas, com o conteúdo fixo (não mudam). Uma entrada nova de dados/ não precisa de entrar aqui: basta estar
+  // no instantâneo de ids e cumprir a forma de uma entrada (NOVAS, mais abaixo).
   const TODOS = GRUPOS.reduce(function (t, g) { return t.concat(g.ids); }, []);
+  const NOVAS = instantaneo.ids('enciclopedia').filter(function (id) { return TODOS.indexOf(id) === -1; });
+  ok(TODOS.every(function (id) { return instantaneo.ids('enciclopedia').indexOf(id) !== -1; }), '(f) todas as entradas publicadas deste teste estão no instantâneo de ids');
   ok(real.avisos.length === 0, '(f) carregar o jogo com dados/ não devia avisar nada: ' + real.avisos);
-  ok(real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()') === TODOS.join(), '(f) de dados/ só deviam vir as histórias da Cave de Reserva, da Coleção, da Arrábida, do Sado, de Palmela (com a da Festa das Vindimas), de Azeitão (com a da Torta de Azeitão), de Sesimbra (com a do Peixe-espada Preto), de Setúbal, de Alcácer, da Comporta, do Montado e de Bocage, por ordem: ' + real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()'));
+  ok(instantaneo.igual(real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; })'), instantaneo.ids('enciclopedia')), '(f) de dados/ só deviam vir as histórias do instantâneo de ids (dados/ids-publicados.json): ' + real.ev('DADOS_ACRESCENTADOS.enciclopedia.map(function (e) { return e.id; }).join()'));
   const dasTresLinguas = real.ev('JSON.stringify({ pt: ENCYCLOPEDIA_ENTRIES.pt.slice(0, 32), en: ENCYCLOPEDIA_ENTRIES.en.slice(0, 32), es: ENCYCLOPEDIA_ENTRIES.es.slice(0, 32) })');
   ok(['pt', 'en', 'es'].every(function (l) { return real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '[32].id') === 'janeiras' && real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '[33].id') === 'santosPopulares'; }), '(f) a 33.ª e a 34.ª entradas de hoje, nas 3 línguas, são a «janeiras» (Reis) e a «santosPopulares», logo a seguir às 32 de antes');
   ok(crypto.createHash('sha256').update(dasTresLinguas).digest('hex') === IMPRESSAO_DIGITAL_DE_HOJE, '(f) com dados/ as 32 entradas de antes da festa dos Reis ficam idênticas às da master, nas 3 línguas');
   LINGUAS.forEach(function (l) {
-    const fim = real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '.slice(34)');
-    ok(fim.length === TODOS.length && fim.map(function (e) { return e.id; }).join() === TODOS.join(), '(f) ' + l + ': depois das 34 de hoje vêm só as ' + TODOS.length + ' de dados/, por ordem');
+    const todasDeDados = real.ev('ENCYCLOPEDIA_ENTRIES.' + l + '.slice(34)');
+    ok(todasDeDados.length === instantaneo.total('enciclopedia'), '(f) ' + l + ': depois das 34 de hoje vêm só as ' + instantaneo.total('enciclopedia') + ' de dados/ (o instantâneo)');
+    // As publicadas (TODOS) ficam pela mesma ordem; as novas (NOVAS) podem estar entre elas e só têm de cumprir a forma de uma entrada.
+    const fim = todasDeDados.filter(function (e) { return TODOS.indexOf(e.id) !== -1; });
+    ok(fim.length === TODOS.length && fim.map(function (e) { return e.id; }).join() === TODOS.join(), '(f) ' + l + ': as ' + TODOS.length + ' entradas já publicadas de dados/ ficam pela mesma ordem');
+    todasDeDados.filter(function (e) { return NOVAS.indexOf(e.id) !== -1; }).forEach(function (e) {
+      ok(Number.isInteger(e.nivelMinimo) && e.nivelMinimo >= 1 && typeof e.titulo === 'string' && e.titulo !== '' && typeof e.texto === 'string' && e.texto !== '' && !/[<>&]/.test(e.titulo + e.texto), '(f) ' + l + ': a entrada nova «' + e.id + '» tem nível mínimo (inteiro >= 1), título e texto, sem < > &');
+    });
     let desde = 0;
     GRUPOS.forEach(function (gr) {
       const grupo = fim.slice(desde, desde + gr.ids.length);
@@ -201,7 +212,7 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
     });
   }
   const codigo = fs.readFileSync(path.join(RAIZ, 'dados', 'enciclopedia.js'), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();
-  ok((codigo.match(/dadosAcrescentar\(/g) || []).length === TODOS.length && TODOS.every(function (id) { return codigo.indexOf("id: '" + id + "'") !== -1; }), '(f) dados/enciclopedia.js devia ter só as ' + TODOS.length + ' chamadas combinadas');
+  ok((codigo.match(/dadosAcrescentar\(/g) || []).length === instantaneo.total('enciclopedia') && TODOS.every(function (id) { return codigo.indexOf("id: '" + id + "'") !== -1; }), '(f) dados/enciclopedia.js devia ter só as ' + instantaneo.total('enciclopedia') + ' chamadas do instantâneo (e as ' + TODOS.length + ' já publicadas)');
 }
 
 // =====================================================================
