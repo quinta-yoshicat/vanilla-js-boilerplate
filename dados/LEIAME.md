@@ -42,7 +42,7 @@ Forma de cada tipo (os textos são sempre `{ pt, en, es }`):
    ```
 
 2. **Conferir**: `node scripts/verificar-dados.js --estrito` tem de dar `OK`.
-3. **Subir o `?v=` de CADA ficheiro de `dados/` que a PR mudou** (uma linha `<script src="dados/xxx.js?v=N">` do `index.html`, que passa a `?v=N+1`; ex.: `dados/visitas.js?v=2` passa a `?v=3`), para os aparelhos não ficarem com a versão antiga em cache e verem a entrada nova. Só essas linhas: não se mexe nas dos ficheiros que não mudaram, nem nas dos `js/`. Confere com `git diff index.html`: tem de haver uma linha mudada por cada ficheiro de `dados/` mudado. Nenhum teste fixa estes números (`verificar-dados-carregar.js` só exige que o `index.html` carregue os ficheiros, com `?v=`, pela ordem certa), por isso um esquecimento não dá erro: é preciso lembrar-se.
+3. **Sincronizar o `index.html`**: `node scripts/sincronizar-dados.js --aplicar`. Sobe sozinho o `?v=` (a linha `<script src="dados/xxx.js?v=N">` do `index.html`, que passa a `?v=N+1`; ex.: `dados/visitas.js?v=2` passa a `?v=3`) de CADA ficheiro de `dados/` que a PR mudou em relação ao `master`, para os aparelhos não ficarem com a versão antiga em cache e verem a entrada nova. Só mexe nessas linhas: nunca nas dos ficheiros que não mudaram, nem nas dos `js/`. Não faz commit: confere com `git diff index.html` (tem de haver uma linha mudada por cada ficheiro de `dados/` mudado) e inclui-o no teu commit. Se um ficheiro de `dados/` é novo, a linha `<script>` tem de ser juntada à mão, pela ordem certa (o script não a inventa). A CI corre o mesmo script em modo `--verificar` (só lê) em cada PR e falha com o comando que resolve, por isso um esquecimento já não passa em silêncio. Ver «Sincronização de `dados/`» mais abaixo.
 4. **Abrir a PR.**
 
 ## O que já está testado
@@ -183,11 +183,30 @@ Um pacote é o que uma PR acrescenta a `dados/` (ex.: «Cultura da Azeitona»), 
 | `dados/pacotes/_base.json` | os ids que já existiam antes dos pacotes (só serve para o validador saber o que não é «órfão») |
 | `dados/pacotes/<id>.json` | um pacote real: o nome do ficheiro é o `id` do pacote |
 
-Cada PR de um pacote: (1) cria `dados/pacotes/<id>.json` a partir do modelo; (2) acrescenta as entradas aos ficheiros de `dados/`; (3) atualiza `IDEIAS.md`; (4) atualiza os totais fixos dos testes (`ESPERADO_EM_DADOS` em `verificar-dados-carregar.js`, as contagens da Enciclopédia e das palavras); (5) sobe o `?v=` de cada ficheiro de `dados/` mudado; (6) corre `node scripts/verificar-pacote.js`.
+Cada PR de um pacote: (1) cria `dados/pacotes/<id>.json` a partir do modelo; (2) acrescenta as entradas aos ficheiros de `dados/`; (3) atualiza `IDEIAS.md`; (4) atualiza os totais fixos dos testes (`ESPERADO_EM_DADOS` em `verificar-dados-carregar.js`, as contagens da Enciclopédia e das palavras); (5) corre `node scripts/sincronizar-dados.js --aplicar` (sobe o `?v=` de cada ficheiro de `dados/` mudado); (6) corre `node scripts/verificar-pacote.js`.
 
 Efeito no jogo de uma entrada com `nivelMinimo` baixo (ex.: `azeite_do_olival_ao_lagar`, 8): o Explorar entrega-a primeiro a todos os jogadores desse nível ou superior, e por isso os capítulos `temIds` dos níveis seguintes podem pedir mais um clique. Os testes dos níveis 11 a 20 já a contam (`GRUPOS_NIVEIS_5_6` em `scripts/_pacote-nivel.js` e a lista `IDS_5_6` de `verificar-nivel-11/12/13.js`); as entradas ficam no ficheiro logo a seguir às da Coleção, pela ordem em que entraram (não pela ordem dos níveis: desde a PR 255 estão repartidas pelos níveis 7 a 10, só no `nivelMinimo`).
 
 Imagens e sons: enquanto não existem, ficam `por_criar` no pacote e a entrada **não** leva o campo `imagem` (nem `foto` ou `som`); quando o ficheiro entra em `assets/` e em `CREDITOS.md`, passam a `feita` e o campo acrescenta-se. Um som novo em `assets/sons` obriga a atualizar a contagem (23) de `verificar-ambiente-vento.js` e `verificar-barril.js`. Esta pasta é **pública** (o `static.yml` publica o repositório todo): só ideias e listas, nada de dados pessoais.
+
+## Sincronização de `dados/` (`scripts/sincronizar-dados.js`)
+
+O script só trata dos ficheiros `dados/*.js` e do `index.html`; nunca dos `js/*.js`, e não muda nada no jogo. Compara a pasta `dados/` de agora com a do ramo para onde a PR vai (por omissão `origin/master`, no ponto onde a tua branch se separou dele; o que entrou entretanto no `master` não conta como mudança tua) e confere quatro regras:
+
+1. cada ficheiro de `dados/*.js` mudado (ou novo) está carregado no `index.html` por uma linha `<script src="dados/xxx.js?v=N">`;
+2. o `?v=N` dessa linha subiu em relação ao do `master`;
+3. nenhum id publicado desapareceu: os ids que o `master` tinha em cada tipo (visitas, níveis, histórias, capítulos, Enciclopédia, palavras, provas, objetivos) continuam todos lá. Um id publicado não se apaga nem se renomeia (partia os saves de quem já o tem);
+4. nos objetivos, o alvo e o texto de um id publicado nunca mudam. O número do alvo está escrito no próprio texto; quem quiser outro alvo cria outro id.
+
+```
+node scripts/sincronizar-dados.js --verificar      # só lê (é o que a CI corre); sai com 1 se alguma regra falhar
+node scripts/sincronizar-dados.js --aplicar        # sobe o ?v= que falta no index.html e volta a verificar; não faz commit
+node scripts/sincronizar-dados.js --verificar --base origin/outro_ramo   # outra base
+```
+
+O `--aplicar` só resolve a regra 2, e só muda o número do `?v=`. Se correr duas vezes seguidas, a segunda não muda nada, e não toca num `?v=` que já esteja acima do do `master`. As outras regras são decisões de quem escreve a PR: o script diz o que está mal (ficheiro e id) e sai com 1. Sem o `origin/master` no clone, tenta ir buscá-lo; se não conseguir, sai com 2 e pede uma base com `--base`. Se duas PRs mexerem no mesmo ficheiro de `dados/`, o `?v=` dá conflito ao juntar: quem vem depois resolve o conflito e volta a correr o `--aplicar`.
+
+Na CI é o passo «Sincronização dos dados (?v= e ids)» de `.github/workflows/testes.yml`, antes do ciclo dos testes. Em corridas à mão (sem ramo de base) só avisa. O teste do próprio script é `scripts/verificar-sincronizar-dados.js`.
 
 ## Como se confere
 
