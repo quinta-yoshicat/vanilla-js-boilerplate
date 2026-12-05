@@ -56,6 +56,19 @@ jobs:
           echo "b2ea33f existe: o verificar-escutar-porta.js compara mesmo."
           node --version
 
+      # Só lê: confere que cada dados/*.js mudado tem o ?v= do index.html subido e que nenhum id publicado desapareceu.
+      # Se falhar, a mensagem diz o comando que resolve (node scripts/sincronizar-dados.js --aplicar, no clone de quem escreve a PR).
+      - name: Sincronização dos dados (?v= e ids)
+        shell: bash
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ -z "$BASE" ]; then
+            echo "::warning::Corrida sem ramo de base (à mão): a sincronização dos dados não se verifica."
+            exit 0
+          fi
+          node scripts/sincronizar-dados.js --verificar --base "origin/$BASE"
+
       - name: Correr os testes (menos o das festas)
         shell: bash
         run: |
