@@ -261,7 +261,7 @@ function suite(fontes) {
     ok(/body\.jogo-cheio #screen-definicoes\.content,/.test(I), '(e) as Definições estão na lista «body.jogo-cheio ... .content»');
     ok(/if \(screen === 'definicoes'\) renderDefinicoes\(\);/.test(fontes['main.js']), '(e) goTo() desenha as Definições');
     ['definicoes.title', 'perfil.definicoesAria', 'definicoes.apagarAvisoForte'].forEach(function (k) {
-      ok((fontes['i18n.js'].match(new RegExp("'" + k.replace('.', '\\.') + "': '", 'g')) || []).length === 3, '(e) js/i18n.js tem ' + k + ' nas 3 línguas');
+      ok((fontes['i18n.js'].split('\n  fr: {')[0].match(new RegExp("'" + k.replace('.', '\\.') + "': '", 'g')) || []).length === 3, '(e) js/i18n.js tem ' + k + ' nas 3 línguas');
     });
   }
   return falhas;
