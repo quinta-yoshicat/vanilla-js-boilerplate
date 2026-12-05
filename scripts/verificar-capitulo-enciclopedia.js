@@ -364,9 +364,9 @@ function semente(g, s) {
   }
   const C3 = "{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['arr_a', 'arr_b', 'arr_c'] }";
   const pBom = correr(JS_DIR, pacote('bom', C3, ['arr_a', 'arr_b', 'arr_c']));
-  // O total = as visitas, as palavras do glossário e as da Prova às cegas que vêm de dados/ (os totais vêm do instantâneo de ids, dados/ids-publicados.json)
+  // O total = as visitas, as palavras do glossário, as da Prova às cegas e os objetivos que vêm de dados/ (os totais vêm do instantâneo de ids, dados/ids-publicados.json)
   // + o pacote de teste (nível, história, capítulo, 3 entradas = 6).
-  const TOTAL_PBOM = require('./_ids-publicados').total('visitas') + 6 + require('./_ids-publicados').total('palavras') + require('./_ids-publicados').total('provas');
+  const TOTAL_PBOM = require('./_ids-publicados').total('visitas') + 6 + require('./_ids-publicados').total('palavras') + require('./_ids-publicados').total('provas') + require('./_ids-publicados').total('objetivos');
   ok(pBom.codigo === 0 && pBom.saida.indexOf(' ' + TOTAL_PBOM + ' entradas vindas de dados/') !== -1, '(d) o pacote completo (nível, história, capítulo temIds e 3 entradas) devia passar: ' + pBom.saida.slice(-300));
   const pBomEstrito = cp.spawnSync(process.execPath, [path.join(__dirname, 'verificar-dados.js'), '--estrito'], { env: Object.assign({}, process.env, { JS_DIR: JS_DIR, DADOS_DIR: path.join(tmp, 'dados-bom') }), encoding: 'utf8' });
   ok(pBomEstrito.status === 0, '(d) e em modo estrito também');
