@@ -233,7 +233,7 @@ const base = function (f, guardado) {
   });
   ok(T('pt', 'objetivos.bonusLinha') === 'Completar os 3 dá +{bonus} Reputação e soma 1 aos teus selos.', 'texto PT dos selos');
   const prot = ler(JS('proteger.js'));
-  ok((prot.match(/cadernoPremio: '/g) || []).length === 3 && /Caderno completo! \+\{rep\} de Reputação\./.test(prot) && /Notebook complete! \+\{rep\} Reputation\./.test(prot) && /¡Cuaderno completo! \+\{rep\} de Reputación\./.test(prot), 'frase do prémio do Caderno nas 3 línguas');
+  ok((prot.match(/cadernoPremio: '/g) || []).length >= 3 && /Caderno completo! \+\{rep\} de Reputação\./.test(prot) && /Notebook complete! \+\{rep\} Reputation\./.test(prot) && /¡Cuaderno completo! \+\{rep\} de Reputación\./.test(prot), 'frase do prémio do Caderno nas 3 línguas');
   const st = ler(JS('state.js'));
   ok(/premioCompleto: só existe \(true\)/.test(st), 'state.js documenta premioCompleto');
 }

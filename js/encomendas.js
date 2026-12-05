@@ -197,16 +197,16 @@ function encomendaExpirar(estado, dia) {
 // frase curta (até cerca de 80 carateres), sem factos novos. Uma personagem sem fala própria usa a 'geral' (nunca
 // fica vazio; ver encomendaFala).
 const ENCOMENDAS_FALAS_PEDIDO = {
-  valentim: { pt: 'Preciso de uma garrafa feita sem pressa. A videira não gosta de correrias.', en: 'I need a bottle made without hurry. The vine dislikes a rush.', es: 'Necesito una botella hecha sin prisa. A la vid no le gustan las carreras.' },
-  marisa: { pt: 'Arranjas-me uma garrafa? Depois da vindima, sabe mesmo bem.', en: 'Could you sort me out a bottle? After the harvest, it\'s a treat.', es: '¿Me consigues una botella? Después de la vendimia, sabe a gloria.' },
-  henrique: { pt: 'Queria um exemplar da casa para provar. Prometo cuspir com elegância.', en: 'I\'d like a bottle from the house to taste. I promise to spit elegantly.', es: 'Quería un ejemplar de la casa para catar. Prometo escupir con elegancia.' },
-  geral: { pt: 'Podes guardar-me uma garrafa desta cor? Fico à espera.', en: 'Could you set aside a bottle of this colour for me? I\'ll wait.', es: '¿Me guardas una botella de este color? Te espero.' }
+  valentim: { pt: 'Preciso de uma garrafa feita sem pressa. A videira não gosta de correrias.', en: 'I need a bottle made without hurry. The vine dislikes a rush.', es: 'Necesito una botella hecha sin prisa. A la vid no le gustan las carreras.', fr: 'Il me faut une bouteille faite sans se presser. La vigne n’aime pas la précipitation.' },
+  marisa: { pt: 'Arranjas-me uma garrafa? Depois da vindima, sabe mesmo bem.', en: 'Could you sort me out a bottle? After the harvest, it\'s a treat.', es: '¿Me consigues una botella? Después de la vendimia, sabe a gloria.', fr: 'Tu me trouves une bouteille ? Après les vendanges, ça fait vraiment du bien.' },
+  henrique: { pt: 'Queria um exemplar da casa para provar. Prometo cuspir com elegância.', en: 'I\'d like a bottle from the house to taste. I promise to spit elegantly.', es: 'Quería un ejemplar de la casa para catar. Prometo escupir con elegancia.', fr: 'Je voudrais un exemplaire de la maison à goûter. Promis, je crache avec élégance.' },
+  geral: { pt: 'Podes guardar-me uma garrafa desta cor? Fico à espera.', en: 'Could you set aside a bottle of this colour for me? I\'ll wait.', es: '¿Me guardas una botella de este color? Te espero.', fr: 'Tu peux me mettre de côté une bouteille de cette couleur ? J’attends.' }
 };
 const ENCOMENDAS_FALAS_OBRIGADO = {
-  valentim: { pt: 'Esta tem paciência no copo. Obrigado, a videira também agradece.', en: 'This one has patience in the glass. Thank you, the vine thanks you too.', es: 'Esta tiene paciencia en la copa. Gracias, la vid también lo agradece.' },
-  marisa: { pt: 'Perfeita! Digo a todos que a equipa inteira ajudou, gato incluído.', en: 'Perfect! I\'ll tell everyone the whole team helped, cat included.', es: '¡Perfecta! Diré a todos que ayudó todo el equipo, gato incluido.' },
-  henrique: { pt: 'Cor certa, nariz honesto, final comprido. Aprovo, com uma ponta de inveja.', en: 'Right colour, honest nose, long finish. I approve, with a hint of envy.', es: 'Color justo, nariz honesta, final largo. Lo apruebo, con un punto de envidia.' },
-  geral: { pt: 'Muito obrigado! Esta garrafa vai ser bem estimada.', en: 'Thank you so much! This bottle will be well looked after.', es: '¡Muchas gracias! Esta botella estará bien cuidada.' }
+  valentim: { pt: 'Esta tem paciência no copo. Obrigado, a videira também agradece.', en: 'This one has patience in the glass. Thank you, the vine thanks you too.', es: 'Esta tiene paciencia en la copa. Gracias, la vid también lo agradece.', fr: 'Celle-ci a de la patience dans le verre. Merci, la vigne te remercie aussi.' },
+  marisa: { pt: 'Perfeita! Digo a todos que a equipa inteira ajudou, gato incluído.', en: 'Perfect! I\'ll tell everyone the whole team helped, cat included.', es: '¡Perfecta! Diré a todos que ayudó todo el equipo, gato incluido.', fr: 'Parfaite ! Je dirai à tout le monde que toute l’équipe a aidé, chat compris.' },
+  henrique: { pt: 'Cor certa, nariz honesto, final comprido. Aprovo, com uma ponta de inveja.', en: 'Right colour, honest nose, long finish. I approve, with a hint of envy.', es: 'Color justo, nariz honesta, final largo. Lo apruebo, con un punto de envidia.', fr: 'Bonne couleur, nez honnête, finale longue. J’approuve, avec une pointe de jalousie.' },
+  geral: { pt: 'Muito obrigado! Esta garrafa vai ser bem estimada.', en: 'Thank you so much! This bottle will be well looked after.', es: '¡Muchas gracias! Esta botella estará bien cuidada.', fr: 'Merci beaucoup ! Cette bouteille sera très appréciée.' }
 };
 
 // Só em memória: o que acabou de acontecer, para mostrar uma vez na Quinta. { dia, tipo: 'entregue' | 'acabou', personagem, premio }.
