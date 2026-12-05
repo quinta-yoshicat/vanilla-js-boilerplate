@@ -216,6 +216,19 @@ const CAPITULOS_STRINGS = {
     cap8: { titulo: 'Uvas al lagar', objetivo: 'Pisa las uvas en el Lagar en 3 días distintos.' },
     cap9: { titulo: 'Vinos a prueba', objetivo: 'Prueba los vinos con el Dr. Henrique en 3 días distintos.' },
     cap10: { titulo: 'Un brindis por la Quinta', objetivo: 'Brinda con el Moscatel Roxo en 3 días distintos.' }
+  },
+  fr: {
+    ui: { rotulo: 'Chapitre', proximo: 'Prochain chapitre au Niveau {n}', todos: 'Tous les chapitres actuels sont terminés. D’autres arrivent !' },
+    cap1: { titulo: 'Redonner vie au Vignoble', objetivo: 'Fais 4 tâches différentes dans le Vignoble.' },
+    cap2: { titulo: 'Gardiens de la Récolte', objetivo: 'Fais la 1re récolte.' },
+    cap3: { titulo: 'Le premier Moscatel', objetivo: 'Fais ta première bouteille.' },
+    cap4: { titulo: 'L’invitation du village', objetivo: 'Découvre 6 entrées de l’Encyclopédie.' },
+    cap5: { titulo: 'Ce qui repose le plus longtemps', objetivo: 'Laisse une bouteille reposer dans la Cave jusqu’à ce qu’elle devienne Ambré.' },
+    cap6: { titulo: 'La Collection', objetivo: 'Ajoute à ta Collection une bouteille de chaque couleur : jeune, dorée, ambrée et cuivre.' },
+    cap7: { titulo: 'Des voisins à la porte', objetivo: 'Échange des raisins avec les voisins et garde au Garde-manger le fromage, le sel et le miel.' },
+    cap8: { titulo: 'Des raisins au lagar', objetivo: 'Foule les raisins au Lagar pendant 3 jours différents.' },
+    cap9: { titulo: 'Des vins à l’épreuve', objetivo: 'Déguste les vins avec le Dr. Henrique pendant 3 jours différents.' },
+    cap10: { titulo: 'Un toast à la Quinta', objetivo: 'Trinque au Moscatel Roxo pendant 3 jours différents.' }
   }
 };
 

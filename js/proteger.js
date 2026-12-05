@@ -284,6 +284,95 @@ const PROTEGER_STRINGS = {
         'Un relámpago, dos cerdos, ningún racimo. Fygmo jura que fue el trueno.'
       ]
     }
+  },
+
+  fr: {
+    titulo: 'Protéger la Quinta',
+    fechaduraSubtitulo: 'La Serrure de la Réserve Spéciale',
+    disfarcesSubtitulo: 'Où se cachent les déguisements de raisin ?',
+    disfarcesIntro: 'L’un des tas de raisins là-devant… n’a pas l’air très net.',
+    monteLabel: 'Tas',
+    chizoSubtitulo: 'Réveille Chizo à temps',
+    chizoExplicacao: 'Les cochons approchent tout seuls. Réveille Chizo au bon moment : ni trop tôt, ni trop tard ! Touche quand tu entends les pas près de la porte.',
+    chizoComecar: 'Commencer',
+    iscoSubtitulo: 'Un appât pour les cochons ?',
+    iscoPergunta: 'Le marc de raisin, c’est de la pâtée : j’en mets une poignée sur le chemin et je regarde qui vient. Dépense 1 marc.',
+    iscoBotao: 'Mettre un appât (-1 marc)',
+    iscoSem: 'Continuer sans appât',
+    iscoFala: function (porco) { return porco ? 'L’appât a déjà attiré ' + porco + '. Il arrive.' : 'L’odeur du marc est déjà passée de groin en groin. Du monde arrive.'; },
+    escutarSubtitulo: 'Écouter à la porte',
+    escutarPergunta: 'Il y a du mouvement près de la porte de la Cave. Je colle l’oreille ?',
+    escutarEncostar: 'Coller l’oreille',
+    escutarEntrar: 'Entrer tout de suite',
+    escutarFalas: [
+      'Ouaf. Il y a quelqu’un. J’entends un monocle qui s’embue et un groin qui souffle : c’est Fygmo II, sans aucun doute.',
+      'Chut. De l’autre côté de la porte, Fygmo II répète à voix basse une voix de visiteur : « bonsoir, je passais par hasard ». Même un chien n’y croirait pas.',
+      'Des petits pas de quelqu’un qui croit que personne n’entend. Fygmo II devrait savoir que j’entends tout, même le monocle qu’on essuie sur la manche.'
+    ],
+    chizoBotao: 'Réveiller Chizo !',
+    protegida: 'La Quinta est protégée !',
+    naoCorreuBem: 'Cette fois, ça ne s’est pas bien passé…',
+    jogarNovamente: 'Rejouer',
+    tentarOutraVez: 'Réessayer',
+    fechadura: [
+      { situacao: 'Fygmo II retire son monocle et mesure la serrure de la Réserve Spéciale au millimètre, à la recherche du point faible.', opcoes: ['Remplacer la serrure par un cadenas renforcé', 'Laisser une lumière allumée et espérer qu’il abandonne', 'Crier « qui est là ? » dans le noir'], correta: 0 },
+      { situacao: 'Un bruit de métal résonne dans la cave — Fygmo II essaie différents crochets dans la serrure.', opcoes: ['Aller dormir, ce n’est sûrement que le vent', 'Mettre un verrou supplémentaire à la porte', 'Ouvrir la porte pour voir qui c’est'], correta: 1 },
+      { situacao: 'Fygmo, caché dans l’escalier de la cave, pointe ses jumelles et fait signe à Fygmo II d’avancer.', opcoes: ['Allumer d’un coup les lumières du chai', 'Attendre qu’il ouvre la porte pour le prendre la main dans le sac', 'Descendre doucement pour les surprendre'], correta: 0 },
+      { situacao: 'Monocle sur l’œil, Fygmo II colle l’oreille à la serrure de la Réserve Spéciale pour écouter les rouages.', opcoes: ['Le distraire avec un seau qui tombe dans un grand fracas', 'Bloquer la porte avec une chaise, de l’intérieur', 'Ignorer : avec tous ces verrous, il n’entrera pas'], correta: 0 }
+    ],
+    fechaduraSubtituloSemCave: 'La Serrure du Chai',
+    fechaduraSituacoesSemCave: [
+      'Fygmo II retire son monocle et mesure la serrure du chai au millimètre, à la recherche du point faible.',
+      'Un bruit de métal résonne dans le chai — Fygmo II essaie différents crochets dans la serrure.',
+      'Fygmo, caché derrière les tonneaux du chai, pointe ses jumelles et fait signe à Fygmo II d’avancer.',
+      'Monocle sur l’œil, Fygmo II colle l’oreille à la serrure du chai pour écouter les rouages.'
+    ],
+    fechaduraVitoriaSemCave: 'Fygmo II range son monocle avec toute la dignité possible et se retire par le vignoble. Le chai est sauf.',
+    fechaduraVitoria: 'Fygmo II range son monocle avec toute la dignité possible et se retire par le vignoble. La Réserve Spéciale est sauve.',
+    fechaduraDerrota: 'Trop tard… Fygmo II ouvre la serrure, trébuche sur un tonneau et s’enfuit sans rien emporter.',
+    fechaduraReservaFygmo: 'Hmpf… la Réserve s’en est tirée. Mais on a déjà son odeur !',
+    fechaduraReservaFygmo2: 'Ha ! Pour un groin… la Réserve Spéciale est toujours là. On reviendra !',
+    fechaduraDerrotaGarrafa: 'Fygmo II s’enfuit les pattes vides. Ta Réserve {cor} reste en sécurité dans la Cave.',
+    fechaduraReservaFygmoCor: 'Hmpf… ta Réserve {cor} s’en est tirée. Mais on a déjà son odeur !',
+    fechaduraReservaFygmo2Cor: 'Ha ! Une Réserve {cor} comme ça, on ne la laisse pas filer. La prochaine fois, elle est à nous !',
+    fechaduraReservaFygmoCobre: 'Hmpf… la Réserve Cuivre s’en est tirée. La plus foncée de la Cave… on l’aura quand même !',
+    fechaduraReservaFygmo2Cobre: 'Ha ! La Réserve Cuivre est la plus rare de la Cave. La prochaine fois, elle est à nous !',
+    disfarceVitoria: function (porco) { return 'Sous les feuilles, il y avait ' + porco + ', pris en flagrant délit en train de fuir avec la récolte !'; },
+    disfarceDerrota: function (porco) { return 'Ce n’était que du vrai raisin… ' + porco + ' s’enfuit en riant, panier vide et fierté pleine.'; },
+    chizoTurnos: [
+      'Fygmo et Fygmo II approchent doucement du chai, cachés dans l’ombre…',
+      'Fygmo fait signe à Fygmo II d’avancer encore un peu…',
+      'On entend déjà leurs pas près de la porte du chai…',
+      'Fygmo est déjà en train d’ouvrir la porte du chai !'
+    ],
+    chizoVitoria: 'Chizo se réveille à temps et aboie ! Fygmo et Fygmo II détalent, bredouilles.',
+    chizoCedo: 'Fausse alerte : Chizo se rendort. Les cochons rigolent, mais n’emportent rien.',
+    chizoTarde: 'Trop tard… les cochons sont déjà partis. Il ne reste que les traces de pas.',
+    cadernoPagina: 'Nouvelle page dans le Cahier (Profil).',
+    cadernoCompleto: 'Les cochons n’ont plus de papiers à perdre.',
+    cadernoPremio: 'Cahier complet ! +{rep} de Réputation.',
+    derrotaPista: {
+      vinha: [
+        'Finalement, le tas de raisins, c’était le cochon. Il s’enfuit en riant, et le vignoble reste intact.',
+        'Le déguisement était trop bon. Le cochon a gardé la pose, mais n’a pas pris une grappe.'
+      ],
+      adega: [
+        'Tu as suivi le mauvais tonneau : il n’y avait que de l’eau. Les cochons rigolent, et l’eau-de-vie reste intacte.',
+        'Le bon tonneau a encore changé de place. Les cochons font semblant d’inspecter et repartent les mains vides.'
+      ],
+      cave: [
+        'La serrure a tenu bon. Le monocle s’est embué, et Fygmo II s’est retiré avec dignité.',
+        'Trois verrous, un cure-dent cassé, zéro bouteille. La Réserve dort tranquille.'
+      ],
+      nevoeiro: [
+        'Dans le brouillard, toutes les silhouettes ressemblent à des cochons. Cette fois, c’en étaient vraiment, mais ils sont repartis bredouilles.',
+        'Chizo s’est réveillé, pas le brouillard. Les cochons sont passés, ont trébuché et ont abandonné.'
+      ],
+      trovoada: [
+        'L’orage a semé la pagaille, et les cochons n’ont apporté que des paniers vides. Ils sont repartis trempés.',
+        'Un éclair, deux cochons, aucune grappe. Fygmo jure que c’est la faute du tonnerre.'
+      ]
+    }
   }
 };
 

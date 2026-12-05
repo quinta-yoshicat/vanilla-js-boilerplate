@@ -2152,7 +2152,7 @@ const TRANSLATIONS = {
     'camara.ok': 'Tu as dégusté un de tes vins. +{rep} de Réputation.',
     'camara.okBonus': 'Tu as dégusté un de tes vins. +{rep} de Réputation (+{bonus} grâce au Savoir).',
     'camara.fala': 'Des notes de miel, des raisins mûrs et beaucoup de patience. Cette Quinta sait ce qu’elle fait !',
-    'camara.relogio': 'L’horloge retarde sur la dernière dégustation : réessaie plus tard.',
+    'camara.relogio': 'L’horloge de ton appareil est en retard sur ta dernière dégustation : réessaie plus tard.',
     'loja.title': 'La Boutique de la Quinta',
     'loja.desc': 'Ici, tu vends l’eau-de-vie de marc qui te reste : chacune rapporte +{rep} de Réputation. Jusqu’à {n} par jour. Pas de raisins dépensés.',
     'loja.estado': 'Eaux-de-vie de marc : {n} · Ventes aujourd’hui : {v}/{max}',
