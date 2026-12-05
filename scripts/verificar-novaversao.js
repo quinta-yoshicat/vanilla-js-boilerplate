@@ -248,7 +248,7 @@ async function suite(fontes) {
     ok(!/\b(state|saveState|localStorage|sessionStorage|indexedDB|nuvem[A-Za-z]*|Telegram|initData|tg\b|location\.(search|hash|href))/.test(src), '(f) não toca no estado, no armazenamento, na nuvem nem nos dados do Telegram');
     ok((src.match(/fetch\(/g) || []).length === 1 && /location\.pathname \+ '\?nv=' \+ agora/.test(src), '(f) um só pedido, ao caminho do jogo');
     ['novaversao.texto', 'novaversao.atualizar', 'novaversao.maisTarde'].forEach(function (k) {
-      ok((fontes['i18n.js'].match(new RegExp("'" + k.replace('.', '\\.') + "': '[^']+'", 'g')) || []).length === 3, '(f) ' + k + ' nas 3 línguas');
+      ok((fontes['i18n.js'].split('\n  fr: {')[0].match(new RegExp("'" + k.replace('.', '\\.') + "': '[^']+'", 'g')) || []).length === 3, '(f) ' + k + ' nas 3 línguas');
     });
     ok(/'novaversao\.texto': 'Há uma versão nova do jogo\.'/.test(fontes['i18n.js']) && /'novaversao\.atualizar': 'Atualizar'/.test(fontes['i18n.js']) && /'novaversao\.maisTarde': 'Mais tarde'/.test(fontes['i18n.js']), '(f) os textos em PT são os pedidos');
     const I = fontes['index.html'];

@@ -172,7 +172,7 @@ function abrir(o) {
 {
   const i18n = fs.readFileSync(path.join(RAIZ, 'js', 'i18n.js'), 'utf8');
   ['perfil.versao', 'perfil.btnAtualizar', 'perfil.atualizando'].forEach(function (k) {
-    const n = i18n.split("'" + k + "':").length - 1;
+    const n = i18n.split('\n  fr: {')[0].split("'" + k + "':").length - 1;
     ok(n === 3, '(f) «' + k + '» existe nas 3 línguas (' + n + ')');
     const re = new RegExp("'" + k.replace('.', '\\.') + "':\\s*'([^']*)'", 'g');
     let m;
