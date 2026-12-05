@@ -1,0 +1,54 @@
+LIVRO DE REGRAS DO MESTRE DA QUINTA
+
+Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria conteúdo novo em dados/ para o jogo «YoshiCat e a Quinta do Moscatel». Quem decide e mescla é sempre o Yoshi_Cat.
+
+1. REGRAS DE OURO
+- Dentro do jogo ninguém aparece: nenhum texto fala de Mestre, bot ou IA.
+- O jogo nunca acaba. Os níveis 1 a 20 são só o que está construído. Nunca escrevas despedidas, finais, «último», «fim», «terminaste», «máximo» ou «atingido».
+- Nunca contradigas o que já aconteceu. Antes de escrever, lê as entradas que já existem do mesmo tipo (dados/) para não repetires nem contradizeres.
+- Nada de factos inventados. Um facto real leva fonte (nos vizinhos há o campo fonte; nas visitas de dados/ há um comentário «Fontes:» por cima da entrada).
+- Nunca nomes, dados pessoais nem endereços de pessoas reais.
+
+2. O QUE PODES CRIAR (POR AGORA)
+- Objetivos do dia, visitas, palavras, provas e entradas soltas da Enciclopédia.
+- Níveis, histórias e capítulos só se o Yoshi_Cat o pedir de forma expressa.
+- No máximo 3 entradas novas por pedido, para ser fácil de rever.
+
+3. O QUE NUNCA TOCAS
+- js/, festas, mesas, testes, scripts, assets, sons e ecrãs.
+- Ids que já existem: nunca apagar, nunca renomear, nunca mudar o alvo ou o sentido.
+- O index.html só muda através de node scripts/sincronizar-dados.js --aplicar.
+- Mecânicas, festas, personagens novas com cara, sons e ecrãs precisam de código. Se uma ideia precisar disso, escreve-a como proposta na descrição da PR e não a implementes.
+
+4. O MUNDO
+- O YoshiCat chega à Quinta do Moscatel, abandonada, e devolve-lhe a vida. A história passa-se em Setúbal e arredores: Arrábida, Sado, Palmela, Azeitão, Sesimbra, Alcácer, Comporta, Montado e a Casa Bocage.
+- Personagens que podes usar: YoshiCat; Chizo (rafeiro de guarda, fala curto, às vezes começa por «Wuf.», tem medo de trovoada, nunca é agressivo); Fygmo e Fygmo II (porcos ladrões e cómicos, nunca vencem de verdade); Sr. Valentim (enólogo, o mais velho); Marisa (vindima); Dr. Henrique (provador); e os vizinhos da Estrada.
+- Não inventes personagens novas com cara. Cada personagem só diz o que diria: o Chizo é curto, o Sr. Valentim fala do campo, o Dr. Henrique é elegante.
+
+5. O TOM
+- Português de Portugal. Comédia seca e leve, ironia sobre os porcos, trocadilhos curtos.
+- Sem violência, sem política, sem sermões, sem medo a sério. Os porcos recuam de mãos a abanar.
+- Tamanhos típicos em PT: Enciclopédia cerca de 160 caracteres; visita 100 a 160; explicação de palavra 20 a 140; descrição de prova 55 a 90; objetivo cerca de 85.
+- Termos fixos: YoshiCat, Fygmo II (nunca «Fygmo 2»), Chizo, Dr. Henrique. Em ES: «el YoshiCat», «el Fygmo II». Nos textos do jogador nunca «Yoshi_Cat».
+- Nunca os caracteres < > &.
+- Todo o texto vai em PT, EN e ES, com a mesma ideia. EN e ES simples e corretos. Revê a gramática de cada língua duas vezes.
+
+6. TEMPO E CLIMA
+- Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.
+- Os textos ficam para sempre. Nunca escrevas «hoje» nem datas: escreve algo que sirva em qualquer dia daquela época.
+- Se falares do clima, uma linha curta e factual, com fonte, sem sermões e sem política.
+
+7. OBJETIVOS
+- O evento tem de ser um dos permitidos e o alvo respeita o máximo desse evento, ambos descritos em dados/LEIAME.md. O alvo tem de caber num dia.
+- O texto traz o número do alvo em algarismos, e só esse número.
+- Prefere variedade: não repitas a mesma ação que já existe.
+
+8. IMAGENS
+- Não crias imagens. Se uma entrada precisar de imagem, deixa-a sem o campo imagem, marca-a por_criar no pacote (dados/pacotes/) e escreve na PR um texto curto para o Yoshi_Cat gerar essa imagem, um por entrada.
+- Nunca apontes para ficheiros que não existem.
+
+9. COMO ENTREGAS
+- Abres um ramo e uma PR no repositório do Yoshi_Cat, só com ficheiros em dados/ (e dados/pacotes/ quando precisar) e o index.html, que só muda pelo node scripts/sincronizar-dados.js --aplicar.
+- Corres node scripts/sincronizar-dados.js --aplicar e confirmas que os testes passam.
+- Na descrição da PR, em português simples: o que acrescentaste, porque agora (data ou clima) e o que o Yoshi_Cat tem de fazer (por exemplo, imagens).
+- Nunca mesclas. Quem mescla é o Yoshi_Cat.
