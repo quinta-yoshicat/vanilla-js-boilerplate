@@ -101,11 +101,14 @@ function semTagsDoPacote(h, onde) {
   const g = abrirJogo({ jsDir: JS_DIR, dadosDir: null });
   ok(g.ev('NIVEIS_CONFIG.length') === 10 && g.ev('CAPITULOS_CONFIG.length') === 10 && Object.keys(g.ev('HISTORIA_NIVEIS')).join() === '2,3,4,5,6,7,8,9,10', 'o jogo de origem devia ter 10 níveis, 10 capítulos e as histórias dos níveis 2 a 10');
   ok(g.ev('DADOS_ACRESCENTADOS.niveis.length + DADOS_ACRESCENTADOS.historias.length + DADOS_ACRESCENTADOS.capitulos.length') === 0, 'sem a pasta dados/ não devia haver entradas');
-  // Nada do pacote de TESTE (ids piloto) pode viver em dados/ (e objetivos.js, ainda não suportado, só tem comentários).
+  // Nada do pacote de TESTE (ids piloto) pode viver em dados/ (e objetivos.js só tem os objetivos do instantâneo de ids, dados/ids-publicados.json).
   FICHEIROS_DE_DADOS.forEach(function (f) {
     const codigo = fs.readFileSync(path.join(RAIZ, 'dados', f), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();
     ok(!/piloto/i.test(codigo), 'dados/' + f + ' não devia ter nada do pacote de teste (piloto): ' + codigo.slice(0, 60));
-    if (f === 'objetivos.js') ok(codigo === '', 'dados/' + f + ' devia ter só comentários (sem entradas), tem: ' + codigo.slice(0, 60));
+    if (f === 'objetivos.js') {
+      const idsNoFicheiro = (codigo.match(/\bid:\s*'([^']+)'/g) || []).map(function (m) { return m.replace(/^id:\s*'|'$/g, ''); });
+      ok(require('./_ids-publicados').igual(idsNoFicheiro, require('./_ids-publicados').ids('objetivos')), 'dados/' + f + ' devia ter só os objetivos do instantâneo, tem: ' + idsNoFicheiro);
+    }
   });
   ['assets/mapa/mapa_quinta.jpg', 'assets/sons/chizo_ladrar.mp3'].forEach(function (f) { ok(fs.existsSync(path.join(RAIZ, f)), 'o ficheiro do pacote ' + f + ' devia existir'); });
 }
