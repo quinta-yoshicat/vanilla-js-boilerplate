@@ -2,7 +2,7 @@
 // A "caixa de correio" dadosAcrescentar(tipo, entrada) de js/dados.js e a pasta dados/:
 // 1) uma entrada boa é acrescentada à lista certa (visitas, níveis, histórias, capítulos, palavras) e o jogo usa-a;
 // 2) entradas más (id repetido, id mal formado, tipo desconhecido, não-objeto, campos em falta, tipo
-//    "objetivos" ainda não suportado) são IGNORADAS com um console.warn, sem lançar erro e sem mudar nada;
+//    "objetivos" com evento proibido) são IGNORADAS com um console.warn, sem lançar erro e sem mudar nada;
 // 3) uma entrada que já existe nunca é substituída;
 // 4) o index.html carrega js/palavras.js (a lista do glossário), o dados.js e os 7 ficheiros de dados/ depois das listas e antes do main.js, e
 //    os ficheiros de dados/ só trazem o que o instantâneo de ids (dados/ids-publicados.json) diz, e as listas de origem ficam iguais
@@ -76,7 +76,7 @@ const ORIGEM = { visitas: 12, niveis: 10, capitulos: 10, enciclopedia: 34, grupo
   ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'].forEach(function (t) {
     ok(mesmos(t), 'de dados/ só deviam vir os ids de ' + t + ' do instantâneo (dados/ids-publicados.json): ' + idsDe(t));
   });
-  ok(instantaneo.total('objetivos') === 0, 'dados/ ainda não traz objetivos (o jogo ainda não os suporta): se isto mudou, o instantâneo tem de os ter e este teste de os provar');
+  ok(instantaneo.total('objetivos') === 0, 'dados/ ainda não traz objetivos: se isto mudou, o instantâneo tem de os ter e este teste de os provar');
   ok(real.ev('PALAVRAS_DA_QUINTA.map(function (p) { return p.id; }).join()') === idsDe('palavras') && real.ev('palavrasTotal()') === instantaneo.total('palavras'), 'com dados/ as palavras do instantâneo deviam ficar em PALAVRAS_DA_QUINTA (por ordem de entrada) e palavrasTotal() devia ser ' + instantaneo.total('palavras'));
   ok(real.ev('VISITAS.length') === ORIGEM.visitas + instantaneo.total('visitas') && real.ev('NIVEIS_CONFIG.length') === ORIGEM.niveis + instantaneo.total('niveis') && real.ev('CAPITULOS_CONFIG.length') === ORIGEM.capitulos + instantaneo.total('capitulos') && real.ev('OBJETIVOS_GRUPO_C.length') === ORIGEM.grupoC, 'com dados/ devia haver ' + (ORIGEM.visitas + instantaneo.total('visitas')) + ' visitas, ' + (ORIGEM.niveis + instantaneo.total('niveis')) + ' níveis, ' + (ORIGEM.capitulos + instantaneo.total('capitulos')) + ' capítulos e os 5 do Grupo C');
   ok(Object.keys(real.ev('HISTORIA_NIVEIS')).length === ORIGEM.historias.length + instantaneo.total('historias') && real.ev('ENCYCLOPEDIA_ENTRIES.pt.length') === ORIGEM.enciclopedia + instantaneo.total('enciclopedia'), 'com dados/ devia haver ' + (ORIGEM.historias.length + instantaneo.total('historias')) + ' histórias de nível e ' + (ORIGEM.enciclopedia + instantaneo.total('enciclopedia')) + ' entradas da Enciclopédia (' + ORIGEM.enciclopedia + ' de origem + ' + instantaneo.total('enciclopedia') + ' de dados/)');
@@ -214,8 +214,8 @@ const ORIGEM = { visitas: 12, niveis: 10, capitulos: 10, enciclopedia: 34, grupo
 
 // ----- 5. Tipos desconhecidos, objetivos e entradas que não são objetos -----
 {
-  ignorada('objetivos', { id: 'objetivo_teste', texto: TEXTO('x') }, 'objetivos: ainda não suportado');
-  ok(avisos[avisos.length - 1].indexOf('ainda não é suportado') !== -1, 'objetivos: o aviso devia dizer que ainda não é suportado: ' + avisos[avisos.length - 1]);
+  ignorada('objetivos', { id: 'objetivo_teste', texto: TEXTO('x') }, 'objetivos: sem evento nem alvo');
+  ignorada('objetivos', { id: 'objetivo_teste', evento: 'festa_tarefa', alvo: 1, texto: TEXTO('Faz 1') }, 'objetivos: evento proibido');
   ignorada('mestre', { id: 'x_teste' }, 'tipo desconhecido');
   ignorada('VISITAS', { id: 'x_teste' }, 'tipo desconhecido (nome da lista)');
   ignorada(undefined, { id: 'x_teste' }, 'tipo em falta');

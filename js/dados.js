@@ -12,10 +12,9 @@
 //   - Carrega DEPOIS dos ficheiros que definem as listas (niveis.js,
 //     historia.js, capitulos.js, visitas.js, explorar.js, palavras.js, prova.js) e ANTES de js/main.js.
 //
-// Tipos: 'visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras' e 'provas'. 'objetivos' ainda
-// NÃO é suportado: cada objetivo precisa de uma regra no código
-// (elegivel() em js/objetivos.js) e o objetivos.js gera os do dia ao
-// carregar, antes de este ficheiro correr.
+// Tipos: 'visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas' e 'objetivos'. Um objetivo
+// de dados liga-se a um objetivo que já existe (o seu «evento»): a regra de «posso cumprir hoje» e o que o faz avançar
+// são os desse objetivo (js/objetivos.js); a entrada só traz o id, o evento, o alvo e o texto.
 //
 // Entradas (todos os textos são { pt, en, es }, as 3 línguas escritas):
 //   visitas:   { id, personagem, reputacao (1 a 3), condicao (ou null), texto }
@@ -30,6 +29,11 @@
 //   palavras:  { id, palavra, explicacao: { pt, en, es }, nivel (inteiro >= 1, opcional) }
 //                 entra em PALAVRAS_DA_QUINTA (js/palavras.js, o glossário «Palavras da Quinta»); a palavra é o termo em português,
 //                 igual nas 3 línguas, e não pode repetir outra (sem contar acentos nem maiúsculas). Só leitura: não guarda nada.
+//   objetivos: { id, evento, alvo (inteiro de 1 a 10), texto: { pt, en, es } }
+//                 um objetivo do dia (js/objetivos.js, «Hoje na Quinta»): «evento» é o id de um objetivo de código do grupo A ou B
+//                 (vinha_*, adega_*, proteger_vencer, explorar_descobrir, reserva_visitar, colecao_arrumar, prova_jogar; nunca
+//                 festa_tarefa, tempo_* nem as mesas); cumpre-se quando o evento acontece «alvo» vezes no dia. O texto leva o número
+//                 do alvo em algarismos (e só esse número) nas 3 línguas. O id não pode ser de um objetivo que já exista.
 //   provas:    { id, cor (1 a 4: Jovem, Dourado, Âmbar, Cobre), texto: { pt, en, es }, ensino (true, opcional) }
 //                 a descrição de um vinho da Prova às cegas (js/prova.js, PROVA_DESCRICOES); com ensino: true é a linha
 //                 que ensina essa cor (PROVA_ENSINO, uma por cor). Os textos não podem ter números, nem «dias», «horas» ou
@@ -290,15 +294,38 @@ function dadosInserirProva(e) {
   else PROVA_DESCRICOES.push({ id: e.id, cor: e.cor, texto: texto });
 }
 
-const DADOS_CONFERIDORES = { visitas: dadosMotivoVisita, niveis: dadosMotivoNivel, historias: dadosMotivoHistoria, capitulos: dadosMotivoCapitulo, enciclopedia: dadosMotivoEnciclopedia, palavras: dadosMotivoPalavra, provas: dadosMotivoProva };
-const DADOS_INSERTORES = { visitas: dadosInserirVisita, niveis: dadosInserirNivel, historias: dadosInserirHistoria, capitulos: dadosInserirCapitulo, enciclopedia: dadosInserirEnciclopedia, palavras: dadosInserirPalavra, provas: dadosInserirProva };
+// Objetivo de dados: o id não colide com nenhum objetivo (de código ou de dados), o evento é dos permitidos, o alvo é um inteiro de 1 a 10
+// (menos nos eventos de uma vez por dia) e o texto, nas 3 línguas, traz o número do alvo em algarismos (e só esse).
+function dadosMotivoObjetivo(e) {
+  if (typeof objetivoEntrada !== 'function' || typeof objetivoRegistarDeDados !== 'function' || typeof OBJETIVOS_EVENTOS_DADOS === 'undefined') return 'o jogo ainda não tem js/objetivos.js (ordem dos scripts)';
+  if (objetivoEntrada(e.id) !== null) return 'já existe um objetivo com este id';
+  if (!dadosTemTexto(e.evento) || OBJETIVOS_EVENTOS_DADOS.indexOf(e.evento) === -1) return 'o evento "' + e.evento + '" não é de um objetivo permitido (' + OBJETIVOS_EVENTOS_DADOS.join(', ') + ')';
+  if (!Number.isInteger(e.alvo) || e.alvo < 1 || e.alvo > OBJETIVOS_ALVO_MAXIMO) return 'o alvo devia ser um inteiro de 1 a ' + OBJETIVOS_ALVO_MAXIMO;
+  if (e.alvo > objetivoAlvoMaximo(e.evento)) return 'o evento ' + e.evento + ' só se faz ' + objetivoAlvoMaximo(e.evento) + ' vez por dia: o alvo não pode ser ' + e.alvo;
+  const m = dadosMotivoTexto3(e.texto, 'o texto');
+  if (m) return m;
+  for (let i = 0; i < DADOS_LINGUAS.length; i++) {
+    const l = DADOS_LINGUAS[i];
+    const numeros = e.texto[l].match(/\d+/g) || [];
+    if (numeros.length === 0) return 'o texto em ' + l + ' devia trazer o número do alvo (' + e.alvo + ') em algarismos';
+    if (numeros.length > 1) return 'o texto em ' + l + ' tem mais de um número: só deve trazer o do alvo (' + e.alvo + ')';
+    if (numeros[0] !== String(e.alvo)) return 'o número do texto em ' + l + ' (' + numeros[0] + ') não bate com o alvo (' + e.alvo + ')';
+  }
+  return null;
+}
+
+function dadosInserirObjetivo(e) {
+  objetivoRegistarDeDados(e);
+}
+
+const DADOS_CONFERIDORES = { visitas: dadosMotivoVisita, niveis: dadosMotivoNivel, historias: dadosMotivoHistoria, capitulos: dadosMotivoCapitulo, enciclopedia: dadosMotivoEnciclopedia, palavras: dadosMotivoPalavra, provas: dadosMotivoProva, objetivos: dadosMotivoObjetivo };
+const DADOS_INSERTORES = { visitas: dadosInserirVisita, niveis: dadosInserirNivel, historias: dadosInserirHistoria, capitulos: dadosInserirCapitulo, enciclopedia: dadosInserirEnciclopedia, palavras: dadosInserirPalavra, provas: dadosInserirProva, objetivos: dadosInserirObjetivo };
 
 // Acrescenta UMA entrada. Devolve true se entrou, false se foi ignorada (com um console.warn
 // a dizer porquê). Nunca lança erro.
 function dadosAcrescentar(tipo, entrada) {
   try {
     if (DADOS_TIPOS.indexOf(tipo) === -1) { dadosAvisar(tipo, entrada, 'tipo desconhecido (' + DADOS_TIPOS.join(', ') + ')'); return false; }
-    if (tipo === 'objetivos') { dadosAvisar(tipo, entrada, 'o tipo "objetivos" ainda não é suportado'); return false; }
     if (!dadosEObjeto(entrada)) { dadosAvisar(tipo, entrada, 'a entrada não é um objeto'); return false; }
     if (!dadosTemTexto(entrada.id)) { dadosAvisar(tipo, entrada, 'falta o id'); return false; }
     if (!DADOS_FORMATO_ID.test(entrada.id)) { dadosAvisar(tipo, entrada, 'o id devia ter só a-z, 0-9 e _'); return false; }
