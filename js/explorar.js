@@ -273,13 +273,16 @@ const EXPLORAR_SITIOS = [
   { id: 'loja', ecra: 'loja', foto: 'assets/explorar/loja.jpg', nomeKey: 'loja.title', fraseKey: 'explorar.sitio.loja' },
   { id: 'lagar', ecra: 'lagar', foto: 'assets/explorar/lagar.jpg', nomeKey: 'lagar.title', fraseKey: 'explorar.sitio.lagar' },
   { id: 'camara', ecra: 'camara', foto: 'assets/explorar/camara.jpg', nomeKey: 'camara.title', fraseKey: 'explorar.sitio.camara' },
-  { id: 'roxo', ecra: 'roxo', foto: 'assets/explorar/roxo.jpg', nomeKey: 'roxo.title', fraseKey: 'explorar.sitio.roxo' }
+  { id: 'roxo', ecra: 'roxo', foto: 'assets/explorar/roxo.jpg', nomeKey: 'roxo.title', fraseKey: 'explorar.sitio.roxo' },
+  // A Rima do dia (js/rima.js): sem foto própria (não pede nenhuma imagem) e só existe com o nível 20+ e pelo menos 3 rimas em dados/rimas.js.
+  { id: 'rima', ecra: 'rima', foto: null, nomeKey: 'rima.title', fraseKey: 'explorar.sitio.rima', aberto: function () { return typeof rimaDisponivel === 'function' && rimaDisponivel(state); } }
 ];
 const EXPLORAR_FOTO_ENCICLOPEDIA = 'assets/explorar/enciclopedia.jpg';
 
 // Os sítios que o jogador já tem abertos, pela ordem de EXPLORAR_SITIOS. Só lê.
 function explorarSitiosVisiveis() {
   return EXPLORAR_SITIOS.filter(function (x) {
+    if (typeof x.aberto === 'function' && !x.aberto()) return false;
     return typeof ecraDesbloqueado !== 'function' || ecraDesbloqueado(x.ecra);
   });
 }
@@ -294,7 +297,7 @@ function explorarFotoHtml(src) {
 
 function explorarCartaoSitioHtml(x) {
   return '<div class="explorar-cartao" data-sitio="' + x.id + '">' +
-    explorarFotoHtml(x.foto) +
+    (x.foto ? explorarFotoHtml(x.foto) : '') +
     '<div class="explorar-texto">' +
       '<p class="explorar-nome">' + explorarEscapar(t(x.nomeKey)) + '</p>' +
       '<p class="explorar-frase">' + explorarEscapar(t(x.fraseKey)) + '</p>' +

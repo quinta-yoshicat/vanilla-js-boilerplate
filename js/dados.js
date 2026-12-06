@@ -3,16 +3,16 @@
 // como dados (ver dados/LEIAME.md). Os ficheiros de dados/ chamam
 // dadosAcrescentar(tipo, entrada); a entrada é conferida e, se estiver
 // bem, entra no fim da lista certa (VISITAS, NIVEIS_CONFIG,
-// HISTORIA_NIVEIS, CAPITULOS_CONFIG, ENCYCLOPEDIA_ENTRIES, PALAVRAS_DA_QUINTA, PROVA_DESCRICOES / PROVA_ENSINO).
+// HISTORIA_NIVEIS, CAPITULOS_CONFIG, ENCYCLOPEDIA_ENTRIES, PALAVRAS_DA_QUINTA, PROVA_DESCRICOES / PROVA_ENSINO, RIMAS).
 //
 // Regras:
 //   - Nunca lança erro nem parte o arranque: uma entrada má é IGNORADA e
 //     avisa na consola (console.warn) com o motivo.
 //   - Nunca substitui nem muda uma entrada que já existe: só acrescenta.
 //   - Carrega DEPOIS dos ficheiros que definem as listas (niveis.js,
-//     historia.js, capitulos.js, visitas.js, explorar.js, palavras.js, prova.js) e ANTES de js/main.js.
+//     historia.js, capitulos.js, visitas.js, explorar.js, palavras.js, prova.js, rima.js) e ANTES de js/main.js.
 //
-// Tipos: 'visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas' e 'objetivos'. Um objetivo
+// Tipos: 'visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos' e 'rimas'. Um objetivo
 // de dados liga-se a um objetivo que já existe (o seu «evento»): a regra de «posso cumprir hoje» e o que o faz avançar
 // são os desse objetivo (js/objetivos.js); a entrada só traz o id, o evento, o alvo e o texto.
 //
@@ -39,9 +39,14 @@
 //                 que ensina essa cor (PROVA_ENSINO, uma por cor). Os textos não podem ter números, nem «dias», «horas» ou
 //                 «anos» (nas 3 línguas), nem «Fygmo»; uma descrição não diz o nome de nenhuma cor (seria dar a
 //                 resposta); a linha que ensina diz o nome da SUA cor e de nenhuma outra.
+//   rimas:     { id, pt: R, en: R, es: R [, fr: R] }   com R = { linha1, linha2, certa, erradas: [do Fygmo, normal] }
+//                 um verso da «Rima do dia» (js/rima.js, RIMAS). linha1: a primeira linha; linha2: a segunda, com UM só «___» (o espaço
+//                 em branco); certa: a palavra que rima; erradas: duas palavras que NÃO rimam, a 1.ª a «do Fygmo II» (absurda e cómica) e a
+//                 2.ª uma errada normal. As 3 palavras são diferentes entre si e sem espaços. Sem < > &. pt, en e es obrigatórias; fr
+//                 opcional (onde falte, o jogo usa o português). O jogo NÃO verifica se rima: isso confere quem escreve e quem revê.
 // ---------------------------------------------------------------------
 
-const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'];
+const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos', 'rimas'];
 // pt, en e es são obrigatórias em toda a entrada nova. O francês (fr) é OPCIONAL até estar completo:
 // se a entrada o trouxer aceita-se (texto não vazio), mas nunca se exige; onde falte, cai para o português.
 const DADOS_LINGUAS = ['pt', 'en', 'es'];
@@ -57,7 +62,7 @@ const DADOS_FORMATO_ID_CRITERIO = /^[A-Za-z0-9_]+$/;
 
 // O que já entrou por aqui: { id } por tipo (e { id, nivel } nas histórias). Serve para os
 // testes e para o validador (scripts/verificar-dados.js) saberem o que veio de dados/.
-const DADOS_ACRESCENTADOS = { visitas: [], niveis: [], historias: [], capitulos: [], enciclopedia: [], palavras: [], provas: [], objetivos: [] };
+const DADOS_ACRESCENTADOS = { visitas: [], niveis: [], historias: [], capitulos: [], enciclopedia: [], palavras: [], provas: [], objetivos: [], rimas: [] };
 
 function dadosAvisar(tipo, entrada, motivo) {
   let nome = '?';
@@ -343,8 +348,52 @@ function dadosInserirObjetivo(e) {
   objetivoRegistarDeDados(e);
 }
 
-const DADOS_CONFERIDORES = { visitas: dadosMotivoVisita, niveis: dadosMotivoNivel, historias: dadosMotivoHistoria, capitulos: dadosMotivoCapitulo, enciclopedia: dadosMotivoEnciclopedia, palavras: dadosMotivoPalavra, provas: dadosMotivoProva, objetivos: dadosMotivoObjetivo };
-const DADOS_INSERTORES = { visitas: dadosInserirVisita, niveis: dadosInserirNivel, historias: dadosInserirHistoria, capitulos: dadosInserirCapitulo, enciclopedia: dadosInserirEnciclopedia, palavras: dadosInserirPalavra, provas: dadosInserirProva, objetivos: dadosInserirObjetivo };
+// Rima do dia: um verso por entrada, em cada língua { linha1, linha2 (com UM «___»), certa, erradas: [do Fygmo, normal] }. Só confere a forma:
+// não consegue (nem tenta) saber se as palavras rimam.
+const DADOS_RIMA_BRANCO = '___';
+function dadosMotivoRimaLingua(r, l) {
+  if (!dadosEObjeto(r)) return 'falta o verso em ' + l + ' ({ linha1, linha2, certa, erradas })';
+  if (!dadosTemTexto(r.linha1)) return 'falta a linha1 em ' + l;
+  if (!dadosTemTexto(r.linha2)) return 'falta a linha2 em ' + l;
+  if (r.linha1.indexOf(DADOS_RIMA_BRANCO) !== -1) return 'a linha1 em ' + l + ' não devia ter «___» (só a linha2 tem o espaço em branco)';
+  if (r.linha2.split(DADOS_RIMA_BRANCO).length !== 2) return 'a linha2 em ' + l + ' devia ter exatamente um «___»';
+  if (!Array.isArray(r.erradas) || r.erradas.length !== 2) return 'as erradas em ' + l + ' deviam ser uma lista de 2 palavras (a do Fygmo e a normal)';
+  const palavras = [r.certa, r.erradas[0], r.erradas[1]];
+  const nomes = ['a certa', 'a errada do Fygmo', 'a errada normal'];
+  for (let i = 0; i < palavras.length; i++) {
+    if (!dadosTemTexto(palavras[i])) return 'falta ' + nomes[i] + ' em ' + l;
+    if (palavras[i] !== palavras[i].trim() || /\s/.test(palavras[i])) return nomes[i] + ' em ' + l + ' devia ser uma só palavra, sem espaços';
+  }
+  const chaves = palavras.map(function (p) { return p.toLowerCase(); });
+  if (new Set(chaves).size !== 3) return 'as 3 palavras em ' + l + ' devem ser diferentes entre si';
+  const todos = [r.linha1, r.linha2].concat(palavras).join(' ');
+  if (/[<>&]/.test(todos)) return 'o texto em ' + l + ' tem < > ou & (podem partir os cartões)';
+  return null;
+}
+
+function dadosMotivoRima(e) {
+  if (typeof RIMAS === 'undefined') return 'o jogo ainda não tem a lista RIMAS (js/rima.js; ordem dos scripts)';
+  if (dadosJaTemId(RIMAS, e.id)) return 'já existe uma rima com este id';
+  const linguas = e[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  for (let i = 0; i < linguas.length; i++) {
+    const m = dadosMotivoRimaLingua(e[linguas[i]], linguas[i]);
+    if (m) return m;
+  }
+  return null;
+}
+
+function dadosInserirRima(e) {
+  const rima = { id: e.id };
+  const linguas = e[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  linguas.forEach(function (l) {
+    const r = e[l];
+    rima[l] = { linha1: r.linha1, linha2: r.linha2, certa: r.certa, erradas: [r.erradas[0], r.erradas[1]] };
+  });
+  RIMAS.push(rima);
+}
+
+const DADOS_CONFERIDORES = { visitas: dadosMotivoVisita, niveis: dadosMotivoNivel, historias: dadosMotivoHistoria, capitulos: dadosMotivoCapitulo, enciclopedia: dadosMotivoEnciclopedia, palavras: dadosMotivoPalavra, provas: dadosMotivoProva, objetivos: dadosMotivoObjetivo, rimas: dadosMotivoRima };
+const DADOS_INSERTORES = { visitas: dadosInserirVisita, niveis: dadosInserirNivel, historias: dadosInserirHistoria, capitulos: dadosInserirCapitulo, enciclopedia: dadosInserirEnciclopedia, palavras: dadosInserirPalavra, provas: dadosInserirProva, objetivos: dadosInserirObjetivo, rimas: dadosInserirRima };
 
 // Acrescenta UMA entrada. Devolve true se entrou, false se foi ignorada (com um console.warn
 // a dizer porquê). Nunca lança erro.

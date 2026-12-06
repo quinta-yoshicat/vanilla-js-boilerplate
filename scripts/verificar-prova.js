@@ -333,7 +333,7 @@ const MUTACOES = [
   ['sem o campo no estado', 'state.js', '    prova: {\n      ultimoDia: null,\n      dias: 0,\n      acertos: 0\n    },\n', '    provaX: {},\n'],
   ['nuvem: dias desce', 'nuvem.js', 'dias: Math.max(x.dias, y.dias)', 'dias: y.dias'],
   ['nuvem: ultimoDia o mais antigo', 'nuvem.js', 'ultimoDia: nuvemLevesMaisRecente(x.ultimoDia, y.ultimoDia), dias: Math.max', 'ultimoDia: nuvemLevesMaisAntiga(x.ultimoDia, y.ultimoDia), dias: Math.max'],
-  ['nuvem: sem a área', 'nuvem.js', "'encomendas', 'prova', 'moinho'];", "'encomendas', 'moinho'];"],
+  ['nuvem: sem a área', 'nuvem.js', "'encomendas', 'prova', 'rima', 'moinho'];", "'encomendas', 'rima', 'moinho'];"],
   ['validador aceita números', 'dados.js', 'const DADOS_PROVA_PROIBIDO = /\\d|', 'const DADOS_PROVA_PROIBIDO = /'],
   ['validador aceita «dias»', 'dados.js', '\\b(dias?|days?|d[ií]as?|horas?', '\\b(days?|horas?'],
   ['validador aceita o nome da cor', 'dados.js', "      if (tem && (e.ensino !== true || c !== e.cor)) return", '      if (false) return'],

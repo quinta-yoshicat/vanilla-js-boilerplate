@@ -22,7 +22,7 @@ const vm = require('vm');
 const RAIZ = path.join(__dirname, '..');
 const STATE_JS = fs.readFileSync(path.join(RAIZ, 'js', 'state.js'), 'utf8');
 const NUVEM_JS = fs.readFileSync(path.join(RAIZ, 'js', 'nuvem.js'), 'utf8');
-const AREAS = ['despensa', 'visitas', 'lagar', 'camara', 'roxo', 'loja', 'reserva', 'colecao', 'encomendas', 'prova', 'moinho'];
+const AREAS = ['despensa', 'visitas', 'lagar', 'camara', 'roxo', 'loja', 'reserva', 'colecao', 'encomendas', 'prova', 'rima', 'moinho'];
 // O fim do dia D para o moinho (js/nuvem.js, nuvemLevesMoinho): um carimbo anterior às 20:00 UTC do dia da recompensa já foi gasto nela.
 const HORA_MS = 3600000;
 function gastoAteDoDia(d) { return Date.parse(d + 'T00:00:00Z') + 20 * HORA_MS; }
@@ -145,6 +145,7 @@ function estadoAleatorio(rnd) {
     colecao: { arrumouDia: dia() },
     encomendas: { atual: atual, ultimoDia: dia(), cumpridas: n() },
     prova: { ultimoDia: dia(), dias: n(), acertos: n() },
+    rima: { ultimoDia: dia(), dias: n(), acertos: n(), apresentado: rnd() < 0.5 },
     moinho: moinhoAleatorio(rnd, dia, n)
   };
 }
@@ -246,6 +247,10 @@ function correr(fonteNuvem) {
   ok(J(VH([{ dia: '2026-10-11', id: 'valentim', feita: false }, { dia: '2026-10-11', id: 'marisa', feita: true }])) === '{"dia":"2026-10-11","id":"valentim","feita":false}', 'visitas.hoje: mesmo dia, ids diferentes: fica o do base (ao contrário)');
   ok(J(VH([{ dia: '2026-10-11', id: 'marisa', feita: true }, { dia: '2026-10-11', id: 'marisa', feita: true, bagaceiraDia: '2026-10-11' }])) === '{"dia":"2026-10-11","id":"marisa","feita":true,"bagaceiraDia":"2026-10-11"}', 'visitas.hoje: o copo de bagaceira já oferecido noutro aparelho não se perde');
   ok(J(VH([{ dia: '2026-10-11', id: 'marisa', feita: true, bagaceiraDia: '2026-10-11' }, { dia: '2026-10-11', id: 'marisa', feita: true }])) === '{"dia":"2026-10-11","id":"marisa","feita":true,"bagaceiraDia":"2026-10-11"}', 'visitas.hoje: o copo de bagaceira do base também fica');
+  // rima {ultimoDia, dias, acertos, apresentado}: o dia mais recente, o MAIOR de dias e acertos, apresentado se algum for true
+  const RI = function (a, b) { return J(juntar(L({ rima: a }), L({ rima: b })).rima); };
+  ok(RI({ ultimoDia: '2026-10-09', dias: 3, acertos: 5, apresentado: false }, { ultimoDia: '2026-10-10', dias: 2, acertos: 7, apresentado: true }) === '{"ultimoDia":"2026-10-10","dias":3,"acertos":7,"apresentado":true}', 'rima: o dia mais recente, o maior de dias e de acertos, apresentado se algum o viu');
+  ok(RI({ ultimoDia: 'x', dias: -1, acertos: 1.5, apresentado: 'sim' }, null) === '{"ultimoDia":null,"dias":0,"acertos":0,"apresentado":false}' && J(juntar(L({}), L({})).rima) === '{"ultimoDia":null,"dias":0,"acertos":0,"apresentado":false}', 'rima: o mal formado conta como nunca ter jogado');
   // moinho {fechadoEm, dia}: o dia mais recente; o carimbo por gastar mais antigo; um carimbo já gasto numa recompensa não ressuscita
   const MO = function (a, b) { return J(juntar(L({ moinho: a }), L({ moinho: b })).moinho); };
   const U = function (d) { return Date.parse(d + 'T00:00:00Z'); };
@@ -295,8 +300,9 @@ function correr(fonteNuvem) {
 
   // ---------------------------------------------------------------- (c) dois aparelhos, nos dois ramos
   const base = function (rep, em, extra) { return Object.assign({ reputacao: rep, ultimaGravacaoEm: em }, extra); };
-  const feitoA = { // aparelho A: o Lagar, 2 trocas e a comporta do moinho de maré fechada
+  const feitoA = { // aparelho A: o Lagar, 2 trocas, a comporta do moinho de maré fechada e a Rima do dia
     moinho: { fechadoEm: 1790000000000, dia: null },
+    rima: { ultimoDia: '2026-10-10', dias: 2, acertos: 4, apresentado: true },
     lagar: { ultimoDia: '2026-10-10', dias: 3, mesaDia: '2026-10-10', mesaSadoDia: '2026-10-09', mesaAzeitaoDia: '2026-10-08', mesaSesimbraDia: '2026-10-07', mesaPalmelaDia: '2026-10-06', mesaAlcacerDia: '2026-10-05', mesaMontadoDia: '2026-10-04', assaltoDia: '2026-10-09' },
     despensa: { recebidos: { queijo_azeitao: 1, choco_sado: 1 }, entregues: {}, primeiraTroca: { queijo_azeitao: '2026-10-08', choco_sado: '2026-10-10' }, hoje: { dia: '2026-10-10', feitas: { sr_armindo: true, dona_rosa: true } } }
   };
@@ -304,11 +310,11 @@ function correr(fonteNuvem) {
     loja: { dia: '2026-10-11', vendasHoje: 2 },
     visitas: { feitas: { valentim: '2026-10-11' }, hoje: { dia: '2026-10-11', id: 'valentim', feita: true } }
   };
-  const tudo = function (e) { return J({ lagar: e.lagar, despensa: e.despensa, loja: e.loja, visitas: e.visitas, moinho: e.moinho }); };
+  const tudo = function (e) { return J({ lagar: e.lagar, despensa: e.despensa, loja: e.loja, visitas: e.visitas, moinho: e.moinho, rima: e.rima }); };
   const esperado = (function () { const e = {}; AREAS.forEach(function (k) { e[k] = defeito[k]; }); return Object.assign(e, feitoA, feitoB); })();
   const verTudo = function (g, quem) {
     const e = JSON.parse(g.ev('JSON.stringify(state)'));
-    ok(tudo(e) === tudo(esperado), quem + ' devia ter tudo (Lagar, 2 trocas, comporta do moinho, Loja e 1 visita), tem: ' + tudo(e));
+    ok(tudo(e) === tudo(esperado), quem + ' devia ter tudo (Lagar, 2 trocas, comporta do moinho, Rima do dia, Loja e 1 visita), tem: ' + tudo(e));
   };
   ['local', 'nuvem'].forEach(function (ramo) {
     const nuvem = nuvemFalsa({});
@@ -380,7 +386,9 @@ const MUTACOES = [
   ['o moinho: perde o carimbo', 'fechadoEm: vivos.length > 0 ? Math.min.apply(null, vivos) : null', 'fechadoEm: null'],
   ['o moinho: o limite do gasto vem cedo demais', '+ 20 * 3600000;', '+ 10 * 3600000;'],
   ['o moinho: o limite do gasto vem tarde demais', '+ 20 * 3600000;', '+ 30 * 3600000;'],
-  ['o moinho: fora da lista das áreas leves', "'encomendas', 'prova', 'moinho'];", "'encomendas', 'prova'];"],
+  ['o moinho: fora da lista das áreas leves', "'encomendas', 'prova', 'rima', 'moinho'];", "'encomendas', 'prova', 'rima'];"],
+  ['a rima: fora da lista das áreas leves', "'encomendas', 'prova', 'rima', 'moinho'];", "'encomendas', 'prova', 'moinho'];"],
+  ['a rima: o dia mais antigo', 'ultimoDia: nuvemLevesMaisRecente(x.ultimoDia, y.ultimoDia), dias: Math.max(x.dias, y.dias), acertos: Math.max(x.acertos, y.acertos), apresentado', 'ultimoDia: nuvemLevesMaisAntiga(x.ultimoDia, y.ultimoDia), dias: Math.max(x.dias, y.dias), acertos: Math.max(x.acertos, y.acertos), apresentado'],
   ['a Loja ignora o dia mais recente', 'else if (lojaDb > lojaDa) loja = { dia: lojaDb, vendasHoje: nuvemLevesInteiro(ob.vendasHoje) };', 'else if (lojaDb > lojaDa) loja = { dia: lojaDa, vendasHoje: nuvemLevesInteiro(oa.vendasHoje) };']
 ];
 let apanhadas = 0;

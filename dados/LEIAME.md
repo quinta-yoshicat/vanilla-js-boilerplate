@@ -14,6 +14,7 @@ Esta pasta é para juntar conteúdo novo ao jogo (visitas, níveis, histórias, 
 | `dados/objetivos.js` | objetivos do dia: `dadosAcrescentar('objetivos', { id, evento, alvo, texto: { pt, en, es } })` | suportado (ver «Objetivos do dia» mais abaixo); já tem `dia_explorar_2` (descobrir 2 entradas em Explorar) |
 | `dados/palavras.js` | as «Palavras da Quinta» (glossário): palavras difíceis com uma explicação simples, `dadosAcrescentar('palavras', { id, palavra, explicacao: { pt, en, es }, nivel? })`, por ordem alfabética | suportado (já tem 54: as 20 primeiras, `aguardente_vinica` a `vinho_generoso`, as 5 do pacote «Cultura da Azeitona»: `agua_ruca`, `caldeacao`, `galga`, `maquia` e `seira`, as 4 do pacote «Cultura da Cortiça»: `desboia`, `entrecasco`, `molheiro` e `tiradia`, as 3 do pacote «Cultura do Sal»: `cristalizador`, `flor_de_sal` e `marnoto`, as 4 do pacote «Cultura do Mel (Arrábida)»: `apicultor`, `colmeia`, `nectar` e `rosmaninho`, as 3 do pacote «Pesca do choco e golfinhos»: `choco`, `covo` e `roaz`, as 3 do pacote «Cultura do Arroz»: `arrozal`, `colhereiro` e `regadio`, e as 3 do pacote «Cultura do Queijo de Azeitão»: `cardo`, `coalho` e `soro`, e as 3 do pacote «Cultura das Pinhas e do Pinhão»: `miolo`, `pinha` e `pinhal`, e as 3 do pacote «Castanhas»: `magusto`, `ourico` e `souto`, as 3 do pacote «Feira de Sant'Iago»: `alvara`, `feirante` e `manteigadas`), em `PALAVRAS_DA_QUINTA` (`js/palavras.js`); **vê-se no Perfil**, a partir do nível 4, num cartão «Palavras» que abre o ecrã «Palavras da Quinta» (todas as palavras sempre visíveis, por ordem alfabética; o campo `nivel` ainda não é usado); só lê, não guarda nada. O EN e o ES não foram revistos por um nativo |
 | `dados/provas.js` | a «Prova às cegas»: as descrições de um vinho para adivinhar a cor da Cave e, por cor, a linha que a ensina, `dadosAcrescentar('provas', { id, cor (1 a 4), ensino?, texto: { pt, en, es } })` | suportado (já tem 5 descrições por cor, `prova_jovem_1` a `prova_cobre_5`, e as 4 linhas `prova_ensino_*`), em `PROVA_DESCRICOES` e `PROVA_ENSINO` (`js/prova.js`); **vê-se no ecrã da Coleção** a partir do nível 6 (PR 2 de 3: o botão «Prova às cegas com o Dr. Henrique», `js/prova-jogo.js`), uma vez por dia; cada cor tem pistas que as outras não têm («laranja cristalizada» e «frutos secos» só no Âmbar, «figo» e «noz» só no Cobre, testado em `scripts/verificar-prova-jogo.js`). O EN e o ES não foram revistos por um nativo |
+| `dados/rimas.js` | a «Rima do dia»: versos de 2 linhas com um espaço em branco e 3 palavras, `dadosAcrescentar('rimas', { id, pt, en, es, fr? })` (formato abaixo, em «Rimas») | suportado, mas **VAZIO**: entram em `RIMAS` (`js/rima.js`); o mini-jogo (`js/rima-jogo.js`) só aparece com o nível 20+ e pelo menos 3 rimas; as rimas vêm na PR seguinte |
 
 **fr é opcional até estar completo.** O francês (`fr`) pode vir numa entrada (`{ pt, en, es, fr }`) e aceita-se se for um texto não vazio, mas nunca se exige: as 3 línguas obrigatórias continuam a ser `pt`, `en` e `es`, e onde falte `fr` o jogo cai para o português. Já está traduzido em todos os ficheiros de `dados/` (`niveis`, `objetivos`, `capitulos`, `visitas`, `palavras`, `enciclopedia`, `historias`, `provas`), mas continua opcional por entrada: uma entrada nova pode vir sem `fr` e o jogo cai para o português. As entradas de `enciclopedia.js` com `fr` só entram numa lista `ENCYCLOPEDIA_ENTRIES.fr` quando o jogo a tiver. Nas provas, o `fr` segue a regra das cores como as outras línguas (a descrição não diz a cor, a linha de ensino diz só a sua; sem números, «jour(s)», «heure(s)», «an(s)», «année(s)», «mois», «semaine(s)» nem Fygmo), e num objetivo o `fr` leva o número do alvo em algarismos. O texto publicado de um objetivo (`pt`, `en`, `es`) nunca muda, mas acrescentar-lhe `fr` não conta como mudança. A língua está escondida pela constante `LINGUA_FR_ATIVA` (`js/i18n.js`, `false` até estar completa).
 
@@ -30,6 +31,27 @@ Forma de cada tipo (os textos são sempre `{ pt, en, es }`):
 - palavra: `{ id, palavra, explicacao: { pt, en, es }, nivel (inteiro a partir do 1, opcional) }`: entra em `PALAVRAS_DA_QUINTA` (`js/palavras.js`), uma vez, com as 3 explicações; a palavra é o termo em português, igual nas 3 línguas, e não pode repetir outra (sem contar acentos nem maiúsculas). O texto entra tal e qual: quem o desenhar passa-o por `escaparHtml`.
 - prova: `{ id, cor (1 Jovem, 2 Dourado, 3 Âmbar, 4 Cobre), ensino (opcional, true), texto: { pt, en, es } }`: sem `ensino` entra em `PROVA_DESCRICOES` (`js/prova.js`); com `ensino: true` é a linha que ensina a cor e entra em `PROVA_ENSINO[cor]` (só uma por cor). O id é único entre as duas. Os textos são em PT de Portugal e só falam de cor, aroma e de «pouco» ou «muito» descanso, com as palavras do jogo («mel e frutos secos», «figo e noz»): **nunca números, «dias», «horas» nem «anos»** (nem «days», «hours», «years», «días», «años») **e nunca «Fygmo»** — o validador recusa-os. Uma descrição **nunca diz o nome de uma cor** (Jovem, Dourado, Âmbar, Cobre, nas 3 línguas: seria dar a resposta); a linha que ensina diz o nome da sua cor e de mais nenhuma. Exemplo: `dadosAcrescentar('provas', { id: 'prova_dourado_6', cor: 2, texto: { pt: 'Brilho de ouro, mel novo e casca de laranja.', en: '...', es: '...' } })`.
 
+## Rimas (`dados/rimas.js`)
+
+A «Rima do dia» (nível 20+, Casa Bocage): uma ronda por dia com 3 versos. Cada verso mostra 2 linhas; a segunda acaba num espaço em branco e o jogador escolhe uma de 3 palavras. **Nesta PR o ficheiro está vazio** (só comentários): com menos de 3 rimas o mini-jogo fica escondido e o objetivo `rima_jogar` não entra no sorteio.
+
+```js
+dadosAcrescentar('rimas', {
+  id: 'rima_exemplo',                       // único, só a-z, 0-9 e _; nunca se tira nem se muda
+  pt: { linha1: '...', linha2: 'texto ___ texto', certa: 'palavra', erradas: ['do_fygmo', 'normal'] },
+  en: { ... }, es: { ... },                 // pt, en e es são obrigatórias
+  fr: { ... }                               // opcional (mas se vier, tem de estar certa)
+});
+```
+
+- `linha2` tem **exatamente um** `___` (o espaço em branco); a `linha1` não tem nenhum.
+- `certa` é a que rima; `erradas[0]` é a «do Fygmo» (absurda e cómica) e `erradas[1]` é a errada normal.
+- As 3 palavras de cada língua são **diferentes** entre si (sem contar maiúsculas) e são **uma só palavra**, sem espaços.
+- Nenhum texto tem `<`, `>` nem `&`. Texto vazio é recusado.
+- **O código NÃO confere se a palavra rima** (não consegue): quem escreve a rima confere-a. As rimas são originais (nada de versos de outros).
+- O jogo escolhe 3 rimas diferentes por dia (pelo dia de Lisboa) e baralha as 3 palavras de cada verso, sempre da mesma maneira nesse dia.
+- Acertar só conta num contador do save (`state.rima.acertos`); jogar a ronda até ao fim marca o objetivo do dia `rima_jogar` (grupo B, +2 de Reputação, alvo 1, uma vez por dia).
+
 ## Objetivos do dia (`dados/objetivos.js`)
 
 Um objetivo escrito só em dados liga-se a um objetivo que o jogo já conta (o seu **evento**) e ganha um contador: «faz isto N vezes hoje». Não leva código novo.
@@ -44,8 +66,8 @@ dadosAcrescentar('objetivos', {
 ```
 
 - **id**: como os outros (minúsculas, algarismos e `_`), único entre TODOS os objetivos (os de código também, ex.: `vinha_regar`, e os do grupo «do dia», ex.: `tempo_chuva`).
-- **evento**: um destes (os da Vinha e da Adega e os de Ação): `vinha_cavar`, `vinha_plantar`, `vinha_ervas`, `vinha_regar`, `vinha_adubar`, `vinha_compostagem`, `vinha_colher`, `adega_prensar`, `adega_alambique`, `adega_fortificar`, `adega_engarrafar`, `adega_rodar`, `proteger_vencer`, `explorar_descobrir`, `reserva_visitar`, `colecao_arrumar`, `prova_jogar`. **Nunca** `festa_tarefa`, `tempo_*` nem mesas. O grupo (Vinha/Adega ou Ação) herda-se do evento.
-- **alvo**: inteiro de 1 a 10. Os eventos que só se fazem uma vez por dia (`vinha_cavar`, `vinha_plantar`, `vinha_colher`, `adega_fortificar`, `adega_engarrafar`, `reserva_visitar`, `colecao_arrumar`, `prova_jogar`) só aceitam alvo 1. `proteger_vencer` e `explorar_descobrir` só entram no sorteio do dia se ainda couberem tantas vezes hoje.
+- **evento**: um destes (os da Vinha e da Adega e os de Ação): `vinha_cavar`, `vinha_plantar`, `vinha_ervas`, `vinha_regar`, `vinha_adubar`, `vinha_compostagem`, `vinha_colher`, `adega_prensar`, `adega_alambique`, `adega_fortificar`, `adega_engarrafar`, `adega_rodar`, `proteger_vencer`, `explorar_descobrir`, `reserva_visitar`, `colecao_arrumar`, `prova_jogar`, `rima_jogar`. **Nunca** `festa_tarefa`, `tempo_*` nem mesas. O grupo (Vinha/Adega ou Ação) herda-se do evento.
+- **alvo**: inteiro de 1 a 10. Os eventos que só se fazem uma vez por dia (`vinha_cavar`, `vinha_plantar`, `vinha_colher`, `adega_fortificar`, `adega_engarrafar`, `reserva_visitar`, `colecao_arrumar`, `prova_jogar`, `rima_jogar`) só aceitam alvo 1. `proteger_vencer` e `explorar_descobrir` só entram no sorteio do dia se ainda couberem tantas vezes hoje.
 - **texto**: nas 3 línguas, com **o número do alvo em algarismos** e mais nenhum número. Se não bater com o `alvo`, a entrada é recusada.
 - **Sorteio**: entra na lista do grupo do evento com o MESMO peso que os objetivos de código (um bilhete cada) e só se o evento for possível hoje, pela mesma regra do objetivo original.
 - **Contagem**: cada vez que o evento acontece, o objetivo sobe um passo (`n` em `state.objetivos.lista`); ao chegar ao alvo fica cumprido, com a recompensa de sempre (+2 Reputação; +5 e o selo do dia pelos três). Os objetivos de código não mudam. Um save sem `n` lê-se como 0; um id que o jogo já não conhece fica escondido, mas nunca se apaga do save.
@@ -221,7 +243,7 @@ O script só trata dos ficheiros `dados/*.js` e do `index.html`; nunca dos `js/*
 
 1. cada ficheiro de `dados/*.js` mudado (ou novo) está carregado no `index.html` por uma linha `<script src="dados/xxx.js?v=N">`;
 2. o `?v=N` dessa linha subiu em relação ao do `master`;
-3. nenhum id publicado desapareceu: os ids que o `master` tinha em cada tipo (visitas, níveis, histórias, capítulos, Enciclopédia, palavras, provas, objetivos) continuam todos lá. Um id publicado não se apaga nem se renomeia (partia os saves de quem já o tem);
+3. nenhum id publicado desapareceu: os ids que o `master` tinha em cada tipo (visitas, níveis, histórias, capítulos, Enciclopédia, palavras, provas, rimas, objetivos) continuam todos lá. Um id publicado não se apaga nem se renomeia (partia os saves de quem já o tem);
 4. nos objetivos, o alvo e o texto de um id publicado nunca mudam. O número do alvo está escrito no próprio texto; quem quiser outro alvo cria outro id;
 5. o instantâneo `dados/ids-publicados.json` existe e está bem formado;
 6. todos os ids do instantâneo ainda existem (o jogo real continua a carregá-los);
@@ -240,7 +262,7 @@ Na CI é o passo «Sincronização dos dados (?v= e ids)» de `.github/workflows
 
 ## Instantâneo de ids (`dados/ids-publicados.json`)
 
-É a lista, por tipo (`visitas`, `niveis`, `historias`, `capitulos`, `enciclopedia`, `palavras`, `provas`, `objetivos`), dos ids que o jogo REAL carrega de `dados/` (o que o `js/dados.js` aceita, sem os que ignora com aviso). **Só cresce: nunca se tira um id** (um id publicado pode estar guardado no save de um jogador). Não é lido pelo jogo (é um `.json`, que o `index.html` não carrega); serve o `scripts/sincronizar-dados.js` e os testes.
+É a lista, por tipo (`visitas`, `niveis`, `historias`, `capitulos`, `enciclopedia`, `palavras`, `provas`, `rimas`, `objetivos`), dos ids que o jogo REAL carrega de `dados/` (o que o `js/dados.js` aceita, sem os que ignora com aviso). **Só cresce: nunca se tira um id** (um id publicado pode estar guardado no save de um jogador). Não é lido pelo jogo (é um `.json`, que o `index.html` não carrega); serve o `scripts/sincronizar-dados.js` e os testes.
 
 - **Quem o mantém:** `node scripts/sincronizar-dados.js --aplicar`, que acrescenta ao FIM da lista de cada tipo os ids novos e não mexe nos outros. Nunca se escreve à mão (se se escrever, o `--verificar` confere-o contra o jogo).
 - **O que o `--verificar` (e a CI) confere:** todos os ids do instantâneo ainda existem; todos os ids novos de `dados/` estão no instantâneo; o instantâneo da base (o `master`) está contido no de agora (só cresce); e o ficheiro existe e está bem formado (um objeto com uma lista de textos por tipo, sem ids repetidos nem tipos desconhecidos). O `--aplicar` cria o ficheiro se faltar, mas não repara um mal formado.

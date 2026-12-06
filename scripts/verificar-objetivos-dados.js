@@ -217,7 +217,7 @@ function lista(j) { return js(j.ev('state.objetivos.lista')); }
 {
   const j = novo();
   const base = j.ev('OBJETIVOS_POOL_A.length + "," + OBJETIVOS_POOL_B.length + "," + OBJETIVOS_GRUPO_C.length');
-  ok(base === '12,5,5', 'as listas de código: 12 de Vinha/Adega, 5 de Ação e 5 do Grupo C (' + base + ')');
+  ok(base === '12,6,5', 'as listas de código: 12 de Vinha/Adega, 6 de Ação (com a Rima do dia) e 5 do Grupo C (' + base + ')');
   ok(j.ev('objetivosDadosTotal') === 0 && j.ev('OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).every(function (o) { return o.dados !== true; })') === true, 'sem entradas, nada de dados nas listas');
   ok(j.ev('OBJETIVOS_EVENTOS_DADOS.every(function (e) { return !/^(festa_|tempo_|mesa)/.test(e); })') === true, 'os eventos permitidos nunca incluem festas, tempo nem mesas');
 }

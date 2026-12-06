@@ -19,7 +19,7 @@ const path = require('path');
 const vm = require('vm');
 
 const RAIZ = path.join(__dirname, '..');
-const FICHEIROS_DE_DADOS = ['visitas.js', 'niveis.js', 'historias.js', 'capitulos.js', 'objetivos.js', 'enciclopedia.js', 'palavras.js', 'provas.js'];
+const FICHEIROS_DE_DADOS = ['visitas.js', 'niveis.js', 'historias.js', 'capitulos.js', 'objetivos.js', 'enciclopedia.js', 'palavras.js', 'provas.js', 'rimas.js'];
 
 function abrirJogo(opcoes) {
   const o = opcoes || {};
@@ -78,6 +78,8 @@ function abrirJogo(opcoes) {
   if (fs.existsSync(path.join(jsDir, 'palavras.js'))) carregar(path.join(jsDir, 'palavras.js'), 'js/palavras.js');
   // js/prova.js (as listas da Prova às cegas) também vem antes do dados.js, como no index.html; uma pasta de js/ antiga pode não o ter.
   if (fs.existsSync(path.join(jsDir, 'prova.js'))) carregar(path.join(jsDir, 'prova.js'), 'js/prova.js');
+  // js/rima.js (a lista RIMAS da Rima do dia) também vem antes do dados.js; uma pasta de js/ antiga pode não o ter.
+  if (fs.existsSync(path.join(jsDir, 'rima.js'))) carregar(path.join(jsDir, 'rima.js'), 'js/rima.js');
   // js/dados.js e os ficheiros de dados/ vêm depois das listas (como no index.html); uma pasta de js/
   // antiga (cópia) pode não ter o dados.js.
   if (fs.existsSync(path.join(jsDir, 'dados.js'))) {
