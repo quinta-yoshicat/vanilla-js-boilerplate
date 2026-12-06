@@ -235,7 +235,7 @@ const CAPITULOS_STRINGS = {
 // Como fStr() em js/festas.js: os textos do capítulo "id" (ou "ui") no
 // idioma atual, com o português como reserva.
 function cStr(id) {
-  const dict = juntarComReserva(CAPITULOS_STRINGS, currentLang);
+  const dict = typeof juntarComReserva === 'function' ? juntarComReserva(CAPITULOS_STRINGS, currentLang) : (CAPITULOS_STRINGS[currentLang] || CAPITULOS_STRINGS.pt);
   const base = dict[id] || CAPITULOS_STRINGS.pt[id] || {};
   // Uma entrada de CAPITULOS_CONFIG pode trazer titulo e/ou objetivo { pt, en, es }:
   // têm prioridade sobre CAPITULOS_STRINGS.
