@@ -329,7 +329,8 @@ dadosAcrescentar('historias', {
         pt: 'Arroz de marisco, de tamboril ou malandro: cada prato pode guardar um bocadinho do Sado.',
         en: 'Seafood rice, monkfish rice or arroz malandro: every dish can hold a little bit of the Sado.',
         es: 'Arroz de marisco, de rape o malandro: cada plato puede guardar un poquito del Sado.',
-        fr: 'Riz aux fruits de mer, à la lotte ou « malandro » : chaque plat peut garder un petit bout du Sado.'
+        fr: 'Riz aux fruits de mer, à la lotte ou « malandro » : chaque plat peut garder un petit bout du Sado.',
+        ptbr: 'Arroz de marisco, de tamboril ou malandro: cada prato pode guardar um pedacinho do Sado.'
       }
     }
   ]

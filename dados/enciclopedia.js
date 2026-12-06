@@ -143,12 +143,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'pesca_choco_sado',
   nivelMinimo: 9,
-  titulo: { pt: 'O choco do Sado', en: 'The Sado cuttlefish', es: 'El choco del Sado', fr: 'La seiche du Sado' },
+  titulo: { pt: 'O choco do Sado', en: 'The Sado cuttlefish', es: 'El choco del Sado', fr: 'La seiche du Sado', ptbr: 'O choco do Sado' },
   texto: {
     pt: 'No estuário do Sado apanha-se choco com covos, que são armadilhas, e com redes. O choco também é uma das comidas preferidas dos golfinhos-roazes que vivem no estuário. Em 2023 nasceram seis crias, o maior número desde que esta comunidade começou a ser acompanhada, há cerca de 40 anos. Cientistas estudam como a água do estuário mudou nas últimas décadas, por causa do clima e de outros fatores.',
     en: 'In the Sado estuary, cuttlefish are caught with covos, which are traps, and with nets. Cuttlefish are also one of the favorite foods of the bottlenose dolphins that live in the estuary. In 2023, six calves were born, the highest number since this community began to be monitored about 40 years ago. Scientists are studying how the water of the estuary has changed over recent decades, because of climate and other factors.',
     es: 'En el estuario del Sado se pesca choco con covos, que son trampas, y con redes. El choco también es una de las comidas preferidas de los delfines mulares que viven en el estuario. En 2023 nacieron seis crías, el mayor número desde que se empezó a seguir a esta comunidad, hace unos 40 años. Los científicos estudian cómo ha cambiado el agua del estuario en las últimas décadas, por el clima y por otros factores.',
-    fr: 'Dans l’estuaire du Sado, on pêche la seiche avec des casiers, qui sont des pièges, et avec des filets. La seiche est aussi l’un des plats préférés des grands dauphins qui vivent dans l’estuaire. En 2023, six petits sont nés, le plus grand nombre depuis que cette communauté est suivie, il y a environ 40 ans. Des scientifiques étudient comment l’eau de l’estuaire a changé ces dernières décennies, à cause du climat et d’autres facteurs.'
+    fr: 'Dans l’estuaire du Sado, on pêche la seiche avec des casiers, qui sont des pièges, et avec des filets. La seiche est aussi l’un des plats préférés des grands dauphins qui vivent dans l’estuaire. En 2023, six petits sont nés, le plus grand nombre depuis que cette communauté est suivie, il y a environ 40 ans. Des scientifiques étudient comment l’eau de l’estuaire a changé ces dernières décennies, à cause du climat et d’autres facteurs.',
+    ptbr: 'No estuário do Sado pesca-se choco com covos, que são armadilhas, e com redes. O choco também é uma das comidas preferidas dos golfinhos-roazes que vivem no estuário. Em 2023 nasceram seis crias, o maior número desde que esta comunidade começou a ser acompanhada, há cerca de 40 anos. Cientistas estudam como a água do estuário mudou nas últimas décadas, por causa do clima e de outros fatores.'
   }
 });
 
@@ -184,12 +185,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'azeitao_coalho',
   imagem: 'assets/ecras/estrada_amelia.jpg',
   nivelMinimo: 7,
-  titulo: { pt: 'Como se faz o queijo de Azeitão', en: 'How Azeitão cheese is made', es: 'Cómo se hace el queso de Azeitão', fr: 'Comment on fait le fromage d’Azeitão' },
+  titulo: { pt: 'Como se faz o queijo de Azeitão', en: 'How Azeitão cheese is made', es: 'Cómo se hace el queso de Azeitão', fr: 'Comment on fait le fromage d’Azeitão', ptbr: 'Como se faz o queijo de Azeitão' },
   texto: {
     pt: 'O queijo de Azeitão coalha com a flor de cardo, que nasce sozinha no monte. O leite é filtrado, juntam-se o cardo e o sal, e a massa é espremida para tirar o soro. Depois descansa cerca de 20 dias numa casa fresca. O cardo que coalha o queijo da Serra da Estrela vem do sul do país, onde cientistas dizem que a seca e o calor excessivo estão a aumentar.',
     en: 'Azeitão cheese is curdled with cardoon flower, which grows wild in the countryside. The milk is filtered, the cardoon and salt are added, and the curd is pressed to remove the whey. Then it rests for about 20 days in a cool room. The cardoon that curdles Serra da Estrela cheese comes from the south of the country, where scientists say that drought and excessive heat are increasing.',
     es: 'El queso de Azeitão cuaja con la flor de cardo, que nace sola en el monte. La leche se filtra, se añaden el cardo y la sal, y la masa se prensa para sacar el suero. Después reposa unos 20 días en un lugar fresco. El cardo que cuaja el queso de la Serra da Estrela viene del sur del país, donde los científicos dicen que la sequía y el calor excesivo están aumentando.',
-    fr: 'Le fromage d’Azeitão caille avec la fleur de chardon, qui pousse toute seule sur la colline. Le lait est filtré, on ajoute le chardon et le sel, et la pâte est pressée pour en retirer le petit-lait. Ensuite, elle repose environ 20 jours dans une pièce fraîche. Le chardon qui fait cailler le fromage de la Serra da Estrela vient du sud du pays, où des scientifiques disent que la sécheresse et la chaleur excessive augmentent.'
+    fr: 'Le fromage d’Azeitão caille avec la fleur de chardon, qui pousse toute seule sur la colline. Le lait est filtré, on ajoute le chardon et le sel, et la pâte est pressée pour en retirer le petit-lait. Ensuite, elle repose environ 20 jours dans une pièce fraîche. Le chardon qui fait cailler le fromage de la Serra da Estrela vient du sud du pays, où des scientifiques disent que la sécheresse et la chaleur excessive augmentent.',
+    ptbr: 'O queijo de Azeitão coalha com a flor de cardo, que nasce sozinha no monte. O leite é filtrado, juntam-se o cardo e o sal, e a massa é espremida para tirar o soro. Depois descansa cerca de 20 dias numa casa fresca. O cardo que coalha o queijo da Serra da Estrela vem do sul do país, onde cientistas dizem que a seca e o calor excessivo estão aumentando.'
   }
 });
 
@@ -198,12 +200,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'pinha_tres_anos',
   imagem: 'assets/ecras/estrada_sr_albano.jpg',
   nivelMinimo: 8,
-  titulo: { pt: 'A pinha que demora três anos', en: 'The cone that takes three years', es: 'La piña que tarda tres años', fr: 'La pomme de pin qui met trois ans' },
+  titulo: { pt: 'A pinha que demora três anos', en: 'The cone that takes three years', es: 'La piña que tarda tres años', fr: 'La pomme de pin qui met trois ans', ptbr: 'A pinha que demora três anos' },
   texto: {
     pt: 'A pinha do pinheiro-manso demora cerca de três anos a ficar pronta e apanha-se no inverno, entre dezembro e março. Durante esse tempo pode ser atacada por pragas, como o sugador das pinhas, um inseto que surgiu em Portugal em 2010. Na campanha de 2022/23, as pinhas foram poucas, depois de vários anos quentes e secos.',
     en: 'The stone pine cone takes about three years to be ready and is harvested in winter, between December and March. During that time it can be attacked by pests, such as the western conifer seed bug, an insect that appeared in Portugal in 2010. In the 2022/23 season, there were few cones, after several hot and dry years.',
     es: 'La piña del pino piñonero tarda unos tres años en estar lista y se recoge en invierno, entre diciembre y marzo. Durante ese tiempo puede ser atacada por plagas, como la chinche de las piñas, un insecto que apareció en Portugal en 2010. En la campaña de 2022/23 hubo pocas piñas, tras varios años cálidos y secos.',
-    fr: 'La pomme de pin du pin parasol met environ trois ans à être prête et se ramasse en hiver, entre décembre et mars. Pendant ce temps, elle peut être attaquée par des ravageurs, comme la punaise des pommes de pin, un insecte apparu au Portugal en 2010. Lors de la campagne 2022/23, les pommes de pin ont été peu nombreuses, après plusieurs années chaudes et sèches.'
+    fr: 'La pomme de pin du pin parasol met environ trois ans à être prête et se ramasse en hiver, entre décembre et mars. Pendant ce temps, elle peut être attaquée par des ravageurs, comme la punaise des pommes de pin, un insecte apparu au Portugal en 2010. Lors de la campagne 2022/23, les pommes de pin ont été peu nombreuses, après plusieurs années chaudes et sèches.',
+    ptbr: 'A pinha do pinheiro-manso demora cerca de três anos para ficar pronta e se colhe no inverno, entre dezembro e março. Durante esse tempo pode ser atacada por pragas, como o sugador das pinhas, um inseto que surgiu em Portugal em 2010. Na campanha de 2022/23, as pinhas foram poucas, depois de vários anos quentes e secos.'
   }
 });
 

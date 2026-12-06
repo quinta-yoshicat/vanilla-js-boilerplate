@@ -2857,7 +2857,7 @@ const LINGUA_FR_ATIVA = true;
 // nem por parâmetro de endereço; um save com state.lang = 'ptbr' lê-se como português, sem ser reposto). A reserva é sempre o
 // português de Portugal (pt), chave a chave, nunca o inglês: t(), textoNaLingua() e os textos dos dados ({ pt, ..., ptbr })
 // caem para pt; os dicionários inteiros juntam-se com juntarComReserva() (abaixo).
-const LINGUA_PTBR_ATIVA = false;
+const LINGUA_PTBR_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };
