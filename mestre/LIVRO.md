@@ -62,3 +62,5 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Corres node scripts/sincronizar-dados.js --aplicar e confirmas que os testes passam.
 - Na descrição da PR, em português simples: o que acrescentaste, porque agora (data ou clima) e o que o Yoshi_Cat tem de fazer (por exemplo, imagens).
 - Nunca mesclas. Quem mescla é o Yoshi_Cat.
+
+Nota: versão 1 cria só objetivos, visitas e palavras.
