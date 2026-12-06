@@ -2841,7 +2841,7 @@ const TRANSLATIONS = {
     'vigiar.aviso.mildio': 'Há umidade no ar: é um bom dia para vigiar as folhas da vinha e arejá-la. Toca em «Vigiar a vinha».',
     'vigiar.aviso.oidio': 'O tempo está quente e seco: é um bom dia para vigiar as folhas e os cachos. Toca em «Vigiar a vinha».',
     'vinha.dica.regar': 'A água desce devagar até as raízes profundas. É dali que a videira tira o que o Moscatel vai guardar.',
-    'adega.paginaAindaDescansa': 'O lote ainda está descansando na adega. Só pode ser engarrafado quando ficar Jovem, ao fim de {tempo}.',
+    'adega.paginaAindaDescansa': 'O lote ainda está descansando na cave. Só pode ser engarrafado quando ficar Jovem, ao fim de {tempo}.',
     'perfil.apagarAviso': 'Vais apagar o teu progresso neste celular e na tua conta do Telegram. Não dá para desfazer. Os avisos do bot não se apagam aqui: para isso, escreve /apagar no chat do bot.',
     'prova.fala1': 'Nada mau. O nariz está aprendendo; a desconfiança ainda não.'
   }
