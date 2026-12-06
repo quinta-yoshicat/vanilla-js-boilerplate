@@ -1,6 +1,7 @@
 # O Mestre da Quinta (versão 1): propõe 1 a 3 entradas novas (só objetivos, visitas e palavras) em dados/ e abre UMA pull request para o
 # Yoshi_Cat rever. Só arranca à mão (Actions → Mestre → Run workflow); não tem agendamento. Nunca faz merge.
 # Por defeito corre em ENSAIO: não chama a API da Anthropic, não escreve nos ficheiros reais e não abre PR (diz no resumo da corrida o que faria).
+# A PR é aberta com o github.token, que não dispara a CI sozinha: no fim, este workflow dispara o «Testes» (testes e festas) no ramo da PR.
 # Para passar ao modo a sério falta só a chave: criar o segredo ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions) e
 # correr com «ensaio» desligado, a partir do ramo master.
 name: Mestre
@@ -21,6 +22,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Só para disparar o workflow «Testes» (gh workflow run) no ramo da PR: uma PR aberta com o github.token não dispara a CI sozinha.
+  actions: write
 
 # Uma corrida de cada vez.
 concurrency:
@@ -139,3 +142,12 @@ jobs:
           URL=$(gh api -X POST "repos/$REPO/pulls" -f title="$(cat "$SAIDA/pr-titulo.txt")" -f head="$RAMO" -f base="$DEFAULT_BRANCH" -F body=@"$SAIDA/pr-corpo.md" --jq '.html_url')
           echo "PR aberta (não mesclada): $URL"
           echo "PR aberta (não mesclada): $URL" >> "$GITHUB_STEP_SUMMARY"
+          # Uma PR aberta com o github.token NÃO dispara o gatilho pull_request do testes.yml (regra do GitHub, para evitar ciclos).
+          # O workflow_dispatch é a exceção: dispara-se a CI completa (testes e festas) no ramo da PR, no mesmo commit.
+          if gh workflow run testes.yml --ref "$RAMO"; then
+            echo "CI completa (testes e festas) disparada no ramo $RAMO: os resultados aparecem na PR dentro de momentos."
+            echo "CI completa (testes e festas) disparada no ramo $RAMO." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Não consegui disparar a CI no ramo $RAMO. Corre à mão: Actions → Testes → Run workflow, escolhendo o ramo $RAMO."
+            echo "**Atenção:** a CI não foi disparada. Corre à mão: Actions → Testes → Run workflow, no ramo $RAMO." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -448,6 +448,7 @@ function textoDaPR(ctx, aceites, rejeitadas, porque, tema, mudados, testes) {
     L.push('- **Fontes a conferir:**');
     fontes.forEach(function (a) { L.push('  - `' + a.id + '`: ' + limparLinha(a.fonte)); });
   }
+  L.push('- **Esperar pelos testes completos:** a seguir a abrir esta PR corre a CI completa, a «Testes» e a das festas. Só se mescla com os dois vistos verdes (testes e festas).');
   L.push('- **Rever e mesclar** só se estiveres de acordo: esta PR nunca se mescla sozinha.');
   if (rejeitadas.length) {
     L.push('', '## Propostas recusadas pelos validadores (não entraram)', '');

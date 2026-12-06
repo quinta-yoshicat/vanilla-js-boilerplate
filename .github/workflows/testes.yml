@@ -5,7 +5,9 @@ name: Testes
 on:
   pull_request:
     branches: ["master"]
-  # Também se pode correr à mão, no separador Actions.
+  # Também se pode correr à mão, no separador Actions, ou por outro workflow (é o que o mestre.yml faz, no ramo de cada PR do Mestre:
+  # uma PR aberta com o github.token não dispara o gatilho pull_request, mas o workflow_dispatch é permitido). Corre os dois jobs
+  # (testes e festas) no commit do ramo, por isso os resultados aparecem na PR.
   workflow_dispatch:
 
 permissions:
