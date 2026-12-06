@@ -101,8 +101,11 @@ function suite(trocasMutacao) {
     ok(ev('document.documentElement.lang') === 'pt-BR', '(b) o <html lang> devia passar a pt-BR');
     ok(ev('localeAtual()') === 'pt-BR', '(b) as datas devia usar pt-BR');
     // chave em falta cai para pt (nunca para o inglês)
-    ok(ev('Object.keys(TRANSLATIONS.ptbr).length') === 0, '(b) o bloco TRANSLATIONS.ptbr devia estar vazio');
-    ok(ev('t("nav.voltar")') === voltarPt && ev('t("nav.voltar")') !== ev('TRANSLATIONS.en["nav.voltar"]'), '(b) uma chave em falta em ptbr devia usar o pt (nunca o inglês)');
+    ok(ev('t("nav.voltar")') === voltarPt && ev('t("nav.voltar")') !== ev('TRANSLATIONS.en["nav.voltar"]') && ev('"nav.voltar" in TRANSLATIONS.ptbr') === false, '(b) uma chave em falta em ptbr devia usar o pt (nunca o inglês)');
+    // o vocabulário do Brasil já escrito (js/i18n.js, TRANSLATIONS.ptbr)
+    ok(ev('t("perfil.apagarAviso")').indexOf('celular') !== -1 && ev('t("perfil.apagarAviso")').indexOf('telemóvel') === -1, '(b) com ptbr, t("perfil.apagarAviso") devia dizer «celular»');
+    ok(ev('t("vigiar.aviso.mildio")').indexOf('umidade') !== -1 && ev('t("vigiar.aviso.mildio")').indexOf('humidade') === -1, '(b) com ptbr, t("vigiar.aviso.mildio") devia dizer «umidade»');
+    ok(ev('t("quinta.sinal.aria")') === 'Pendente no cartão da Quinta: {lista}' && ev('t("estrada.moinhoEspera")').indexOf('sendo represada') !== -1, '(b) com ptbr, outras chaves do Brasil (quinta.sinal.aria, estrada.moinhoEspera) dão o texto ptbr');
     ok(ev('t("chave.que.nao.existe")') === 'chave.que.nao.existe', '(b) uma chave que não existe em lado nenhum devolve a própria chave');
     ev('TRANSLATIONS.ptbr["nav.voltar"] = "Voltar (BR)"');
     ok(ev('t("nav.voltar")') === 'Voltar (BR)', '(b) um texto ptbr devia ser usado quando existe');
@@ -191,6 +194,22 @@ function suite(trocasMutacao) {
     ok(HTML.indexOf('btn-lingua-ptbr') > HTML.indexOf("selecionarLingua('pt')") && HTML.indexOf('btn-lingua-ptbr') < HTML.indexOf("selecionarLingua('en')"), '(e) o botão «Português (Brasil)» devia vir logo a seguir ao do português de Portugal');
     ok(/localeAtual|LOCALE_DO_IDIOMA = \{[^}]*ptbr: 'pt-BR'/.test(i18n), '(e) o LOCALE_DO_IDIOMA devia ter ptbr: pt-BR');
   }
+  // ---------------------------------------------------------------- (f) as chaves de TRANSLATIONS.ptbr
+  {
+    const j = desligado();
+    const ev = j.ev;
+    const marcadores = function (t) { return (String(t).match(/\{[^}]+\}/g) || []).sort().join(','); };
+    const chaves = JSON.parse(ev('JSON.stringify(Object.keys(TRANSLATIONS.ptbr))'));
+    ok(chaves.length >= 9, '(f) TRANSLATIONS.ptbr devia ter o vocabulário já escrito (tem ' + chaves.length + ' chaves)');
+    chaves.forEach(function (k) {
+      const pt = ev('TRANSLATIONS.pt[' + JSON.stringify(k) + ']'), br = ev('TRANSLATIONS.ptbr[' + JSON.stringify(k) + ']');
+      ok(typeof pt === 'string' && pt !== '', '(f) a chave «' + k + '» de ptbr devia existir em pt');
+      ok(typeof br === 'string' && br.trim() !== '', '(f) a chave «' + k + '» de ptbr devia ter texto');
+      if (typeof pt === 'string' && typeof br === 'string') ok(marcadores(pt) === marcadores(br), '(f) a chave «' + k + '» devia ter os mesmos {marcadores} em ptbr e em pt (pt: «' + marcadores(pt) + '», ptbr: «' + marcadores(br) + '»)');
+      ok(!/[<>&]/.test(br) && !/\b(Mestre|bot|IA)\b/.test(br.replace('chat do bot', '').replace('avisos do bot', '')), '(f) a chave «' + k + '» de ptbr sem < > &, nem «Mestre» nem «IA»');
+      ok(br !== pt, '(f) a chave «' + k + '» de ptbr devia diferir de pt (só se escreve o que muda)');
+    });
+  }
   return falhas;
 }
 
@@ -220,6 +239,10 @@ const MUTACOES = [
   ['a prova perde o ptbr', { 'dados.js': [["  if (e.texto.ptbr !== undefined) texto.ptbr = e.texto.ptbr;\n", '']] }],
   ['o objetivo perde o ptbr', { 'objetivos.js': [["e.texto.ptbr !== undefined ? { ptbr: e.texto.ptbr } : {}", '{}']] }],
   ['a Enciclopédia ignora o ptbr', { 'dados.js': [['DADOS_LINGUAS_OPCIONAIS.forEach(function (l) {\n    if (Array.isArray(ENCYCLOPEDIA_ENTRIES[l])', "['fr'].forEach(function (l) {\n    if (Array.isArray(ENCYCLOPEDIA_ENTRIES[l])"]] }],
+  ['um marcador perdido em ptbr', { 'i18n.js': [["Tenta novamente daqui a {tempo}.',\n    'quinta.sinal.aria'", "Tenta novamente daqui a pouco.',\n    'quinta.sinal.aria'"]] }],
+  ['«celular» volta a «telemóvel»', { 'i18n.js': [['neste celular e na tua conta', 'neste telemóvel e na tua conta']] }],
+  ['«umidade» volta a «humidade»', { 'i18n.js': [['Há umidade no ar', 'Há humidade no ar']] }],
+  ['uma chave de ptbr que não existe em pt', { 'i18n.js': [["    'prova.fala1': 'Nada mau. O nariz está aprendendo;", "    'prova.fala1x': 'Nada mau. O nariz está aprendendo;"]] }],
   ['a rima do ptbr não se valida', { 'dados.js': [['function dadosLinguasDe(obj) {\n  return DADOS_LINGUAS.concat(DADOS_LINGUAS_OPCIONAIS.filter(', 'function dadosLinguasDe(obj) {\n  return DADOS_LINGUAS.concat(["fr"].filter(']] }]
 ];
 let impossiveis = 0;
