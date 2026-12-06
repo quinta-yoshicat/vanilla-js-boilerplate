@@ -19,7 +19,7 @@
 //      não presta;
 //  (i) só js/prova.js, js/state.js, js/nuvem.js, js/dados.js, (desde a PR 2) js/prova-jogo.js e (desde a PR 3)
 //      js/objetivos.js (só provaPodeJogar) conhecem as regras;
-//      js/garrafa.js e js/reserva.js não usam as regras); o index.html carrega js/prova.js?v=1 depois de js/encomendas.js e
+//      js/garrafa.js e js/reserva.js não usam as regras); o index.html carrega js/prova.js?v=N depois de js/encomendas.js e
 //      antes de js/dados.js, e dados/provas.js a seguir aos outros dados/.
 //
 // Depois de passar, aplica "mutações" e confirma que o teste as apanha.
@@ -299,7 +299,7 @@ function suite(fontes) {
     ok(!PROVA_NOMES.test(fontes['garrafa.js']) && !PROVA_NOMES.test(fontes['reserva.js']), '(i) js/garrafa.js e js/reserva.js (a Coleção) não usam as regras da prova (desde a PR 2 a Coleção só desenha o que js/prova-jogo.js lhe dá)');
     const I = fontes['index.html'];
     const pos = function (f) { return I.indexOf('<script src="' + f + '?v='); };
-    ok(/<script src="js\/prova\.js\?v=1"><\/script>/.test(I) && pos('js/encomendas.js') > 0 && pos('js/prova.js') > pos('js/encomendas.js') && pos('js/prova.js') < pos('js/dados.js') && pos('js/niveis.js') < pos('js/prova.js'), '(i) js/prova.js?v=1 depois de js/encomendas.js (e de js/niveis.js) e antes de js/dados.js');
+    ok(/<script src="js\/prova\.js\?v=\d+"><\/script>/.test(I) && pos('js/encomendas.js') > 0 && pos('js/prova.js') > pos('js/encomendas.js') && pos('js/prova.js') < pos('js/dados.js') && pos('js/niveis.js') < pos('js/prova.js'), '(i) js/prova.js?v=N depois de js/encomendas.js (e de js/niveis.js) e antes de js/dados.js');
     ok(/<script src="dados\/provas\.js\?v=\d+"><\/script>/.test(I) && pos('dados/provas.js') > pos('dados/palavras.js') && pos('dados/palavras.js') > 0 && pos('dados/provas.js') < pos('js/main.js'), '(i) dados/provas.js a seguir aos outros dados/ e antes de js/main.js');
   }
   return falhas;
@@ -341,7 +341,7 @@ const MUTACOES = [
   ['uma descrição a menos', 'provas.js', "dadosAcrescentar('provas', { id: 'prova_cobre_5'", "dadosAcrescentar('provasX', { id: 'prova_cobre_5'"],
   ['descrição com o nome da cor', 'provas.js', "  pt: 'Cor de mel escuro, cheira a mel e frutos secos.", "  pt: 'Âmbar, cor de mel escuro, cheira a mel e frutos secos."],
   ['o jogo já chama a prova', 'garrafa.js', 'function garrafaLegenda(g) {', 'function garrafaProva() { return provaComecar(state, "x", false); }\nfunction garrafaLegenda(g) {'],
-  ['carregada depois de dados.js', 'index.html', '  <script src="js/prova.js?v=1"></script>\n', '']
+  ['carregada depois de dados.js', 'index.html', '  <script src="js/prova.js?v=2"></script>\n', '']
 ];
 MUTACOES.forEach(function (m) {
   const f = mutar(m[1], m[2], m[3]);

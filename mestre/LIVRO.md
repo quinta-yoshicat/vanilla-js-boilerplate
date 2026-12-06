@@ -31,7 +31,17 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Tamanhos típicos em PT: Enciclopédia cerca de 160 caracteres; visita 100 a 160; explicação de palavra 20 a 140; descrição de prova 55 a 90; objetivo cerca de 85.
 - Termos fixos: YoshiCat, Fygmo II (nunca «Fygmo 2»), Chizo, Dr. Henrique. Em ES: «el YoshiCat», «el Fygmo II». Nos textos do jogador nunca «Yoshi_Cat».
 - Nunca os caracteres < > &.
-- Todo o texto vai em PT, EN e ES, com a mesma ideia. EN e ES simples e corretos. Revê a gramática de cada língua duas vezes.
+- Todo o texto vai em PT, EN, ES e FR, com a mesma ideia. O fr é opcional para o jogo aceitar a entrada, mas escreve-o sempre. EN, ES e FR simples e corretos. Revê a gramática de cada língua duas vezes.
+
+5.1 FRANCÊS (fr)
+- Francês de França, com «tu». Traduz fielmente: sem acrescentar nem tirar factos.
+- «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem. «Sr. Valentim» passa a «M. Valentim»; nos vizinhos, «Sr.» passa a «M.» e «Dona» a «Mme».
+- «Lagar» escreve-se sempre com maiúscula (plural «Lagars»).
+- Frases dirigidas ao jogador neutras quanto ao género: nunca «tu t’es trompé» nem «tu es arrivé»; usa uma forma sem concordância («Tu as appris…», «Bravo !»).
+- Plurais em francês, nunca à portuguesa: «Moscatels» (não «Moscatéis»), «Lagars».
+- Apóstrofo tipográfico (’), nunca '. Espaço inseparável (U+00A0) antes de : ; ? ! e dentro de « » (« texto »).
+- Provas às cegas em fr: nada de números nem de «jour(s)», «heure(s)», «an(s)», «année(s)», «mois», «semaine(s)», nem «Fygmo»; e a descrição nunca diz o nome da cor (jeune, doré, ambré, cuivré); só a linha que ensina diz a sua cor.
+- Nos textos do jogo, em nenhuma língua, aparecem as palavras «Mestre», «bot» nem «IA».
 
 6. TEMPO E CLIMA
 - Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.

@@ -37,7 +37,7 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'cave_estufa',
   nivelMinimo: 5,
-  titulo: { pt: 'A «estufa» dos Moscatéis', en: 'The Moscatel "greenhouse"', es: 'La «estufa» de los Moscateles', fr: 'L’« étuve » des Moscatéis' },
+  titulo: { pt: 'A «estufa» dos Moscatéis', en: 'The Moscatel "greenhouse"', es: 'La «estufa» de los Moscateles', fr: 'L’« étuve » des Moscatels' },
   texto: {
     pt: 'Alguns produtores guardam o Moscatel em armazéns a que chamam «estufas», onde a temperatura varia muito ao longo do ano. Um estudo concluiu que essas variações fazem o vinho envelhecer mais depressa.',
     en: 'Some producers keep the Moscatel in warehouses they call "greenhouses", where the temperature varies a lot through the year. A study concluded that these variations make the wine age faster.',
@@ -82,7 +82,7 @@ dadosAcrescentar('enciclopedia', {
     pt: 'Há Moscatéis de Setúbal de colheitas muito antigas, como as de 1911 e de 1924. Uma casa de Azeitão foi lançando estas edições especiais: a de 1911 em 2014 e a de 1924 em 2024.',
     en: 'There are Moscatel de Setúbal wines from very old vintages, such as 1911 and 1924. A house in Azeitão has been releasing these special editions: 1911 in 2014 and 1924 in 2024.',
     es: 'Hay Moscateles de Setúbal de cosechas muy antiguas, como las de 1911 y 1924. Una casa de Azeitão fue lanzando estas ediciones especiales: la de 1911 en 2014 y la de 1924 en 2024.',
-    fr: 'Il existe des Moscatéis de Setúbal de très anciens millésimes, comme ceux de 1911 et de 1924. Une maison d’Azeitão a lancé ces éditions spéciales : celle de 1911 en 2014 et celle de 1924 en 2024.'
+    fr: 'Il existe des Moscatels de Setúbal de très anciens millésimes, comme ceux de 1911 et de 1924. Une maison d’Azeitão a lancé ces éditions spéciales : celle de 1911 en 2014 et celle de 1924 en 2024.'
   }
 });
 
@@ -95,7 +95,7 @@ dadosAcrescentar('enciclopedia', {
     pt: 'A oliveira chegou à Península Ibérica com os fenícios e os gregos, e os romanos deram força ao azeite. No lagar, mós de pedra, a galga, esmagavam a azeitona. A pasta ia para as seiras e era prensada com varas; depois juntava-se água quente, prensava-se outra vez e deixava-se o azeite separar-se da água. Muitos lagares eram de família ou da aldeia, e o dono da azeitona pagava com parte do azeite: a maquia. Clima: uma onda de calor pode estragar a floração, a gordura do fruto ou a maturação, conforme a altura em que chega.',
     en: 'The olive tree reached the Iberian Peninsula with the Phoenicians and the Greeks, and the Romans gave olive oil a strong boost. In the mill, stone wheels, the galga, crushed the olives. The paste went into seiras and was pressed with a lever press; then hot water was added, it was pressed again, and the oil was left to separate from the water. Many mills belonged to a family or a village, and the owner of the olives paid with part of the oil: the maquia. Climate: a heat wave can harm flowering, the fat in the fruit or ripening, depending on when it arrives.',
     es: 'El olivo llegó a la Península Ibérica con los fenicios y los griegos, y los romanos dieron un gran impulso al aceite. En la almazara, ruedas de piedra, la galga, machacaban la aceituna. La pasta se ponía en seiras y se prensaba con varas; luego se añadía agua caliente, se prensaba otra vez y se dejaba que el aceite se separara del agua. Muchas almazaras eran de una familia o de una aldea, y el dueño de la aceituna pagaba con parte del aceite: la maquia. Clima: una ola de calor puede dañar la floración, la grasa del fruto o la maduración, según el momento en que llegue.',
-    fr: 'L’olivier est arrivé dans la péninsule Ibérique avec les Phéniciens et les Grecs, et les Romains ont donné de l’élan à l’huile d’olive. Au Lagar, des meules de pierre, la galga, écrasaient l’olive. La pâte allait dans les seiras et était pressée avec des perches ; ensuite, on ajoutait de l’eau chaude, on pressait à nouveau et on laissait l’huile se séparer de l’eau. Beaucoup de Lagares appartenaient à une famille ou au village, et le propriétaire des olives payait avec une partie de l’huile : la maquia. Climat : une vague de chaleur peut abîmer la floraison, la matière grasse du fruit ou la maturation, selon le moment où elle arrive.'
+    fr: 'L’olivier est arrivé dans la péninsule Ibérique avec les Phéniciens et les Grecs, et les Romains ont donné de l’élan à l’huile d’olive. Au Lagar, des meules de pierre, la galga, écrasaient l’olive. La pâte allait dans les seiras et était pressée avec des perches ; ensuite, on ajoutait de l’eau chaude, on pressait à nouveau et on laissait l’huile se séparer de l’eau. Beaucoup de Lagars appartenaient à une famille ou au village, et le propriétaire des olives payait avec une partie de l’huile : la maquia. Climat : une vague de chaleur peut abîmer la floraison, la matière grasse du fruit ou la maturation, selon le moment où elle arrive.'
   }
 });
 
@@ -399,7 +399,7 @@ dadosAcrescentar('enciclopedia', {
     pt: 'Em Vila Nogueira de Azeitão, a casa José Maria da Fonseca foi fundada em 1834. Nas suas adegas ainda descansam moscatéis com mais de cem anos.',
     en: 'In Vila Nogueira de Azeitão, the house of José Maria da Fonseca was founded in 1834. In its cellars, Moscatel wines over a hundred years old still rest.',
     es: 'En Vila Nogueira de Azeitão, la casa José Maria da Fonseca se fundó en 1834. En sus bodegas todavía reposan moscateles de más de cien años.',
-    fr: 'À Vila Nogueira de Azeitão, la maison José Maria da Fonseca a été fondée en 1834. Dans ses chais reposent encore des moscatéis de plus de cent ans.'
+    fr: 'À Vila Nogueira de Azeitão, la maison José Maria da Fonseca a été fondée en 1834. Dans ses chais reposent encore des moscatels de plus de cent ans.'
   }
 });
 
@@ -503,7 +503,7 @@ dadosAcrescentar('enciclopedia', {
     pt: 'O Moscatel Roxo é uma casta rara, de uvas rosadas, usada há muito nos vinhos de Setúbal. Chegou a estar perto da extinção, mas foi replantada e volta a dar moscatéis premiados.',
     en: "Moscatel Roxo is a rare grape with pink berries, used for a long time in Setúbal's wines. It came close to extinction, but it was replanted and is again making award-winning moscatels.",
     es: 'La Moscatel Roxo es una variedad rara, de uvas rosadas, usada desde hace mucho en los vinos de Setúbal. Estuvo cerca de la extinción, pero se replantó y vuelve a dar moscateles premiados.',
-    fr: 'Le Moscatel Roxo est un cépage rare, aux raisins rosés, utilisé depuis longtemps dans les vins de Setúbal. Il a frôlé l’extinction, mais il a été replanté et donne de nouveau des moscatéis primés.'
+    fr: 'Le Moscatel Roxo est un cépage rare, aux raisins rosés, utilisé depuis longtemps dans les vins de Setúbal. Il a frôlé l’extinction, mais il a été replanté et donne de nouveau des moscatels primés.'
   }
 });
 
@@ -515,7 +515,7 @@ dadosAcrescentar('enciclopedia', {
     pt: 'Na Península de Setúbal há produtores familiares que fazem moscatéis há mais de cem anos. A Venâncio da Costa Lima, por exemplo, produz-os desde 1914.',
     en: 'On the Setúbal Peninsula there are family producers who have been making moscatel for over a hundred years. Venâncio da Costa Lima, for example, has produced it since 1914.',
     es: 'En la Península de Setúbal hay productores familiares que elaboran moscatel desde hace más de cien años. Venâncio da Costa Lima, por ejemplo, lo produce desde 1914.',
-    fr: 'Dans la péninsule de Setúbal, il y a des producteurs familiaux qui font des moscatéis depuis plus de cent ans. Venâncio da Costa Lima, par exemple, les produit depuis 1914.'
+    fr: 'Dans la péninsule de Setúbal, il y a des producteurs familiaux qui font des moscatels depuis plus de cent ans. Venâncio da Costa Lima, par exemple, les produit depuis 1914.'
   }
 });
 
