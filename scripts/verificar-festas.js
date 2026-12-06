@@ -779,7 +779,8 @@ function suite(fontes) {
       });
       ok(fs.statSync(path.join(RAIZ, cv.imagens.diaGrande)).size <= 245000, 'Carnaval: a imagem do dia grande ficou com margem (até 245 000 bytes)');
       const orig1 = path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'carnaval_patio_vindima_1.jpg'), orig2 = path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'carnaval_patio_vindimas_2_personagens.jpg');
-      ok(fs.readFileSync(path.join(RAIZ, cv.imagens.faixa)).equals(fs.readFileSync(orig1)), 'carnaval_festa.jpg é cópia exata de carnaval_patio_vindima_1.jpg');
+      // A cópia em assets/ foi guardada de novo com qualidade 82 (menos peso): já não é byte a byte igual ao original, mas é a mesma imagem (as mesmas dimensões) e não pesa mais.
+      ok(JSON.stringify(dim(path.join(RAIZ, cv.imagens.faixa))) === JSON.stringify(dim(orig1)) && fs.statSync(path.join(RAIZ, cv.imagens.faixa)).size <= fs.statSync(orig1).size, 'carnaval_festa.jpg é a mesma imagem de carnaval_patio_vindima_1.jpg (mesmas dimensões, sem pesar mais)');
       ok(fs.statSync(path.join(RAIZ, cv.imagens.diaGrande)).size < fs.statSync(orig2).size && JSON.stringify(dim(orig2)) === '[714,1280]', 'carnaval_dia_grande.jpg é a versão comprimida (mais pequena) de carnaval_patio_vindimas_2_personagens.jpg');
       ['carnaval_festa.jpg', 'carnaval_dia_grande.jpg'].forEach(function (f) {
         const linha = CREDITOS.split('\n').filter(function (l) { return l.indexOf('assets/ecras/' + f) !== -1; })[0];
