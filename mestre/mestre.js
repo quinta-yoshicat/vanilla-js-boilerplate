@@ -35,7 +35,7 @@ const { spawnSync } = require('child_process');
 
 const RAIZ_PADRAO = path.join(__dirname, '..');
 const MODELO = 'claude-haiku-5-5';
-const MAX_TOKENS = 2000;
+const MAX_TOKENS = 4000;
 const MAX_ENTRADAS = 3;
 const MAX_ENCICLOPEDIA = 1;
 const TIPOS = ['objetivos', 'visitas', 'palavras', 'enciclopedia', 'provas'];
@@ -205,16 +205,18 @@ async function chamarClaude(pedido, chave) {
   try { corpo = await r.json(); } catch (e) { /* sem JSON */ }
   if (!r.ok) throw new Error('a API da Anthropic respondeu com o código ' + r.status + (corpo && corpo.error && corpo.error.type ? ' (' + String(corpo.error.type).slice(0, 60) + ')' : ''));
   const texto = corpo && Array.isArray(corpo.content) ? corpo.content.filter(function (b) { return b && b.type === 'text'; }).map(function (b) { return b.text; }).join('') : '';
-  return texto;
+  return { texto: texto, stopReason: corpo && typeof corpo.stop_reason === 'string' ? corpo.stop_reason : null };
 }
 
 // Tira o objeto JSON da resposta (aceita texto à volta, por precaução). Devolve { porque, entradas } ou lança erro.
-function lerResposta(texto) {
+// Se não vier JSON (ou for inválido), o erro diz o stop_reason da API e os primeiros 300 caracteres do texto recebido (nunca a chave nem cabeçalhos).
+function lerResposta(texto, stopReason) {
   const a = String(texto).indexOf('{');
   const b = String(texto).lastIndexOf('}');
-  if (a === -1 || b < a) throw new Error('a resposta não trazia JSON');
+  const detalhe = ' (stop_reason: ' + (stopReason || 'desconhecido') + '; início da resposta: «' + String(texto).slice(0, 300).replace(/\s+/g, ' ') + '»)';
+  if (a === -1 || b < a) throw new Error('a resposta não trazia JSON' + detalhe);
   let o;
-  try { o = JSON.parse(String(texto).slice(a, b + 1)); } catch (e) { throw new Error('a resposta não era JSON válido'); }
+  try { o = JSON.parse(String(texto).slice(a, b + 1)); } catch (e) { throw new Error('a resposta não era JSON válido' + detalhe); }
   if (!o || typeof o !== 'object' || !Array.isArray(o.entradas)) throw new Error('a resposta não trazia a lista "entradas"');
   const r = { porque: typeof o.porque === 'string' ? o.porque : '', entradas: o.entradas };
   // Só o ensaio usa «rondas»: o ficheiro de exemplo traz mais de uma corrida simulada (cada uma com o máximo de entradas).
@@ -666,9 +668,9 @@ async function principal(argv, env) {
   } else {
     const livro = fs.readFileSync(path.join(__dirname, 'LIVRO.md'), 'utf8');
     const pedido = construirPedido(livro, ctx, lerExemplos(raiz), tema);
-    let texto;
-    try { texto = await chamarClaude(pedido, chave); } catch (e) { console.error('Erro: ' + String(e.message).split(chave).join('***')); return 1; }
-    try { resposta = lerResposta(texto); } catch (e) { console.error('Erro: ' + e.message); return 1; }
+    let recebido;
+    try { recebido = await chamarClaude(pedido, chave); } catch (e) { console.error('Erro: ' + String(e.message).split(chave).join('***')); return 1; }
+    try { resposta = lerResposta(recebido.texto, recebido.stopReason); } catch (e) { console.error('Erro: ' + String(e.message).split(chave).join('***')); return 1; }
     say('Resposta do Claude recebida (' + resposta.entradas.length + ' entradas propostas).');
   }
 

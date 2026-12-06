@@ -359,7 +359,7 @@ ok(JSON.parse(fs.readFileSync(path.join(TMP, 's5', 'resultado.json'), 'utf8')).a
 // ----- (e) o pedido à API, no código -----
 const FONTE = ler('mestre/mestre.js');
 ok(M.MODELO === 'claude-haiku-5-5', '(e) o modelo devia ser claude-haiku-5-5, é ' + M.MODELO);
-ok(M.MAX_TOKENS > 0 && M.MAX_TOKENS <= 2000, '(e) o limite de tokens devia ser baixo (até 2000), é ' + M.MAX_TOKENS);
+ok(M.MAX_TOKENS > 0 && M.MAX_TOKENS <= 4000, '(e) o limite de tokens devia ser baixo (até 4000), é ' + M.MAX_TOKENS);
 ok(M.MAX_ENTRADAS === 3, '(e) o máximo devia ser 3 entradas');
 ok((FONTE.match(/fetch\(/g) || []).length === 2, '(e) devia haver 2 fetch no total (o tempo e UMA chamada à API), há ' + (FONTE.match(/fetch\(/g) || []).length);
 ok((FONTE.match(/api\.anthropic\.com/g) || []).length === 1, '(e) só devia haver um endereço da API da Anthropic');
