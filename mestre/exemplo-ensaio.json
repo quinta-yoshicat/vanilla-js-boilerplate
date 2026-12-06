@@ -1,5 +1,5 @@
 {
-  "porque": "Resposta de exemplo do modo de ensaio: um objetivo de rega, uma visita de outono e uma palavra do campo.",
+  "porque": "Resposta de exemplo do modo de ensaio: ronda 1 com um objetivo, uma visita e uma palavra; ronda 2 com uma entrada da Enciclopédia e uma prova.",
   "entradas": [
     {
       "tipo": "objetivos",
@@ -18,7 +18,10 @@
       "id": "exemplo_valentim_outono",
       "personagem": "valentim",
       "reputacao": 1,
-      "condicao": { "tipo": "estacao", "valor": "outono" },
+      "condicao": {
+        "tipo": "estacao",
+        "valor": "outono"
+      },
       "texto": {
         "pt": "No outono a vinha cobre-se de amarelo e eu finjo que não me comovo. Falho sempre.",
         "en": "In autumn the vineyard turns yellow and I pretend not to be moved. I always fail.",
@@ -37,5 +40,81 @@
         "fr": "rameau de la vigne coupé à la taille, souvent utilisé comme bois de chauffage."
       }
     }
+  ],
+  "rondas": [
+    [
+      {
+        "tipo": "objetivos",
+        "id": "exemplo_regar_3",
+        "evento": "vinha_regar",
+        "alvo": 3,
+        "texto": {
+          "pt": "Rega a vinha 3 vezes e deixa o Chizo a vigiar da sombra.",
+          "en": "Water the vineyard 3 times and let Chizo keep watch from the shade.",
+          "es": "Riega la viña 3 veces y deja al Chizo vigilando desde la sombra.",
+          "fr": "Arrose la vigne 3 fois et laisse Chizo faire le guet à l’ombre."
+        }
+      },
+      {
+        "tipo": "visitas",
+        "id": "exemplo_valentim_outono",
+        "personagem": "valentim",
+        "reputacao": 1,
+        "condicao": {
+          "tipo": "estacao",
+          "valor": "outono"
+        },
+        "texto": {
+          "pt": "No outono a vinha cobre-se de amarelo e eu finjo que não me comovo. Falho sempre.",
+          "en": "In autumn the vineyard turns yellow and I pretend not to be moved. I always fail.",
+          "es": "En otoño la viña se cubre de amarillo y yo finjo que no me emociono. Siempre fallo.",
+          "fr": "En automne, la vigne se couvre de jaune et je fais semblant de ne pas être ému. Je rate à chaque fois."
+        }
+      },
+      {
+        "tipo": "palavras",
+        "id": "exemplo_sarmento",
+        "palavra": "sarmento",
+        "explicacao": {
+          "pt": "ramo da videira que se corta na poda e serve de lenha.",
+          "en": "vine shoot cut off at pruning, often used as firewood.",
+          "es": "rama de la vid que se corta en la poda y sirve de leña.",
+          "fr": "rameau de la vigne coupé à la taille, souvent utilisé comme bois de chauffage."
+        }
+      }
+    ],
+    [
+      {
+        "tipo": "enciclopedia",
+        "id": "exemplo_tanoeiro",
+        "fonte": "Exemplo de ensaio: não é um facto para publicar; numa corrida a sério a fonte tem de ser real e conferível.",
+        "nivelMinimo": 4,
+        "titulo": {
+          "pt": "O Tanoeiro e a Madeira do Vinho",
+          "en": "The Cooper and the Wood of Wine",
+          "es": "El tonelero y la madera del vino",
+          "fr": "Le tonnelier et le bois du vin"
+        },
+        "texto": {
+          "pt": "O tanoeiro é o artesão que faz barris e tonéis. A madeira, geralmente carvalho, é aquecida para se dobrar e dá ao vinho um pouco do seu sabor ao longo do estágio.",
+          "en": "The cooper is the craftsman who makes barrels and casks. The wood, usually oak, is heated so it bends, and it lends the wine a little of its flavour as it rests.",
+          "es": "El tonelero es el artesano que hace barricas y toneles. La madera, normalmente roble, se calienta para curvarse y da al vino algo de su sabor mientras reposa.",
+          "fr": "Le tonnelier est l’artisan qui fabrique les barriques et les fûts. Le bois, le plus souvent du chêne, est chauffé pour se courber et donne au vin un peu de sa saveur pendant l’élevage."
+        },
+        "clima": "Em Setúbal o verão é seco e quente, o que pede adegas frescas para o vinho repousar.",
+        "imagem_descricao": "Oficina de tanoaria à luz de lamparina, um tanoeiro de avental a montar aduelas de carvalho num barril, aparas no chão, estilo ilustração da Quinta."
+      },
+      {
+        "tipo": "provas",
+        "id": "exemplo_prova_dourado_6",
+        "cor": 2,
+        "texto": {
+          "pt": "Brilho de ouro velho, cheira a damasco maduro e a mel novo. Já descansou o suficiente.",
+          "en": "Gleam of old gold, it smells of ripe apricot and fresh honey. It has rested enough.",
+          "es": "Brillo de oro viejo, huele a albaricoque maduro y a miel nueva. Ya ha reposado lo suficiente.",
+          "fr": "Éclat d’or ancien, il sent l’abricot mûr et le miel nouveau. Il a assez reposé."
+        }
+      }
+    ]
   ]
 }

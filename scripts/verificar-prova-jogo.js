@@ -323,7 +323,7 @@ function suite(fontes) {
     const g = abrir();
     ok(g.avisos.length === 0, '(k) os dados carregam sem avisos: ' + g.avisos.join(' | '));
     const D = g.json('PROVA_DESCRICOES'), E = g.json('PROVA_ENSINO');
-    ok(D.length === 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length === 5 && E[c]; }), '(k) 5 descrições por cor e as 4 linhas que ensinam');
+    ok(D.length >= 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length >= 5 && E[c]; }), '(k) pelo menos 5 descrições por cor (o Mestre pode acrescentar mais) e as 4 linhas que ensinam');
     const SO = [[3, { pt: /laranja cristalizada/i, en: /candied orange/i, es: /naranja confitada/i, fr: /orange confite/i }], [4, { pt: /\bfigo/i, en: /\bfig\b/i, es: /\bhigo/i, fr: /\bfigue/i }], [4, { pt: /\bnoz|nozes/i, en: /walnut/i, es: /\bnue[zc]/i, fr: /\bnoix/i }], [3, { pt: /frutos secos/i, en: /dried fruit/i, es: /frutos secos/i, fr: /fruits secs/i }]];
     SO.forEach(function (s) {
       ['pt', 'en', 'es', 'fr'].forEach(function (l) {

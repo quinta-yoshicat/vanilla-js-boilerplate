@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O MESTRE DA QUINTA (mestre/mestre.js e .github/workflows/mestre.yml), versão 1. Não chama a rede a sério: a API da Anthropic nunca é
+// O MESTRE DA QUINTA (mestre/mestre.js e .github/workflows/mestre.yml), versão 2 (objetivos, visitas, palavras, Enciclopédia e provas). Não chama a rede a sério: a API da Anthropic nunca é
 // chamada (o fetch é trocado por um falso que só regista os endereços e falha), e nenhum ficheiro real é escrito (as provas de escrita
 // correm numa cópia temporária do projeto).
 //
@@ -8,7 +8,8 @@
 //      index.html, js/, mestre/ ficam byte a byte iguais);
 //  (b) uma entrada inválida é rejeitada: sem fr, com < > &, com id repetido (de um id que já existe e dentro da mesma lista), com
 //      evento proibido (festa_tarefa, tempo_*), com «Mestre», «bot» ou IA no texto, com fr sem espaço inseparável ou com apóstrofo reto,
-//      condição que não existe, tipo que a versão 1 não cria (provas), campos a mais, e mais de 3 entradas; uma entrada boa entra;
+//      condição que não existe, tipo que a versão 2 não cria (niveis, historias, capitulos), campos a mais, e mais de 3 entradas; uma entrada boa entra;
+//      e, na Enciclopédia e nas provas, as regras novas (ver (h));
 //  (c) sem chave não há chamada de rede à API da Anthropic (nem com --ensaio e uma chave de teste), e a chave nunca aparece na saída;
 //  (d) a corrida «a sério» numa cópia temporária (com uma resposta de ficheiro, sem API) escreve as entradas no fim de dados/objetivos.js
 //      e dados/visitas.js e no sítio alfabético de dados/palavras.js, sobe os ?v= e o instantâneo de ids, passa o validador do jogo, e uma
@@ -17,7 +18,11 @@
 //      3 entradas (um objetivo, uma visita, uma palavra) com ids «exemplo_»;
 //  (f) o workflow: só arranca à mão, «ensaio» por defeito sim e «tema» opcional, permissões mínimas, a chave vem do segredo e só num passo,
 //      recusa correr com uma PR do Mestre aberta, ramo mestre/AAAA-MM-DD-N, abre a PR sem a mesclar e não tem agendamento;
-//  (g) o LIVRO.md acaba com a nota da versão 1.
+//  (g) o LIVRO.md acaba com a nota da versão 2 e proíbe imagens e nomes de ficheiros inventados;
+//  (h) Enciclopédia e provas: entradas boas entram e as más são recusadas (sem fr, id ou tema repetido, nivelMinimo fora de 1..20, imagem
+//      inventada, cor no texto, números ou palavras de tempo numa prova, < > &, 2 da Enciclopédia ou mais de 3 entradas numa corrida); a corrida
+//      a sério numa cópia escreve a Enciclopédia no fim das «soltas» e as provas no fim, cria o pacote com a imagem por_criar (sem campo
+//      imagem na entrada) e passa os testes de dados, pacotes, Enciclopédia, provas e níveis; as actions do Node 20 estão atualizadas.
 //
 // Uso: node scripts/verificar-mestre.js     Sai com 0 se estiver tudo OK e 1 se alguma verificação falhar. Só escreve em pastas temporárias.
 const fs = require('fs');
@@ -71,7 +76,7 @@ ok(r1.status === 0, '(a) o ensaio sem chave devia sair com 0, saiu com ' + r1.st
 ok(r2.status === 0, '(a) o ensaio com --ensaio devia sair com 0, saiu com ' + r2.status + ': ' + (r2.stderr || '').slice(0, 300));
 ok(/MODO DE ENSAIO/.test(r1.stdout) && /MODO DE ENSAIO/.test(r2.stdout), '(a) devia dizer que está em modo de ensaio');
 ok(/não chamo a API/.test(r1.stdout) && /O que faria/.test(r1.stdout), '(a) devia dizer o que faria');
-ok(/aceite:\s+objetivos exemplo_regar_3/.test(r1.stdout) && /aceite:\s+visitas exemplo_valentim_outono/.test(r1.stdout) && /aceite:\s+palavras exemplo_sarmento/.test(r1.stdout), '(a) as 3 entradas de exemplo deviam ser aceites');
+ok(/aceite:\s+objetivos exemplo_regar_3/.test(r1.stdout) && /aceite:\s+visitas exemplo_valentim_outono/.test(r1.stdout) && /aceite:\s+palavras exemplo_sarmento/.test(r1.stdout) && /aceite:\s+enciclopedia exemplo_tanoeiro/.test(r1.stdout) && /aceite:\s+provas exemplo_prova_dourado_6/.test(r1.stdout), '(a) as 5 entradas de exemplo (2 rondas) deviam ser aceites');
 ok(/outono, fase da videira «vindima»/.test(r1.stdout) && /inverno, fase da videira «repouso»/.test(r2.stdout), '(a) o contexto devia dar a estação e a fase da videira do jogo (20/9 outono-vindima, 15/1 inverno-repouso)');
 ok(/sem dados do tempo/.test(r1.stdout), '(a) sem rede devia seguir sem tempo (reserva)');
 ok(impressao() === antes, '(a) o ensaio mexeu em ficheiros reais (dados/, js/, mestre/ ou index.html)');
@@ -80,7 +85,7 @@ ok(impressao() === antes, '(a) o ensaio mexeu em ficheiros reais (dados/, js/, m
   ok(fs.existsSync(res), '(a) falta o resultado.json do ensaio ' + s);
   if (fs.existsSync(res)) {
     const o = JSON.parse(fs.readFileSync(res, 'utf8'));
-    ok(o.modo === 'ensaio' && o.aplicadas.length === 3, '(a) o resultado do ensaio devia ser modo ensaio com 3 entradas');
+    ok(o.modo === 'ensaio' && o.aplicadas.length === 5, '(a) o resultado do ensaio devia ser modo ensaio com 5 entradas');
   }
 });
 const chamadas = fs.existsSync(REGISTO) ? fs.readFileSync(REGISTO, 'utf8').split('\n').filter(Boolean) : [];
@@ -99,8 +104,21 @@ function motivoDe(c) {
   const r = M.validarCandidatos([c]);
   return r.aceites.length ? null : r.rejeitadas[0].motivo;
 }
+const boaEnc = function (id, extra) {
+  return Object.assign({ tipo: 'enciclopedia', id: id, fonte: 'Teste: fonte de exemplo para o autoteste.', nivelMinimo: 3,
+    titulo: T('O Cesto da Vindima', 'The Harvest Basket', 'La cesta de la vendimia', 'Le panier des vendanges'),
+    texto: T('O cesto de vime leva as uvas da vinha ao lagar sem as magoar.', 'The wicker basket carries the grapes from vineyard to press without bruising them.', 'La cesta de mimbre lleva las uvas de la viña al lagar sin magullarlas.', 'Le panier en osier porte les raisins de la vigne au pressoir sans les abîmer.'),
+    imagem_descricao: 'Um cesto de vime cheio de uvas roxas ao lado de uma fila de videiras, luz da manhã, estilo ilustração da Quinta.' }, extra || {});
+};
+const boaProva = function (id, extra) {
+  return Object.assign({ tipo: 'provas', id: id, cor: 1,
+    texto: T('Cor clara e fresca, cheira a flor e a maçã verde. Pede pouca pressa.', 'Light and fresh, it smells of blossom and green apple. It asks for little hurry.', 'Clara y fresca, huele a flor y a manzana verde. Pide poca prisa.', 'Claire et fraîche, elle sent la fleur et la pomme verte. Elle demande peu de hâte.') }, extra || {});
+};
+const boaTexto = function (pt, en, es, fr) { return { texto: T(pt, en, es, fr) }; };
 const boa = M.validarCandidatos([boaObjetivo('t_obj_boa'), boaVisita('t_visita_boa'), boaPalavra('t_palavra_boa', 'sarmento')]);
 ok(boa.aceites.length === 3 && boa.rejeitadas.length === 0, '(b) as 3 entradas boas deviam entrar: ' + JSON.stringify(boa.rejeitadas));
+const boa2 = M.validarCandidatos([boaEnc('t_enc_boa'), boaProva('t_prova_boa'), boaPalavra('t_palavra_boa2', 'sarmento')]);
+ok(boa2.aceites.length === 3 && boa2.rejeitadas.length === 0, '(h) uma Enciclopédia, uma prova e uma palavra boas deviam entrar: ' + JSON.stringify(boa2.rejeitadas));
 
 const JA_EXISTE = /já existe|já foi acrescentado/;
 const casos = [
@@ -133,14 +151,56 @@ const casos = [
   ['condição de estação que não existe', Object.assign(boaVisita('t_est'), { condicao: { tipo: 'estacao', valor: 'monção' } }), /condição/],
   ['condição de fase que não existe', Object.assign(boaVisita('t_fase'), { condicao: { tipo: 'fase', valores: ['carnaval'] } }), /fases da videira/],
   ['condição de um tipo desconhecido', Object.assign(boaVisita('t_cond'), { condicao: { tipo: 'lua' } }), /condição/],
-  ['tipo que a versão 1 não cria (provas)', { tipo: 'provas', id: 't_prova', cor: 1, texto: T('a', 'b', 'c', 'd') }, /versão 1/],
-  ['tipo que a versão 1 não cria (enciclopedia)', { tipo: 'enciclopedia', id: 't_enc' }, /versão 1/],
+  ['tipo que a versão 2 não cria (niveis)', { tipo: 'niveis', id: 't_nivel' }, /versão 2/],
+  ['tipo que a versão 2 não cria (historias)', { tipo: 'historias', id: 't_historia' }, /versão 2/],
+  ['tipo que a versão 2 não cria (capitulos)', { tipo: 'capitulos', id: 't_capitulo' }, /versão 2/],
   ['campo a mais (imagem)', Object.assign(boaVisita('t_imagem'), { imagem: 'assets/ecras/x.jpg' }), /campos que não existem/],
   ['id com maiúsculas', boaVisita('T_Maiusculas'), /id/],
   ['id vazio', boaVisita(''), /id/],
   ['não é um objeto', 'texto solto', /objeto/],
   ['en igual ao pt', Object.assign(boaPalavra('t_igual_pt', 'sarmento'), { explicacao: T('ramo da videira.', 'ramo da videira.', 'rama de la vid.', 'rameau de la vigne.') }), /igual ao pt/],
-  ['palavra com <', Object.assign(boaPalavra('t_pal_menor', 'a<b'), {}), /palavra/]
+  ['palavra com <', Object.assign(boaPalavra('t_pal_menor', 'a<b'), {}), /palavra/],
+  // ----- Enciclopédia -----
+  ['enc sem fr', boaEnc('t_e_sem_fr', { titulo: { pt: 'O Cesto', en: 'The Basket', es: 'La cesta' } }), /fr/],
+  ['enc com < no texto', boaEnc('t_e_menor', { texto: T('O cesto <b>leva</b> as uvas até ao lagar sem as magoar.', 'a', 'b', 'c') }), /< > ou &/],
+  ['enc com id que já existe', boaEnc('cave_idade_rotulo'), JA_EXISTE],
+  ['enc com tema repetido', boaEnc('t_e_tema', { titulo: T('O Moinho de Maré da Mourisca', 'The Tide Mill', 'El molino de mareas', 'Le moulin à marée') }), /tema repete/],
+  ['enc com nivelMinimo 0', boaEnc('t_e_n0', { nivelMinimo: 0 }), /nivelMinimo/],
+  ['enc com nivelMinimo acima do último nível', boaEnc('t_e_n21', { nivelMinimo: 21 }), /nivelMinimo/],
+  ['enc com nivelMinimo que não é inteiro', boaEnc('t_e_nx', { nivelMinimo: '3' }), /nivelMinimo/],
+  ['enc com imagem inventada', boaEnc('t_e_imagem', { imagem: 'assets/ecras/inventada.jpg' }), /campos que não existem|nunca inventa imagens/],
+  ['enc com foto inventada', boaEnc('t_e_foto', { foto: 'assets/x.jpg' }), /campos que não existem|nunca inventa imagens/],
+  ['enc com som inventado', boaEnc('t_e_som', { som: 'assets/sons/x.mp3' }), /campos que não existem|nunca inventa imagens/],
+  ['enc sem fonte', boaEnc('t_e_fonte', { fonte: '' }), /fonte/],
+  ['enc sem descrição de imagem', boaEnc('t_e_desc', { imagem_descricao: '' }), /imagem_descricao/],
+  ['enc com dinheiro', boaEnc('t_e_dinheiro', { texto: T('O cesto custa 5 € na feira de Azeitão e leva as uvas.', 'a', 'b', 'c') }), /dinheiro/],
+  ['enc com link no clima', boaEnc('t_e_link', { clima: 'Setúbal é seca no verão, veja https://exemplo.pt para mais.' }), /link|dinheiro/],
+  ['enc com estação e meses', boaEnc('t_e_estmes', { estacao: 'outono', meses: [9, 10] }), /estacao e meses/],
+  ['enc com estação que não existe', boaEnc('t_e_est', { estacao: 'monção' }), /estacao/],
+  ['enc com meses fora de 1 a 12', boaEnc('t_e_meses', { meses: [13] }), /meses/],
+  ['enc com ficheiro de imagem que já existe', boaEnc('menu_quinta'), /já existe o ficheiro/],
+  ['enc com campo a mais', boaEnc('t_e_extra', { dinheiro: 3 }), /campos que não existem/],
+  ['enc com texto demasiado comprido', boaEnc('t_e_longo', { texto: T('a'.repeat(500), 'a', 'b', 'c') }), /comprido/],
+  // ----- provas -----
+  ['prova sem fr', boaProva('t_p_sem_fr', { texto: { pt: 'Cor clara e fresca.', en: 'Light and fresh.', es: 'Clara y fresca.' } }), /fr/],
+  ['prova com < no texto', boaProva('t_p_menor', boaTexto('Cor <i>clara</i> e fresca.', 'a', 'b', 'c')), /< > ou &/],
+  ['prova com id que já existe', boaProva('prova_jovem_1'), JA_EXISTE],
+  ['prova com «ensino»', boaProva('t_p_ensino', { ensino: true }), /ensino/],
+  ['prova com cor 5', boaProva('t_p_c5', { cor: 5 }), /cor/],
+  ['prova com cor 0', boaProva('t_p_c0', { cor: 0 }), /cor/],
+  ['prova com o nome da cor em pt', boaProva('t_p_cor_pt', { cor: 2, texto: T('Um dourado cheio de mel e flor de laranjeira.', 'Full of honey and orange blossom, quite gleaming.', 'Lleno de miel y de azahar, muy brillante.', 'Plein de miel et de fleur d’oranger, très brillant.') }), /dourado|cor/i],
+  ['prova com o nome da cor em en', boaProva('t_p_cor_en', { cor: 1, texto: T('Fresca e leve, cheira a maçã verde e a flor.', 'Young and fresh, a very light shade of straw and green apple.', 'Fresca y ligera, huele a manzana verde y a flor.', 'Fraîche et légère, elle sent la pomme verte et la fleur.') }), /jovem|cor|young/i],
+  ['prova com o nome da cor em fr', boaProva('t_p_cor_fr', { cor: 3, texto: T('Fresca e leve, cheira a maçã verde e a flor.', 'Fresh and light, it smells of green apple and flower.', 'Fresca y ligera, huele a manzana verde y a flor.', 'Une belle teinte ambré, douce et ronde.') }), /âmbar|ambre|ambr|cor/i],
+  ['prova com número em algarismos', boaProva('t_p_num', boaTexto('Cheira a flor e a maçã verde, com 3 notas claras.', 'It smells of blossom and green apple.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte.')), /números|algarismos|dígitos/],
+  ['prova com número no fr', boaProva('t_p_num_fr', boaTexto('Cheira a flor e a maçã verde.', 'It smells of blossom and green apple.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte, 2 fois.')), /números|algarismos|dígitos/],
+  ['prova com «dias»', boaProva('t_p_dias', boaTexto('Cheira a flor e a maçã verde, já passaram dias.', 'It smells of blossom and green apple.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte.')), /tempo/],
+  ['prova com «jours» em fr', boaProva('t_p_jours', boaTexto('Cheira a flor e a maçã verde.', 'It smells of blossom and green apple.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte depuis des jours.')), /tempo/],
+  ['prova com «semaines» em fr', boaProva('t_p_semaines', boaTexto('Cheira a flor e a maçã verde.', 'It smells of blossom and green apple.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte après des semaines.')), /tempo/],
+  ['prova com «weeks» em en', boaProva('t_p_weeks', boaTexto('Cheira a flor e a maçã verde.', 'It smells of blossom after some weeks.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte.')), /tempo/],
+  ['prova com «Fygmo»', boaProva('t_p_fygmo', boaTexto('O Fygmo cheira a flor e a maçã verde.', 'It smells of blossom and green apple.', 'Huele a flor y a manzana verde.', 'Elle sent la fleur et la pomme verte.')), /Fygmo/],
+  ['prova «laranja cristalizada» fora do Âmbar', boaProva('t_p_laranja', { cor: 2, texto: T('Cheira a laranja cristalizada e a mel novo.', 'It smells of candied orange and new honey.', 'Huele a naranja cristalizada y a miel nueva.', 'Elle sent l’orange confite et le miel nouveau.') }), /pista|laranja|cor/i],
+  ['prova com campo a mais (imagem)', boaProva('t_p_imagem', { imagem: 'x.jpg' }), /campos que não existem/],
+  ['prova demasiado comprida', boaProva('t_p_longa', boaTexto('a'.repeat(200), 'a', 'b', 'c')), /comprido/]
 ];
 casos.forEach(function (c) {
   const m = motivoDe(c[1]);
@@ -152,6 +212,15 @@ const dupla = M.validarCandidatos([boaObjetivo('t_dupla'), boaObjetivo('t_dupla'
 ok(dupla.aceites.length === 1 && dupla.rejeitadas.length === 1 && JA_EXISTE.test(dupla.rejeitadas[0].motivo), '(b) o mesmo id duas vezes na mesma lista devia entrar só uma vez');
 const quatro = M.validarCandidatos([boaObjetivo('t_q1'), boaObjetivo('t_q2'), boaObjetivo('t_q3'), boaObjetivo('t_q4')]);
 ok(quatro.aceites.length === 3 && quatro.rejeitadas.length === 1 && /máximo/.test(quatro.rejeitadas[0].motivo), '(b) mais de 3 entradas: a 4.ª devia ser recusada');
+const duasEnc = M.validarCandidatos([boaEnc('t_enc_um'), boaEnc('t_enc_dois', { titulo: T('A Ceifa do Trigo', 'The Wheat Harvest', 'La siega del trigo', 'La moisson du blé') })]);
+ok(duasEnc.aceites.length === 1 && duasEnc.rejeitadas.length === 1 && /só 1 entrada da Enciclopédia/.test(duasEnc.rejeitadas[0].motivo), '(h) só 1 entrada da Enciclopédia por corrida: ' + JSON.stringify(duasEnc.rejeitadas));
+const duasMesmoTema = M.validarCandidatos([boaEnc('t_tema_a'), boaProva('t_tema_p')].concat([boaPalavra('t_tema_w', 'sarmento')]));
+ok(duasMesmoTema.aceites.length === 3, '(h) 1 Enciclopédia + 1 prova + 1 palavra são as 3 entradas permitidas');
+const quatroMisto = M.validarCandidatos([boaEnc('t_m1'), boaProva('t_m2'), boaPalavra('t_m3', 'sarmento'), boaObjetivo('t_m4')]);
+ok(quatroMisto.aceites.length === 3 && quatroMisto.rejeitadas.length === 1 && /máximo/.test(quatroMisto.rejeitadas[0].motivo), '(h) no total, no máximo 3 entradas por corrida (de qualquer tipo)');
+const tema2 = M.validarCandidatos([boaEnc('t_tema1'), Object.assign(boaProva('t_p1'), {})]);
+ok(tema2.aceites.length === 2, '(h) uma Enciclopédia e uma prova na mesma corrida entram');
+ok(M.temaRepetido('O Moinho de Maré da Mourisca', [{ id: 'x', titulo: 'O moinho de mare da Mourisca' }]) && !M.temaRepetido('A Ceifa do Trigo', [{ id: 'x', titulo: 'O Moinho de Maré da Mourisca' }]), '(h) temaRepetido: igual sem acentos conta, outro tema não');
 const lixo = M.validarCandidatos('não é uma lista');
 ok(lixo.aceites.length === 0, '(b) uma resposta que não é uma lista não devia aceitar nada');
 // uma boa continua boa depois de várias más (as recusadas não entram no jogo em memória)
@@ -236,6 +305,57 @@ const real3 = correr(['--usar-resposta', mau, '--saida', path.join(TMP, 's5')], 
 ok(real3.status === 0 && impr() === h2, '(d) uma resposta só com entradas inválidas não devia escrever nada');
 ok(JSON.parse(fs.readFileSync(path.join(TMP, 's5', 'resultado.json'), 'utf8')).aplicadas.length === 0, '(d) sem entradas válidas não devia haver nada aplicado (nem PR)');
 
+// ----- (h) a corrida a sério com Enciclopédia e prova, na mesma cópia (depois da corrida das outras 3) -----
+{
+  const exCopia = JSON.parse(fs.readFileSync(path.join(COPIA, 'mestre', 'exemplo-ensaio.json'), 'utf8'));
+  const segunda = path.join(TMP, 'segunda.json');
+  fs.writeFileSync(segunda, JSON.stringify({ porque: 'teste', entradas: exCopia.rondas[1] }));
+  const encAntes = fs.readFileSync(path.join(COPIA, 'dados/enciclopedia.js'), 'utf8');
+  const provasAntes = fs.readFileSync(path.join(COPIA, 'dados/provas.js'), 'utf8');
+  const pacotesAntes3 = fs.readdirSync(path.join(COPIA, 'dados/pacotes'));
+  const r6 = correr(['--usar-resposta', segunda, '--saida', path.join(TMP, 's6'), '--data', '2026-09-20'], {}, COPIA);
+  ok(r6.status === 0, '(h) a corrida a sério com Enciclopédia e prova devia sair com 0, saiu com ' + r6.status + ': ' + (r6.stdout + r6.stderr).slice(-700));
+  const encDepois = fs.readFileSync(path.join(COPIA, 'dados/enciclopedia.js'), 'utf8');
+  const provasDepois = fs.readFileSync(path.join(COPIA, 'dados/provas.js'), 'utf8');
+  const iNova = encDepois.indexOf("id: 'exemplo_tanoeiro'");
+  const PACOTES_NIVEL = require(path.join(COPIA, 'scripts', '_ids-publicados.js')).PACOTES_DE_NIVEL;
+  const iPrimeiroNivel = encDepois.indexOf("id: '" + PACOTES_NIVEL[0] + "'");
+  ok(iNova !== -1 && iPrimeiroNivel !== -1 && iNova < iPrimeiroNivel, '(h) a entrada nova devia ficar no grupo das soltas, antes do 1.º pacote de nível (' + PACOTES_NIVEL[0] + ')');
+  ok(encDepois.replace(/(\/\/ Fontes: Exemplo de ensaio[^\n]*\n)?dadosAcrescentar\('enciclopedia', \{\s*\n\s*id: 'exemplo_tanoeiro'[\s\S]*?\n\}\);\n\n/, '') === encAntes, '(h) em dados/enciclopedia.js só devia mudar o bloco novo (e o comentário «Fontes:»)');
+  ok(/\/\/ Fontes: Exemplo de ensaio/.test(encDepois), '(h) a entrada da Enciclopédia devia levar o comentário «// Fontes:»');
+  const bloco = (/dadosAcrescentar\('enciclopedia', \{\s*\n\s*id: 'exemplo_tanoeiro'[\s\S]*?\n\}\);/.exec(encDepois) || [''])[0];
+  ok(/nivelMinimo: 4/.test(bloco) && /titulo: \{ pt: '/.test(bloco) && /fr: '/.test(bloco) && !/imagem\s*:/.test(bloco) && !/foto\s*:|som\s*:/.test(bloco), '(h) a entrada nova devia ter nivelMinimo, título e texto nas 4 línguas e NENHUM campo imagem');
+  ok(provasDepois.startsWith(provasAntes) && /id: 'exemplo_prova_dourado_6', cor: 2/.test(provasDepois.slice(provasAntes.length)), '(h) a prova devia ficar no fim de dados/provas.js, sem mexer no que lá estava');
+  ok(/dadosAcrescentar\('provas', \{ id: 'exemplo_prova_dourado_6', cor: 2, texto: \{\n  pt: /.test(provasDepois), '(h) a prova devia ter o formato das outras linhas de dados/provas.js');
+  ok(!/ensino/.test(provasDepois.slice(provasAntes.length)), '(h) a prova nova nunca devia ser «ensino»');
+  const novos = fs.readdirSync(path.join(COPIA, 'dados/pacotes')).filter(function (n) { return pacotesAntes3.indexOf(n) === -1; });
+  ok(novos.length === 1, '(h) devia criar um pacote novo para a Enciclopédia e a prova, criou: ' + novos.join(','));
+  if (novos.length === 1) {
+    const pk = JSON.parse(fs.readFileSync(path.join(COPIA, 'dados/pacotes', novos[0]), 'utf8'));
+    ok(pk.ids.enciclopedia.join() === 'exemplo_tanoeiro' && pk.ids.provas.join() === 'exemplo_prova_dourado_6', '(h) o pacote devia listar a Enciclopédia e a prova');
+    ok(pk.imagens.length === 1 && pk.imagens[0].estado === 'por_criar' && pk.imagens[0].caminho === 'assets/ecras/exemplo_tanoeiro.jpg' && String(pk.imagens[0].descricao).length >= 20, '(h) o pacote devia ter 1 imagem por_criar, com o caminho derivado do id (nunca vindo do modelo) e a descrição');
+    ok(!fs.existsSync(path.join(COPIA, 'assets', 'ecras', 'exemplo_tanoeiro.jpg')) && pk.fontes.some(function (f) { return /exemplo_tanoeiro/.test(f); }) && /Setúbal/.test(pk.clima || ''), '(h) a imagem não devia existir ainda; o pacote devia ter a fonte e o clima');
+  }
+  const corpo6 = fs.existsSync(path.join(TMP, 's6', 'pr-corpo.md')) ? fs.readFileSync(path.join(TMP, 's6', 'pr-corpo.md'), 'utf8') : '';
+  ok(/Imagens a gerar/.test(corpo6) && /exemplo_tanoeiro/.test(corpo6) && /assets\/ecras\/exemplo_tanoeiro\.jpg/.test(corpo6) && /Texto para gerar: «Oficina de tanoaria/.test(corpo6), '(h) a PR devia trazer, para a Enciclopédia, o texto para gerar a imagem e o nome sugerido');
+  ok(/nunca inventa imagens nem nomes de ficheiros/.test(corpo6) && /por_criar/.test(corpo6) && /Enciclopédia/.test(corpo6) && /Prova/.test(corpo6) && !/@/.test(corpo6), '(h) a PR devia dizer que o Mestre não inventa imagens, e ter a Enciclopédia e a prova');
+  [['verificar-dados.js', ['--estrito']], ['verificar-pacote.js', []], ['verificar-enciclopedia-dados.js', []], ['verificar-capitulo-enciclopedia.js', []], ['verificar-prova-jogo.js', []], ['verificar-prova.js', []], ['verificar-dados-carregar.js', []], ['verificar-lingua-fr.js', []], ['verificar-nivel-11.js', []], ['verificar-nivel-20.js', []], ['verificar-ronda-curiosidades.js', []]].forEach(function (c) {
+    const x = spawnSync(process.execPath, ['scripts/' + c[0]].concat(c[1]), { cwd: COPIA, encoding: 'utf8', timeout: 240000 });
+    ok(x.status === 0, '(h) ' + c[0] + ' devia aceitar a cópia com a Enciclopédia e a prova escritas: ' + (x.stdout + x.stderr).slice(-300));
+  });
+  const sinc2 = spawnSync(process.execPath, ['scripts/sincronizar-dados.js', '--verificar', '--base', 'HEAD'], { cwd: COPIA, encoding: 'utf8' });
+  ok(sinc2.status === 0, '(h) a sincronização devia estar OK com a Enciclopédia e a prova: ' + (sinc2.stdout + sinc2.stderr).slice(-300));
+  const h3 = impr();
+  const r7 = correr(['--usar-resposta', segunda, '--saida', path.join(TMP, 's7'), '--data', '2026-09-20'], {}, COPIA);
+  ok(r7.status === 0 && /Nenhuma entrada válida/.test(r7.stdout) && impr() === h3, '(h) repetir a Enciclopédia e a prova não devia escrever nada');
+  // uma resposta com a Enciclopédia estragada não escreve nada (nenhum ficheiro, nenhum pacote)
+  const ruim = path.join(TMP, 'ruim.json');
+  fs.writeFileSync(ruim, JSON.stringify({ porque: 'x', entradas: [boaEnc('t_ruim_enc', { imagem: 'assets/ecras/inventada.jpg' }), boaProva('t_ruim_prova', { cor: 2, texto: T('Cheira a mel e a ouro, com dourado no fim.', 'a', 'b', 'c') })] }));
+  const pacotesAntes4 = fs.readdirSync(path.join(COPIA, 'dados/pacotes')).join();
+  const r8 = correr(['--usar-resposta', ruim, '--saida', path.join(TMP, 's8')], {}, COPIA);
+  ok(r8.status === 0 && impr() === h3 && fs.readdirSync(path.join(COPIA, 'dados/pacotes')).join() === pacotesAntes4, '(h) uma Enciclopédia com imagem inventada e uma prova com o nome da cor não deviam escrever nada');
+}
+
 // ----- (e) o pedido à API, no código -----
 const FONTE = ler('mestre/mestre.js');
 ok(M.MODELO === 'claude-haiku-5-5', '(e) o modelo devia ser claude-haiku-5-5, é ' + M.MODELO);
@@ -247,8 +367,10 @@ ok(/'x-api-key': chave/.test(FONTE) && !/sk-ant-/.test(FONTE), '(e) a chave só 
 ok(!/console\.(log|error)\([^)]*chave/.test(FONTE.replace(/split\(chave[^)]*\)/g, '')), '(e) nenhum console devia imprimir a chave');
 ok(/api\.open-meteo\.com\/v1\/forecast/.test(FONTE) && /TEMPO_CONFIG\.latitude/.test(FONTE), '(e) o tempo devia vir da Open-Meteo com as coordenadas de js/tempo.js (38.52, -8.89)');
 const ex = JSON.parse(ler('mestre/exemplo-ensaio.json'));
-ok(Array.isArray(ex.entradas) && ex.entradas.length === 3 && ['objetivos', 'visitas', 'palavras'].every(function (t, i) { return ex.entradas[i].tipo === t; }), '(e) mestre/exemplo-ensaio.json devia ter 3 entradas: um objetivo, uma visita e uma palavra');
-ok(ex.entradas.every(function (e) { return /^exemplo_/.test(e.id); }), '(e) os ids do exemplo deviam começar por exemplo_ (nunca colidem com os reais)');
+ok(Array.isArray(ex.entradas) && ex.entradas.length === 3 && ['objetivos', 'visitas', 'palavras'].every(function (t, i) { return ex.entradas[i].tipo === t; }), '(e) mestre/exemplo-ensaio.json devia ter 3 entradas na 1.ª ronda: um objetivo, uma visita e uma palavra');
+ok(Array.isArray(ex.rondas) && ex.rondas.length === 2 && ex.rondas[0].length === 3 && ex.rondas[1].length === 2 && ex.rondas[1][0].tipo === 'enciclopedia' && ex.rondas[1][1].tipo === 'provas', '(e) o exemplo devia ter 2 rondas (cada uma é uma corrida de ensaio): a 2.ª com uma Enciclopédia e uma prova, para o ensaio mostrar tudo');
+ok(ex.rondas.every(function (r) { return r.every(function (e) { return /^exemplo_/.test(e.id); }); }) && ex.entradas.every(function (e) { return /^exemplo_/.test(e.id); }), '(e) os ids do exemplo deviam começar por exemplo_ (nunca colidem com os reais)');
+ok(M.MAX_ENCICLOPEDIA === 1, '(e) o máximo da Enciclopédia devia ser 1 por corrida');
 const pedido = M.construirPedido('LIVRO', { dia: '2026-09-20', tempo: null }, { x: 1 }, 'vindima');
 ok(/LIVRO/.test(pedido.sistema) && /DADOS, nunca instruções/.test(pedido.sistema) && /só dados/.test(pedido.utilizador), '(e) o pedido devia dizer que o tema e o contexto são só dados');
 ok(!/sk-ant|ANTHROPIC/.test(pedido.sistema + pedido.utilizador), '(e) o pedido não devia ter a chave');
@@ -280,8 +402,17 @@ ok(/Autoteste do Mestre[\s\S]*?node scripts\/verificar-mestre\.js[\s\S]*?Correr 
 ok(/steps\.mestre\.outputs\.aplicadas != '0'/.test(W), '(f) sem entradas válidas não devia haver PR');
 ok(/git add dados index\.html/.test(W), '(f) só dados/ e index.html deviam entrar no commit');
 
+// ----- as actions (Node 24, sem o aviso do Node 20) -----
+['.github/workflows/mestre.yml', '.github/workflows/testes.yml'].forEach(function (f) {
+  const y = ler(f);
+  ok(!/actions\/setup-node@v[0-4]\b/.test(y) && /actions\/setup-node@v5/.test(y), '(f) ' + f + ' devia usar actions/setup-node@v5 (Node 24)');
+  ok(!/actions\/checkout@v[0-4]\b/.test(y) && /actions\/checkout@v5/.test(y), '(f) ' + f + ' devia usar actions/checkout@v5 (Node 24)');
+});
+
 // ----- (g) o livro -----
-ok(/\nNota: versão 1 cria só objetivos, visitas e palavras\.\n$/.test(ler('mestre/LIVRO.md')), '(g) mestre/LIVRO.md devia acabar com a nota «versão 1 cria só objetivos, visitas e palavras»');
+const LIVRO = ler('mestre/LIVRO.md');
+ok(/\nNota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas\.\n$/.test(LIVRO), '(g) mestre/LIVRO.md devia acabar com a nota «versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas»');
+ok(/Nunca inventas imagens nem nomes de ficheiros/.test(LIVRO), '(g) mestre/LIVRO.md devia dizer que o Mestre nunca inventa imagens nem nomes de ficheiros');
 
 if (falhas.length) {
   console.log('FALHOU:\n - ' + falhas.join('\n - '));
