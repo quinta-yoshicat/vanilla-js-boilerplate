@@ -5,7 +5,7 @@
 //   - state.loja reparado em memória (negativo, texto, em falta); só o clique grava (um saveState) e ignora o duplo clique; recusar não grava;
 //   - fundo: granizo ou trovoada -> lojas_casas_janelas_abertas_2, chuva -> lojas_casas, o resto e tempo indisponível -> casa_loja_meio_da_vinha_4;
 //   - abre no nível 7 (o da Estrada), jogador antigo abre; nada de uvas, moeda nova, compras, garrafas nem Bagaço; nuvem intacta;
-//   - textos PT/EN/ES com as mesmas chaves; as 3 imagens são cópia exata das originais (que ficam), a 4.ª não se copia.
+//   - textos PT/EN/ES com as mesmas chaves; as 3 imagens são cópia das originais (que ficam), com as mesmas dimensões, a 4.ª não se copia.
 // Corre js/ REAIS em vm com um relógio controlado. Depois de passar, aplica "mutações" e confirma que o teste as apanha.
 //
 // Uso: node scripts/verificar-loja.js
@@ -285,7 +285,13 @@ function suite(fontes) {
         for (let i = 2; i < b.length - 9;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1]; if (m >= 0xc0 && m <= 0xc2) { hh = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; } i += 2 + b.readUInt16BE(i + 2); }
         ok(w === 714 && hh === 1280, f + ' tem 714x1280, tem ' + w + 'x' + hh);
         ok(b.length <= 250 * 1024, f + ' não devia pesar mais de 250 KB (pesa ' + b.length + ')');
-        if (fs.existsSync(path.join(orig, f))) ok(crypto.createHash('md5').update(b).digest('hex') === crypto.createHash('md5').update(fs.readFileSync(path.join(orig, f))).digest('hex'), f + ' é cópia exata do original');
+        if (fs.existsSync(path.join(orig, f))) {
+          // A cópia em assets/ foi guardada de novo com qualidade 82 (menos peso): já não é byte a byte igual, mas tem de ser a mesma imagem (as mesmas dimensões) e não pesar mais.
+          const ob = fs.readFileSync(path.join(orig, f));
+          let ow = 0, oh = 0;
+          for (let i = 2; i < ob.length - 9;) { if (ob[i] !== 0xff) { i++; continue; } const m = ob[i + 1]; if (m >= 0xc0 && m <= 0xc2) { oh = ob.readUInt16BE(i + 5); ow = ob.readUInt16BE(i + 7); break; } i += 2 + ob.readUInt16BE(i + 2); }
+          ok(ow === w && oh === hh && b.length <= ob.length, f + ' é a mesma imagem do original (mesmas dimensões, sem pesar mais)');
+        }
       }
       if (fs.existsSync(orig)) ok(fs.existsSync(path.join(orig, f)), 'o original imagens_JOGO_TELEGRAM/' + f + ' continua no sítio');
     });

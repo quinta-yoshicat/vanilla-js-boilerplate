@@ -361,7 +361,7 @@ function suite(fontes) {
     const usados = [];
     (fontes['vinha.js'] + fontes['garrafa.js']).replace(/(?:SOM_ACAO_(?:VINHA|ADEGA) = \{)([^}]*)\}/g, function (m, corpo) { corpo.replace(/:\s*'(\w+)'/g, function (m2, n) { usados.push(n); }); return m; });
     ok(usados.length >= 4 && usados.every(function (n) { return efeitos.indexOf(n) !== -1; }), 'todos os sons das ações existem em SOM_EFEITOS: ' + usados.join(','));
-    ok(fs.readdirSync(path.join(RAIZ, 'assets', 'sons')).length === 23, 'assets/sons não devia ter ficheiros novos (23: os 14 de antes, os 5 dos gestos os 3 de São Martinho e a prensa)');
+    ok(fs.readdirSync(path.join(RAIZ, 'assets', 'sons')).length === 22, 'assets/sons não devia ter ficheiros novos (22: os 13 de antes (o vento_feito_a_mao, sem uso, foi apagado), os 5 dos gestos os 3 de São Martinho e a prensa)');
   }
 
   // ---------------- 8. 1.º toque: o áudio lança-se em cada toque enquanto não corre ----------------

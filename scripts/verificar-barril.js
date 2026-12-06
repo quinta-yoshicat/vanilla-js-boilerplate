@@ -184,7 +184,7 @@ function suite(fontes) {
     const fBarril = path.join(RAIZ, 'assets/vinha/barril_botao.jpg');
     const dBarril = fs.existsSync(fBarril) ? dimensoesJpeg(fBarril) : null;
     ok(dBarril && dBarril.w === 300 && dBarril.h === 300 && fs.statSync(fBarril).size <= 100 * 1024, 'barril_botao.jpg tem 300x300 e pesa no máximo 100 KB');
-    ok(fs.existsSync(path.join(RAIZ, 'assets/vinha/barril.jpg')) && fs.statSync(path.join(RAIZ, 'assets/vinha/barril.jpg')).size === 88988, 'assets/vinha/barril.jpg (o fundo do Proteger, outra imagem) continua igual (88988 bytes)');
+    ok(fs.existsSync(path.join(RAIZ, 'assets/vinha/barril.jpg')) && fs.statSync(path.join(RAIZ, 'assets/vinha/barril.jpg')).size === 88971, 'assets/vinha/barril.jpg (o fundo do Proteger, outra imagem) continua igual (88971 bytes, depois de guardada com qualidade 82)');
     ok(fs.existsSync(path.join(RAIZ, 'assets/ecras/barril_simples.jpg')) && !fs.existsSync(path.join(RAIZ, 'barril.jpg')), 'o original barril_simples.jpg está em assets/ecras e o barril.jpg já não está na raiz');
     ok(g.reg.timers.length === 1 && g.reg.timers[0].ms === 3000, 'a marca dura ~3 s (BARRIL_CONFIG.marcaMs)');
     g.ev('barrilEscolher(0)');
@@ -277,7 +277,7 @@ function suite(fontes) {
     ['derrota.jpg', 'yoshi_cat_cruzados_derrota_3.jpg', 'chizo_lenco.jpg', 'yoshi_cat_festejar_vitoria.jpg', 'yoshi_cat_festa_vindima.jpg'].forEach(function (f) {
       ok(fs.existsSync(path.join(RAIZ, 'assets', 'ecras', f)), 'a imagem ' + f + ' tem de existir');
     });
-    ok(fs.statSync(path.join(RAIZ, 'assets', 'ecras', 'derrota.jpg')).size <= fs.statSync(path.join(RAIZ, 'assets', 'ecras', 'yoshi_cat_cruzados_derrota_3.jpg')).size, 'derrota.jpg não devia pesar mais do que a derrota que substitui');
+    ok(fs.statSync(path.join(RAIZ, 'assets', 'ecras', 'derrota.jpg')).size <= 336271, 'derrota.jpg não devia pesar mais do que a derrota que substitui pesava (336271 bytes antes de as imagens serem guardadas com qualidade 82; hoje ambas pesam menos)');
   }
   // Os outros alvos não usam a cena nova
   ['cave', 'vinha', 'nevoeiro', 'trovoada'].forEach(function (a) {
@@ -325,7 +325,7 @@ function suite(fontes) {
     ok(!/prado_grilos_ras/.test(cod), 'não usar o prado_grilos_ras.mp3');
     ok(!/sons\/[a-z_0-9]*barril|barril[a-z_0-9]*\.mp3/i.test(cod), 'sem ficheiros de som novos para o barril');
     ok((cod.match(/tocarSomFicheiro\(/g) || []).length === 4, 'o número de sons de ficheiro do Proteger não devia mudar (porco e cão, mais passos e porta do passo "Escutar à porta")');
-    ok(fs.readdirSync(path.join(RAIZ, 'assets', 'sons')).length === 23, 'assets/sons não devia ter ficheiros novos (23: os 14 de antes, os 5 dos gestos fogueira, assobio_chizo, tilintar_copos e prensa)');
+    ok(fs.readdirSync(path.join(RAIZ, 'assets', 'sons')).length === 22, 'assets/sons não devia ter ficheiros novos (22: os 13 de antes (o vento_feito_a_mao, sem uso, foi apagado), os 5 dos gestos fogueira, assobio_chizo, tilintar_copos e prensa)');
     const a = INDEX.indexOf('<script src="js/barril.js'), b = INDEX.indexOf('<script src="js/proteger.js'), c = INDEX.indexOf('<script src="js/assaltos.js');
     ok(a !== -1 && b !== -1 && a < b && c < b, 'index.html: barril.js (e assaltos.js) antes do proteger.js');
   }
