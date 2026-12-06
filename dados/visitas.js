@@ -63,9 +63,9 @@ dadosAcrescentar('visitas', {
   reputacao: 1,
   condicao: { tipo: 'estacao', valor: 'inverno' },
   texto: {
-    pt: 'No inverno a videira dorme e eu aproveito para limpar as pipas. Quem tem paciência tem sempre trabalho à espera.',
-    en: 'In winter the vine sleeps and I use the time to clean the casks. Whoever has patience always has work waiting.',
-    es: 'En invierno la viña duerme y yo aprovecho para limpiar las cubas. Quien tiene paciencia siempre tiene trabajo esperando.',
-    fr: 'En hiver, la vigne dort et j’en profite pour nettoyer les foudres. Qui a de la patience trouve toujours du travail qui l’attend.'
+    pt: 'No inverno a videira dorme e eu aproveito para limpar os barris. Quem tem paciência tem sempre trabalho à espera.',
+    en: 'In winter the vine sleeps and I use the time to clean the barrels. Anyone with patience always has work waiting.',
+    es: 'En invierno la viña duerme y yo aprovecho para limpiar las barricas. Quien tiene paciencia siempre tiene trabajo esperando.',
+    fr: 'En hiver, la vigne dort et j’en profite pour nettoyer les barriques. Qui a de la patience trouve toujours du travail qui l’attend.'
   }
 });

@@ -22,7 +22,7 @@ dadosAcrescentar('objetivos', {
   texto: {
     pt: 'Faz 3 montes de compostagem na vinha: o YoshiCat quer ver a terra a dormir bem.',
     en: 'Make 3 compost heaps in the vineyard: YoshiCat wants to see the soil sleep well.',
-    es: 'Haz 3 montones de compost en la viña: el YoshiCat quiere ver la tierra dormir bien.',
+    es: 'Haz 3 montones de compostaje en la viña: el YoshiCat quiere ver la tierra dormir bien.',
     fr: 'Fais 3 tas de compost dans la vigne : YoshiCat veut voir la terre bien dormir.'
   }
 });
