@@ -237,9 +237,9 @@ function suite(fontes) {
     const D = g.json('PROVA_DESCRICOES'), E = g.json('PROVA_ENSINO');
     ok(D.length === 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length === 5; }), '(h) 5 descrições por cor (20)');
     ok([1, 2, 3, 4].every(function (c) { return E[c] && E[c].texto; }) && Object.keys(E).length === 4, '(h) uma linha que ensina por cor');
-    const NOMES = { 1: { pt: /jovem/i, en: /young/i, es: /joven/i }, 2: { pt: /dourad/i, en: /golden/i, es: /dorad/i }, 3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i }, 4: { pt: /cobre/i, en: /copper/i, es: /cobr/i } };
-    const PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?)\b|fygmo/i;
-    ['pt', 'en', 'es'].forEach(function (l) {
+    const NOMES = { 1: { pt: /jovem/i, en: /young/i, es: /joven/i, fr: /jeunes?(?![a-zà-ÿ])/i }, 2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i }, 3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i }, 4: { pt: /cobre/i, en: /copper/i, es: /cobr/i, fr: /cuivr/i } };
+    const PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?)\b|fygmo/i;
+    ['pt', 'en', 'es', 'fr'].forEach(function (l) {
       D.forEach(function (d) {
         const x = d.texto[l];
         ok(typeof x === 'string' && x.trim().length >= 20, '(h) ' + d.id + ' em ' + l + ': texto curto de mais ou em falta');
@@ -270,7 +270,18 @@ function suite(fontes) {
       ['descrição com o nome de uma cor', bom({ id: 'p11', texto: { pt: 'Quase âmbar, com mel.', en: 'Honey and fig.', es: 'Miel e higo.' } })],
       ['ensino sem o nome da cor', bom({ id: 'p12', ensino: true, texto: { pt: 'Algum descanso, cor de ouro.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.' } })],
       ['ensino com outra cor', bom({ id: 'p13', ensino: true, texto: { pt: 'Dourado: entre o jovem e o mais escuro.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.' } })],
-      ['ensino não true', bom({ id: 'p14', ensino: 'sim' })]
+      ['ensino não true', bom({ id: 'p14', ensino: 'sim' })],
+      ['fr com números', bom({ id: 'p17', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Il a reposé 2 nuits.' } })],
+      ['fr com «jours»', bom({ id: 'p18', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Quelques jours de repos.' } })],
+      ['fr com «heures»', bom({ id: 'p19', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Quelques heures de repos.' } })],
+      ['fr com «ans»', bom({ id: 'p20', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Des ans de patience.' } })],
+      ['fr com «années»', bom({ id: 'p21', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Des années de patience.' } })],
+      ['fr com «mois»', bom({ id: 'p22', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Quelques mois de repos.' } })],
+      ['fr com «semaines»', bom({ id: 'p23', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Quelques semaines de repos.' } })],
+      ['fr com «Fygmo»', bom({ id: 'p24', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Fygmo a aimé.' } })],
+      ['fr descrição com o nome de uma cor', bom({ id: 'p25', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', fr: 'Un vin ambré, avec du miel.' } })],
+      ['fr ensino sem o nome da cor', bom({ id: 'p26', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', fr: 'Un peu de repos, couleur d’or.' } })],
+      ['fr ensino com outra cor', bom({ id: 'p27', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', fr: 'Doré : entre le jeune et l’ambré.' } })]
     ];
     mau.forEach(function (c) { const n = v.ev('PROVA_DESCRICOES.length'); ok(tenta(c[1]) === false && v.ev('PROVA_DESCRICOES.length') === n, '(h) o validador devia rejeitar: ' + c[0]); });
     ok(tenta(bom({ id: 'p15', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.' } })) === true && tenta(bom({ id: 'p16', ensino: true, texto: { pt: 'Dourado: outra vez.', en: 'Golden: again.', es: 'Dorado: otra vez.' } })) === false, '(h) só uma linha que ensina por cor');
