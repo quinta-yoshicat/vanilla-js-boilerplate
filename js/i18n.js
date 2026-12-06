@@ -2776,6 +2776,8 @@ function escaparHtml(texto) {
 }
 
 function applyTranslations() {
+  // O atributo lang de <html> acompanha a língua escolhida (leitores de ecrã, correção ortográfica, tradução do browser).
+  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = currentLang;
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     el.textContent = t(el.getAttribute('data-i18n'));
   });

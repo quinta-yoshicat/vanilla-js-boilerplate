@@ -312,7 +312,7 @@ function suite(fontes) {
     const pos = function (f) { return I.indexOf('<script src="' + f + '?v='); };
     ok(/<script src="js\/prova-jogo\.js\?v=\d+"><\/script>/.test(I) && pos('js/prova-jogo.js') > pos('js/prova.js') && pos('js/prova-jogo.js') > pos('js/garrafa.js') && pos('js/prova-jogo.js') > pos('js/reserva.js') && pos('js/prova-jogo.js') < pos('js/main.js') && pos('js/prova.js') > 0, '(j) js/prova-jogo.js depois de js/prova.js, js/garrafa.js e js/reserva.js, antes de js/main.js');
     const v = function (f) { const m = new RegExp(f.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)"').exec(I); return m ? Number(m[1]) : 0; };
-    ok(v('js/garrafa.js') >= 71 && v('js/i18n.js') >= 116 && v('dados/provas.js') >= 2 && v('js/prova.js') === 1 && v('js/prova-jogo.js') >= 1, '(j) subiram garrafa.js (71+), i18n.js (116+) e dados/provas.js (2+); js/prova.js não muda (1)');
+    ok(v('js/garrafa.js') >= 71 && v('js/i18n.js') >= 116 && v('dados/provas.js') >= 2 && v('js/prova.js') >= 1 && v('js/prova-jogo.js') >= 1, '(j) subiram garrafa.js (71+), i18n.js (116+) e dados/provas.js (2+); js/prova.js não muda (1)');
     // Só garrafa.js encaixa a prova no ecrã (e só pelas funções do ecrã: nunca começa nem paga por si).
     const G = fontes['garrafa.js'].replace(/\/\/.*$/gm, '');
     ok(!/provaComecar\(|provaTerminar\(|provaVerificar\(/.test(G) && /provaColecaoHtml\(\)/.test(G) && /provaAoEntrarNaColecao\(\)/.test(G), '(j) js/garrafa.js só desenha a prova (nunca começa nem paga)');

@@ -153,7 +153,7 @@ dadosAcrescentar('historias', {
         pt: 'Em Azeitão há uma casa de vinhos fundada em 1834. Nas suas adegas ainda descansam moscatéis com mais de cem anos.',
         en: 'In Azeitão there is a wine house founded in 1834. In its cellars, Moscatel wines over a hundred years old still rest.',
         es: 'En Azeitão hay una casa de vinos fundada en 1834. En sus bodegas todavía reposan moscateles de más de cien años.',
-        fr: 'À Azeitão, il y a une maison de vins fondée en 1834. Dans ses chais reposent encore des moscatéis de plus de cent ans.'
+        fr: 'À Azeitão, il y a une maison de vins fondée en 1834. Dans ses chais reposent encore des moscatels de plus de cent ans.'
       }
     },
     {

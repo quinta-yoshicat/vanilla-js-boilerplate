@@ -89,7 +89,7 @@ const fraco = { id: 'teste_fr_palavra3', palavra: 'Testefr3', explicacao: { pt: 
 ok(ev('dadosAcrescentar("palavras", ' + JSON.stringify(fraco) + ')') === false, 'um fr vazio devia ser ignorado');
 ok(ev('dadosAcrescentar("palavras", ' + JSON.stringify({ id: 'teste_fr_palavra4', palavra: 'Testefr4', explicacao: { pt: 'a', en: 'b', fr: 'd' } }) + ')') === false, 'sem es continua a ser ignorada (fr não substitui as 3 obrigatórias)');
 ok(ev('JSON.stringify(DADOS_LINGUAS)') === '["pt","en","es"]', 'DADOS_LINGUAS devia continuar a ser só pt, en e es');
-ok(ev('localeAtual()') === 'pt-PT' || ev('localeAtual()') === 'en-GB', 'localeAtual devia dar o locale da língua atual');
+ok(ev('localeAtual()') === 'pt-PT' || ev('localeAtual()') === 'en-GB' || ev('localeAtual()') === 'fr-FR', 'localeAtual devia dar o locale da língua atual');
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
 console.log('OK: o francês é opcional e está escondido (LINGUA_FR_ATIVA = ' + ativa + ').');

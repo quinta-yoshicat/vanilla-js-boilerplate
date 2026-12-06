@@ -38,6 +38,13 @@ function provaHash(semente) {
   return h;
 }
 
+// Copia o texto de uma descrição: pt, en e es e, se existir, o fr (se faltar, o jogo cai para o português).
+function provaTextoDaDescricao(texto) {
+  const copia = { pt: texto.pt, en: texto.en, es: texto.es };
+  if (typeof texto.fr === 'string' && texto.fr !== '') copia.fr = texto.fr;
+  return copia;
+}
+
 // As rondas do dia: [{ ronda (1 a 3), cor, descricao }], com as 3 cores DIFERENTES entre si. A cor da ronda r sai das
 // que ainda não saíram com a semente dia + '#prova#' + r; a descrição, entre as dessa cor, com dia + '#prova#' + r +
 // '#descricao'. Sempre as mesmas para o mesmo dia. [] se o dia não for válido ou faltar descrição de uma cor.
@@ -50,7 +57,7 @@ function provaRondasDoDia(dia) {
     const daCor = PROVA_DESCRICOES.filter(function (d) { return d.cor === cor; });
     if (!daCor.length) return [];
     const d = daCor[provaHash(dia + '#prova#' + r + '#descricao') % daCor.length];
-    rondas.push({ ronda: r, cor: cor, descricao: { id: d.id, texto: { pt: d.texto.pt, en: d.texto.en, es: d.texto.es } } });
+    rondas.push({ ronda: r, cor: cor, descricao: { id: d.id, texto: provaTextoDaDescricao(d.texto) } });
   }
   return rondas;
 }
