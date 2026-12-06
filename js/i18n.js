@@ -2833,8 +2833,17 @@ const TRANSLATIONS = {
   },
   // Português do Brasil (ptbr): língua OPCIONAL, desligada por LINGUA_PTBR_ATIVA. Este bloco traz SÓ o que muda em relação ao
   // português de Portugal (pt), chave a chave (por exemplo «ônibus» no lugar de «autocarro»): onde uma chave não exista aqui,
-  // o jogo usa o texto de pt (nunca o inglês). Não copies o que é igual. Vazio por agora.
+  // o jogo usa o texto de pt (nunca o inglês). Não copies o que é igual. Mantém o «tu» e os mesmos {marcadores} de pt.
   ptbr: {
+    'lagar.assalto.cena2.op1': 'Colocar o Chizo debaixo da mesa, fazendo de guarda',
+    'estrada.moinhoEspera': 'A água ainda está sendo represada. Tenta novamente daqui a {tempo}.',
+    'quinta.sinal.aria': 'Pendente no cartão da Quinta: {lista}',
+    'vigiar.aviso.mildio': 'Há umidade no ar: é um bom dia para vigiar as folhas da vinha e arejá-la. Toca em «Vigiar a vinha».',
+    'vigiar.aviso.oidio': 'O tempo está quente e seco: é um bom dia para vigiar as folhas e os cachos. Toca em «Vigiar a vinha».',
+    'vinha.dica.regar': 'A água desce devagar até as raízes profundas. É dali que a videira tira o que o Moscatel vai guardar.',
+    'adega.paginaAindaDescansa': 'O lote ainda está descansando na cave. Só pode ser engarrafado quando ficar Jovem, ao fim de {tempo}.',
+    'perfil.apagarAviso': 'Vais apagar o teu progresso neste celular e na tua conta do Telegram. Não dá para desfazer. Os avisos do bot não se apagam aqui: para isso, escreve /apagar no chat do bot.',
+    'prova.fala1': 'Nada mau. O nariz está aprendendo; a desconfiança ainda não.'
   }
 };
 
