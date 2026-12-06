@@ -281,7 +281,7 @@ const MUTACOES = [
   ['o Apagar volta ao Perfil', 'perfil.js', "        '<button type=\"button\" class=\"btn-ghost\" onclick=\"goTo(\\'home\\')\" data-i18n=\"perfil.btnSairInicio\"></button>' +\n      '</div>' +", "        '<button type=\"button\" class=\"btn-ghost\" onclick=\"goTo(\\'home\\')\" data-i18n=\"perfil.btnSairInicio\"></button>' +\n      '</div>' +\n      '<button type=\"button\" class=\"btn-ghost\" onclick=\"perfilPedirApagar()\" data-i18n=\"perfil.btnApagar\"></button>' +"],
   ['os botões deixam de estar lado a lado', 'perfil.js', "'<div class=\"perfil-botoes-lado\">' +", "'<div>' +"],
   ['goTo não desenha as Definições', 'main.js', "  if (screen === 'definicoes') renderDefinicoes();\n", ''],
-  ['as Definições acendem um botão da barra', 'main.js', "  roxo: 'explorar',\n  loja: 'explorar'\n", "  roxo: 'explorar',\n  definicoes: 'quinta',\n  loja: 'explorar'\n"],
+  ['as Definições acendem um botão da barra', 'main.js', "  rima: 'explorar',\n  loja: 'explorar'\n", "  rima: 'explorar',\n  definicoes: 'quinta',\n  loja: 'explorar'\n"],
   ['o fundo não é o do Perfil', 'main.js', "  definicoes: { src: 'assets/ecras/yoshi_cat_varanda.jpg' },", "  definicoes: { src: 'assets/ecras/menu_quinta.jpg' },"],
   ['sem Voltar', 'definicoes.js', "onclick=\"voltarEcraAnterior()\" data-i18n=\"nav.voltar\"", "onclick=\"goTo(\\'quinta\\')\" data-i18n=\"nav.voltar\""],
   ['apaga com um só toque', 'definicoes.js', "id=\"perfil-apagar-pedir\" onclick=\"perfilPedirApagar()\"", "id=\"perfil-apagar-pedir\" onclick=\"perfilApagarTudo()\""],
