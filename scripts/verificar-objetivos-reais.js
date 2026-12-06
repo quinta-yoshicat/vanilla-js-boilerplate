@@ -42,7 +42,8 @@ IDS.forEach(function (id) {
     ok(texto.length <= 100, id + ' (' + l + '): texto curto (' + texto.length + ')');
   });
 });
-ok(ev('OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).filter(function (o) { return o.dados === true; }).length') === IDS.length, 'só este objetivo de dados existe');
+// Todos os de ESPERADOS existem como objetivos de dados (sem contagem exata: as entradas novas do Mestre são validadas por verificar-dados --estrito).
+IDS.forEach(function (id) { ok(ev('OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).filter(function (o) { return o.dados === true && o.id === ' + JSON.stringify(id) + '; }).length') === 1, id + ': devia existir como objetivo de dados'); });
 // O alvo cabe no máximo do evento (senão seria impossível).
 IDS.forEach(function (id) { ok(ESPERADOS[id].alvo <= ev('objetivoAlvoMaximo(' + JSON.stringify(ESPERADOS[id].evento) + ')'), id + ': o alvo cabe no máximo do evento'); });
 
