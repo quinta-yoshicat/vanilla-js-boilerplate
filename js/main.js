@@ -849,5 +849,62 @@ if (typeof tg.isVersionAtLeast === 'function' && tg.isVersionAtLeast('6.1') && t
   tg.BackButton.onClick(voltarEcraAnterior);
 }
 
+// <precarga-fundos>
+// ---------------------------------------------------------------------
+// PRÉ-CARGA DOS FUNDOS — para o fundo de cada ecrã já estar no telemóvel quando se entra (telemóveis fracos, em
+// ligações lentas, mostravam o ecrã primeiro e a foto só uns segundos depois). Só pede os ficheiros (new Image()), para
+// ficarem na cache do navegador: não muda o que se vê nem o que se ouve, e não toca nos sons.
+//
+// A lista é esta e só esta (a ordem conta): o 1.º é o fundo da Quinta (o 1.º ecrã útil), pedido assim que a capa
+// acaba de carregar; os outros são os ecrãs seguintes mais usados a partir da Quinta (a barra de baixo), pedidos UM DE
+// CADA VEZ: o seguinte só depois de o anterior ter carregado e com o navegador parado (requestIdleCallback; sem ele,
+// um setTimeout). A Estrada abre-se a partir do Explorar e fica com o mesmo fundo dele, por isso não tem entrada própria.
+// Peso total (soma dos ficheiros) até PRECARGA_LIMITE_BYTES; scripts/verificar-precarga-fundos.js confere que os
+// ficheiros existem e que a soma cabe. Para mudar a lista, mexe só aqui.
+// Com a poupança de dados ligada ou uma ligação lenta (slow-2g, 2g) não se pré-carrega nada; sem a API, pré-carrega.
+// ---------------------------------------------------------------------
+const PRECARGA_FUNDOS = [
+  'assets/ecras/menu_quinta.jpg',     // Quinta
+  'assets/vinha/regar.jpg',           // Vinha (a fase em que mais tempo está: a vinha a crescer)
+  'assets/vinha/prensar.jpg',         // Adega (sem lote)
+  'assets/ecras/explorar_trator.jpg'  // Explorar (e a Estrada)
+];
+const PRECARGA_LIMITE_BYTES = 1500 * 1024;
+
+function precargaPermitida() {
+  try {
+    const ligacao = navigator.connection;
+    if (ligacao) {
+      if (ligacao.saveData === true) return false;
+      if (ligacao.effectiveType === 'slow-2g' || ligacao.effectiveType === '2g') return false;
+    }
+  } catch (e) { /* sem a API: pré-carrega */ }
+  return true;
+}
+
+function precargaNoSossego(funcao) {
+  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') window.requestIdleCallback(funcao, { timeout: 4000 });
+  else setTimeout(funcao, 1500);
+}
+
+function precargaPedir(indice) {
+  if (indice >= PRECARGA_FUNDOS.length || typeof Image !== 'function' || !precargaPermitida()) return;
+  const imagem = new Image();
+  const seguinte = function () {
+    imagem.onload = null;
+    imagem.onerror = null;
+    precargaNoSossego(function () { precargaPedir(indice + 1); });
+  };
+  imagem.onload = seguinte;
+  imagem.onerror = seguinte;   // falhou? segue para a seguinte na mesma
+  imagem.src = PRECARGA_FUNDOS[indice];
+}
+
+try {
+  if (typeof document !== 'undefined' && document.readyState === 'complete') precargaPedir(0);
+  else if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('load', function () { precargaPedir(0); }, { once: true });
+} catch (e) { /* a pré-carga nunca é obrigatória */ }
+// </precarga-fundos>
+
 updateStatsDisplays();
 applyTranslations();
