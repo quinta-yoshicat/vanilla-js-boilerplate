@@ -341,7 +341,7 @@ const MUTACOES = [
   ['uma descrição a menos', 'provas.js', "dadosAcrescentar('provas', { id: 'prova_cobre_5'", "dadosAcrescentar('provasX', { id: 'prova_cobre_5'"],
   ['descrição com o nome da cor', 'provas.js', "  pt: 'Cor de mel escuro, cheira a mel e frutos secos.", "  pt: 'Âmbar, cor de mel escuro, cheira a mel e frutos secos."],
   ['o jogo já chama a prova', 'garrafa.js', 'function garrafaLegenda(g) {', 'function garrafaProva() { return provaComecar(state, "x", false); }\nfunction garrafaLegenda(g) {'],
-  ['carregada depois de dados.js', 'index.html', '  <script src="js/prova.js?v=2"></script>\n', '']
+  ['carregada depois de dados.js', 'index.html', '  <script src="js/prova.js?v=3"></script>\n', '']
 ];
 MUTACOES.forEach(function (m) {
   const f = mutar(m[1], m[2], m[3]);

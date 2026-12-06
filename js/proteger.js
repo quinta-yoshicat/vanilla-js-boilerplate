@@ -377,7 +377,7 @@ const PROTEGER_STRINGS = {
 };
 
 function pStr() {
-  return PROTEGER_STRINGS[currentLang] || PROTEGER_STRINGS.pt;
+  return juntarComReserva(PROTEGER_STRINGS, currentLang);
 }
 
 // Fundo de cada momento do Proteger.

@@ -235,6 +235,14 @@ const CENARIOS = [
     const r = correr(S, dir);
     ok(r.codigo === 1 && /o texto do objetivo «obj_tres» mudou/.test(r.saida), 'mudar o texto devia falhar: ' + r.codigo + ' ' + r.saida);
   }],
+  ['objetivos: acrescentar o ptbr (ou o fr) a um id publicado não é mudar o texto', function (S, ok) {
+    const dir = novoRepo();
+    escrever(dir, 'dados/objetivos.js', ler(dir, 'dados/objetivos.js').replace("es: 'Cosecha 3 veces' }", "es: 'Cosecha 3 veces', fr: 'Récolte 3 fois', ptbr: 'Colha 3 vezes' }"));
+    subirV(dir, 'objetivos.js', 2);
+    commit(dir, 'ptbr');
+    const r = correr(S, dir);
+    ok(r.codigo === 0, 'acrescentar o ptbr/fr (opcionais) não devia contar como mudar o texto: ' + r.codigo + ' ' + r.saida);
+  }],
   ['objetivos: id novo ao lado de um publicado', function (S, ok) {
     const dir = novoRepo();
     escrever(dir, 'dados/objetivos.js', ler(dir, 'dados/objetivos.js') + "dadosAcrescentar('objetivos', { id: 'obj_cinco', tipo: 'colher', alvo: 5, texto: { pt: 'Colhe 5 vezes', en: 'Harvest 5 times', es: 'Cosecha 5 veces' } });\n");
@@ -360,6 +368,7 @@ try {
     ['o ficheiro que não se lê passa', 'if (lidoAgora.erro) falhas.push(', 'if (false) falhas.push('],
     ['o id apagado passa', 'if (!atual) {', 'if (false) {'],
     ['o alvo mudado passa', 'JSON.stringify(antes.alvo) !== JSON.stringify(atual.alvo)', 'false'],
+    ['o ptbr/fr contam como texto publicado', 'const textoObrigatorio = function (t) { return t && typeof t === \'object\' ? { pt: t.pt, en: t.en, es: t.es } : t; };', 'const textoObrigatorio = function (t) { return t; };'],
     ['o texto mudado passa', 'JSON.stringify(textoObrigatorio(antes.texto)) !== JSON.stringify(textoObrigatorio(atual.texto))', 'false'],
     ['a base é o ramo e não o ponto comum', "const comum = gitOk(raiz, ['merge-base', commit, 'HEAD']);", 'const comum = null;'],
     ['lê o último commit em vez da árvore de trabalho', "return fs.existsSync(c) ? fs.readFileSync(c, 'utf8') : null;", "return lerNaBase(raiz, 'HEAD', ficheiro);"],
