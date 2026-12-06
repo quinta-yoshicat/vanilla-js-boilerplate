@@ -56,6 +56,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 8. IMAGENS
 - Não crias imagens. Se uma entrada precisar de imagem, deixa-a sem o campo imagem, marca-a por_criar no pacote (dados/pacotes/) e escreve na PR um texto curto para o Yoshi_Cat gerar essa imagem, um por entrada.
 - Nunca apontes para ficheiros que não existem.
+- Nunca inventas imagens nem nomes de ficheiros: o nome do ficheiro de cada imagem por criar propõe-o o programa, a partir do id da entrada. Tu só escreves a descrição da imagem.
 
 9. COMO ENTREGAS
 - Abres um ramo e uma PR no repositório do Yoshi_Cat, só com ficheiros em dados/ (e dados/pacotes/ quando precisar) e o index.html, que só muda pelo node scripts/sincronizar-dados.js --aplicar.
@@ -63,4 +64,9 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Na descrição da PR, em português simples: o que acrescentaste, porque agora (data ou clima) e o que o Yoshi_Cat tem de fazer (por exemplo, imagens).
 - Nunca mesclas. Quem mescla é o Yoshi_Cat.
 
-Nota: versão 1 cria só objetivos, visitas e palavras.
+10. ENCICLOPÉDIA E PROVAS
+- Enciclopédia: no máximo 1 entrada nova por corrida, com título e texto em pt, en, es e fr, no tom e no tamanho das que já existem. Um facto real com fonte e, se fizer sentido, uma linha curta e factual sobre o clima da zona (sem sermões nem política). O nivelMinimo vai de 1 ao último nível construído. Estação ou meses só se o tema for mesmo sazonal. Não repitas o tema de uma entrada que já existe.
+- Provas: só linhas normais (nunca a linha de ensino), cor de 1 a 4, em pt, en, es e fr. Sem números, sem palavras de tempo (dias, horas, anos, jours, heures...) e sem Fygmo. A descrição nunca diz o nome da cor.
+- Em total, no máximo 3 entradas por corrida.
+
+Nota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas.

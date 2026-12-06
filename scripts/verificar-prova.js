@@ -91,7 +91,7 @@ function suite(fontes) {
     }
     ok(mal === 0, '(a) 400 dias: 3 rondas, cores de 1 a 4, a descrição da cor certa e sempre as mesmas para o mesmo dia (' + mal + ' erros)');
     ok(distintas === 400, '(a) as 3 cores de cada dia são diferentes entre si (' + distintas + '/400)');
-    ok(Object.keys(cores).length === 4 && Object.keys(descricoes).length === 20, '(a) em 400 dias aparecem as 4 cores e as 20 descrições (' + Object.keys(cores).length + ', ' + Object.keys(descricoes).length + ')');
+    ok(Object.keys(cores).length === 4 && Object.keys(descricoes).length >= 20, '(a) em 400 dias aparecem as 4 cores e pelo menos 20 descrições (' + Object.keys(cores).length + ', ' + Object.keys(descricoes).length + ')');
     ok(J(g.json("provaRondasDoDia('" + DIA + "')")) !== J(g.json("provaRondasDoDia('2026-10-11')")), '(a) o dia muda as rondas');
     ok(g.json("provaRondasDoDia('ontem')").length === 0 && g.json("provaRondasDoDia('2026-02-30')").length === 0, '(a) dia inválido: sem rondas');
     const src = fontes['prova.js'].replace(/\/\/.*$/gm, '');
@@ -235,7 +235,7 @@ function suite(fontes) {
     const g = abrir();
     ok(g.avisos.length === 0, '(h) carregar dados/provas.js não devia avisar nada: ' + g.avisos.join(' | '));
     const D = g.json('PROVA_DESCRICOES'), E = g.json('PROVA_ENSINO');
-    ok(D.length === 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length === 5; }), '(h) 5 descrições por cor (20)');
+    ok(D.length >= 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length >= 5; }), '(h) pelo menos 5 descrições por cor (o Mestre pode acrescentar mais)');
     ok([1, 2, 3, 4].every(function (c) { return E[c] && E[c].texto; }) && Object.keys(E).length === 4, '(h) uma linha que ensina por cor');
     const NOMES = { 1: { pt: /jovem/i, en: /young/i, es: /joven/i, fr: /jeunes?(?![a-zà-ÿ])/i }, 2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i }, 3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i }, 4: { pt: /cobre/i, en: /copper/i, es: /cobr/i, fr: /cuivr/i } };
     const PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?)\b|fygmo/i;
@@ -250,7 +250,7 @@ function suite(fontes) {
         const x = E[c].texto[l];
         ok(NOMES[c][l].test(x) && [1, 2, 3, 4].every(function (o) { return o === c || !NOMES[o][l].test(x); }) && !PROIBIDO.test(x), '(h) a linha que ensina a cor ' + c + ' em ' + l + ' diz o nome da sua cor e de mais nenhuma: ' + x);
       });
-      ok(new Set(D.map(function (d) { return d.texto[l]; })).size === 20, '(h) ' + l + ': as 20 descrições são todas diferentes');
+      ok(new Set(D.map(function (d) { return d.texto[l]; })).size === D.length, '(h) ' + l + ': as descrições são todas diferentes');
     });
     ok(/mel e frutos secos/.test(E[3].texto.pt) && /figo e noz/.test(E[4].texto.pt), '(h) usa as palavras do jogo («mel e frutos secos», «figo e noz»)');
     // o validador
