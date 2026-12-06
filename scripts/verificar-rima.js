@@ -310,7 +310,7 @@ function suite(fontes) {
     const ids = (LER('dados/rimas.js').match(/dadosAcrescentar\('rimas', \{ id: '([a-z0-9_]+)'/g) || []).map(function (x) { return x.replace(/^.*id: '|'$/g, ''); });
     const pub = JSON.parse(LER('dados/ids-publicados.json')).rimas;
     ok(ids.length === 12 && new Set(ids).size === 12 && ids.every(function (x) { return pub.indexOf(x) !== -1; }) && pub.length >= ids.length, '(h) as 12 rimas de dados/rimas.js estão todas em ids-publicados.json');
-    ok(/LINGUA_FR_ATIVA\s*=\s*false/.test(LER('js/i18n.js')) || !/LINGUA_FR_ATIVA\s*=\s*true/.test(LER('js/i18n.js')), '(h) o francês continua desligado');
+    ok(/LINGUA_FR_ATIVA\s*=\s*true/.test(LER('js/i18n.js')), '(h) o francês está ligado (e as 12 rimas têm o fr, ver (i))');
   }
   // ---------------------------------------------------------------- (i) as 12 rimas verdadeiras de dados/rimas.js
   {
