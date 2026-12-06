@@ -10,7 +10,7 @@
 //     mesmo que o tempo chegue depois de o jogador sair; sair de um ecrã pára (goTo, js/main.js);
 //   - o interruptor "Som" do Perfil manda (desligado = nada; desligar a meio pára);
 //   - só tempo.js liga estes ficheiros; só main.js (Quinta) e vinha.js (enterVinha) chamam atualizarAmbienteExterior;
-//   - os 3 ficheiros existem, são MP3 mono a 64 kbps com o peso certo (os grilos num ciclo de 70 s), o vento_feito_a_mao
+//   - os 3 ficheiros existem, são MP3 mono a 64 kbps com o peso certo (os grilos num ciclo de 70 s), o vento_feito_a_mao (sem uso, apagado)
 //     fica como estava e assets/sons tem 22 ficheiros (os 14 de antes, os 5 dos gestos os 3 de São Martinho e a prensa).
 // Depois ESTRAGA as regras de propósito (mutantes). Uso: node scripts/verificar-ambiente-vento.js
 const fs = require('fs');
@@ -250,8 +250,8 @@ async function suite(fontes) {
     const seg = peso(f) / 8000; // 64 kbps = 8000 bytes por segundo
     ok(seg >= p[2] && seg <= p[3], f + ' devia durar cerca de ' + p[2] + ' a ' + p[3] + ' s, dura ' + seg.toFixed(1));
   });
-  ok(peso('vento_feito_a_mao.mp3') === 3579968, 'vento_feito_a_mao.mp3 devia ficar como estava (sem uso)');
-  ok(fs.readdirSync(path.join(RAIZ, 'assets/sons')).length === 23, 'assets/sons devia ter 23 ficheiros (14 de antes, 5 dos gestos, 3 de São Martinho e a prensa)');
+  ok(!fs.existsSync(path.join(RAIZ, 'assets/sons/vento_feito_a_mao.mp3')), 'vento_feito_a_mao.mp3 (sem uso) foi apagado e não devia voltar');
+  ok(fs.readdirSync(path.join(RAIZ, 'assets/sons')).length === 22, 'assets/sons devia ter 22 ficheiros (13 de antes, 5 dos gestos, 3 de São Martinho e a prensa; o vento_feito_a_mao, sem uso, foi apagado)');
   return falhas;
 }
 

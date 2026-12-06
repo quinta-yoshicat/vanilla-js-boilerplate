@@ -180,9 +180,11 @@ function suite(fontes) {
       });
       ['natal_festa.jpg', 'natal_dia25.jpg'].forEach(function (f) { ok(CREDITOS.indexOf('assets/ecras/' + f) !== -1, 'CREDITOS.md devia listar ' + f); });
       const a = fs.readFileSync(path.join(RAIZ, 'assets', 'ecras', 'natal_dia25.jpg')), b = fs.readFileSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'natal_patio_de_vindima.jpg'));
-      ok(a.equals(b), 'natal_dia25.jpg é cópia exata de natal_patio_de_vindima.jpg');
+      // As cópias em assets/ foram guardadas de novo com qualidade 82 (menos peso): já não são byte a byte iguais ao original, mas são a mesma imagem (as mesmas dimensões) e não pesam mais.
+      const dimJpg = function (buf) { for (let i = 2; i < buf.length - 9;) { if (buf[i] !== 0xff) { i++; continue; } const m = buf[i + 1]; if (m >= 0xc0 && m <= 0xc2) return buf.readUInt16BE(i + 7) + 'x' + buf.readUInt16BE(i + 5); i += 2 + buf.readUInt16BE(i + 2); } return ''; };
+      ok(dimJpg(a) !== '' && dimJpg(a) === dimJpg(b) && a.length <= b.length, 'natal_dia25.jpg é a mesma imagem de natal_patio_de_vindima.jpg (mesmas dimensões, sem pesar mais)');
       const c = fs.readFileSync(path.join(RAIZ, 'assets', 'ecras', 'natal_festa.jpg')), d = fs.readFileSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'natal_patio_vindimas_2.jpg'));
-      ok(c.equals(d), 'natal_festa.jpg é cópia exata de natal_patio_vindimas_2.jpg');
+      ok(dimJpg(c) !== '' && dimJpg(c) === dimJpg(d) && c.length <= d.length, 'natal_festa.jpg é a mesma imagem de natal_patio_vindimas_2.jpg (mesmas dimensões, sem pesar mais)');
     }
     ok(g.ev('NIVEL_NECESSARIO_POR_ECRA.festa') === 4, 'nível mínimo das festas continua a ser 4');
   }
@@ -579,7 +581,10 @@ function suite(fontes) {
     ok(TXT.saomartinho.pt.btnCastanhas === 'Assar Castanhas' && TXT.saomartinho.en.btnProva === 'Taste the New Wine' && TXT.saomartinho.es.btnJeropiga === 'Hacer Jeropiga' && TXT.saomartinho.pt.faixa === 'É São Martinho na Quinta!', 'São Martinho: textos iguais aos de antes');
     // a Enciclopédia tem as entradas de Natal (consoada e boloRei), uma por língua, e nenhuma "natal" (texto e forma: verificar-enciclopedia-natal.js)
     const explorar = fs.readFileSync(path.join(RAIZ, 'js', 'explorar.js'), 'utf8');
-    ok((explorar.match(/id: 'consoada'/g) || []).length === 3 && (explorar.match(/id: 'boloRei'/g) || []).length === 3 && !/id: 'natal/i.test(explorar), 'a Enciclopédia tem a consoada e o boloRei nas 3 línguas');
+    // Só se contam os blocos pt, en e es: o bloco fr (francês, escondido) vem a seguir e tem as suas próprias entradas.
+    const iFr = explorar.indexOf('\n  fr: [');
+    const explorar3 = iFr === -1 ? explorar : explorar.slice(0, iFr);
+    ok((explorar3.match(/id: 'consoada'/g) || []).length === 3 && (explorar3.match(/id: 'boloRei'/g) || []).length === 3 && !/id: 'natal/i.test(explorar), 'a Enciclopédia tem a consoada e o boloRei nas 3 línguas');
     // Natal não mexe em js/nuvem.js nem no state.js (a forma de state.festas é a de antes)
     ok(g.json('Object.keys(defaultState().festas)').join() === 'tarefasDia', 'state.festas continua a ter só tarefasDia');
   }
@@ -777,7 +782,8 @@ function suite(fontes) {
       });
       ok(fs.statSync(path.join(RAIZ, cv.imagens.diaGrande)).size <= 245000, 'Carnaval: a imagem do dia grande ficou com margem (até 245 000 bytes)');
       const orig1 = path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'carnaval_patio_vindima_1.jpg'), orig2 = path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'carnaval_patio_vindimas_2_personagens.jpg');
-      ok(fs.readFileSync(path.join(RAIZ, cv.imagens.faixa)).equals(fs.readFileSync(orig1)), 'carnaval_festa.jpg é cópia exata de carnaval_patio_vindima_1.jpg');
+      // A cópia em assets/ foi guardada de novo com qualidade 82 (menos peso): já não é byte a byte igual ao original, mas é a mesma imagem (as mesmas dimensões) e não pesa mais.
+      ok(JSON.stringify(dim(path.join(RAIZ, cv.imagens.faixa))) === JSON.stringify(dim(orig1)) && fs.statSync(path.join(RAIZ, cv.imagens.faixa)).size <= fs.statSync(orig1).size, 'carnaval_festa.jpg é a mesma imagem de carnaval_patio_vindima_1.jpg (mesmas dimensões, sem pesar mais)');
       ok(fs.statSync(path.join(RAIZ, cv.imagens.diaGrande)).size < fs.statSync(orig2).size && JSON.stringify(dim(orig2)) === '[714,1280]', 'carnaval_dia_grande.jpg é a versão comprimida (mais pequena) de carnaval_patio_vindimas_2_personagens.jpg');
       ['carnaval_festa.jpg', 'carnaval_dia_grande.jpg'].forEach(function (f) {
         const linha = CREDITOS.split('\n').filter(function (l) { return l.indexOf('assets/ecras/' + f) !== -1; })[0];
