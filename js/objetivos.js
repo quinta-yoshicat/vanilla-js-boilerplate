@@ -204,7 +204,7 @@ function objetivoRegistarDeDados(e) {
     dados: true,
     evento: e.evento,
     alvo: e.alvo,
-    texto: { pt: e.texto.pt, en: e.texto.en, es: e.texto.es },
+    texto: e.texto.fr !== undefined ? { pt: e.texto.pt, en: e.texto.en, es: e.texto.es, fr: e.texto.fr } : { pt: e.texto.pt, en: e.texto.en, es: e.texto.es },
     elegivel: function () { return objetivoDeDadosElegivel(entrada); }
   };
   (noA ? OBJETIVOS_POOL_A : OBJETIVOS_POOL_B).push(entrada);

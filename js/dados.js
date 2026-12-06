@@ -76,7 +76,11 @@ function dadosMotivoTexto3(texto, rotulo) {
   for (let i = 0; i < DADOS_LINGUAS.length; i++) {
     if (!dadosTemTexto(texto[DADOS_LINGUAS[i]])) return 'falta ' + rotulo + ' em ' + DADOS_LINGUAS[i];
   }
-  if (texto[DADOS_LINGUA_OPCIONAL] !== undefined && !dadosTemTexto(texto[DADOS_LINGUA_OPCIONAL])) return rotulo + ' em ' + DADOS_LINGUA_OPCIONAL + ' (opcional) devia ser um texto não vazio';
+  const fr = texto[DADOS_LINGUA_OPCIONAL];
+  if (fr !== undefined) {
+    if (!dadosTemTexto(fr)) return rotulo + ' em ' + DADOS_LINGUA_OPCIONAL + ' (opcional) devia ser um texto não vazio';
+    if (/[<>&]/.test(fr)) return rotulo + ' em ' + DADOS_LINGUA_OPCIONAL + ' tem < > ou & (podem partir os cartões)';
+  }
   return null;
 }
 
@@ -187,6 +191,7 @@ function dadosMotivoEnciclopedia(e) {
   if (m) return m;
   m = dadosMotivoTexto3(e.texto, 'o texto');
   if (m) return m;
+  if ((e.titulo.fr === undefined) !== (e.texto.fr === undefined)) return 'o fr da enciclopédia (opcional) vem com título e texto juntos, ou nenhum';
   if (!Number.isInteger(e.nivelMinimo) || e.nivelMinimo < 1) return 'o nivelMinimo devia ser um inteiro a partir do 1';
   if (e.imagem !== undefined && !(typeof e.imagem === 'string' && DADOS_FORMATO_IMAGEM.test(e.imagem) && e.imagem.indexOf('..') === -1)) return 'a imagem devia ser um caminho de assets/ (ex.: assets/ecras/ficheiro.jpg)';
   if (e.meses !== undefined && (!Array.isArray(e.meses) || e.meses.length === 0 || !e.meses.every(function (n) { return Number.isInteger(n) && n >= 1 && n <= 12; }))) return 'os meses deviam ser uma lista de números de 1 a 12';
@@ -277,12 +282,12 @@ function dadosInserirPalavra(e) {
 }
 
 // Prova às cegas: palavras proibidas nos textos (números, durações) e os nomes das cores em cada língua.
-const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?)\b|fygmo/i;
+const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?)\b|fygmo/i;
 const DADOS_PROVA_CORES = {
-  1: { pt: /jove(m|ns)/i, en: /young/i, es: /joven/i },
-  2: { pt: /dourad/i, en: /golden/i, es: /dorad/i },
-  3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i },
-  4: { pt: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i }
+  1: { pt: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i },
+  2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i },
+  3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i },
+  4: { pt: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i }
 };
 
 function dadosMotivoProva(e) {
@@ -292,8 +297,9 @@ function dadosMotivoProva(e) {
   if (e.ensino !== undefined && e.ensino !== true) return 'ensino, se existir, devia ser true';
   const m = dadosMotivoTexto3(e.texto, 'o texto');
   if (m) return m;
-  for (let i = 0; i < DADOS_LINGUAS.length; i++) {
-    const l = DADOS_LINGUAS[i], txt = e.texto[l];
+  const linguas = e.texto[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  for (let i = 0; i < linguas.length; i++) {
+    const l = linguas[i], txt = e.texto[l];
     if (DADOS_PROVA_PROIBIDO.test(txt)) return 'o texto em ' + l + ' tem números, «dias», «horas», «anos» ou «Fygmo»';
     for (let c = 1; c <= 4; c++) {
       const tem = DADOS_PROVA_CORES[c][l].test(txt);
@@ -322,8 +328,9 @@ function dadosMotivoObjetivo(e) {
   if (e.alvo > objetivoAlvoMaximo(e.evento)) return 'o evento ' + e.evento + ' só se faz ' + objetivoAlvoMaximo(e.evento) + ' vez por dia: o alvo não pode ser ' + e.alvo;
   const m = dadosMotivoTexto3(e.texto, 'o texto');
   if (m) return m;
-  for (let i = 0; i < DADOS_LINGUAS.length; i++) {
-    const l = DADOS_LINGUAS[i];
+  const linguasObj = e.texto[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  for (let i = 0; i < linguasObj.length; i++) {
+    const l = linguasObj[i];
     const numeros = e.texto[l].match(/\d+/g) || [];
     if (numeros.length === 0) return 'o texto em ' + l + ' devia trazer o número do alvo (' + e.alvo + ') em algarismos';
     if (numeros.length > 1) return 'o texto em ' + l + ' tem mais de um número: só deve trazer o do alvo (' + e.alvo + ')';

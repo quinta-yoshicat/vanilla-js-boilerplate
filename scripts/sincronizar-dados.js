@@ -212,6 +212,8 @@ function verificar(raiz, commit) {
   });
 
   // Regras 3 e 4: ids publicados.
+  // O fr é opcional e acrescenta-se depois: só pt, en e es contam como «o texto publicado».
+  const textoObrigatorio = function (t) { return t && typeof t === 'object' ? { pt: t.pt, en: t.en, es: t.es } : t; };
   const base = juntarEntradas(entradasBase);
   const agora = juntarEntradas(entradasAgora);
   Object.keys(base).sort().forEach(function (tipo) {
@@ -224,7 +226,7 @@ function verificar(raiz, commit) {
       if (tipo === 'objetivos') {
         const antes = base[tipo][id];
         if (JSON.stringify(antes.alvo) !== JSON.stringify(atual.alvo)) falhas.push('dados/objetivos.js: o alvo do objetivo «' + id + '» mudou (de ' + JSON.stringify(antes.alvo) + ' para ' + JSON.stringify(atual.alvo) + '). O alvo de um id publicado nunca muda: cria outro id.');
-        if (JSON.stringify(antes.texto) !== JSON.stringify(atual.texto)) falhas.push('dados/objetivos.js: o texto do objetivo «' + id + '» mudou. O texto de um id publicado nunca muda (leva o número do alvo): cria outro id.');
+        if (JSON.stringify(textoObrigatorio(antes.texto)) !== JSON.stringify(textoObrigatorio(atual.texto))) falhas.push('dados/objetivos.js: o texto do objetivo «' + id + '» mudou. O texto de um id publicado nunca muda (leva o número do alvo): cria outro id.');
       }
     });
   });

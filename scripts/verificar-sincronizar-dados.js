@@ -360,7 +360,7 @@ try {
     ['o ficheiro que não se lê passa', 'if (lidoAgora.erro) falhas.push(', 'if (false) falhas.push('],
     ['o id apagado passa', 'if (!atual) {', 'if (false) {'],
     ['o alvo mudado passa', 'JSON.stringify(antes.alvo) !== JSON.stringify(atual.alvo)', 'false'],
-    ['o texto mudado passa', 'JSON.stringify(antes.texto) !== JSON.stringify(atual.texto)', 'false'],
+    ['o texto mudado passa', 'JSON.stringify(textoObrigatorio(antes.texto)) !== JSON.stringify(textoObrigatorio(atual.texto))', 'false'],
     ['a base é o ramo e não o ponto comum', "const comum = gitOk(raiz, ['merge-base', commit, 'HEAD']);", 'const comum = null;'],
     ['lê o último commit em vez da árvore de trabalho', "return fs.existsSync(c) ? fs.readFileSync(c, 'utf8') : null;", "return lerNaBase(raiz, 'HEAD', ficheiro);"],
     ['qualquer ficheiro de dados/ conta como dados', '/\\.js$/.test(n) && fs.statSync', 'true && fs.statSync'],

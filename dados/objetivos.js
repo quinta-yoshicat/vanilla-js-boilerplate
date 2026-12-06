@@ -10,6 +10,7 @@ dadosAcrescentar('objetivos', {
   texto: {
     pt: 'Descobre 2 entradas novas em Explorar: o YoshiCat quer ver quem as encontra primeiro.',
     en: 'Discover 2 new entries in Explore: YoshiCat wants to see who finds them first.',
-    es: 'Descubre 2 entradas nuevas en Explorar: el YoshiCat quiere ver quién las encuentra primero.'
+    es: 'Descubre 2 entradas nuevas en Explorar: el YoshiCat quiere ver quién las encuentra primero.',
+    fr: 'Découvre 2 nouvelles entrées dans Explorer : YoshiCat veut voir qui les trouvera en premier.'
   }
 });
