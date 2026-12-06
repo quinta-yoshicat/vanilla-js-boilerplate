@@ -223,10 +223,10 @@ const CAPITULOS_STRINGS = {
     cap2: { titulo: 'Gardiens de la Récolte', objetivo: 'Fais la 1re récolte.' },
     cap3: { titulo: 'Le premier Moscatel', objetivo: 'Fais ta première bouteille.' },
     cap4: { titulo: 'L’invitation du village', objetivo: 'Découvre 6 entrées de l’Encyclopédie.' },
-    cap5: { titulo: 'Ce qui repose le plus longtemps', objetivo: 'Laisse une bouteille reposer dans la Cave jusqu’à ce qu’elle devienne Ambré.' },
-    cap6: { titulo: 'La Collection', objetivo: 'Ajoute à ta Collection une bouteille de chaque couleur : jeune, dorée, ambrée et cuivre.' },
+    cap5: { titulo: 'Ce qui repose le plus longtemps', objetivo: 'Laisse une bouteille reposer dans la Cave jusqu’à ce qu’elle devienne ambrée.' },
+    cap6: { titulo: 'La Collection', objetivo: 'Ajoute à ta Collection une bouteille de chaque couleur : jeune, dorée, ambrée et cuivrée.' },
     cap7: { titulo: 'Des voisins à la porte', objetivo: 'Échange des raisins avec les voisins et garde au Garde-manger le fromage, le sel et le miel.' },
-    cap8: { titulo: 'Des raisins au lagar', objetivo: 'Foule les raisins au Lagar pendant 3 jours différents.' },
+    cap8: { titulo: 'Des raisins au Lagar', objetivo: 'Foule les raisins au Lagar pendant 3 jours différents.' },
     cap9: { titulo: 'Des vins à l’épreuve', objetivo: 'Déguste les vins avec le Dr. Henrique pendant 3 jours différents.' },
     cap10: { titulo: 'Un toast à la Quinta', objetivo: 'Trinque au Moscatel Roxo pendant 3 jours différents.' }
   }

@@ -1234,7 +1234,7 @@ function suite(fontes) {
     const crypto = require('crypto');
     const IGUAIS = { saomartinho: '3e6e3128adebb2ce1c74ea3ec451a04de3f038670c886b9e688f8268dd4eb566', carnaval: '33467497694dd7b37dbb156f108e1205a1075196433441e3a6a4836cbb62ad02', pascoa: 'bfc89a2da21c0b87c4d6359268460504d1cb7ebdfb48665eee198b50001c6f94' };
     Object.keys(IGUAIS).forEach(function (id) {
-      const j = g.ev('JSON.stringify([FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0], FESTAS_STRINGS[' + JSON.stringify(id) + ']])');
+      const j = g.ev('JSON.stringify([FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0], (function (s) { return { pt: s.pt, en: s.en, es: s.es }; })(FESTAS_STRINGS[' + JSON.stringify(id) + '])])');
       ok(crypto.createHash('sha256').update(j).digest('hex') === IGUAIS[id], id + ': configuração e textos exatamente iguais aos de antes');
     });
     ok(g.json('Object.keys(defaultState().festas)').join() === 'tarefasDia', 'Natal: nenhum campo novo no estado (state.festas continua só com tarefasDia)');
@@ -1455,7 +1455,7 @@ function suite(fontes) {
     const crypto = require('crypto');
     const IGUAIS = { saomartinho: '3e6e3128adebb2ce1c74ea3ec451a04de3f038670c886b9e688f8268dd4eb566', natal: '298fd87419769ae3b7cdb8738acbcd5f5579963f09eb2bbae8c95fe918bf59d8', carnaval: '33467497694dd7b37dbb156f108e1205a1075196433441e3a6a4836cbb62ad02', pascoa: 'bfc89a2da21c0b87c4d6359268460504d1cb7ebdfb48665eee198b50001c6f94' };
     Object.keys(IGUAIS).forEach(function (id) {
-      const j = g.ev('JSON.stringify([FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0], FESTAS_STRINGS[' + JSON.stringify(id) + ']])');
+      const j = g.ev('JSON.stringify([FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0], (function (s) { return { pt: s.pt, en: s.en, es: s.es }; })(FESTAS_STRINGS[' + JSON.stringify(id) + '])])');
       ok(crypto.createHash('sha256').update(j).digest('hex') === IGUAIS[id], 'Reis: ' + id + ' fica exatamente igual (configuração e textos)');
     });
     ok(g.json('Object.keys(defaultState().festas)').join() === 'tarefasDia', 'Reis: nenhum campo novo no estado');
@@ -1687,7 +1687,7 @@ function suite(fontes) {
     // L9. As outras festas ficam exatamente iguais (configuração, textos e janela de datas)
     const IGUAIS = { saomartinho: '3e6e3128adebb2ce1c74ea3ec451a04de3f038670c886b9e688f8268dd4eb566', natal: '298fd87419769ae3b7cdb8738acbcd5f5579963f09eb2bbae8c95fe918bf59d8', carnaval: '33467497694dd7b37dbb156f108e1205a1075196433441e3a6a4836cbb62ad02', pascoa: 'bfc89a2da21c0b87c4d6359268460504d1cb7ebdfb48665eee198b50001c6f94', reis: 'dd399f21d36627ce6820861bd7752370c8e479195cb4a2edf23d52515456aa8a' };
     Object.keys(IGUAIS).forEach(function (id) {
-      const j = g.ev('JSON.stringify([FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0], FESTAS_STRINGS[' + JSON.stringify(id) + ']])');
+      const j = g.ev('JSON.stringify([FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0], (function (s) { return { pt: s.pt, en: s.en, es: s.es }; })(FESTAS_STRINGS[' + JSON.stringify(id) + '])])');
       ok(crypto.createHash('sha256').update(j).digest('hex') === IGUAIS[id], 'Santos: ' + id + ' fica exatamente igual (configuração e textos)');
       ok(g.ev('FESTAS_CONFIG.filter(function (f) { return f.id === ' + JSON.stringify(id) + '; })[0].diasGrandes') === undefined, 'Santos: ' + id + ' não tem diasGrandes (continua com o seu diaGrande)');
       ok(g.ev('FESTAS_STRINGS[' + JSON.stringify(id) + '].pt.diaGrandeAvisos') === undefined, 'Santos: ' + id + ' não tem avisos por dia (continua com o diaGrandeAviso)');
