@@ -10,7 +10,8 @@ dadosAcrescentar('visitas', {
   texto: {
     pt: 'Depois da vindima, a vinha parece uma sala depois da festa: folhas por todo o lado e ninguém com vontade de arrumar. Eu arrumo.',
     en: 'After the harvest, the vineyard looks like a room after a party: leaves everywhere and nobody feeling like tidying up. I tidy up.',
-    es: 'Después de la vendimia, la viña parece una sala después de la fiesta: hojas por todas partes y nadie con ganas de recoger. Yo recojo.'
+    es: 'Después de la vendimia, la viña parece una sala después de la fiesta: hojas por todas partes y nadie con ganas de recoger. Yo recojo.',
+    fr: 'Après les vendanges, le vignoble ressemble à une salle après la fête : des feuilles partout et personne n’a envie de ranger. Moi, je range.'
   }
 });
 
@@ -23,7 +24,8 @@ dadosAcrescentar('visitas', {
   texto: {
     pt: 'Sabias que um Moscatel só pode dizer «10 anos» no rótulo se tiver mesmo, no mínimo, 10 anos? Era bom que tudo na vida fosse assim honesto.',
     en: 'Did you know a Moscatel can only say "10 years" on its label if it is really at least 10 years old? It would be nice if everything in life were that honest.',
-    es: '¿Sabías que un Moscatel solo puede decir «10 años» en la etiqueta si tiene de verdad, como mínimo, 10 años? Ojalá todo en la vida fuera así de honesto.'
+    es: '¿Sabías que un Moscatel solo puede decir «10 años» en la etiqueta si tiene de verdad, como mínimo, 10 años? Ojalá todo en la vida fuera así de honesto.',
+    fr: 'Tu savais qu’un Moscatel ne peut afficher « 10 ans » sur l’étiquette que s’il a vraiment au moins 10 ans ? Ce serait bien que tout, dans la vie, soit aussi honnête.'
   }
 });
 
@@ -36,7 +38,8 @@ dadosAcrescentar('visitas', {
   texto: {
     pt: 'A tirada da cortiça vai de maio a agosto, e cada sobreiro só a dá de nove em nove anos. Depois essa casca vem fechar-me as garrafas: tanta paciência para uma rolha.',
     en: 'The cork stripping runs from May to August, and each cork oak only gives its bark every nine years. Then that bark comes to seal my bottles: so much patience for one stopper.',
-    es: 'La saca del corcho va de mayo a agosto, y cada alcornoque solo lo da cada nueve años. Luego esa corteza viene a cerrarme las botellas: tanta paciencia para un tapón.'
+    es: 'La saca del corcho va de mayo a agosto, y cada alcornoque solo lo da cada nueve años. Luego esa corteza viene a cerrarme las botellas: tanta paciencia para un tapón.',
+    fr: 'La levée du liège va de mai à août, et chaque chêne-liège ne la donne que tous les neuf ans. Ensuite, cette écorce vient fermer mes bouteilles : tant de patience pour un bouchon.'
   }
 });
 
@@ -49,6 +52,7 @@ dadosAcrescentar('visitas', {
   texto: {
     pt: 'Antigamente pagava-se ao lagar com azeite: era a maquia. A minha é em copos, e não aceito vales.',
     en: 'In the old days you paid the oil mill in olive oil: that was the maquia. Mine is in glasses, and I don\'t accept vouchers.',
-    es: 'Antiguamente se pagaba a la almazara con aceite: era la maquia. La mía es en copas, y no acepto vales.'
+    es: 'Antiguamente se pagaba a la almazara con aceite: era la maquia. La mía es en copas, y no acepto vales.',
+    fr: 'Autrefois, on payait le Lagar en huile d’olive : c’était la maquia. La mienne se paie en verres, et je n’accepte pas les bons.'
   }
 });

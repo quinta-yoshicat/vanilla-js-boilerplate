@@ -5,59 +5,59 @@
 dadosAcrescentar('niveis', {
   id: 'nivel_11',
   min: 3650,
-  nome: { pt: 'Moscatel da Arrábida', en: 'Arrábida Moscatel', es: 'Moscatel de la Arrábida' }
+  nome: { pt: 'Moscatel da Arrábida', en: 'Arrábida Moscatel', es: 'Moscatel de la Arrábida', fr: 'Moscatel de l’Arrábida' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_12',
   min: 4550,
-  nome: { pt: 'Moscatel do Sado', en: 'Sado Moscatel', es: 'Moscatel del Sado' }
+  nome: { pt: 'Moscatel do Sado', en: 'Sado Moscatel', es: 'Moscatel del Sado', fr: 'Moscatel du Sado' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_13',
   min: 5500,
-  nome: { pt: 'Moscatel de Palmela', en: 'Palmela Moscatel', es: 'Moscatel de Palmela' }
+  nome: { pt: 'Moscatel de Palmela', en: 'Palmela Moscatel', es: 'Moscatel de Palmela', fr: 'Moscatel de Palmela' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_14',
   min: 6500,
-  nome: { pt: 'Moscatel de Azeitão', en: 'Azeitão Moscatel', es: 'Moscatel de Azeitão' }
+  nome: { pt: 'Moscatel de Azeitão', en: 'Azeitão Moscatel', es: 'Moscatel de Azeitão', fr: 'Moscatel d’Azeitão' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_15',
   min: 7550,
-  nome: { pt: 'Moscatel de Sesimbra', en: 'Sesimbra Moscatel', es: 'Moscatel de Sesimbra' }
+  nome: { pt: 'Moscatel de Sesimbra', en: 'Sesimbra Moscatel', es: 'Moscatel de Sesimbra', fr: 'Moscatel de Sesimbra' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_16',
   min: 8650,
-  nome: { pt: 'Moscatel de Setúbal', en: 'Setúbal Moscatel', es: 'Moscatel de Setúbal' }
+  nome: { pt: 'Moscatel de Setúbal', en: 'Setúbal Moscatel', es: 'Moscatel de Setúbal', fr: 'Moscatel de Setúbal' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_17',
   min: 9850,
-  nome: { pt: 'Moscatel de Alcácer', en: 'Alcácer Moscatel', es: 'Moscatel de Alcácer' }
+  nome: { pt: 'Moscatel de Alcácer', en: 'Alcácer Moscatel', es: 'Moscatel de Alcácer', fr: 'Moscatel d’Alcácer' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_18',
   min: 11050,
-  nome: { pt: 'Moscatel da Comporta', en: 'Comporta Moscatel', es: 'Moscatel de Comporta' }
+  nome: { pt: 'Moscatel da Comporta', en: 'Comporta Moscatel', es: 'Moscatel de Comporta', fr: 'Moscatel de la Comporta' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_19',
   min: 12350,
-  nome: { pt: 'Moscatel do Montado', en: 'Montado Moscatel', es: 'Moscatel del Montado' }
+  nome: { pt: 'Moscatel do Montado', en: 'Montado Moscatel', es: 'Moscatel del Montado', fr: 'Moscatel du Montado' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_20',
   min: 13750,
-  nome: { pt: 'Moscatel do Poeta', en: "Poet's Moscatel", es: 'Moscatel del Poeta' }
+  nome: { pt: 'Moscatel do Poeta', en: "Poet's Moscatel", es: 'Moscatel del Poeta', fr: 'Moscatel du Poète' }
 });
