@@ -180,7 +180,7 @@ function encyclopediaDisponivelNoNivel(e, nivel) {
 
 // Todas as entradas da língua pedida que o jogador já pode ter (as do nível dele ou abaixo).
 function encyclopediaEntriesDe(lingua) {
-  const todas = ENCYCLOPEDIA_ENTRIES[lingua] || ENCYCLOPEDIA_ENTRIES.pt;
+  const todas = lingua === 'ptbr' ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES.ptbr, ENCYCLOPEDIA_ENTRIES.pt) : (ENCYCLOPEDIA_ENTRIES[lingua] || ENCYCLOPEDIA_ENTRIES.pt);
   if (!todas.some(function (e) { return typeof e.nivelMinimo === 'number'; })) return todas; // só o conteúdo de hoje: a mesma lista
   const nivel = encyclopediaNivelDoJogador();
   return todas.filter(function (e) { return encyclopediaDisponivelNoNivel(e, nivel); });

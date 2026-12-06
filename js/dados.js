@@ -51,6 +51,13 @@ const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedi
 // se a entrada o trouxer aceita-se (texto não vazio), mas nunca se exige; onde falte, cai para o português.
 const DADOS_LINGUAS = ['pt', 'en', 'es'];
 const DADOS_LINGUA_OPCIONAL = 'fr';
+// As línguas opcionais: fr (francês) e ptbr (português do Brasil, só o que muda em relação ao de Portugal). Se a entrada as trouxer
+// aceitam-se (texto não vazio, sem < > &), mas nunca se exigem.
+const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr'];
+// pt, en e es, mais as opcionais que o objeto traga.
+function dadosLinguasDe(obj) {
+  return DADOS_LINGUAS.concat(DADOS_LINGUAS_OPCIONAIS.filter(function (l) { return obj[l] !== undefined; }));
+}
 const DADOS_FORMATO_ID = /^[a-z0-9_]+$/;
 const DADOS_CONDICOES_VISITA = ['estacao', 'fase', 'festa', 'garrafa', 'cave'];
 const DADOS_ESTACOES = ['inverno', 'primavera', 'verao', 'outono'];
@@ -81,10 +88,12 @@ function dadosMotivoTexto3(texto, rotulo) {
   for (let i = 0; i < DADOS_LINGUAS.length; i++) {
     if (!dadosTemTexto(texto[DADOS_LINGUAS[i]])) return 'falta ' + rotulo + ' em ' + DADOS_LINGUAS[i];
   }
-  const fr = texto[DADOS_LINGUA_OPCIONAL];
-  if (fr !== undefined) {
-    if (!dadosTemTexto(fr)) return rotulo + ' em ' + DADOS_LINGUA_OPCIONAL + ' (opcional) devia ser um texto não vazio';
-    if (/[<>&]/.test(fr)) return rotulo + ' em ' + DADOS_LINGUA_OPCIONAL + ' tem < > ou & (podem partir os cartões)';
+  for (let i = 0; i < DADOS_LINGUAS_OPCIONAIS.length; i++) {
+    const l = DADOS_LINGUAS_OPCIONAIS[i], opc = texto[l];
+    if (opc !== undefined) {
+      if (!dadosTemTexto(opc)) return rotulo + ' em ' + l + ' (opcional) devia ser um texto não vazio';
+      if (/[<>&]/.test(opc)) return rotulo + ' em ' + l + ' tem < > ou & (podem partir os cartões)';
+    }
   }
   return null;
 }
@@ -196,7 +205,10 @@ function dadosMotivoEnciclopedia(e) {
   if (m) return m;
   m = dadosMotivoTexto3(e.texto, 'o texto');
   if (m) return m;
-  if ((e.titulo.fr === undefined) !== (e.texto.fr === undefined)) return 'o fr da enciclopédia (opcional) vem com título e texto juntos, ou nenhum';
+  for (let i = 0; i < DADOS_LINGUAS_OPCIONAIS.length; i++) {
+    const l = DADOS_LINGUAS_OPCIONAIS[i];
+    if ((e.titulo[l] === undefined) !== (e.texto[l] === undefined)) return 'o ' + l + ' da enciclopédia (opcional) vem com título e texto juntos, ou nenhum';
+  }
   if (!Number.isInteger(e.nivelMinimo) || e.nivelMinimo < 1) return 'o nivelMinimo devia ser um inteiro a partir do 1';
   if (e.imagem !== undefined && !(typeof e.imagem === 'string' && DADOS_FORMATO_IMAGEM.test(e.imagem) && e.imagem.indexOf('..') === -1)) return 'a imagem devia ser um caminho de assets/ (ex.: assets/ecras/ficheiro.jpg)';
   if (e.meses !== undefined && (!Array.isArray(e.meses) || e.meses.length === 0 || !e.meses.every(function (n) { return Number.isInteger(n) && n >= 1 && n <= 12; }))) return 'os meses deviam ser uma lista de números de 1 a 12';
@@ -264,24 +276,27 @@ function dadosInserirEnciclopedia(e) {
     nova.nivelMinimo = e.nivelMinimo;
     ENCYCLOPEDIA_ENTRIES[l].push(nova);
   });
-  // fr opcional: só entra se a entrada trouxer título e texto em fr e o jogo já tiver a lista fr.
-  if (Array.isArray(ENCYCLOPEDIA_ENTRIES.fr) && dadosTemTexto(e.titulo.fr) && dadosTemTexto(e.texto.fr)) {
-    const nova = { id: e.id };
-    if (e.meses !== undefined) nova.meses = e.meses.slice();
-    if (e.estacao !== undefined) nova.estacao = e.estacao;
-    if (e.manual !== undefined) nova.manual = true;
-    if (e.imagem !== undefined) nova.imagem = e.imagem;
-    nova.titulo = e.titulo.fr;
-    nova.texto = e.texto.fr;
-    nova.nivelMinimo = e.nivelMinimo;
-    ENCYCLOPEDIA_ENTRIES.fr.push(nova);
-  }
+  // Opcionais (fr, ptbr): só entram se a entrada trouxer título e texto nessa língua e o jogo já tiver a lista dela.
+  DADOS_LINGUAS_OPCIONAIS.forEach(function (l) {
+    if (Array.isArray(ENCYCLOPEDIA_ENTRIES[l]) && dadosTemTexto(e.titulo[l]) && dadosTemTexto(e.texto[l])) {
+      const nova = { id: e.id };
+      if (e.meses !== undefined) nova.meses = e.meses.slice();
+      if (e.estacao !== undefined) nova.estacao = e.estacao;
+      if (e.manual !== undefined) nova.manual = true;
+      if (e.imagem !== undefined) nova.imagem = e.imagem;
+      nova.titulo = e.titulo[l];
+      nova.texto = e.texto[l];
+      nova.nivelMinimo = e.nivelMinimo;
+      ENCYCLOPEDIA_ENTRIES[l].push(nova);
+    }
+  });
 }
 
 // A palavra entra uma vez, com as 3 explicações (a palavra é igual nas 3 línguas) e o nivel só se vier.
 function dadosInserirPalavra(e) {
   const p = { id: e.id, palavra: e.palavra, explicacao: { pt: e.explicacao.pt, en: e.explicacao.en, es: e.explicacao.es } };
   if (e.explicacao.fr !== undefined) p.explicacao.fr = e.explicacao.fr;
+  if (e.explicacao.ptbr !== undefined) p.explicacao.ptbr = e.explicacao.ptbr;
   if (e.nivel !== undefined) p.nivel = e.nivel;
   PALAVRAS_DA_QUINTA.push(p);
 }
@@ -289,10 +304,10 @@ function dadosInserirPalavra(e) {
 // Prova às cegas: palavras proibidas nos textos (números, durações) e os nomes das cores em cada língua.
 const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?)\b|fygmo/i;
 const DADOS_PROVA_CORES = {
-  1: { pt: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i },
-  2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i },
-  3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i },
-  4: { pt: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i }
+  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i },
+  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i },
+  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i },
+  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i }
 };
 
 function dadosMotivoProva(e) {
@@ -302,7 +317,7 @@ function dadosMotivoProva(e) {
   if (e.ensino !== undefined && e.ensino !== true) return 'ensino, se existir, devia ser true';
   const m = dadosMotivoTexto3(e.texto, 'o texto');
   if (m) return m;
-  const linguas = e.texto[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  const linguas = dadosLinguasDe(e.texto);
   for (let i = 0; i < linguas.length; i++) {
     const l = linguas[i], txt = e.texto[l];
     if (DADOS_PROVA_PROIBIDO.test(txt)) return 'o texto em ' + l + ' tem números, «dias», «horas», «anos» ou «Fygmo»';
@@ -319,6 +334,7 @@ function dadosMotivoProva(e) {
 function dadosInserirProva(e) {
   const texto = { pt: e.texto.pt, en: e.texto.en, es: e.texto.es };
   if (e.texto.fr !== undefined) texto.fr = e.texto.fr;
+  if (e.texto.ptbr !== undefined) texto.ptbr = e.texto.ptbr;
   if (e.ensino === true) PROVA_ENSINO[e.cor] = { id: e.id, texto: texto };
   else PROVA_DESCRICOES.push({ id: e.id, cor: e.cor, texto: texto });
 }
@@ -333,7 +349,7 @@ function dadosMotivoObjetivo(e) {
   if (e.alvo > objetivoAlvoMaximo(e.evento)) return 'o evento ' + e.evento + ' só se faz ' + objetivoAlvoMaximo(e.evento) + ' vez por dia: o alvo não pode ser ' + e.alvo;
   const m = dadosMotivoTexto3(e.texto, 'o texto');
   if (m) return m;
-  const linguasObj = e.texto[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  const linguasObj = dadosLinguasDe(e.texto);
   for (let i = 0; i < linguasObj.length; i++) {
     const l = linguasObj[i];
     const numeros = e.texto[l].match(/\d+/g) || [];
@@ -374,7 +390,7 @@ function dadosMotivoRimaLingua(r, l) {
 function dadosMotivoRima(e) {
   if (typeof RIMAS === 'undefined') return 'o jogo ainda não tem a lista RIMAS (js/rima.js; ordem dos scripts)';
   if (dadosJaTemId(RIMAS, e.id)) return 'já existe uma rima com este id';
-  const linguas = e[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  const linguas = dadosLinguasDe(e);
   for (let i = 0; i < linguas.length; i++) {
     const m = dadosMotivoRimaLingua(e[linguas[i]], linguas[i]);
     if (m) return m;
@@ -384,7 +400,7 @@ function dadosMotivoRima(e) {
 
 function dadosInserirRima(e) {
   const rima = { id: e.id };
-  const linguas = e[DADOS_LINGUA_OPCIONAL] !== undefined ? DADOS_LINGUAS.concat([DADOS_LINGUA_OPCIONAL]) : DADOS_LINGUAS;
+  const linguas = dadosLinguasDe(e);
   linguas.forEach(function (l) {
     const r = e[l];
     rima[l] = { linha1: r.linha1, linha2: r.linha2, certa: r.certa, erradas: [r.erradas[0], r.erradas[1]] };

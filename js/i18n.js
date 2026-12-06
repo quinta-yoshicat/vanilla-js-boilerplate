@@ -727,6 +727,7 @@ const TRANSLATIONS = {
     'lingua.title': 'Escolher Língua',
     'lingua.subtitle': 'Escolhe o idioma da interface.',
     'lingua.pt': '🇵🇹 Português',
+    'lingua.ptbr': '🇧🇷 Português (Brasil)',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
@@ -1428,6 +1429,7 @@ const TRANSLATIONS = {
     'lingua.title': 'Choose Language',
     'lingua.subtitle': 'Choose the interface language.',
     'lingua.pt': '🇵🇹 Português',
+    'lingua.ptbr': '🇧🇷 Português (Brasil)',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
@@ -2129,12 +2131,13 @@ const TRANSLATIONS = {
     'lingua.title': 'Elegir Idioma',
     'lingua.subtitle': 'Elige el idioma de la interfaz.',
     'lingua.pt': '🇵🇹 Português',
+    'lingua.ptbr': '🇧🇷 Português (Brasil)',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
     'lingua.confirmado': 'Idioma cambiado.'
   },
-  // Francês de França: opcional até estar completo (ver LINGUA_FR_ATIVA, que continua a false). Mesmas chaves que pt.
+  // Francês de França: opcional até estar completo (ver LINGUA_FR_ATIVA). Mesmas chaves que pt.
   fr: {
     'home.title': 'YoshiCat et la Quinta do Moscatel',
     'home.subtitle': 'Protège le vignoble. Fais le meilleur Moscatel.',
@@ -2821,22 +2824,39 @@ const TRANSLATIONS = {
     'lingua.title': 'Choisir la langue',
     'lingua.subtitle': 'Choisis la langue de l’interface.',
     'lingua.pt': '🇵🇹 Português',
+    'lingua.ptbr': '🇧🇷 Português (Brasil)',
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.confirmado': 'Langue modifiée.',
+    'lingua.ptbr': '🇧🇷 Português (Brasil)',
     'lingua.fr': '🇫🇷 Français'
+  },
+  // Português do Brasil (ptbr): língua OPCIONAL, desligada por LINGUA_PTBR_ATIVA. Este bloco traz SÓ o que muda em relação ao
+  // português de Portugal (pt), chave a chave (por exemplo «ônibus» no lugar de «autocarro»): onde uma chave não exista aqui,
+  // o jogo usa o texto de pt (nunca o inglês). Não copies o que é igual. Vazio por agora.
+  ptbr: {
   }
 };
 
-// Francês (fr): língua OPCIONAL, escondida enquanto não estiver completa. É a única constante que a liga:
+// Francês (fr): língua OPCIONAL, já ligada (à espera de revisão por quem fale francês). É a única constante que a liga/desliga:
 // com false o botão não aparece e o jogo não aceita 'fr' (nem por parâmetro de endereço). Um save que
 // já traga state.lang = 'fr' NÃO é reposto: só se lê como português enquanto o francês estiver desligado.
 // TRANSLATIONS.fr só traz as chaves que existirem também em pt; onde falte uma, cai para o português.
 const LINGUA_FR_ATIVA = true;
 
+// Português do Brasil (ptbr): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'ptbr',
+// nem por parâmetro de endereço; um save com state.lang = 'ptbr' lê-se como português, sem ser reposto). A reserva é sempre o
+// português de Portugal (pt), chave a chave, nunca o inglês: t(), textoNaLingua() e os textos dos dados ({ pt, ..., ptbr })
+// caem para pt; os dicionários inteiros juntam-se com juntarComReserva() (abaixo).
+const LINGUA_PTBR_ATIVA = false;
+
+// O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
+const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };
+
 function linguaDisponivel(lang) {
   if (typeof lang !== 'string' || !TRANSLATIONS[lang]) return false;
   if (lang === 'fr') return LINGUA_FR_ATIVA === true;
+  if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;
   return true;
 }
 
@@ -2855,6 +2875,38 @@ function textoNaLingua(texto) {
   return texto[currentLang] || texto.pt || '';
 }
 
+// Dicionários inteiros por língua ({ pt: {...}, en: {...}, ptbr: {...} }: capítulos, Proteger, festas...). Devolve o que usar na
+// língua pedida. Para ptbr JUNTA com pt chave a chave (uma chave em falta em ptbr usa a de pt; objetos dentro de objetos juntam-se
+// também; listas e textos de ptbr substituem os de pt), por isso um ptbr incompleto nunca deixa buracos. Para as outras línguas
+// faz o que sempre fez: o dicionário da língua, ou pt se ela não o tiver. Nunca altera os dicionários que recebe.
+function juntarComReserva(dicionarios, lingua) {
+  const base = (dicionarios && dicionarios.pt) || {};
+  const proprio = dicionarios && dicionarios[lingua];
+  if (lingua !== 'ptbr') return proprio || base;
+  if (!proprio || typeof proprio !== 'object') return base;
+  return juntarObjetos(base, proprio);
+}
+
+function juntarObjetos(base, extra) {
+  const eObjeto = function (v) { return v !== null && typeof v === 'object' && !Array.isArray(v); };
+  const r = {};
+  Object.keys(base).forEach(function (k) { r[k] = base[k]; });
+  Object.keys(extra).forEach(function (k) {
+    r[k] = eObjeto(base[k]) && eObjeto(extra[k]) ? juntarObjetos(base[k], extra[k]) : extra[k];
+  });
+  return r;
+}
+
+// Listas de entradas com id (a Enciclopédia): as de pt, cada uma trocada pela de ptbr com o mesmo id, se existir (campo a campo:
+// o que a de ptbr não traz fica como em pt). Sem lista ptbr devolve a de pt.
+function juntarListaComReserva(listaPtbr, listaPt) {
+  if (!Array.isArray(listaPtbr)) return listaPt;
+  return listaPt.map(function (e) {
+    const p = listaPtbr.filter(function (x) { return x && x.id === e.id; })[0];
+    return p ? Object.assign({}, e, p) : e;
+  });
+}
+
 // Texto de conteúdo (nome de nível, título e objetivo de capítulo, texto de objetivo...) para meter
 // em HTML montado por concatenação (innerHTML): troca & < > " ' pelas entidades, para que um texto
 // vindo de dados/ nunca parte o cartão. Só se usa na hora de montar o HTML, e uma só vez por texto:
@@ -2865,7 +2917,7 @@ function escaparHtml(texto) {
 
 function applyTranslations() {
   // O atributo lang de <html> acompanha a língua escolhida (leitores de ecrã, correção ortográfica, tradução do browser).
-  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = currentLang;
+  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = HTML_LANG_DO_IDIOMA[currentLang] || currentLang;
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     el.textContent = t(el.getAttribute('data-i18n'));
   });
@@ -2877,7 +2929,7 @@ function applyTranslations() {
   });
 }
 
-const LOCALE_DO_IDIOMA = { pt: 'pt-PT', en: 'en-GB', es: 'es-ES', fr: 'fr-FR' };
+const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR' };
 
 function localeAtual() {
   return LOCALE_DO_IDIOMA[currentLang] || 'pt-PT';
@@ -2905,4 +2957,6 @@ function renderLinguaScreen() {
   applyTranslations();
   const botaoFr = document.getElementById('btn-lingua-fr');
   if (botaoFr) botaoFr.hidden = !LINGUA_FR_ATIVA;
+  const botaoPtbr = document.getElementById('btn-lingua-ptbr');
+  if (botaoPtbr) botaoPtbr.hidden = !LINGUA_PTBR_ATIVA;
 }

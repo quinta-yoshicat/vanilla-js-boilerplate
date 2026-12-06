@@ -25,7 +25,7 @@ ok(typeof ativa === 'boolean', 'LINGUA_FR_ATIVA devia ser uma constante true/fal
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.fr"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Français» (lingua.fr) no ecrã Escolher Língua');
-ok(ev('Object.keys(TRANSLATIONS).filter(function (l) { return l !== "fr"; }).every(function (l) { return TRANSLATIONS[l]["lingua.fr"] !== undefined; })'), 'lingua.fr devia existir em pt, en e es');
+ok(ev('Object.keys(TRANSLATIONS).filter(function (l) { return l !== "fr" && l !== "ptbr"; }).every(function (l) { return TRANSLATIONS[l]["lingua.fr"] !== undefined; })'), 'lingua.fr devia existir em pt, en e es');
 
 const chavesPt = Object.keys(ev('TRANSLATIONS.pt'));
 const fr = ev('TRANSLATIONS.fr');
@@ -68,8 +68,8 @@ if (ativa === true) {
   ev('selecionarLingua("fr")');
   ok(ev('localeAtual()') === 'fr-FR', 'em francês o locale das datas devia ser fr-FR');
   ok(ev('t("lingua.fr")') !== 'lingua.fr', 't() devia ter o nome da língua');
-  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["en","es","fr","pt"]', 'as 4 línguas (pt, en, es, fr) devem existir');
-  ok((html.match(/selecionarLingua\('/g) || []).length === 4, 'o ecrã Escolher Língua devia ter 4 botões de língua (pt, en, es, fr)');
+  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["en","es","fr","pt","ptbr"]', 'as línguas pt, en, es e fr (e o ptbr, desligado) devem existir');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 5 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 5 botões de língua (pt, ptbr escondido, en, es, fr)');
 }
 
 // b) fr nunca tem chaves a mais

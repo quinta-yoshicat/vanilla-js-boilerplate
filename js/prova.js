@@ -42,6 +42,7 @@ function provaHash(semente) {
 function provaTextoDaDescricao(texto) {
   const copia = { pt: texto.pt, en: texto.en, es: texto.es };
   if (typeof texto.fr === 'string' && texto.fr !== '') copia.fr = texto.fr;
+  if (typeof texto.ptbr === 'string' && texto.ptbr !== '') copia.ptbr = texto.ptbr;
   return copia;
 }
 

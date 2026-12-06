@@ -2651,6 +2651,7 @@
     <h2 data-i18n="lingua.title">Escolher Língua</h2>
     <p class="info-text" data-i18n="lingua.subtitle">Escolhe o idioma da interface.</p>
     <button class="btn btn-secondary" onclick="selecionarLingua('pt')" data-i18n="lingua.pt">🇵🇹 Português</button>
+    <button id="btn-lingua-ptbr" class="btn btn-secondary" hidden onclick="selecionarLingua('ptbr')" data-i18n="lingua.ptbr">🇧🇷 Português (Brasil)</button>
     <button class="btn btn-secondary" onclick="selecionarLingua('en')" data-i18n="lingua.en">🇬🇧 English</button>
     <button class="btn btn-secondary" onclick="selecionarLingua('es')" data-i18n="lingua.es">🇪🇸 Español</button>
     <button id="btn-lingua-fr" class="btn btn-secondary" hidden onclick="selecionarLingua('fr')" data-i18n="lingua.fr">🇫🇷 Français</button>
@@ -2668,17 +2669,17 @@
   <script src="js/state.js?v=83"></script>
   <script src="js/som.js?v=53"></script>
   <script src="js/nuvem.js?v=72"></script>
-  <script src="js/i18n.js?v=135"></script>
+  <script src="js/i18n.js?v=136"></script>
   <script src="js/estacoes.js?v=42"></script>
   <script src="js/tempo.js?v=55"></script>
   <script src="js/festas.js?v=79"></script>
   <script src="js/vigiar.js?v=1"></script>
   <script src="js/vinha.js?v=60"></script>
-  <script src="js/explorar.js?v=70"></script>
+  <script src="js/explorar.js?v=71"></script>
   <script src="js/assaltos.js?v=5"></script>
   <script src="js/caderno.js?v=7"></script>
   <script src="js/barril.js?v=2"></script>
-  <script src="js/proteger.js?v=70"></script>
+  <script src="js/proteger.js?v=71"></script>
   <script src="js/alambique.js?v=1"></script>
   <script src="js/garrafa.js?v=73"></script>
   <script src="js/personagens.js?v=3"></script>
@@ -2689,20 +2690,20 @@
   <script src="js/historia.js?v=57"></script>
   <!-- ronda.js antes de objetivos.js: este chama rondaChizoReporDia() logo ao carregar -->
   <script src="js/ronda.js?v=7"></script>
-  <script src="js/objetivos.js?v=66"></script>
-  <script src="js/capitulos.js?v=20"></script>
+  <script src="js/objetivos.js?v=67"></script>
+  <script src="js/capitulos.js?v=21"></script>
   <script src="js/conquistas.js?v=7"></script>
   <script src="js/visitas.js?v=14"></script>
   <!-- Encomendas (só regras, ainda invisíveis): DEPOIS de visitas.js (visitaPorId) e de garrafa.js -->
   <script src="js/encomendas.js?v=5"></script>
   <!-- Prova às cegas (só regras, ainda invisível): as listas PROVA_DESCRICOES / PROVA_ENSINO ANTES de dados.js, que as enche a partir de dados/provas.js -->
-  <script src="js/prova.js?v=2"></script>
+  <script src="js/prova.js?v=3"></script>
   <!-- Rima do dia (nível 20+): a lista RIMAS e as regras, ANTES de dados.js, que a enche a partir de dados/rimas.js (vazio por agora) -->
   <script src="js/rima.js?v=1"></script>
   <!-- Palavras da Quinta (o glossário): a lista, as contas e o ecrã; ANTES de dados.js, que enche a lista a partir de dados/palavras.js -->
   <script src="js/palavras.js?v=2"></script>
   <!-- dados.js e os ficheiros de dados/ (ver dados/LEIAME.md): DEPOIS das listas que alimentam (niveis, historia, capitulos, visitas, explorar, palavras) e ANTES de main.js e de qualquer código que as use no arranque -->
-  <script src="js/dados.js?v=7"></script>
+  <script src="js/dados.js?v=8"></script>
   <script src="dados/visitas.js?v=5"></script>
   <script src="dados/niveis.js?v=12"></script>
   <script src="dados/historias.js?v=15"></script>
