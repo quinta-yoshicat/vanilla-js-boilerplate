@@ -1158,7 +1158,7 @@ const FESTAS_STRINGS = {
         { situacao: 'Chizo ne lève pas le museau du sol et remue la queue : l’œuf est là où l’air sent le folar tout juste sorti du four.', opcoes: ['Près du four, où le folar fume encore', 'Près du puits, où ça ne sent que la mousse', 'Près du potager, où ça sent la terre et les choux'], correta: 0 }
       ],
       ovosVitoria: 'Œuf trouvé. Fygmo et Fygmo II soupirent, jurent qu’ils ne faisaient que passer, et l’œuf retourne sur la table, à côté du folar.',
-      ovosDerrota: 'Cette fois, tu t’es trompé et l’œuf a changé de propriétaire. Rien n’est perdu : demain, il y a une autre cachette.'
+      ovosDerrota: 'Raté cette fois : l’œuf a changé de propriétaire. Rien n’est perdu : demain, il y a une autre cachette.'
     }
   },
   reis: {
@@ -1478,7 +1478,7 @@ const FESTAS_STRINGS = {
 
       manjericoTitulo: 'Le Manjerico',
       manjericoSubtitulo: 'Fygmo et Fygmo II veulent aider avec le quatrain',
-      manjericoJaFeitaHoje: 'Tu t’es déjà occupé du manjerico aujourd’hui. Demain, il y a un autre pot.',
+      manjericoJaFeitaHoje: 'Tu as déjà soigné le manjerico aujourd’hui. Demain, il y a un autre pot.',
       manjericoCenas: [
         { situacao: 'Fygmo lit à voix haute le quatrain du manjerico et remplace la dernière rime par « gland ». Les voisins applaudissent, sans comprendre.', opcoes: ['Applaudir aussi, le gland est une rime de circonstance', 'Lui demander de lire le quatrain tel qu’il est écrit', 'Cacher le petit papier et inventer un autre quatrain'], correta: 1 },
         { situacao: 'Fygmo II renifle le manjerico avec tant d’enthousiasme que le pot est à moitié vide. Il jure qu’il voulait seulement confirmer l’odeur.', opcoes: ['Le laisser renifler à sa guise, la plante résiste', 'Lui confier le pot, il est de confiance', 'Poser le pot sur le rebord, loin de son groin'], correta: 2 },
@@ -1496,7 +1496,7 @@ const FESTAS_STRINGS = {
 
       arraialTitulo: 'L’Arraial et le Feu de Joie',
       arraialSubtitulo: 'Fygmo et Fygmo II veulent une place près du feu',
-      arraialJaFeitaHoje: 'Tu t’es déjà occupé de l’arraial aujourd’hui. Demain, il y a une autre soirée.',
+      arraialJaFeitaHoje: 'Tu as déjà veillé sur l’arraial aujourd’hui. Demain, il y a une autre soirée.',
       arraialCenas: [
         { situacao: 'Fygmo veut sauter le feu en courant, depuis le bout de l’esplanade. Le bois a à peine pris.', opcoes: ['Lui demander d’attendre des braises plus basses', 'Lui donner de l’élan et compter jusqu’à trois, à voix haute', 'Lui dire que c’est le feu qui saute en premier, par politesse'], correta: 0 },
         { situacao: 'Fygmo II propose d’attiser le feu. Il arrive avec une brassée de branches et la boîte d’allumettes, très sérieux.', opcoes: ['Le laisser attiser, il n’a jamais fait aucune bêtise', 'Lui donner les allumettes et regarder, bien loin', 'Garder les allumettes et le laisser empiler les branches'], correta: 2 },
@@ -1814,7 +1814,7 @@ const FESTAS_STRINGS = {
 
       arraialTitulo: 'L’arraial',
       arraialSubtitulo: 'Fygmo II veut profiter de l’arraial jusqu’au bout',
-      arraialJaFeitaHoje: 'Aujourd’hui, tu es déjà allé à l’arraial. Demain, il y a encore de la musique !',
+      arraialJaFeitaHoje: 'Aujourd’hui, tu as déjà profité de l’arraial. Demain, il y a encore de la musique !',
       arraialCenas: [
         { situacao: 'On élit la Reine des Vendanges et Fygmo II veut voter cinq fois.', opcoes: ['Lui passer quatre bulletins de plus en cachette.', 'Cacher l’urne derrière l’accordéoniste.', 'Lui dire que c’est un vote chacun, comme tout le monde.'], correta: 2 },
         { situacao: 'On demande à YoshiCat de danser au milieu de l’arraial.', opcoes: ['S’enfuir derrière la scène, le chapeau sur le visage.', 'Danser un tour avec les autres, en riant.', 'Monter sur scène et demander le micro au chanteur.'], correta: 1 },
