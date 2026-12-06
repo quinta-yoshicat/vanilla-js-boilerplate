@@ -46,6 +46,32 @@ if (ativa === false) {
   ok(ev('t("lingua.fr")') !== 'lingua.fr', 't() devia ter o nome da língua');
 }
 
+if (ativa === true) {
+  // a') ligado: o botão «Français» aparece, o jogo aceita 'fr', o <html lang> acompanha e a escolha fica guardada
+  ev('document.documentElement = { lang: "" }');
+    ev('document.getElementById("btn-lingua-fr").hidden = true');   // como está no index.html à partida
+  jogo.ev('renderLinguaScreen()');
+  ok(ev('document.getElementById("btn-lingua-fr").hidden') === false, 'com LINGUA_FR_ATIVA a true o botão «Français» devia aparecer no ecrã Escolher Língua (sem hidden)');
+  ok(botao && /selecionarLingua\('fr'\)/.test(botao[0]), 'o botão «Français» devia chamar selecionarLingua(\'fr\')');
+  ok(ev('linguaDisponivel("fr")') === true, 'com LINGUA_FR_ATIVA a true o francês devia estar disponível');
+  ok(ev('currentLang') === 'fr' && ev('state.lang') === 'fr', 'um save com lang "fr" devia ler-se como francês com o francês ligado');
+  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');   // o ecrã e o balão não existem aqui
+  ev('setLanguage("en")');
+  ok(ev('currentLang') === 'en' && ev('document.documentElement.lang') === 'en', 'as outras línguas continuam a escolher-se (e o <html lang> acompanha)');
+  ev('selecionarLingua("fr")');
+  ok(ev('currentLang') === 'fr' && ev('state.lang') === 'fr', 'escolher «Français» devia mudar a língua para fr e guardá-la em state.lang');
+  ok(ev('document.documentElement.lang') === 'fr', 'ao escolher francês o <html lang> devia passar a fr');
+  ok(ev('__irPara') === 'home', 'escolher a língua devia voltar ao ecrã inicial');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'fr', 'a escolha do francês devia ficar guardada no save (lang = "fr")');
+  ev('setLanguage("pt")');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'pt' && ev('document.documentElement.lang') === 'pt', 'voltar ao português também se guarda e o <html lang> acompanha');
+  ev('selecionarLingua("fr")');
+  ok(ev('localeAtual()') === 'fr-FR', 'em francês o locale das datas devia ser fr-FR');
+  ok(ev('t("lingua.fr")') !== 'lingua.fr', 't() devia ter o nome da língua');
+  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["en","es","fr","pt"]', 'as 4 línguas (pt, en, es, fr) devem existir');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 4, 'o ecrã Escolher Língua devia ter 4 botões de língua (pt, en, es, fr)');
+}
+
 // b) fr nunca tem chaves a mais
 if (fr) {
   const extra = Object.keys(fr).filter(function (k) { return chavesPt.indexOf(k) === -1; });
@@ -92,4 +118,4 @@ ok(ev('JSON.stringify(DADOS_LINGUAS)') === '["pt","en","es"]', 'DADOS_LINGUAS de
 ok(ev('localeAtual()') === 'pt-PT' || ev('localeAtual()') === 'en-GB' || ev('localeAtual()') === 'fr-FR', 'localeAtual devia dar o locale da língua atual');
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
-console.log('OK: o francês é opcional e está escondido (LINGUA_FR_ATIVA = ' + ativa + ').');
+console.log('OK: o francês é opcional e está ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_FR_ATIVA = ' + ativa + ').');

@@ -34,6 +34,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Todo o texto vai em PT, EN, ES e FR, com a mesma ideia. O fr é opcional para o jogo aceitar a entrada, mas escreve-o sempre. EN, ES e FR simples e corretos. Revê a gramática de cada língua duas vezes.
 
 5.1 FRANCÊS (fr)
+- O francês já está ligado no jogo (o botão «Français» aparece na escolha da língua), à espera de revisão por uma pessoa que fale francês: escreve-o com o mesmo cuidado das outras línguas.
 - Francês de França, com «tu». Traduz fielmente: sem acrescentar nem tirar factos.
 - «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem. «Sr. Valentim» passa a «M. Valentim»; nos vizinhos, «Sr.» passa a «M.» e «Dona» a «Mme».
 - «Lagar» escreve-se sempre com maiúscula (plural «Lagars»).

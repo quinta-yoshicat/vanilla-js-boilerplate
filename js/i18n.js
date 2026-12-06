@@ -2832,7 +2832,7 @@ const TRANSLATIONS = {
 // com false o botão não aparece e o jogo não aceita 'fr' (nem por parâmetro de endereço). Um save que
 // já traga state.lang = 'fr' NÃO é reposto: só se lê como português enquanto o francês estiver desligado.
 // TRANSLATIONS.fr só traz as chaves que existirem também em pt; onde falte uma, cai para o português.
-const LINGUA_FR_ATIVA = false;
+const LINGUA_FR_ATIVA = true;
 
 function linguaDisponivel(lang) {
   if (typeof lang !== 'string' || !TRANSLATIONS[lang]) return false;
