@@ -214,7 +214,8 @@ dadosAcrescentar('palavras', {
     pt: 'o tempo em que o mosto fica em contacto com as cascas, para ganhar cor e aroma.',
     en: 'the time the must stays in contact with the skins, to gain colour and aroma.',
     es: 'el tiempo en que el mosto está en contacto con los hollejos, para ganar color y aroma.',
-    fr: 'le temps pendant lequel le moût reste en contact avec les peaux, pour gagner en couleur et en arôme.'
+    fr: 'le temps pendant lequel le moût reste en contact avec les peaux, pour gagner en couleur et en arôme.',
+    ptbr: 'o tempo em que o mosto fica em contato com as cascas, para ganhar cor e aroma.'
   }
 });
 
@@ -423,7 +424,8 @@ dadosAcrescentar('palavras', {
     pt: 'o sumo das uvas, antes de virar vinho.',
     en: 'grape juice, before it becomes wine.',
     es: 'el zumo de las uvas, antes de convertirse en vino.',
-    fr: 'le jus des raisins, avant qu’il devienne du vin.'
+    fr: 'le jus des raisins, avant qu’il devienne du vin.',
+    ptbr: 'o suco das uvas, antes de virar vinho.'
   }
 });
 

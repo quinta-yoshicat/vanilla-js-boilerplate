@@ -68,8 +68,8 @@ if (ativa === true) {
   ev('selecionarLingua("fr")');
   ok(ev('localeAtual()') === 'fr-FR', 'em francês o locale das datas devia ser fr-FR');
   ok(ev('t("lingua.fr")') !== 'lingua.fr', 't() devia ter o nome da língua');
-  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["en","es","fr","pt","ptbr"]', 'as línguas pt, en, es e fr (e o ptbr, desligado) devem existir');
-  ok((html.match(/selecionarLingua\('/g) || []).length === 5 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 5 botões de língua (pt, ptbr escondido, en, es, fr)');
+  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["en","es","fr","pt","ptbr"]', 'as línguas pt, en, es e fr (e o ptbr) devem existir');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 5 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 5 botões de língua (pt, ptbr, en, es, fr; o do ptbr nasce com hidden e o ecrã mostra-o)');
 }
 
 // b) fr nunca tem chaves a mais

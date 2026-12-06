@@ -33,6 +33,11 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Nunca os caracteres < > &.
 - Todo o texto vai em PT, EN, ES e FR, com a mesma ideia. O fr é opcional para o jogo aceitar a entrada, mas escreve-o sempre. EN, ES e FR simples e corretos. Revê a gramática de cada língua duas vezes.
 
+5.1b PORTUGUÊS DO BRASIL (ptbr)
+- O português do Brasil já está ligado (o botão «Português (Brasil)» aparece na escolha da língua), à espera de revisão por uma pessoa do Brasil.
+- Só se escreve o que muda em relação ao português de Portugal (vocabulário e uma ou outra construção: «celular», «suco», «contato», «estão aumentando»); o resto aparece em português de Portugal. Nunca o inglês.
+- Em dados/, o `ptbr` é opcional; numa entrada da Enciclopédia vem no título e no texto.
+
 5.1 FRANCÊS (fr)
 - O francês já está ligado no jogo (o botão «Français» aparece na escolha da língua), à espera de revisão por uma pessoa que fale francês: escreve-o com o mesmo cuidado das outras línguas.
 - Francês de França, com «tu». Traduz fielmente: sem acrescentar nem tirar factos.

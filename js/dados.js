@@ -278,6 +278,8 @@ function dadosInserirEnciclopedia(e) {
   });
   // Opcionais (fr, ptbr): só entram se a entrada trouxer título e texto nessa língua e o jogo já tiver a lista dela.
   DADOS_LINGUAS_OPCIONAIS.forEach(function (l) {
+    // O ptbr só leva as entradas que mudam: a lista cria-se aqui, na primeira que a trouxer (juntarListaComReserva completa o resto com o pt).
+    if (l === 'ptbr' && !Array.isArray(ENCYCLOPEDIA_ENTRIES.ptbr) && dadosTemTexto(e.titulo.ptbr) && dadosTemTexto(e.texto.ptbr)) ENCYCLOPEDIA_ENTRIES.ptbr = [];
     if (Array.isArray(ENCYCLOPEDIA_ENTRIES[l]) && dadosTemTexto(e.titulo[l]) && dadosTemTexto(e.texto[l])) {
       const nova = { id: e.id };
       if (e.meses !== undefined) nova.meses = e.meses.slice();
