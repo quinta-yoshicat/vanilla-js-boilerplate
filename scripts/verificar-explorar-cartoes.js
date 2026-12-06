@@ -98,7 +98,7 @@ function suite(fontes) {
   };
 
   // ---------------- A. Cartões por nível ----------------
-  ok(JSON.stringify(g.ev('EXPLORAR_SITIOS.map(function (x) { return x.id; })')) === JSON.stringify(SITIOS), 'os sítios são Estrada, Loja, Lagar, Câmara e Cepa Roxa, por esta ordem');
+  ok(JSON.stringify(g.ev('EXPLORAR_SITIOS.map(function (x) { return x.id; })')) === JSON.stringify(SITIOS.concat(['rima'])), 'os sítios são Estrada, Loja, Lagar, Câmara, Cepa Roxa e (escondida, só com nível 20 e rimas: ver verificar-rima.js) a Rima do dia, por esta ordem');
   const casos = [
     [4, ['enciclopedia']], [5, ['enciclopedia']], [6, ['enciclopedia']],
     [7, ['enciclopedia', 'estrada', 'loja']], [8, ['enciclopedia', 'estrada', 'loja', 'lagar']],

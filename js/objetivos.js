@@ -61,11 +61,12 @@ const OBJETIVOS_POOL_A = [
 // (ecraDesbloqueado() ver js/niveis.js — jogadores antigos ignoram-no
 // sempre, ver state.acesso.jogadorAntigo em js/state.js)
 //
-// As tarefas do dia dos níveis 5 e 6 (js/reserva.js, js/prova.js) também estão aqui, só quando se podem cumprir hoje
+// As tarefas do dia dos níveis 5, 6 e 20 (js/reserva.js, js/prova.js, js/rima.js) também estão aqui, só quando se podem cumprir hoje
 // (usam as mesmas regras dos botões, sem repetir contas) e nunca em modo de teste (objetivoForaDoTeste):
 //   reserva_visitar  Cave de Reserva aberta, nível 5+, ainda não visitada hoje (reservaPodeVisitar)
 //   colecao_arrumar  nível 6+ e o «Arrumar a Coleção» disponível hoje, não apagado (colecaoPodeArrumar)
 //   prova_jogar      a Prova às cegas de hoje ainda por jogar (provaPodeJogar); conta ao ACABAR a prova
+//   rima_jogar       a Rima do dia de hoje ainda por jogar (rimaPodeJogar, js/rima.js: nível 20+ e rimas nos dados); conta ao ACABAR a ronda
 const OBJETIVOS_POOL_B = [
   { id: 'proteger_vencer', elegivel: function () { return ecraDesbloqueado('proteger') && vitoriasProtegerComPremioRestantesHoje() > 0; } },
   { id: 'explorar_descobrir', elegivel: function () { return ecraDesbloqueado('explorar') && entradasBloqueadas().length > 0; } },
@@ -79,6 +80,10 @@ const OBJETIVOS_POOL_B = [
   } },
   { id: 'prova_jogar', elegivel: function () {
     return objetivoForaDoTeste() && typeof provaPodeJogar === 'function' && provaPodeJogar(state, diaLisboaDeHoje(), false).ok === true;
+  } },
+  // Sem rimas em dados/rimas.js (ou abaixo do nível 20) rimaPodeJogar recusa: o objetivo nunca entra no sorteio.
+  { id: 'rima_jogar', elegivel: function () {
+    return objetivoForaDoTeste() && typeof rimaPodeJogar === 'function' && rimaPodeJogar(state, diaLisboaDeHoje(), false).ok === true;
   } }
 ];
 
@@ -88,6 +93,7 @@ function objetivoForaDoTeste() {
   try {
     if (typeof visitaEmModoTeste === 'function' && visitaEmModoTeste()) return false;
     if (typeof provaModoTeste === 'function' && provaModoTeste()) return false;
+    if (typeof rimaModoTeste === 'function' && rimaModoTeste()) return false;
   } catch (e) { return false; }
   return true;
 }
@@ -153,7 +159,7 @@ const OBJETIVOS_ALVO_MAXIMO = 10;
 // o objetivo seria impossível).
 const OBJETIVOS_ALVO_MAXIMO_POR_EVENTO = {
   vinha_cavar: 1, vinha_plantar: 1, vinha_colher: 1, adega_fortificar: 1, adega_engarrafar: 1,
-  reserva_visitar: 1, colecao_arrumar: 1, prova_jogar: 1
+  reserva_visitar: 1, colecao_arrumar: 1, prova_jogar: 1, rima_jogar: 1
 };
 // Os eventos que um objetivo de dados pode usar: os ids de código das listas A e B tal como estão AGORA (antes de entrar
 // qualquer objetivo de dados). Fora daqui ficam as tarefas das festas, o tempo (tempo_*) e as mesas.

@@ -267,6 +267,15 @@ function defaultState() {
       dias: 0,
       acertos: 0
     },
+    // Rima do dia (nível 20+, ver js/rima.js e js/rima-jogo.js). ultimoDia: o dia (Lisboa, 'AAAA-MM-DD') da última ronda começada (uma por dia;
+    // grava-se logo ao começar). dias: quantas rondas já terminou (só sobe). acertos: quantas respostas certas já deu, no total (só sobe; não dá
+    // prémio). apresentado: já viu o texto da primeira abertura. Junta-se na nuvem como as áreas leves (nuvemJuntarLeves, js/nuvem.js).
+    rima: {
+      ultimoDia: null,
+      dias: 0,
+      acertos: 0,
+      apresentado: false
+    },
     // O Moinho de Maré da Mourisca (nível 10, ação no bloco da oferta da Estrada, js/estrada.js). fechadoEm: o carimbo (Date.now(), em
     // milissegundos) do momento em que fechou a comporta; null = não há comporta fechada à espera. A água só se solta 6 horas depois.
     // dia: o último dia (Lisboa, 'AAAA-MM-DD') em que soltou a água e ganhou a Reputação (null = nunca; 1 recompensa por dia).
@@ -347,6 +356,22 @@ function provaEstado(estado) {
   const certo = provaNormalizar(atual);
   if (JSON.stringify(atual) !== JSON.stringify(certo)) estado.prova = certo;
   return estado.prova;
+}
+
+// RIMA DO DIA: a forma certa de state.rima (como a da Prova). rimaNormalizar() devolve um objeto NOVO (a nuvem usa-a); rimaEstado() repara
+// em memória o estado que recebe e devolve state.rima. Um save antigo, sem rima, lê-se como «nunca jogou».
+function rimaNormalizar(x) {
+  const p = x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  const inteiro = function (n) { return typeof n === 'number' && Number.isInteger(n) && n >= 0 ? n : 0; };
+  return { ultimoDia: encomendasDataValida(p.ultimoDia), dias: inteiro(p.dias), acertos: inteiro(p.acertos), apresentado: p.apresentado === true };
+}
+
+function rimaEstado(estado) {
+  if (!estado || typeof estado !== 'object') return rimaNormalizar(null);
+  const atual = estado.rima;
+  const certo = rimaNormalizar(atual);
+  if (JSON.stringify(atual) !== JSON.stringify(certo)) estado.rima = certo;
+  return estado.rima;
 }
 
 function encomendasEstado(estado) {

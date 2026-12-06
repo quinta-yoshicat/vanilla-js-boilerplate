@@ -15,8 +15,8 @@ const path = require('path');
 const vm = require('vm');
 
 const CAMINHO = path.join(__dirname, '..', 'dados', 'ids-publicados.json');
-const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'];
-const FICHEIRO_DO_TIPO = { 'visitas.js': 'visitas', 'niveis.js': 'niveis', 'historias.js': 'historias', 'capitulos.js': 'capitulos', 'objetivos.js': 'objetivos', 'enciclopedia.js': 'enciclopedia', 'palavras.js': 'palavras', 'provas.js': 'provas' };
+const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos', 'rimas'];
+const FICHEIRO_DO_TIPO = { 'visitas.js': 'visitas', 'niveis.js': 'niveis', 'historias.js': 'historias', 'capitulos.js': 'capitulos', 'objetivos.js': 'objetivos', 'enciclopedia.js': 'enciclopedia', 'palavras.js': 'palavras', 'provas.js': 'provas', 'rimas.js': 'rimas' };
 
 // Os pacotes dos níveis 11 a 20 (3 entradas da Enciclopédia cada) e as 3 extra que ficam a seguir às de Palmela, Azeitão e Sesimbra.
 const PACOTES_DE_NIVEL = [

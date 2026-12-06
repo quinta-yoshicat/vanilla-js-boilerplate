@@ -31,7 +31,7 @@ const { execFileSync } = require('child_process');
 const COMANDO_APLICAR = 'node scripts/sincronizar-dados.js --aplicar';
 const INSTANTANEO = 'dados/ids-publicados.json';
 // Os tipos de dados/ (a ordem em que ficam escritos no instantâneo).
-const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'];
+const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos', 'rimas'];
 
 function lerArgumentos(argv) {
   const r = { modo: null, base: null, raiz: path.join(__dirname, '..'), erro: null };

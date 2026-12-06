@@ -1167,6 +1167,58 @@
     .prova-fala { font-style: italic; }
     .prova-bloco .prova-seguinte { width: 100%; white-space: normal; text-align: center; }
 
+    /* A Rima do dia (ver rimaDesenhar() em js/rima-jogo.js): caixa de texto por cima da Casa Bocage, como a Prova às cegas. Só texto e
+       uma cara pequena (sem imagens novas). O painel desliza se faltar altura; os botões têm 44 px de toque e o texto parte linha. */
+    body.jogo-cheio #screen-rima.content {
+      background: none;
+      border: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      padding: 0;
+      text-align: left;
+      max-height: none;
+      overflow: visible;
+    }
+    #rima-container .action-panel { max-height: calc(100vh - 200px); gap: 6px; overflow-y: auto; }
+    @supports (height: 100dvh) {
+      #rima-container .action-panel { max-height: calc(100dvh - 200px); }
+    }
+    #rima-container .action-panel .btn-pill, #rima-container .action-panel .btn-ghost { min-height: 44px; }
+    .rima-botao:disabled { opacity: 0.55; cursor: default; }
+    .rima-bloco {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      background: rgba(12, 14, 22, 0.92);
+      border: 1px solid rgba(245, 215, 110, 0.4);
+      border-radius: 14px;
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .rima-bloco p { margin: 0; }
+    .rima-cabeca { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rima-cara { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #f5d76e; background: #2a1a1a; }
+    .rima-cabeca p { min-width: 0; }
+    .rima-nome { font-weight: 700; color: #f5d76e; }
+    .rima-ronda { color: #e8e8e8; }
+    .rima-verso { font-style: italic; font-size: 15px; }
+    .rima-lacuna { display: inline-block; min-width: 4.5em; border-bottom: 2px solid #f5d76e; }
+    .rima-palavra { color: #f5d76e; }
+    .rima-opcoes { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .rima-opcoes .rima-opcao { justify-content: center; min-width: 0; min-height: 44px; }
+    .rima-opcao span { min-width: 0; overflow-wrap: anywhere; }
+    .rima-veredicto { font-weight: 700; font-size: 14px; }
+    .rima-veredicto.certo { color: #d7ffb8; }
+    .rima-veredicto.errado { color: #ffd2c2; }
+    .rima-certa { color: #f5d76e; }
+    .rima-nota { font-size: 12px; color: #e8e8e8; }
+    .rima-fala { font-style: italic; }
+    .rima-bloco .rima-seguinte { width: 100%; white-space: normal; text-align: center; }
+
     .encyclopedia-card {
       background: rgba(12, 14, 22, 0.55);
       border: 1px solid rgba(245, 215, 110, 0.4);
@@ -2559,6 +2611,11 @@
     <div id="camara-container"></div>
   </div>
 
+  <!-- ECRÃ: A RIMA DO DIA (nível 20+; só com rimas em dados/rimas.js; aberto a partir do Explorar; fundo: a Casa Bocage) -->
+  <div id="screen-rima" class="screen content">
+    <div id="rima-container"></div>
+  </div>
+
   <!-- ECRÃ: A LOJA DA QUINTA (Nível 7; vender bagaceira por Reputação; aberto a partir da Quinta) -->
   <div id="screen-loja" class="screen content">
     <div id="loja-container"></div>
@@ -2608,16 +2665,16 @@
     pareceria bugs de inconsistência (ex: idioma trocado só em parte).
     Sobe este número sempre que editares algum ficheiro em js/.
   -->
-  <script src="js/state.js?v=82"></script>
+  <script src="js/state.js?v=83"></script>
   <script src="js/som.js?v=53"></script>
-  <script src="js/nuvem.js?v=71"></script>
-  <script src="js/i18n.js?v=133"></script>
+  <script src="js/nuvem.js?v=72"></script>
+  <script src="js/i18n.js?v=134"></script>
   <script src="js/estacoes.js?v=42"></script>
   <script src="js/tempo.js?v=55"></script>
   <script src="js/festas.js?v=79"></script>
   <script src="js/vigiar.js?v=1"></script>
   <script src="js/vinha.js?v=60"></script>
-  <script src="js/explorar.js?v=69"></script>
+  <script src="js/explorar.js?v=70"></script>
   <script src="js/assaltos.js?v=5"></script>
   <script src="js/caderno.js?v=7"></script>
   <script src="js/barril.js?v=2"></script>
@@ -2632,7 +2689,7 @@
   <script src="js/historia.js?v=57"></script>
   <!-- ronda.js antes de objetivos.js: este chama rondaChizoReporDia() logo ao carregar -->
   <script src="js/ronda.js?v=7"></script>
-  <script src="js/objetivos.js?v=65"></script>
+  <script src="js/objetivos.js?v=66"></script>
   <script src="js/capitulos.js?v=20"></script>
   <script src="js/conquistas.js?v=7"></script>
   <script src="js/visitas.js?v=14"></script>
@@ -2640,10 +2697,12 @@
   <script src="js/encomendas.js?v=5"></script>
   <!-- Prova às cegas (só regras, ainda invisível): as listas PROVA_DESCRICOES / PROVA_ENSINO ANTES de dados.js, que as enche a partir de dados/provas.js -->
   <script src="js/prova.js?v=2"></script>
+  <!-- Rima do dia (nível 20+): a lista RIMAS e as regras, ANTES de dados.js, que a enche a partir de dados/rimas.js (vazio por agora) -->
+  <script src="js/rima.js?v=1"></script>
   <!-- Palavras da Quinta (o glossário): a lista, as contas e o ecrã; ANTES de dados.js, que enche a lista a partir de dados/palavras.js -->
   <script src="js/palavras.js?v=2"></script>
   <!-- dados.js e os ficheiros de dados/ (ver dados/LEIAME.md): DEPOIS das listas que alimentam (niveis, historia, capitulos, visitas, explorar, palavras) e ANTES de main.js e de qualquer código que as use no arranque -->
-  <script src="js/dados.js?v=6"></script>
+  <script src="js/dados.js?v=7"></script>
   <script src="dados/visitas.js?v=5"></script>
   <script src="dados/niveis.js?v=12"></script>
   <script src="dados/historias.js?v=15"></script>
@@ -2652,6 +2711,7 @@
   <script src="dados/enciclopedia.js?v=37"></script>
   <script src="dados/palavras.js?v=12"></script>
   <script src="dados/provas.js?v=3"></script>
+  <script src="dados/rimas.js?v=1"></script>
   <script src="js/estrada-dados.js?v=21"></script>
   <script src="js/despensa.js?v=13"></script>
   <script src="js/estrada.js?v=20"></script>
@@ -2662,8 +2722,9 @@
   <script src="js/reserva.js?v=3"></script>
   <!-- Prova às cegas no ecrã da Coleção (o botão e a prova a decorrer): usa as regras de js/prova.js -->
   <script src="js/prova-jogo.js?v=3"></script>
+  <script src="js/rima-jogo.js?v=1"></script>
   <!-- «Ver cenário» na Quinta (o olho): antes do main.js, que o chama ao mudar de ecrã -->
   <script src="js/cenario.js?v=1"></script>
-  <script src="js/main.js?v=83"></script>
+  <script src="js/main.js?v=84"></script>
 </body>
 </html>

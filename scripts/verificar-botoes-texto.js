@@ -142,6 +142,10 @@ function contexto(b) {
   if (c.indexOf('prova-cor') !== -1) return { ctx: ['#colecao-container', '.action-panel', '.prova-bloco', '.prova-cores'] };
   if (c.indexOf('prova-seguinte') !== -1) return { ctx: ['#colecao-container', '.action-panel', '.prova-bloco'] };
   if (c.indexOf('prova-botao') !== -1) return { ctx: ['#colecao-container', '.action-panel'] };
+  // Rima do dia (js/rima-jogo.js): no painel do ecrã da Rima; as palavras e o «Seguinte» dentro do bloco do verso.
+  if (c.indexOf('rima-opcao') !== -1) return { ctx: ['#rima-container', '.action-panel', '.rima-bloco', '.rima-opcoes'] };
+  if (c.indexOf('rima-seguinte') !== -1) return { ctx: ['#rima-container', '.action-panel', '.rima-bloco'] };
+  if (c.indexOf('rima-botao') !== -1) return { ctx: ['#rima-container', '.action-panel'] };
   if (c.indexOf('pill-grande') !== -1 || c.indexOf('colecao-arrumar-botao') !== -1 || c.join(' ') === 'btn-pill' || c.join(' ') === 'btn-pill pill-main') return { ctx: ['.action-panel'] };
   return null;
 }

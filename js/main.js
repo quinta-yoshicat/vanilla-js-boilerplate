@@ -108,6 +108,7 @@ const FUNDO_DOS_ECRAS = {
   colecao: { src: 'assets/ecras/colecao.jpg' },
   camara: { src: 'assets/vinha/barril_dourado.jpg' },
   roxo: { src: 'assets/ecras/cepa_roxa.jpg' },
+  rima: { src: 'assets/ecras/casa_bocage.jpg' }, // a Rima do dia (js/rima-jogo.js): a Casa Bocage, já usada na história do nível 20
   // A Loja escolhe o fundo pelo tempo quando desenha (ver fundoTempoLoja() em js/loja.js); esta é a de reserva (sol).
   loja: { src: 'assets/ecras/casa_loja_meio_da_vinha_4.jpg' },
   conquistas: { src: 'assets/ecras/livro_conquistas.jpg' },
@@ -139,6 +140,7 @@ const NAV_ATIVO_POR_ECRA = {
   lagar: 'explorar',
   camara: 'explorar',
   roxo: 'explorar',
+  rima: 'explorar',
   loja: 'explorar'
   // perfil e definicoes: sem entrada, de propósito (abrem-se pelo botão do topo, não pela barra de baixo: nenhum botão acende)
 };
@@ -819,6 +821,7 @@ function goTo(screen, opcoes) {
   if (screen === 'lagar') renderLagar();
   if (screen === 'camara') renderCamara();
   if (screen === 'roxo') renderRoxo();
+  if (screen === 'rima') renderRima();
   if (screen === 'loja') renderLoja();
   if (screen === 'lingua') renderLinguaScreen();
   if (screen === 'festa') enterFesta();

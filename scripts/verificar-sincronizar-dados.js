@@ -44,7 +44,7 @@ const INDEX = [
 // O instantâneo de ids, escrito como o script o escreve (um id por linha). Os objetivos ficam vazios: o jogo ainda não os carrega.
 function snapshot(ids) {
   const o = {};
-  ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos'].forEach(function (t) { o[t] = (ids && ids[t]) || []; });
+  ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos', 'rimas'].forEach(function (t) { o[t] = (ids && ids[t]) || []; });
   return JSON.stringify(o, null, 2) + '\n';
 }
 function palavra(id) { return "dadosAcrescentar('palavras', { id: '" + id + "', palavra: '" + id + "', explicacao: { pt: 'a', en: 'b', es: 'c' } });\n"; }
