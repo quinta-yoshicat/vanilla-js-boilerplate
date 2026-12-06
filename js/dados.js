@@ -282,7 +282,7 @@ function dadosInserirPalavra(e) {
 }
 
 // Prova às cegas: palavras proibidas nos textos (números, durações) e os nomes das cores em cada língua.
-const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?)\b|fygmo/i;
+const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?)\b|fygmo/i;
 const DADOS_PROVA_CORES = {
   1: { pt: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i },
   2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i },
