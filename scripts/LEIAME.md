@@ -352,3 +352,7 @@ Os testes de sons e de cliques (`verificar-sons-animais.js`, `verificar-sons-aco
 - **Modo de teste** (`?festa=santos`, `?festa=santos&dia=13`, `24` ou `29`): mostra a cena, o prémio (a dobrar nos dias grandes) e o aviso, mas não grava, não muda o estado, não marca o objetivo do dia nem abre a Enciclopédia.
 
 Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32 de antes continuam iguais à master, a 33.ª é a `janeiras` e a 34.ª a `santosPopulares`), `verificar-capitulo-enciclopedia.js` (37 / 37), `verificar-dados-carregar.js` (70 com `dados/`), `verificar-nivel-11.js`, `verificar-nivel-12.js`, `verificar-nivel-13.js` e `_pacote-nivel.js` (`ENTRADAS_ORIGEM = 34`).
+
+# Pré-carga dos fundos (arranque em telemóveis fracos)
+
+`node scripts/verificar-precarga-fundos.js` — o bloco `<precarga-fundos>` de js/main.js: a lista `PRECARGA_FUNDOS` (a Quinta e 3 ecrãs seguintes: Vinha, Adega, Explorar) tem ficheiros JPG que existem em assets/, sem repetidos, e pesa menos do que `PRECARGA_LIMITE_BYTES` (~1,5 MB). O bloco real corre em vm: a Quinta pede-se quando a página acaba de carregar, os outros um de cada vez, só depois de o anterior carregar (ou falhar) e no sossego (`requestIdleCallback`, ou `setTimeout` sem ele); com `saveData` ou ligação `slow-2g`/`2g` não pede nada (nem se a poupança se liga a meio); com 3g, 4g ou sem a API pede tudo; o bloco não mexe em sons. 5 mutações apanhadas à mão. Imprime `OK` (código 0) ou o que falhou (código 1).
