@@ -581,7 +581,10 @@ function suite(fontes) {
     ok(TXT.saomartinho.pt.btnCastanhas === 'Assar Castanhas' && TXT.saomartinho.en.btnProva === 'Taste the New Wine' && TXT.saomartinho.es.btnJeropiga === 'Hacer Jeropiga' && TXT.saomartinho.pt.faixa === 'É São Martinho na Quinta!', 'São Martinho: textos iguais aos de antes');
     // a Enciclopédia tem as entradas de Natal (consoada e boloRei), uma por língua, e nenhuma "natal" (texto e forma: verificar-enciclopedia-natal.js)
     const explorar = fs.readFileSync(path.join(RAIZ, 'js', 'explorar.js'), 'utf8');
-    ok((explorar.match(/id: 'consoada'/g) || []).length === 3 && (explorar.match(/id: 'boloRei'/g) || []).length === 3 && !/id: 'natal/i.test(explorar), 'a Enciclopédia tem a consoada e o boloRei nas 3 línguas');
+    // Só se contam os blocos pt, en e es: o bloco fr (francês, escondido) vem a seguir e tem as suas próprias entradas.
+    const iFr = explorar.indexOf('\n  fr: [');
+    const explorar3 = iFr === -1 ? explorar : explorar.slice(0, iFr);
+    ok((explorar3.match(/id: 'consoada'/g) || []).length === 3 && (explorar3.match(/id: 'boloRei'/g) || []).length === 3 && !/id: 'natal/i.test(explorar), 'a Enciclopédia tem a consoada e o boloRei nas 3 línguas');
     // Natal não mexe em js/nuvem.js nem no state.js (a forma de state.festas é a de antes)
     ok(g.json('Object.keys(defaultState().festas)').join() === 'tarefasDia', 'state.festas continua a ter só tarefasDia');
   }
