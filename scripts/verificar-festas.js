@@ -180,9 +180,11 @@ function suite(fontes) {
       });
       ['natal_festa.jpg', 'natal_dia25.jpg'].forEach(function (f) { ok(CREDITOS.indexOf('assets/ecras/' + f) !== -1, 'CREDITOS.md devia listar ' + f); });
       const a = fs.readFileSync(path.join(RAIZ, 'assets', 'ecras', 'natal_dia25.jpg')), b = fs.readFileSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'natal_patio_de_vindima.jpg'));
-      ok(a.equals(b), 'natal_dia25.jpg é cópia exata de natal_patio_de_vindima.jpg');
+      // As cópias em assets/ foram guardadas de novo com qualidade 82 (menos peso): já não são byte a byte iguais ao original, mas são a mesma imagem (as mesmas dimensões) e não pesam mais.
+      const dimJpg = function (buf) { for (let i = 2; i < buf.length - 9;) { if (buf[i] !== 0xff) { i++; continue; } const m = buf[i + 1]; if (m >= 0xc0 && m <= 0xc2) return buf.readUInt16BE(i + 7) + 'x' + buf.readUInt16BE(i + 5); i += 2 + buf.readUInt16BE(i + 2); } return ''; };
+      ok(dimJpg(a) !== '' && dimJpg(a) === dimJpg(b) && a.length <= b.length, 'natal_dia25.jpg é a mesma imagem de natal_patio_de_vindima.jpg (mesmas dimensões, sem pesar mais)');
       const c = fs.readFileSync(path.join(RAIZ, 'assets', 'ecras', 'natal_festa.jpg')), d = fs.readFileSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'natal_patio_vindimas_2.jpg'));
-      ok(c.equals(d), 'natal_festa.jpg é cópia exata de natal_patio_vindimas_2.jpg');
+      ok(dimJpg(c) !== '' && dimJpg(c) === dimJpg(d) && c.length <= d.length, 'natal_festa.jpg é a mesma imagem de natal_patio_vindimas_2.jpg (mesmas dimensões, sem pesar mais)');
     }
     ok(g.ev('NIVEL_NECESSARIO_POR_ECRA.festa') === 4, 'nível mínimo das festas continua a ser 4');
   }

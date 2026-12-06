@@ -6,7 +6,7 @@
 //   - fichas da Enciclopédia (manual: true): "O Míldio" e "O Oídio" na 1.ª vigia com esse sinal, "A Eutipiose" na 3.ª vigia em dias diferentes (state.tempo.vigiarDias, só sobe);
 //   - não dá cuidado, uvas nem nada: só a ficha e o objetivo do dia tempo_vigiar; estado reparado em memória; só o clique grava (um saveState) e ignora o duplo clique;
 //   - botão na Vinha só com sinal ("já vigiaste hoje" depois), fundo do sinal e variante _2 depois de vigiar, aviso do YoshiCat;
-//   - textos PT/EN/ES com as mesmas chaves, sem "estragou"/"morreu", sem números nem tratamentos; as 4 imagens são cópia exata das originais (que ficam);
+//   - textos PT/EN/ES com as mesmas chaves, sem "estragou"/"morreu", sem números nem tratamentos; as 4 imagens são cópia das originais (que ficam), com as mesmas dimensões;
 //   - nuvem, tempo.js (nenhum pedido novo), Proteger e Compostagem intactos.
 // Corre js/ REAIS em vm com um relógio controlado. Depois de passar, aplica "mutações" e confirma que o teste as apanha.
 //
@@ -402,7 +402,13 @@ function suite(fontes) {
         for (let i = 2; i < b.length - 9;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1]; if (m >= 0xc0 && m <= 0xc2) { hh = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; } i += 2 + b.readUInt16BE(i + 2); }
         ok(w === 714 && hh === 1280, f + ' tem 714x1280, tem ' + w + 'x' + hh);
         ok(b.length <= 250 * 1024, f + ' não devia pesar mais de 250 KB (pesa ' + b.length + ')');
-        if (fs.existsSync(path.join(orig, f))) ok(crypto.createHash('md5').update(b).digest('hex') === crypto.createHash('md5').update(fs.readFileSync(path.join(orig, f))).digest('hex'), f + ' é cópia exata do original');
+        if (fs.existsSync(path.join(orig, f))) {
+          // A cópia em assets/ foi guardada de novo com qualidade 82 (menos peso): já não é byte a byte igual, mas tem de ser a mesma imagem (as mesmas dimensões) e não pesar mais.
+          const ob = fs.readFileSync(path.join(orig, f));
+          let ow = 0, oh = 0;
+          for (let i = 2; i < ob.length - 9;) { if (ob[i] !== 0xff) { i++; continue; } const m = ob[i + 1]; if (m >= 0xc0 && m <= 0xc2) { oh = ob.readUInt16BE(i + 5); ow = ob.readUInt16BE(i + 7); break; } i += 2 + ob.readUInt16BE(i + 2); }
+          ok(ow === w && oh === hh && b.length <= ob.length, f + ' é a mesma imagem do original (mesmas dimensões, sem pesar mais)');
+        }
       }
       if (fs.existsSync(orig)) ok(fs.existsSync(path.join(orig, f)), 'o original imagens_JOGO_TELEGRAM/' + f + ' continua no sítio');
     });

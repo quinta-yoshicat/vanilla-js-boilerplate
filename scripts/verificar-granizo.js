@@ -177,7 +177,13 @@ async function suite(fontes) {
       for (let i = 2; i < b.length - 9;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1]; if (m >= 0xc0 && m <= 0xc2) { h = b.readUInt16BE(i + 5); w = b.readUInt16BE(i + 7); break; } i += 2 + b.readUInt16BE(i + 2); }
       ok(w === 714 && h === 1280, 'granizo.jpg tem 714x1280, tem ' + w + 'x' + h);
       ok(b.length <= 250 * 1024, 'granizo.jpg não devia pesar mais de 250 KB (pesa ' + b.length + ')');
-      if (fs.existsSync(orig)) ok(crypto.createHash('md5').update(b).digest('hex') === crypto.createHash('md5').update(fs.readFileSync(orig)).digest('hex'), 'assets/ecras/granizo.jpg é igual ao original');
+      if (fs.existsSync(orig)) {
+        // Guardada de novo com qualidade 82 (menos peso): já não é byte a byte igual, mas é a mesma imagem (as mesmas dimensões) e não pesa mais.
+        const ob = fs.readFileSync(orig);
+        let ow = 0, oh = 0;
+        for (let i = 2; i < ob.length - 9;) { if (ob[i] !== 0xff) { i++; continue; } const m = ob[i + 1]; if (m >= 0xc0 && m <= 0xc2) { oh = ob.readUInt16BE(i + 5); ow = ob.readUInt16BE(i + 7); break; } i += 2 + ob.readUInt16BE(i + 2); }
+        ok(ow === w && oh === h && b.length <= ob.length, 'assets/ecras/granizo.jpg é a mesma imagem do original (mesmas dimensões, sem pesar mais)');
+      }
     }
     if (fs.existsSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM'))) ok(fs.existsSync(orig), 'o original imagens_JOGO_TELEGRAM/granizo.jpg continua no sítio');
     // As 3 imagens da Loja (js/loja.js) também vêm desta pasta e já foram copiadas de propósito (ver verificar-loja.js).

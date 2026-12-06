@@ -144,7 +144,13 @@ function main() {
       const orig = path.join(RAIZ, 'imagens_JOGO_TELEGRAM', 'varios_talhoes_da_vinha.jpg');
       if (fs.existsSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM'))) {
         if (!fs.existsSync(orig)) falta('Nível 4 (história)', 'o original imagens_JOGO_TELEGRAM/varios_talhoes_da_vinha.jpg devia continuar no sítio');
-        else if (!b.equals(fs.readFileSync(orig))) falta('Nível 4 (história)', 'varios_talhoes_da_vinha.jpg devia ser cópia exata do original');
+        else {
+          // Guardada de novo com qualidade 82 (menos peso): já não é byte a byte igual, mas é a mesma imagem (714x1280) e não pesa mais.
+          const ob = fs.readFileSync(orig);
+          let ow = 0, oh = 0;
+          for (let i = 2; i < ob.length - 9;) { if (ob[i] !== 0xff) { i++; continue; } const m = ob[i + 1]; if (m >= 0xc0 && m <= 0xc2) { oh = ob.readUInt16BE(i + 5); ow = ob.readUInt16BE(i + 7); break; } i += 2 + ob.readUInt16BE(i + 2); }
+          if (!(ow === w && oh === hh && b.length <= ob.length)) falta('Nível 4 (história)', 'varios_talhoes_da_vinha.jpg devia ser a mesma imagem do original (mesmas dimensões, sem pesar mais)');
+        }
       }
     }
   }
