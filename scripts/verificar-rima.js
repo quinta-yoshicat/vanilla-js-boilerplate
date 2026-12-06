@@ -66,7 +66,8 @@ function suite(fontes) {
           ' function vitoriasProtegerComPremioRestantesHoje() { return 2; } function entradasBloqueadas() { return [1]; } function alambiquePodeDestilar() { return true; } function renderAdega() {}' +
           ' var VISITAS_PARAMETROS_TESTE = ["visita", "dias", "festa"]; function visitaEmModoTeste() { var p = new URLSearchParams(location.search); return VISITAS_PARAMETROS_TESTE.some(function (k) { return p.has(k); }); }', cx);
       }
-      vm.runInContext(fontes[f[0]], cx, { filename: f[1] });
+      // Por omissão o ficheiro de rimas é simulado VAZIO (as regras testam-se com rimas de teste); com { real: true } carrega o dados/rimas.js verdadeiro.
+      vm.runInContext(f[0] === 'rimas.js' && !o.real ? '' : fontes[f[0]], cx, { filename: f[1] });
     });
     vm.runInContext('renderColecaoDesenhar = function () {}; function atualizarResumoQuinta() {}', cx);
     const g = { cx: cx, avisos: avisos, el: el };
@@ -306,9 +307,26 @@ function suite(fontes) {
     ok(/casa_bocage\.jpg/.test(LER('js/main.js')) && /rima: \{ src: 'assets\/ecras\/casa_bocage\.jpg'/.test(LER('js/main.js')), '(h) o fundo é o da Casa Bocage');
     ok(/screen === 'rima'/.test(LER('js/main.js')) && /rima: 'explorar'/.test(LER('js/main.js')), '(h) o goTo e a barra de baixo conhecem o ecrã');
     ok(/id: 'rima'/.test(LER('js/explorar.js')) && /rimaDisponivel/.test(LER('js/explorar.js')), '(h) o Explorar tem o cartão, escondido sem rimas');
-    ok(LER('dados/rimas.js').replace(/\/\/.*$/gm, '').trim() === '', '(h) dados/rimas.js só tem comentários');
-    ok(/"rimas"\s*:\s*\[\s*\]/.test(LER('dados/ids-publicados.json')), '(h) ids-publicados.json tem «rimas»');
+    const ids = (LER('dados/rimas.js').match(/dadosAcrescentar\('rimas', \{ id: '([a-z0-9_]+)'/g) || []).map(function (x) { return x.replace(/^.*id: '|'$/g, ''); });
+    const pub = JSON.parse(LER('dados/ids-publicados.json')).rimas;
+    ok(ids.length === 12 && new Set(ids).size === 12 && ids.every(function (x) { return pub.indexOf(x) !== -1; }) && pub.length >= ids.length, '(h) as 12 rimas de dados/rimas.js estão todas em ids-publicados.json');
     ok(/LINGUA_FR_ATIVA\s*=\s*false/.test(LER('js/i18n.js')) || !/LINGUA_FR_ATIVA\s*=\s*true/.test(LER('js/i18n.js')), '(h) o francês continua desligado');
+  }
+  // ---------------------------------------------------------------- (i) as 12 rimas verdadeiras de dados/rimas.js
+  {
+    const g = abrir({ real: true });
+    ok(g.ev('RIMAS.length') === 12 && g.avisos.length === 0, '(i) as 12 rimas entram todas, sem avisos (entraram ' + g.ev('RIMAS.length') + ')');
+    ok(g.json('RIMAS').every(function (r) { return !!r.fr && ['pt', 'en', 'es', 'fr'].every(function (l) { return r[l].erradas.length === 2 && r[l].linha2.split('___').length === 2; }); }), '(i) todas têm as 4 línguas, 2 erradas e um só ___');
+    g.nivel(19); ok(g.ev('rimaDisponivel(state)') === false && g.elegivel() === false, '(i) nível 19: escondido e sem objetivo');
+    g.nivel(20); ok(g.ev('rimaDisponivel(state)') === true && g.elegivel() === true && g.ev('rimaBotaoEstado()') === 'pode', '(i) nível 20: o mini-jogo aparece e o objetivo entra no sorteio');
+    g.nivel(20, { lista: LISTA }); g.ev('state.rima.apresentado = true'); g.entrar(); g.jogar(3);
+    ok(g.ev('state.rima.acertos') === 3 && g.obj('rima_jogar').cumprido === true, '(i) uma ronda com as rimas verdadeiras corre até ao fim');
+    // Em todas as línguas e para todos os dias de um ano, a ronda tem 3 rimas diferentes e as 3 palavras.
+    for (let d = 0; d < 366; d++) {
+      const dia = new Date(Date.UTC(2026, 0, 1 + d)).toISOString().slice(0, 10);
+      const r = g.json('rimaRondasDoDia("' + dia + '")');
+      if (r.length !== 3 || new Set(r.map(function (x) { return x.id; })).size !== 3) { ok(false, '(i) ' + dia + ': ronda inválida'); break; }
+    }
   }
   return falhas;
 }
