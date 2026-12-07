@@ -731,6 +731,7 @@ const TRANSLATIONS = {
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
+    'lingua.de': '🇩🇪 Deutsch',
     'lingua.confirmado': 'Idioma alterado.'
   },
 
@@ -1433,6 +1434,7 @@ const TRANSLATIONS = {
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
+    'lingua.de': '🇩🇪 Deutsch',
     'lingua.confirmado': 'Language changed.'
   },
 
@@ -2135,6 +2137,7 @@ const TRANSLATIONS = {
     'lingua.en': '🇬🇧 English',
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
+    'lingua.de': '🇩🇪 Deutsch',
     'lingua.confirmado': 'Idioma cambiado.'
   },
   // Francês de França: opcional até estar completo (ver LINGUA_FR_ATIVA). Mesmas chaves que pt.
@@ -2829,7 +2832,8 @@ const TRANSLATIONS = {
     'lingua.es': '🇪🇸 Español',
     'lingua.confirmado': 'Langue modifiée.',
     'lingua.ptbr': '🇧🇷 Português (Brasil)',
-    'lingua.fr': '🇫🇷 Français'
+    'lingua.fr': '🇫🇷 Français',
+    'lingua.de': '🇩🇪 Deutsch'
   },
   // Português do Brasil (ptbr): língua OPCIONAL, desligada por LINGUA_PTBR_ATIVA. Este bloco traz SÓ o que muda em relação ao
   // português de Portugal (pt), chave a chave (por exemplo «ônibus» no lugar de «autocarro»): onde uma chave não exista aqui,
@@ -2844,6 +2848,10 @@ const TRANSLATIONS = {
     'adega.paginaAindaDescansa': 'O lote ainda está descansando na cave. Só pode ser engarrafado quando ficar Jovem, ao fim de {tempo}.',
     'perfil.apagarAviso': 'Vais apagar o teu progresso neste celular e na tua conta do Telegram. Não dá para desfazer. Os avisos do bot não se apagam aqui: para isso, escreve /apagar no chat do bot.',
     'prova.fala1': 'Nada mau. O nariz está aprendendo; a desconfiança ainda não.'
+  },
+  // Alemão: opcional e desligado (ver LINGUA_DE_ATIVA). Por agora só o nome da língua, igual em todas; o resto cai para pt.
+  de: {
+    'lingua.de': '🇩🇪 Deutsch'
   }
 };
 
@@ -2859,6 +2867,11 @@ const LINGUA_FR_ATIVA = true;
 // caem para pt; os dicionários inteiros juntam-se com juntarComReserva() (abaixo).
 const LINGUA_PTBR_ATIVA = true;
 
+// Alemão (de): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'de', nem por parâmetro
+// de endereço; um save com state.lang = 'de' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
+// chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt. Ainda não há textos em alemão (só o nome da língua).
+const LINGUA_DE_ATIVA = false;
+
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };
 
@@ -2866,6 +2879,7 @@ function linguaDisponivel(lang) {
   if (typeof lang !== 'string' || !TRANSLATIONS[lang]) return false;
   if (lang === 'fr') return LINGUA_FR_ATIVA === true;
   if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;
+  if (lang === 'de') return LINGUA_DE_ATIVA === true;
   return true;
 }
 
@@ -2938,7 +2952,7 @@ function applyTranslations() {
   });
 }
 
-const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR' };
+const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' };
 
 function localeAtual() {
   return LOCALE_DO_IDIOMA[currentLang] || 'pt-PT';
@@ -2968,4 +2982,6 @@ function renderLinguaScreen() {
   if (botaoFr) botaoFr.hidden = !LINGUA_FR_ATIVA;
   const botaoPtbr = document.getElementById('btn-lingua-ptbr');
   if (botaoPtbr) botaoPtbr.hidden = !LINGUA_PTBR_ATIVA;
+  const botaoDe = document.getElementById('btn-lingua-de');
+  if (botaoDe) botaoDe.hidden = !LINGUA_DE_ATIVA;
 }
