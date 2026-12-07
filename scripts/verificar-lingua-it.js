@@ -58,6 +58,39 @@ ok(it !== undefined, 'devia existir TRANSLATIONS.it (com pelo menos o nome da l�
 if (it) {
   const extra = Object.keys(it).filter(function (k) { return chavesPt.indexOf(k) === -1; });
   ok(extra.length === 0, 'TRANSLATIONS.it tem chaves que não existem em pt: ' + extra.slice(0, 5).join(', '));
+  // Parte 2: o italiano tem exatamente as chaves do alemão (e as de pt), com os mesmos {marcadores}, tags e símbolos.
+  const chavesDe = Object.keys(ev('TRANSLATIONS.de'));
+  const faltam = chavesDe.filter(function (k) { return it[k] === undefined || String(it[k]).trim() === ''; });
+  ok(faltam.length === 0, 'TRANSLATIONS.it devia ter todas as chaves de de; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
+  ok(Object.keys(it).length === chavesDe.length, 'TRANSLATIONS.it devia ter ' + chavesDe.length + ' chaves (tem ' + Object.keys(it).length + ')');
+  ok(Object.keys(it).join() === chavesDe.join(), 'TRANSLATIONS.it devia ter as chaves pela mesma ordem que de');
+  const pt = ev('TRANSLATIONS.pt');
+  const marc = function (x) { return (String(x).match(/\{[^}]*\}/g) || []).sort().join(','); };
+  const tags = function (x) { return (String(x).match(/<[^>]*>/g) || []).join(''); };
+  const simb = function (x) { return (String(x).match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B05\u00D7\u00B7\u00AB\u00BB+%\u2026\u2014]/gu) || []).join(''); };
+  Object.keys(it).forEach(function (k) {
+    if (pt[k] === undefined) return;
+    ok(marc(it[k]) === marc(pt[k]), 'a chave ' + k + ' em it devia ter os mesmos {marcadores} que pt');
+    ok(tags(it[k]) === tags(pt[k]), 'a chave ' + k + ' em it devia ter as mesmas tags que pt');
+    ok(simb(it[k]) === simb(pt[k]), 'a chave ' + k + ' em it devia ter os mesmos símbolos que pt');
+    ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (termo) {
+      if (pt[k].indexOf(termo) !== -1) ok(String(it[k]).indexOf(termo) !== -1, 'a chave ' + k + ' em it devia manter «' + termo + '» sem traduzir');
+    });
+    ok(!/Fygmo 2|Yoshi_Cat|YoshiCat_|Fygmo Ii|Fygmo ii/.test(it[k]), 'a chave ' + k + ' em it tem uma grafia errada de YoshiCat/Fygmo II');
+    ok(!/[<>&]/.test(String(it[k]).replace(/<[^>]*>/g, '')), 'a chave ' + k + ' em it tem < > ou & fora de tags');
+    ok(String(it[k]) === String(it[k]).trim() && !/ {2}|\s[.,;:!?]/.test(it[k]), 'a chave ' + k + ' em it tem espaços a mais');
+    ok(!/'/.test(it[k]), 'a chave ' + k + ' em it: o apóstrofo é o tipográfico (’), nunca \'');
+    ok(!/\b(Sr\.|Sra\.|Dona|não|você|também|está|estão|obrigad[oa]|já|então|Herr|Frau|und|der|die|das|nicht)\b/.test(String(it[k]).replace(/\{[^}]*\}/g, '')), 'a chave ' + k + ' em it tem uma palavra do português ou do alemão: ' + it[k]);
+    ok(!/\bl’(?=[bcdfgmnpqrstvz])/i.test(it[k]) && !/\bdell’(?=[bcdfgmnpqrstvz])/i.test(it[k]) && !/\bnell’(?=[bcdfgmnpqrstvz])/i.test(it[k]) && !/\ball’(?=[bcdfgmnpqrstvz])/i.test(it[k]) && !/\bquest’(?=[bcdfgmnpqrstvz])/i.test(it[k]) && !/\bun’(?=[bcdfgmnpqrstvz])/i.test(it[k]) && !/\bsull’(?=[bcdfgmnpqrstvz])/i.test(it[k]), 'a chave ' + k + ' em it: apóstrofo antes de consoante: ' + it[k]);
+    ok(!/\blagar\b/.test(String(it[k])), 'a chave ' + k + ' em it: «Lagar» escreve-se com maiúscula');
+  });
+  ok(Object.keys(it).some(function (k) { return /Fygmo II/.test(it[k]); }), 'o italiano devia dizer «Fygmo II»');
+  // A reserva é o português, chave a chave, nunca o inglês: tira-se uma chave a it e vê-se o que t() dá.
+  const chave = 'camara.fala';
+  ok(pt[chave] !== ev('TRANSLATIONS.en[' + JSON.stringify(chave) + ']'), 'a chave de teste devia ser diferente em pt e en (para provar que a reserva não é en)');
+  const r = ev('(function () { const k = ' + JSON.stringify(chave) + ', guardado = TRANSLATIONS.it[k]; delete TRANSLATIONS.it[k]; currentLang = "it"; const r = t(k); currentLang = "pt"; TRANSLATIONS.it[k] = guardado; return r; })()');
+  ok(r === pt[chave], 'uma chave sem italiano devia dar o português (pt), chave a chave, nunca o inglês');
+  ok(ev('(function () { currentLang = "it"; const r = t(' + JSON.stringify(chave) + '); currentLang = "pt"; return r; })()') === it[chave], 'com currentLang "it" t() devia dar o texto italiano');
 }
 ok(ev('(function () { currentLang = "it"; const r = textoNaLingua({ pt: "P", en: "E", es: "S" }); currentLang = "pt"; return r; })()') === 'P', 'textoNaLingua sem it devia dar o português');
 ok(ev('(function () { currentLang = "it"; const r = textoNaLingua({ pt: "P", en: "E", es: "S", it: "I" }); currentLang = "pt"; return r; })()') === 'I', 'textoNaLingua com it devia dar o italiano (quando a língua estiver ligada)');
