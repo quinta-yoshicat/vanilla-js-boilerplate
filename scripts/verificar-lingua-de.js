@@ -73,6 +73,7 @@ if (de) {
       if (pt[k].indexOf(termo) !== -1) ok(String(de[k]).indexOf(termo) !== -1, 'a chave ' + k + ' em de devia manter «' + termo + '» sem traduzir');
     });
     ok(!/Fygmo 2|Yoshi_Cat|YoshiCat_|Fygmo Ii|Fygmo ii/.test(de[k]), 'a chave ' + k + ' em de tem uma grafia errada de YoshiCat/Fygmo II');
+    ok(!/\blagar\b/.test(String(de[k])), 'a chave ' + k + ' em de: «Lagar» escreve-se com maiúscula');
     ok(!/[<>&]/.test(String(de[k]).replace(/<[^>]*>/g, '')), 'a chave ' + k + ' em de tem < > ou & fora de tags');
   });
   // A reserva é o português, chave a chave, nunca o inglês: tira-se uma chave a de e vê-se o que t() dá.
@@ -150,6 +151,27 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   [FALAS_PEDIDO, FALAS_OBRIGADO].forEach(function (d) { Object.keys(d).forEach(function (k) { todos.push(d[k].de); }); });
   todos.forEach(function (x, i) { grafia('visitas/encomendas #' + i, x); });
   ok(ev('VISITAS_PERSONAGENS.every(function (p) { return /^Herr Valentim$|^Marisa$|^Dr\\. Henrique$/.test(p.nome.de); })'), 'os nomes das personagens em de: Herr Valentim, Marisa, Dr. Henrique');
+  // Parte 4: as festas. Cada festa tem um bloco de com exatamente a forma do de fr (mesmas chaves, mesmas listas, mesma opção certa).
+  const FESTAS = constDe('festas.js', 'FESTAS_STRINGS');
+  const comparar = function (rotulo, fr, de) {
+    if (typeof fr === 'function') return;
+    if (fr !== null && typeof fr === 'object') {
+      ok(de !== null && typeof de === 'object' && Array.isArray(fr) === Array.isArray(de), rotulo + ' em de devia ter a mesma forma que fr');
+      if (de === null || typeof de !== 'object') return;
+      ok(Object.keys(de).sort().join(',') === Object.keys(fr).sort().join(','), rotulo + ' em de devia ter as mesmas chaves (e o mesmo número de itens) que fr');
+      Object.keys(fr).forEach(function (k) { if (de[k] !== undefined) comparar(rotulo + '.' + k, fr[k], de[k]); });
+      return;
+    }
+    if (typeof fr === 'number') { ok(de === fr, rotulo + ' (opção certa) em de devia ser igual à de fr'); return; }
+    grafia(rotulo, de);
+    ok(marc(de) === marc(fr), rotulo + ' em de devia ter os mesmos {marcadores} que fr');
+    ok(!/\blagar\b/.test(de), rotulo + ' em de: «Lagar» escreve-se com maiúscula (substantivo e nome do sítio)');
+  };
+  Object.keys(FESTAS).forEach(function (festa) {
+    ok(FESTAS[festa].de !== undefined, 'a festa ' + festa + ' devia ter o bloco de');
+    if (FESTAS[festa].de !== undefined) comparar('festa ' + festa, FESTAS[festa].fr, FESTAS[festa].de);
+  });
+  ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
   // Com o alemão desligado o jogo continua em português.
   ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
 })();
