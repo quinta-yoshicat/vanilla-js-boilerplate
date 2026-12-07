@@ -23,7 +23,7 @@ const jogo = abrirJogo({ jsDir: JS_DIR, explorar: true, estadoGuardado: JSON.str
 const ev = jogo.ev;
 const ativa = ev('LINGUA_DE_ATIVA');
 ok(typeof ativa === 'boolean', 'LINGUA_DE_ATIVA devia ser uma constante true/false');
-ok(ativa === false, 'nesta parte o alemão tem de continuar DESLIGADO (LINGUA_DE_ATIVA = false): ainda não há textos em alemão');
+ok(ativa === false, 'nesta parte o alemão tem de continuar DESLIGADO (LINGUA_DE_ATIVA = false): ligá-lo é um passo à parte');
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.de"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Deutsch» (lingua.de) no ecrã Escolher Língua');
@@ -207,7 +207,7 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   ok(viz.every(function (v) { return /^(Dona|Herr) \S+$|^Tomás$/.test(v.nome.de); }), 'os nomes dos vizinhos em de: «Dona …», «Herr …» ou só o nome');
   ok(!/Sr\.|\bM\.|Mme/.test(JSON.stringify(viz.map(function (v) { return v.nome.de; }))), 'os nomes dos vizinhos em de não usam Sr./M./Mme');
   // Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) têm de; o código aceita de opcional.
-  const DADOS_FICHEIROS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras'];
+  const DADOS_FICHEIROS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras', 'enciclopedia', 'historias', 'provas'];
   DADOS_FICHEIROS.forEach(function (n) {
     const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
     const nFr = (src.match(/\bfr: /g) || []).length, nDe = (src.match(/\bde: /g) || []).length;
@@ -239,6 +239,105 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   ok(provaTeste('teste_de_p4', 2, false, 'Ein goldener Schimmer.') === false, 'uma descrição da prova em de com «gold» devia ser recusada');
   ok(provaTeste('teste_de_p5', 3, false, 'Ein Hauch von Bernstein.') === false, 'uma descrição da prova em de com «Bernstein» devia ser recusada');
   ok(provaTeste('teste_de_p6', 1, false, 'Fygmo riecht daran.') === false, 'uma descrição da prova em de com «Fygmo» devia ser recusada');
+  // Parte 6b: enciclopedia, historias e provas têm de; as regras das provas às cegas também valem em alemão.
+  const lerDados = function (tipo) {
+    const lista = [];
+    vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', tipo + '.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === tipo) lista.push(e); } });
+    return lista;
+  };
+  const ENC = lerDados('enciclopedia'), HIS = lerDados('historias'), PRV = lerDados('provas');
+  ok(ENC.length >= 50 && HIS.length >= 10 && PRV.length >= 20, 'os dados da enciclopédia, das histórias e das provas deviam estar lidos (' + ENC.length + ', ' + HIS.length + ', ' + PRV.length + ')');
+  const nl = function (x) { return String(x).replace(/\s+/g, ' '); };
+  let nEncDe = 0;
+  ENC.forEach(function (e) {
+    const temT = e.titulo.de !== undefined, temX = e.texto.de !== undefined;
+    ok(temT === temX, 'enciclopédia ' + e.id + ': título e texto em de vêm juntos');
+    ok(e.titulo.fr === undefined || temT, 'enciclopédia ' + e.id + ' devia ter de (tem fr)');
+    if (temT && temX) { nEncDe++; grafia('enciclopédia ' + e.id + ' título', e.titulo.de); grafia('enciclopédia ' + e.id + ' texto', e.texto.de); ok(!/ {2}|\s[.,;:!?]/.test(e.texto.de), 'enciclopédia ' + e.id + ' em de: espaços a mais'); ok(!/\blagar\b/.test(e.texto.de + e.titulo.de), 'enciclopédia ' + e.id + ': «Lagar» com maiúscula'); }
+    if (e.texto.pt.indexOf('Fygmo II') !== -1) ok(/Fygmo II/.test(e.texto.de || ''), 'enciclopédia ' + e.id + ' em de devia dizer «Fygmo II»');
+    if (e.texto.pt.indexOf('YoshiCat') !== -1) ok(/YoshiCat/.test(e.texto.de || ''), 'enciclopédia ' + e.id + ' em de devia dizer «YoshiCat»');
+  });
+  ok(nEncDe === ENC.length, 'todas as entradas da enciclopédia têm de (' + nEncDe + ' de ' + ENC.length + ')');
+  let nFalas = 0;
+  HIS.forEach(function (h) {
+    h.falas.forEach(function (f, i) {
+      nFalas++;
+      grafia('história ' + h.id + ' fala ' + (i + 1), f.texto.de);
+      if (typeof f.texto.de === 'string') ok(!/ {2}|\s[.,;:!?]/.test(f.texto.de), 'história ' + h.id + ' fala ' + (i + 1) + ' em de: espaços a mais');
+    });
+  });
+  ok(nFalas >= 40, 'as histórias deviam ter pelo menos 40 falas (' + nFalas + ')');
+  ok(HIS.some(function (h) { return h.falas.some(function (f) { return /YoshiCat/.test(f.texto.de); }); }), 'as histórias em de dizem «YoshiCat»');
+  // Provas às cegas em de: sem números, tempo nem Fygmo; descrições sem nome de cor; a linha que ensina diz só a sua cor.
+  const PROIBIDO_DE = /\d|\b(tage?n?|stunden?|jahre?n?|monate?n?|wochen?|uhr)\b|fygmo/i;
+  const COR_DE = { 1: /jung/i, 2: /gold/i, 3: /bernstein/i, 4: /kupfer/i };
+  const ensinoDe = {};
+  PRV.forEach(function (p) {
+    const x = p.texto.de;
+    grafia('prova ' + p.id, x);
+    if (typeof x !== 'string') return;
+    ok(x.trim().length >= 20, 'prova ' + p.id + ' em de: texto curto de mais');
+    ok(!PROIBIDO_DE.test(x), 'prova ' + p.id + ' em de: tem números, palavras de tempo ou «Fygmo»: ' + x);
+    const nomes = [1, 2, 3, 4].filter(function (c) { return COR_DE[c].test(x); });
+    if (p.ensino === true) { ensinoDe[p.cor] = x; ok(nomes.length === 1 && nomes[0] === p.cor, 'prova ' + p.id + ' em de: a linha que ensina diz só o nome da sua cor: ' + x); }
+    else ok(nomes.length === 0, 'prova ' + p.id + ' em de: a descrição diz o nome de uma cor: ' + x);
+  });
+  ok(Object.keys(ensinoDe).length === 4, 'em de há uma linha que ensina por cor');
+  ok(new Set(PRV.map(function (p) { return p.texto.de; })).size === PRV.length, 'as provas em de são todas diferentes');
+  [1, 2, 3, 4].forEach(function (c) { ok(PRV.filter(function (p) { return p.cor === c && p.ensino !== true; }).length >= 4, 'em de há pelo menos 4 descrições da cor ' + c); });
+  const SO_DE = [[3, /kandierte[rn]? orange/i], [4, /feige/i], [4, /walnuss|walnüss/i], [3, /trockenfr[üu]cht/i]];
+  SO_DE.forEach(function (c) {
+    const fora = PRV.filter(function (p) { return p.cor !== c[0] && c[1].test(p.texto.de); }).map(function (p) { return p.id; });
+    ok(fora.length === 0, 'em de ' + c[1] + ' só na cor ' + c[0] + ' (está em ' + fora.join(', ') + ')');
+    ok(PRV.some(function (p) { return p.cor === c[0] && c[1].test(p.texto.de); }), 'em de ' + c[1] + ' aparece na cor ' + c[0]);
+  });
+  // O validador recusa as palavras de tempo e as cores também no ensino de outra cor.
+  ok(provaTeste('teste_de_p7', 2, false, 'Einige Wochen Ruhe, mit Honig.') === false, 'uma descrição em de com «Wochen» devia ser recusada');
+  ok(provaTeste('teste_de_p8', 2, false, 'Wenige Monate im Fass, riecht nach Blüten.') === false, 'uma descrição em de com «Monate» devia ser recusada');
+  ok(provaTeste('teste_de_p9', 2, false, 'Einige Stunden an der Luft, riecht nach Honig.') === false, 'uma descrição em de com «Stunden» devia ser recusada');
+  ok(provaTeste('teste_de_p10', 4, false, 'Rötliche Reflexe wie bei Kupfer, riecht nach Feige.') === false, 'uma descrição em de com «Kupfer» devia ser recusada');
+  // Parte 7: a Enciclopédia em alemão no código, a prova com de, os Moscatels, o lang do html e o livro do Mestre.
+  const listas = JSON.parse(ev('JSON.stringify({ pt: ENCYCLOPEDIA_ENTRIES.pt, fr: ENCYCLOPEDIA_ENTRIES.fr, de: ENCYCLOPEDIA_ENTRIES.de })'));
+  ok(Array.isArray(listas.de), 'ENCYCLOPEDIA_ENTRIES.de devia existir (js/explorar.js)');
+  if (Array.isArray(listas.de)) {
+    ok(listas.de.length === listas.pt.length && listas.de.length === listas.fr.length, 'a Enciclopédia em de devia ter as mesmas entradas que pt e fr (' + listas.de.length + ', ' + listas.pt.length + ', ' + listas.fr.length + ')');
+    ok(listas.de.map(function (e) { return e.id; }).join() === listas.pt.map(function (e) { return e.id; }).join(), 'a Enciclopédia em de devia ter os mesmos ids, pela mesma ordem, que pt');
+    listas.de.forEach(function (e, i) {
+      const p = listas.pt[i];
+      grafia('Enciclopédia ' + e.id + ' título', e.titulo); grafia('Enciclopédia ' + e.id + ' texto', e.texto);
+      ['nivelMinimo', 'imagem', 'meses', 'estacao', 'manual'].forEach(function (k) { ok(JSON.stringify(e[k]) === JSON.stringify(p[k]), 'Enciclopédia ' + e.id + ' em de: «' + k + '» devia ser igual ao de pt'); });
+      ok(!/ {2}|\s[.,;:!?]/.test(e.texto), 'Enciclopédia ' + e.id + ' em de: espaços a mais');
+      ok(!/Moscat[ée]is|moscat[ée]is|\blagar\b|Lagars/.test(e.titulo + ' ' + e.texto), 'Enciclopédia ' + e.id + ' em de: «Moscatels» e «Lagar», nunca à portuguesa');
+      ['Fygmo II', 'YoshiCat', 'Chizo'].forEach(function (nome) { if (p.texto.indexOf(nome) !== -1) ok(e.texto.indexOf(nome) !== -1, 'Enciclopédia ' + e.id + ' em de devia dizer «' + nome + '»'); });
+    });
+    ok(listas.de.length >= 80, 'a Enciclopédia em de devia ter as entradas do jogo e dos dados (' + listas.de.length + ')');
+    // Com o alemão ligado (aqui só na variável, o interruptor fica false) a Enciclopédia lê-se em alemão, e uma entrada sem de aparece em português.
+    ok(ev('(function () { const a = currentLang; currentLang = "de"; const e = encyclopediaEntries().filter(function (x) { return x.id === "origem"; })[0]; currentLang = a; return e.titulo; })()') === 'Die Ursprünge des Moscatel', 'a Enciclopédia em de devia dar os títulos em alemão');
+    ok(ev('(function () { const a = currentLang; ENCYCLOPEDIA_ENTRIES.pt.push({ id: "teste_sem_de", titulo: "T", texto: "X" }); currentLang = "de"; const n = encyclopediaEntriesDe("de").filter(function (x) { return x.id === "teste_sem_de"; }).length; currentLang = a; ENCYCLOPEDIA_ENTRIES.pt.pop(); return n; })()') === 1, 'uma entrada sem de devia aparecer em português na Enciclopédia em de');
+  }
+  // A prova às cegas copia o de das descrições para as rondas.
+  ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", de: "d" }).de') === 'd', 'provaTextoDaDescricao devia copiar o de');
+  ok(ev('"de" in provaTextoDaDescricao({ pt: "a", en: "b", es: "c" })') === false && ev('"de" in provaTextoDaDescricao({ pt: "a", en: "b", es: "c", de: "" })') === false, 'provaTextoDaDescricao não devia pôr de quando falta (ou está vazio)');
+  ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", fr: "f", de: "d" }).fr') === 'f', 'provaTextoDaDescricao continua a copiar o fr');
+  const rondas = JSON.parse(ev('JSON.stringify(provaRondasDoDia("2026-03-04"))'));
+  ok(rondas.length === 3 && rondas.every(function (r) { return typeof r.descricao.texto.de === 'string' && r.descricao.texto.de.length > 20; }), 'as 3 rondas do dia trazem a descrição em alemão');
+  ok(rondas.every(function (r) { return ev('PROVA_DESCRICOES.filter(function (d) { return d.id === ' + JSON.stringify(r.descricao.id) + '; })[0].texto.de') === r.descricao.texto.de; }), 'a descrição das rondas em de é a de dados/provas.js');
+  // <html lang>: «de» (o que se escreve é o código do jogo, menos ptbr).
+  ok(ev('HTML_LANG_DO_IDIOMA.de') === undefined && ev('(HTML_LANG_DO_IDIOMA.de || "de")') === 'de', 'o lang do html em alemão devia ser «de»');
+  ok(/documentElement\.lang = HTML_LANG_DO_IDIOMA\[currentLang\] \|\| currentLang/.test(fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8')), 'applyTranslations devia pôr o lang do html');
+  // Comentários de js/i18n.js em dia: o francês e o português do Brasil estão ligados; o alemão ainda não.
+  const i18nSrc = fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8');
+  ok(!/Francês[^\n]*(DESLIGAD|desligad|escondid)/.test(i18nSrc) && /const LINGUA_FR_ATIVA = true;/.test(i18nSrc), 'os comentários de js/i18n.js não devem dizer que o francês está desligado');
+  ok(!/Português do Brasil[^\n]*(DESLIGAD|desligad)/.test(i18nSrc) && !/ptbr[^\n]*desligada por LINGUA_PTBR_ATIVA/.test(i18nSrc), 'os comentários de js/i18n.js não devem dizer que o português do Brasil está desligado');
+  ok(!/Ainda não há textos em alemão/.test(i18nSrc), 'o comentário de LINGUA_DE_ATIVA não devia dizer que ainda não há textos em alemão');
+  // index.html: as versões dos ficheiros mexidos subiram.
+  const verDe = function (f) { const m = new RegExp(f.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)"').exec(html); return m ? Number(m[1]) : 0; };
+  ok(verDe('js/explorar.js') >= 70 && verDe('js/prova.js') >= 3 && verDe('js/i18n.js') >= 134, 'index.html: explorar.js (70+), prova.js (3+) e i18n.js (134+) deviam ter a versão subida (' + verDe('js/explorar.js') + ', ' + verDe('js/prova.js') + ', ' + verDe('js/i18n.js') + ')');
+  // mestre/LIVRO.md com a secção do alemão.
+  const livro = fs.readFileSync(path.join(RAIZ, 'mestre', 'LIVRO.md'), 'utf8');
+  ok(/\n5\.2 ALEMÃO \(de\)\n/.test(livro), 'mestre/LIVRO.md devia ter a secção «5.2 ALEMÃO (de)»');
+  ok(/«Du»/.test(livro) && /Herr Valentim/.test(livro) && /Moscatels/.test(livro) && /Jung, Gold, Bernstein, Kupfer/.test(livro) && /Tag\(e\)/.test(livro) && /DESLIGADO/.test(livro), 'a secção do alemão do livro devia falar do «Du», do Herr Valentim, dos Moscatels, das cores, do tempo e de estar DESLIGADO');
+  ok(/\nNota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas\.\n$/.test(livro), 'mestre/LIVRO.md devia continuar a acabar com a nota da versão 2');
   // Com o alemão desligado o jogo continua em português.
   ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
 })();

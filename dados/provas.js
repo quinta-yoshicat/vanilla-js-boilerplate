@@ -10,37 +10,43 @@ dadosAcrescentar('provas', { id: 'prova_jovem_1', cor: 1, texto: {
   pt: 'Cor de palha clara, cheira a uva fresca e a flor de laranjeira. Mal descansou na Cave.',
   en: 'Pale straw colour, smells of fresh grapes and orange blossom. It barely rested in the Cellar.',
   es: 'Color paja claro, huele a uva fresca y a azahar. Apenas reposó en la Cava.',
-  fr: 'Couleur de paille claire, sent le raisin frais et la fleur d’oranger. Il a à peine reposé dans la Cave.'
+  fr: 'Couleur de paille claire, sent le raisin frais et la fleur d’oranger. Il a à peine reposé dans la Cave.',
+  de: 'Helle Strohfarbe, es duftet nach frischen Trauben und nach Orangenblüten. Im Keller hat er kaum geruht.'
 } });
 dadosAcrescentar('provas', { id: 'prova_jovem_2', cor: 1, texto: {
   pt: 'Quase transparente, com reflexos verdes. No nariz, casca de limão e uva acabada de colher.',
   en: 'Almost clear, with green glints. Lemon peel and just-picked grapes on the nose.',
   es: 'Casi transparente, con reflejos verdes. En nariz, piel de limón y uva recién cogida.',
-  fr: 'Presque transparent, avec des reflets verts. Au nez, zeste de citron et raisin tout juste cueilli.'
+  fr: 'Presque transparent, avec des reflets verts. Au nez, zeste de citron et raisin tout juste cueilli.',
+  de: 'Fast durchsichtig, mit grünen Reflexen. In der Nase Zitronenschale und frisch gepflückte Trauben.'
 } });
 dadosAcrescentar('provas', { id: 'prova_jovem_3', cor: 1, texto: {
   pt: 'Claro como a luz da manhã, leve na boca, a lembrar flores do campo e fruta fresca.',
   en: 'Light as the morning sun, delicate in the mouth, with wild flowers and fresh fruit.',
   es: 'Claro como la luz de la mañana, ligero en boca, con flores del campo y fruta fresca.',
-  fr: 'Clair comme la lumière du matin, léger en bouche, avec des fleurs des champs et des fruits frais.'
+  fr: 'Clair comme la lumière du matin, léger en bouche, avec des fleurs des champs et des fruits frais.',
+  de: 'Klar wie das Licht am Morgen, leicht im Mund, mit Wiesenblumen und frischem Obst.'
 } });
 dadosAcrescentar('provas', { id: 'prova_jovem_4', cor: 1, texto: {
   pt: 'Amarelo muito claro, cheiro a jasmim e a uva madura. Descansou pouco e nota-se.',
   en: 'Very pale yellow, smelling of jasmine and ripe grapes. A short rest, and it shows.',
   es: 'Amarillo muy claro, huele a jazmín y a uva madura. Reposó poco y se nota.',
-  fr: 'Jaune très pâle, parfum de jasmin et de raisin mûr. Il a peu reposé, et ça se sent.'
+  fr: 'Jaune très pâle, parfum de jasmin et de raisin mûr. Il a peu reposé, et ça se sent.',
+  de: 'Ganz helles Gelb, es duftet nach Jasmin und reifen Trauben. Er hat wenig geruht, und man merkt es.'
 } });
 dadosAcrescentar('provas', { id: 'prova_jovem_5', cor: 1, texto: {
   pt: 'Brilhante e pálido, fresco e frutado, como quem acabou de sair do lagar.',
   en: 'Bright and pale, fresh and fruity, as if it had just left the wine press.',
   es: 'Brillante y pálido, fresco y afrutado, como recién salido del lagar.',
-  fr: 'Brillant et pâle, frais et fruité, comme s’il sortait tout juste du Lagar.'
+  fr: 'Brillant et pâle, frais et fruité, comme s’il sortait tout juste du Lagar.',
+  de: 'Glänzend und blass, frisch und fruchtig, wie frisch aus der Kelter.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ensino_jovem', cor: 1, ensino: true, texto: {
   pt: 'Jovem: pouco tempo na Cave, cor clara e aromas frescos de uva e flor.',
   en: 'Young: a short time in the Cellar, pale colour and fresh aromas of grape and flowers.',
   es: 'Joven: poco tiempo en la Cava, color claro y aromas frescos de uva y flores.',
-  fr: 'Jeune : peu de temps dans la Cave, couleur claire et arômes frais de raisin et de fleurs.'
+  fr: 'Jeune : peu de temps dans la Cave, couleur claire et arômes frais de raisin et de fleurs.',
+  de: 'Jung: kurze Zeit im Keller, helle Farbe und frische Aromen von Traube und Blüte.'
 } });
 
 // Dourado: algum descanso
@@ -48,37 +54,43 @@ dadosAcrescentar('provas', { id: 'prova_dourado_1', cor: 2, texto: {
   pt: 'Cor de ouro brilhante, cheira a mel novo e a casca de laranja.',
   en: 'Bright gold colour, smells of new honey and orange peel.',
   es: 'Color oro brillante, huele a miel nueva y a piel de naranja.',
-  fr: 'Couleur d’or brillant, sent le miel nouveau et l’écorce d’orange.'
+  fr: 'Couleur d’or brillant, sent le miel nouveau et l’écorce d’orange.',
+  de: 'Leuchtende Farbe wie die Sonne am Mittag, es duftet nach neuem Honig und Orangenschale.'
 } });
 dadosAcrescentar('provas', { id: 'prova_dourado_2', cor: 2, texto: {
   pt: 'Amarelo carregado e luminoso, com damasco e flor de laranjeira já mais doces.',
   en: 'Deep, luminous yellow, with apricot and orange blossom, already sweeter.',
   es: 'Amarillo intenso y luminoso, con albaricoque y azahar, ya más dulces.',
-  fr: 'Jaune intense et lumineux, avec de l’abricot et de la fleur d’oranger, déjà plus doux.'
+  fr: 'Jaune intense et lumineux, avec de l’abricot et de la fleur d’oranger, déjà plus doux.',
+  de: 'Kräftiges, strahlendes Gelb, mit Aprikose und Orangenblüte, schon etwas süßer.'
 } });
 dadosAcrescentar('provas', { id: 'prova_dourado_3', cor: 2, texto: {
   pt: 'Cor de sol de fim de tarde, mel claro e pêssego maduro no nariz.',
   en: 'The colour of the late afternoon sun, light honey and ripe peach on the nose.',
   es: 'Color de sol al atardecer, miel clara y melocotón maduro en nariz.',
-  fr: 'Couleur de soleil de fin d’après-midi, miel clair et pêche mûre au nez.'
+  fr: 'Couleur de soleil de fin d’après-midi, miel clair et pêche mûre au nez.',
+  de: 'Farbe der Sonne am späten Nachmittag, heller Honig und reifer Pfirsich in der Nase.'
 } });
 dadosAcrescentar('provas', { id: 'prova_dourado_4', cor: 2, texto: {
   pt: 'Brilho de ouro polido, aroma de alperce seco e uma pitada de mel.',
   en: 'Polished gold shine, aromas of dried apricot and a touch of honey.',
   es: 'Brillo de oro pulido, aroma de orejón y un toque de miel.',
-  fr: 'Éclat d’or poli, arôme d’abricot sec et une pointe de miel.'
+  fr: 'Éclat d’or poli, arôme d’abricot sec et une pointe de miel.',
+  de: 'Glanz wie polierter Messing, Duft von getrockneter Aprikose und eine Prise Honig.'
 } });
 dadosAcrescentar('provas', { id: 'prova_dourado_5', cor: 2, texto: {
   pt: 'Já não é pálido nem escuro: cor de ouro, com damasco maduro e um fio de mel novo.',
   en: 'Neither pale nor dark any more: gold, with ripe apricot and a thread of new honey.',
   es: 'Ya no es pálido ni oscuro: color oro, con albaricoque maduro y un hilo de miel nueva.',
-  fr: 'Il n’est plus ni pâle ni sombre : couleur d’or, avec de l’abricot mûr et un filet de miel nouveau.'
+  fr: 'Il n’est plus ni pâle ni sombre : couleur d’or, avec de l’abricot mûr et un filet de miel nouveau.',
+  de: 'Weder blass noch dunkel: strahlende Farbe, mit reifer Aprikose und einem Hauch von neuem Honig.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ensino_dourado', cor: 2, ensino: true, texto: {
   pt: 'Dourado: algum descanso na Cave, cor de ouro e aromas de mel e laranja.',
   en: 'Golden: some rest in the Cellar, gold colour and aromas of honey and orange.',
   es: 'Dorado: algo de reposo en la Cava, color oro y aromas de miel y naranja.',
-  fr: 'Doré : un peu de repos dans la Cave, couleur d’or et arômes de miel et d’orange.'
+  fr: 'Doré : un peu de repos dans la Cave, couleur d’or et arômes de miel et d’orange.',
+  de: 'Gold: etwas Ruhe im Keller, goldene Farbe und Aromen von Honig und Orange.'
 } });
 
 // Âmbar: mais descanso
@@ -86,37 +98,43 @@ dadosAcrescentar('provas', { id: 'prova_ambar_1', cor: 3, texto: {
   pt: 'Cor de mel escuro, cheira a mel e frutos secos. Já descansou bastante na Cave.',
   en: 'The colour of dark honey, smells of honey and dried fruit. It has rested a good while in the Cellar.',
   es: 'Color de miel oscura, huele a miel y frutos secos. Ya reposó bastante en la Cava.',
-  fr: 'Couleur de miel foncé, sent le miel et les fruits secs. Il a déjà bien longtemps reposé dans la Cave.'
+  fr: 'Couleur de miel foncé, sent le miel et les fruits secs. Il a déjà bien longtemps reposé dans la Cave.',
+  de: 'Farbe von dunklem Honig, es duftet nach Honig und Trockenfrüchten. Er hat schon ziemlich lange im Keller geruht.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ambar_2', cor: 3, texto: {
   pt: 'Tom de topázio, com aroma de tâmara e de laranja cristalizada.',
   en: 'Topaz tone, with date and candied orange on the nose.',
   es: 'Tono topacio, con dátil y naranja confitada en nariz.',
-  fr: 'Teinte topaze, avec un arôme de datte et d’orange confite.'
+  fr: 'Teinte topaze, avec un arôme de datte et d’orange confite.',
+  de: 'Der Ton eines Topas, mit dem Aroma von Datteln und kandierter Orange.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ambar_3', cor: 3, texto: {
   pt: 'Cor de chá forte e brilhante, com tâmara e passas no nariz.',
   en: 'Like strong, bright tea, with dates and raisins on the nose.',
   es: 'Como un té fuerte y brillante, con dátiles y pasas en nariz.',
-  fr: 'Couleur de thé fort et brillant, avec de la datte et des raisins secs au nez.'
+  fr: 'Couleur de thé fort et brillant, avec de la datte et des raisins secs au nez.',
+  de: 'Farbe von starkem, glänzendem Tee, mit Datteln und Rosinen in der Nase.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ambar_4', cor: 3, texto: {
   pt: 'Tom de mel escuro, aroma de passas e de amêndoa torrada.',
   en: 'Dark honey tone, aromas of raisins and toasted almond.',
   es: 'Tono de miel oscura, aromas de pasas y almendra tostada.',
-  fr: 'Teinte de miel foncé, arômes de raisins secs et d’amande grillée.'
+  fr: 'Teinte de miel foncé, arômes de raisins secs et d’amande grillée.',
+  de: 'Ton von dunklem Honig, Aroma von Rosinen und gerösteten Mandeln.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ambar_5', cor: 3, texto: {
   pt: 'Cor de mel de castanheiro, com aromas de frutos secos e de passas.',
   en: 'The colour of chestnut honey, with dried fruit and raisins.',
   es: 'Color de miel de castaño, con frutos secos y pasas.',
-  fr: 'Couleur de miel de châtaignier, avec des arômes de fruits secs et de raisins secs.'
+  fr: 'Couleur de miel de châtaignier, avec des arômes de fruits secs et de raisins secs.',
+  de: 'Farbe von Kastanienhonig, mit Aromen von Trockenfrüchten und Rosinen.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ensino_ambar', cor: 3, ensino: true, texto: {
   pt: 'Âmbar: mais tempo na Cave, aromas de mel e frutos secos.',
   en: 'Amber: more time in the Cellar, aromas of honey and dried fruit.',
   es: 'Ámbar: más tiempo en la Cava, aromas de miel y frutos secos.',
-  fr: 'Ambré : plus de temps dans la Cave, arômes de miel et de fruits secs.'
+  fr: 'Ambré : plus de temps dans la Cave, arômes de miel et de fruits secs.',
+  de: 'Bernstein: mehr Zeit im Keller, Aromen von Honig und Trockenfrüchten.'
 } });
 
 // Cobre: o que mais descansou
@@ -124,35 +142,41 @@ dadosAcrescentar('provas', { id: 'prova_cobre_1', cor: 4, texto: {
   pt: 'Reflexos avermelhados, cheira a noz, caramelo e café. É o que mais descansou.',
   en: 'Reddish glints, smells of walnut, caramel and coffee. The one that rested the longest.',
   es: 'Reflejos rojizos, huele a nuez, caramelo y café. Es el que más reposó.',
-  fr: 'Reflets rougeâtres, sent la noix, le caramel et le café. C’est celui qui a le plus reposé.'
+  fr: 'Reflets rougeâtres, sent la noix, le caramel et le café. C’est celui qui a le plus reposé.',
+  de: 'Rötliche Reflexe, es duftet nach Walnuss, Karamell und Kaffee. Er hat am längsten geruht.'
 } });
 dadosAcrescentar('provas', { id: 'prova_cobre_2', cor: 4, texto: {
   pt: 'Escuro e profundo, quase castanho, com figo e noz e um final muito comprido.',
   en: 'Dark and deep, almost brown, with fig and walnut and a very long finish.',
   es: 'Oscuro y profundo, casi marrón, con higo y nuez y un final muy largo.',
-  fr: 'Sombre et profond, presque brun, avec de la figue et de la noix et une finale très longue.'
+  fr: 'Sombre et profond, presque brun, avec de la figue et de la noix et une finale très longue.',
+  de: 'Dunkel und tief, fast braun, mit Feige und Walnuss und einem sehr langen Abgang.'
 } });
 dadosAcrescentar('provas', { id: 'prova_cobre_3', cor: 4, texto: {
   pt: 'Cor de mogno com laivos vermelhos, aroma de cacau e de laranja amarga.',
   en: 'Mahogany with red streaks, aromas of cocoa and bitter orange.',
   es: 'Caoba con vetas rojas, aromas de cacao y naranja amarga.',
-  fr: 'Couleur acajou aux veines rouges, arômes de cacao et d’orange amère.'
+  fr: 'Couleur acajou aux veines rouges, arômes de cacao et d’orange amère.',
+  de: 'Farbe von Mahagoni mit roten Schimmern, Aroma von Kakao und bitterer Orange.'
 } });
 dadosAcrescentar('provas', { id: 'prova_cobre_4', cor: 4, texto: {
   pt: 'Castanho com brilho avermelhado, cheiro a café torrado e a nozes.',
   en: 'Brown with a reddish shine, smelling of roasted coffee and walnuts.',
   es: 'Marrón con brillo rojizo, huele a café tostado y a nueces.',
-  fr: 'Brun à l’éclat rougeâtre, parfum de café torréfié et de noix.'
+  fr: 'Brun à l’éclat rougeâtre, parfum de café torréfié et de noix.',
+  de: 'Braun mit rötlichem Glanz, Duft von geröstetem Kaffee und Walnüssen.'
 } });
 dadosAcrescentar('provas', { id: 'prova_cobre_5', cor: 4, texto: {
   pt: 'O mais escuro da Cave: tons de tijolo, caramelo queimado e nozes tostadas.',
   en: 'The darkest in the Cellar: brick tones, burnt caramel and toasted walnuts.',
   es: 'El más oscuro de la Cava: tonos de ladrillo, caramelo quemado y nueces tostadas.',
-  fr: 'Le plus sombre de la Cave : tons de brique, caramel brûlé et noix grillées.'
+  fr: 'Le plus sombre de la Cave : tons de brique, caramel brûlé et noix grillées.',
+  de: 'Der Dunkelste im Keller: Ziegeltöne, verbrannter Karamell und geröstete Walnüsse.'
 } });
 dadosAcrescentar('provas', { id: 'prova_ensino_cobre', cor: 4, ensino: true, texto: {
   pt: 'Cobre: o que mais descansou, reflexos avermelhados, figo e noz.',
   en: 'Copper: the one that rested the longest, reddish glints, fig and walnut.',
   es: 'Cobre: el que más reposó, reflejos rojizos, higo y nuez.',
-  fr: 'Cuivré : celui qui a le plus reposé, reflets rougeâtres, figue et noix.'
+  fr: 'Cuivré : celui qui a le plus reposé, reflets rougeâtres, figue et noix.',
+  de: 'Kupfer: der mit der längsten Ruhe, rötliche Reflexe, Feige und Walnuss.'
 } });

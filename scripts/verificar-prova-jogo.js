@@ -324,9 +324,9 @@ function suite(fontes) {
     ok(g.avisos.length === 0, '(k) os dados carregam sem avisos: ' + g.avisos.join(' | '));
     const D = g.json('PROVA_DESCRICOES'), E = g.json('PROVA_ENSINO');
     ok(D.length >= 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length >= 5 && E[c]; }), '(k) pelo menos 5 descrições por cor (o Mestre pode acrescentar mais) e as 4 linhas que ensinam');
-    const SO = [[3, { pt: /laranja cristalizada/i, en: /candied orange/i, es: /naranja confitada/i, fr: /orange confite/i }], [4, { pt: /\bfigo/i, en: /\bfig\b/i, es: /\bhigo/i, fr: /\bfigue/i }], [4, { pt: /\bnoz|nozes/i, en: /walnut/i, es: /\bnue[zc]/i, fr: /\bnoix/i }], [3, { pt: /frutos secos/i, en: /dried fruit/i, es: /frutos secos/i, fr: /fruits secs/i }]];
+    const SO = [[3, { pt: /laranja cristalizada/i, en: /candied orange/i, es: /naranja confitada/i, fr: /orange confite/i, de: /kandierte[rn]? orange/i }], [4, { pt: /\bfigo/i, en: /\bfig\b/i, es: /\bhigo/i, fr: /\bfigue/i, de: /\bfeige/i }], [4, { pt: /\bnoz|nozes/i, en: /walnut/i, es: /\bnue[zc]/i, fr: /\bnoix/i, de: /walnuss|walnüss/i }], [3, { pt: /frutos secos/i, en: /dried fruit/i, es: /frutos secos/i, fr: /fruits secs/i, de: /trockenfr[üu]cht/i }]];
     SO.forEach(function (s) {
-      ['pt', 'en', 'es', 'fr'].forEach(function (l) {
+      ['pt', 'en', 'es', 'fr', 'de'].forEach(function (l) {
         const fora = D.filter(function (d) { return d.cor !== s[0] && s[1][l].test(d.texto[l]); }).map(function (d) { return d.id; });
         ok(fora.length === 0, '(k) ' + l + ': ' + s[1][l] + ' só na cor ' + s[0] + ' (está em ' + fora.join(', ') + ')');
       });

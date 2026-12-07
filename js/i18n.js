@@ -2140,7 +2140,7 @@ const TRANSLATIONS = {
     'lingua.de': '🇩🇪 Deutsch',
     'lingua.confirmado': 'Idioma cambiado.'
   },
-  // Francês de França: opcional até estar completo (ver LINGUA_FR_ATIVA). Mesmas chaves que pt.
+  // Francês de França: opcional e já ligado (ver LINGUA_FR_ATIVA); onde falte uma chave, cai para pt. Mesmas chaves que pt.
   fr: {
     'home.title': 'YoshiCat et la Quinta do Moscatel',
     'home.subtitle': 'Protège le vignoble. Fais le meilleur Moscatel.',
@@ -2835,7 +2835,7 @@ const TRANSLATIONS = {
     'lingua.fr': '🇫🇷 Français',
     'lingua.de': '🇩🇪 Deutsch'
   },
-  // Português do Brasil (ptbr): língua OPCIONAL, desligada por LINGUA_PTBR_ATIVA. Este bloco traz SÓ o que muda em relação ao
+  // Português do Brasil (ptbr): língua OPCIONAL, já ligada (LINGUA_PTBR_ATIVA). Este bloco traz SÓ o que muda em relação ao
   // português de Portugal (pt), chave a chave (por exemplo «ônibus» no lugar de «autocarro»): onde uma chave não exista aqui,
   // o jogo usa o texto de pt (nunca o inglês). Não copies o que é igual. Mantém o «tu» e os mesmos {marcadores} de pt.
   ptbr: {
@@ -2849,7 +2849,7 @@ const TRANSLATIONS = {
     'perfil.apagarAviso': 'Vais apagar o teu progresso neste celular e na tua conta do Telegram. Não dá para desfazer. Os avisos do bot não se apagam aqui: para isso, escreve /apagar no chat do bot.',
     'prova.fala1': 'Nada mau. O nariz está aprendendo; a desconfiança ainda não.'
   },
-  // Alemão: opcional e desligado (ver LINGUA_DE_ATIVA). Tem exatamente as chaves de fr (tratamento por «Du»); onde falte uma, cai para pt.
+  // Alemão: opcional e ainda desligado (ver LINGUA_DE_ATIVA). Tem exatamente as chaves de fr (tratamento por «Du»); onde falte uma, cai para pt.
   de: {
     'home.title': 'YoshiCat und die Quinta do Moscatel',
     'home.subtitle': 'Beschütze den Weinberg. Mach den besten Moscatel.',
@@ -3523,15 +3523,16 @@ const TRANSLATIONS = {
 // TRANSLATIONS.fr só traz as chaves que existirem também em pt; onde falte uma, cai para o português.
 const LINGUA_FR_ATIVA = true;
 
-// Português do Brasil (ptbr): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'ptbr',
-// nem por parâmetro de endereço; um save com state.lang = 'ptbr' lê-se como português, sem ser reposto). A reserva é sempre o
+// Português do Brasil (ptbr): língua OPCIONAL, já ligada. Com esta constante a false o botão fica escondido e o jogo não aceita 'ptbr',
+// nem por parâmetro de endereço (um save com state.lang = 'ptbr' lê-se como português, sem ser reposto). A reserva é sempre o
 // português de Portugal (pt), chave a chave, nunca o inglês: t(), textoNaLingua() e os textos dos dados ({ pt, ..., ptbr })
 // caem para pt; os dicionários inteiros juntam-se com juntarComReserva() (abaixo).
 const LINGUA_PTBR_ATIVA = true;
 
 // Alemão (de): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'de', nem por parâmetro
 // de endereço; um save com state.lang = 'de' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
-// chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt. Ainda não há textos em alemão (só o nome da língua).
+// chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt. Os textos já estão em alemão (ecrãs, dados/, Enciclopédia
+// em js/explorar.js e prova às cegas); ligá-lo (true) é um passo à parte, depois de revisto por quem fale alemão.
 const LINGUA_DE_ATIVA = false;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
