@@ -57,7 +57,7 @@ if (ativa === true) {
   ok(ev('t("lingua.de")') === '🇩🇪 Deutsch', 't() devia ter o nome da língua');
   ev('setLanguage("pt")');
   ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'pt' && ev('document.documentElement.lang') === 'pt', 'voltar ao português também se guarda e o <html lang> acompanha');
-  ok((html.match(/selecionarLingua\('/g) || []).length === 6, 'o ecrã Escolher Língua devia ter 6 botões de língua (pt, ptbr, en, es, fr, de)');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 7, 'o ecrã Escolher Língua devia ter 7 botões de língua (pt, ptbr, en, es, fr, de, it)');
 }
 
 // b) a reserva é o português, nunca o inglês

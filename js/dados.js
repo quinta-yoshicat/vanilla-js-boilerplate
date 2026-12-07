@@ -51,9 +51,9 @@ const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedi
 // se a entrada o trouxer aceita-se (texto não vazio), mas nunca se exige; onde falte, cai para o português.
 const DADOS_LINGUAS = ['pt', 'en', 'es'];
 const DADOS_LINGUA_OPCIONAL = 'fr';
-// As línguas opcionais: fr (francês), ptbr (português do Brasil, só o que muda em relação ao de Portugal) e de (alemão, ainda por traduzir). Se a entrada as trouxer
+// As línguas opcionais: fr (francês), ptbr (português do Brasil, só o que muda em relação ao de Portugal) de (alemão) e it (italiano, ainda por traduzir). Se a entrada as trouxer
 // aceitam-se (texto não vazio, sem < > &), mas nunca se exigem.
-const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de'];
+const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it'];
 // pt, en e es, mais as opcionais que o objeto traga.
 function dadosLinguasDe(obj) {
   return DADOS_LINGUAS.concat(DADOS_LINGUAS_OPCIONAIS.filter(function (l) { return obj[l] !== undefined; }));
@@ -300,17 +300,18 @@ function dadosInserirPalavra(e) {
   if (e.explicacao.fr !== undefined) p.explicacao.fr = e.explicacao.fr;
   if (e.explicacao.ptbr !== undefined) p.explicacao.ptbr = e.explicacao.ptbr;
   if (e.explicacao.de !== undefined) p.explicacao.de = e.explicacao.de;
+  if (e.explicacao.it !== undefined) p.explicacao.it = e.explicacao.it;
   if (e.nivel !== undefined) p.nivel = e.nivel;
   PALAVRAS_DA_QUINTA.push(p);
 }
 
 // Prova às cegas: palavras proibidas nos textos (números, durações) e os nomes das cores em cada língua.
-const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?|tage?n?|stunden?|jahre?n?|monate?n?|wochen?)\b|fygmo/i;
+const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?|tage?n?|stunden?|jahre?n?|monate?n?|wochen?|giorn[oi]|or[ae]|ann[oi]|mes[ei]|settiman[ae])\b|fygmo/i;
 const DADOS_PROVA_CORES = {
-  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i },
-  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i },
-  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i },
-  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i }
+  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i, it: /giovan/i },
+  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i },
+  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i },
+  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i }
 };
 
 function dadosMotivoProva(e) {
@@ -339,6 +340,7 @@ function dadosInserirProva(e) {
   if (e.texto.fr !== undefined) texto.fr = e.texto.fr;
   if (e.texto.ptbr !== undefined) texto.ptbr = e.texto.ptbr;
   if (e.texto.de !== undefined) texto.de = e.texto.de;
+  if (e.texto.it !== undefined) texto.it = e.texto.it;
   if (e.ensino === true) PROVA_ENSINO[e.cor] = { id: e.id, texto: texto };
   else PROVA_DESCRICOES.push({ id: e.id, cor: e.cor, texto: texto });
 }

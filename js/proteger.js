@@ -462,6 +462,94 @@ const PROTEGER_STRINGS = {
         'Ein Blitz, zwei Schweine, keine Traube. Fygmo schwört, der Donner sei schuld.'
       ]
     }
+  },
+  it: {
+    titulo: 'Proteggere la Quinta',
+    fechaduraSubtitulo: 'La serratura della Riserva Speciale',
+    disfarcesSubtitulo: 'Dove si nascondono i travestimenti d’uva?',
+    disfarcesIntro: 'Uno dei mucchi d’uva là davanti… non sembra proprio vero.',
+    monteLabel: 'Mucchio',
+    chizoSubtitulo: 'Sveglia Chizo in tempo',
+    chizoExplicacao: 'I maiali si avvicinano da soli. Sveglia Chizo al momento giusto: né troppo presto, né troppo tardi! Tocca quando senti i passi vicino alla porta.',
+    chizoComecar: 'Comincia',
+    iscoSubtitulo: 'Un’esca per i maiali?',
+    iscoPergunta: 'La vinaccia è mangime: ne metto una manciata sul sentiero e vedo chi arriva. Costa 1 vinaccia.',
+    iscoBotao: 'Metti l’esca (-1 vinaccia)',
+    iscoSem: 'Vai avanti senza esca',
+    iscoFala: function (porco) { return porco ? 'L’esca ha già chiamato ' + porco + '. Sta arrivando.' : 'L’odore della vinaccia è già passato di muso in muso. Sta arrivando qualcuno.'; },
+    escutarSubtitulo: 'Ascoltare alla porta',
+    escutarPergunta: 'C’è movimento vicino alla porta della Cella. Appoggio l’orecchio?',
+    escutarEncostar: 'Appoggiare l’orecchio',
+    escutarEntrar: 'Entrare subito',
+    escutarFalas: [
+      'Wuf. C’è qualcuno. Sento un monocolo che si appanna e un muso che sbuffa: è Fygmo II, di sicuro.',
+      'Shh. Dall’altra parte della porta, Fygmo II prova a bassa voce una voce da visitatore: «Buonasera, passavo di qui per caso». Non convincerebbe nemmeno un cane.',
+      'Passettini di chi pensa che nessuno senta. Fygmo II dovrebbe sapere che io sento tutto, perfino il monocolo pulito con la manica.'
+    ],
+    chizoBotao: 'Sveglia Chizo!',
+    protegida: 'La Quinta è protetta!',
+    naoCorreuBem: 'Stavolta non è andata bene…',
+    jogarNovamente: 'Gioca di nuovo',
+    tentarOutraVez: 'Riprova',
+    fechadura: [
+      { situacao: 'Fygmo II si toglie il monocolo e misura la serratura della Riserva Speciale al millimetro, in cerca del punto debole.', opcoes: ['Sostituire la serratura con un lucchetto rinforzato', 'Lasciare una luce accesa e sperare che rinunci', 'Gridare «chi è là?» al buio'], correta: 0 },
+      { situacao: 'Un rumore di metallo risuona nella cella — Fygmo II sta provando grimaldelli diversi nella serratura.', opcoes: ['Andare a dormire: sarà solo il vento', 'Mettere un chiavistello in più alla porta', 'Aprire la porta per vedere chi è'], correta: 1 },
+      { situacao: 'Fygmo, nascosto sulle scale della cella, punta il binocolo e fa segno a Fygmo II di avanzare.', opcoes: ['Accendere di colpo le luci della cantina', 'Aspettare che apra la porta per coglierlo con le mani nel sacco', 'Scendere piano per prenderli di sorpresa'], correta: 0 },
+      { situacao: 'Con il monocolo ben fisso, Fygmo II appoggia l’orecchio alla serratura della Riserva Speciale per ascoltare gli ingranaggi.', opcoes: ['Distrarlo con un secchio che cade facendo un gran fracasso', 'Bloccare la porta con una sedia, da dentro', 'Ignorarlo: con tanti chiavistelli, non entra'], correta: 0 }
+    ],
+    fechaduraSubtituloSemCave: 'La serratura della cantina',
+    fechaduraSituacoesSemCave: [
+      'Fygmo II si toglie il monocolo e misura la serratura della cantina al millimetro, in cerca del punto debole.',
+      'Un rumore di metallo risuona nella cantina — Fygmo II sta provando grimaldelli diversi nella serratura.',
+      'Fygmo, nascosto dietro le botti della cantina, punta il binocolo e fa segno a Fygmo II di avanzare.',
+      'Con il monocolo ben fisso, Fygmo II appoggia l’orecchio alla serratura della cantina per ascoltare gli ingranaggi.'
+    ],
+    fechaduraVitoriaSemCave: 'Fygmo II ripone il monocolo con tutta la dignità possibile e si ritira attraverso il vigneto. La cantina è al sicuro.',
+    fechaduraVitoria: 'Fygmo II ripone il monocolo con tutta la dignità possibile e si ritira attraverso il vigneto. La Riserva Speciale è al sicuro.',
+    fechaduraDerrota: 'Troppo tardi… Fygmo II apre la serratura, inciampa in una botte e scappa senza portare via nulla.',
+    fechaduraReservaFygmo: 'Hmpf… la Riserva si è salvata. Ma ne sentiamo già il profumo!',
+    fechaduraReservaFygmo2: 'Ah! Per un soffio… la Riserva Speciale è ancora lì. Torneremo!',
+    fechaduraDerrotaGarrafa: 'Fygmo II scappa a zampe vuote. La tua Riserva di colore {cor} resta al sicuro nella Cella.',
+    fechaduraReservaFygmoCor: 'Hmpf… la tua Riserva di colore {cor} si è salvata. Ma ne sentiamo già il profumo!',
+    fechaduraReservaFygmo2Cor: 'Ah! Una Riserva di colore {cor} così non si lascia scappare. La prossima volta è nostra!',
+    fechaduraReservaFygmoCobre: 'Hmpf… la Riserva Rame si è salvata. La più scura della Cella… la prenderemo lo stesso!',
+    fechaduraReservaFygmo2Cobre: 'Ah! La Riserva Rame è la più rara della Cella. La prossima volta è nostra!',
+    disfarceVitoria: function (porco) { return 'Sotto le foglie c’era ' + porco + ', colto in flagrante mentre cercava di scappare con il raccolto!'; },
+    disfarceDerrota: function (porco) { return 'Era solo uva vera… ' + porco + ' scappa ridendo, con il cesto vuoto e l’orgoglio pieno.'; },
+    chizoTurnos: [
+      'Fygmo e Fygmo II si avvicinano piano alla cantina, nascosti tra le ombre…',
+      'Fygmo fa segno a Fygmo II di avanzare ancora un po’…',
+      'Si sentono già i loro passi vicino alla porta della cantina…',
+      'Fygmo sta già aprendo la porta della cantina!'
+    ],
+    chizoVitoria: 'Chizo si sveglia in tempo e abbaia! Fygmo e Fygmo II scappano di corsa, a mani vuote.',
+    chizoCedo: 'Falso allarme: Chizo si riaddormenta. I maiali ridono, ma non portano via nulla.',
+    chizoTarde: 'Troppo tardi… i maiali se ne sono già andati. Sono rimaste solo le impronte.',
+    cadernoPagina: 'Nuova pagina nel Quaderno (Profilo).',
+    cadernoCompleto: 'I maiali non hanno più fogli da perdere.',
+    cadernoPremio: 'Quaderno completo! +{rep} di Reputazione.',
+    derrotaPista: {
+      vinha: [
+        'Alla fine il mucchio d’uva era il maiale. Scappa ridendo, e il vigneto resta intatto.',
+        'Il travestimento era troppo buono. Il maiale ha tenuto la posa, ma non ha portato via un solo grappolo.'
+      ],
+      adega: [
+        'Hai seguito la botte sbagliata: c’era solo acqua. I maiali ridono, e l’acquavite resta intatta.',
+        'La botte giusta ha cambiato di nuovo posto. I maiali fingono un’ispezione e se ne vanno a mani vuote.'
+      ],
+      cave: [
+        'La serratura ha retto. Il monocolo si è appannato, e Fygmo II si è ritirato con dignità.',
+        'Tre chiavistelli, uno stuzzicadenti spezzato, zero bottiglie. La Riserva dorme tranquilla.'
+      ],
+      nevoeiro: [
+        'Nella nebbia tutte le sagome sembrano maiali. Stavolta lo erano davvero, ma se ne sono andati senza niente.',
+        'Chizo si è svegliato, la nebbia no. I maiali sono passati, sono inciampati e si sono arresi.'
+      ],
+      trovoada: [
+        'Il temporale ha portato confusione, e i maiali hanno portato cesti vuoti. Se ne sono andati bagnati fradici.',
+        'Un lampo, due maiali, nessun grappolo. Fygmo giura che è stato il tuono.'
+      ]
+    }
   }
 };
 
