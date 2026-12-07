@@ -207,7 +207,7 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   ok(viz.every(function (v) { return /^(Dona|Herr) \S+$|^Tomás$/.test(v.nome.de); }), 'os nomes dos vizinhos em de: «Dona …», «Herr …» ou só o nome');
   ok(!/Sr\.|\bM\.|Mme/.test(JSON.stringify(viz.map(function (v) { return v.nome.de; }))), 'os nomes dos vizinhos em de não usam Sr./M./Mme');
   // Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) têm de; o código aceita de opcional.
-  const DADOS_FICHEIROS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras'];
+  const DADOS_FICHEIROS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras', 'enciclopedia', 'historias', 'provas'];
   DADOS_FICHEIROS.forEach(function (n) {
     const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
     const nFr = (src.match(/\bfr: /g) || []).length, nDe = (src.match(/\bde: /g) || []).length;
@@ -239,6 +239,63 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   ok(provaTeste('teste_de_p4', 2, false, 'Ein goldener Schimmer.') === false, 'uma descrição da prova em de com «gold» devia ser recusada');
   ok(provaTeste('teste_de_p5', 3, false, 'Ein Hauch von Bernstein.') === false, 'uma descrição da prova em de com «Bernstein» devia ser recusada');
   ok(provaTeste('teste_de_p6', 1, false, 'Fygmo riecht daran.') === false, 'uma descrição da prova em de com «Fygmo» devia ser recusada');
+  // Parte 6b: enciclopedia, historias e provas têm de; as regras das provas às cegas também valem em alemão.
+  const lerDados = function (tipo) {
+    const lista = [];
+    vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', tipo + '.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === tipo) lista.push(e); } });
+    return lista;
+  };
+  const ENC = lerDados('enciclopedia'), HIS = lerDados('historias'), PRV = lerDados('provas');
+  ok(ENC.length >= 50 && HIS.length >= 10 && PRV.length >= 20, 'os dados da enciclopédia, das histórias e das provas deviam estar lidos (' + ENC.length + ', ' + HIS.length + ', ' + PRV.length + ')');
+  const nl = function (x) { return String(x).replace(/\s+/g, ' '); };
+  let nEncDe = 0;
+  ENC.forEach(function (e) {
+    const temT = e.titulo.de !== undefined, temX = e.texto.de !== undefined;
+    ok(temT === temX, 'enciclopédia ' + e.id + ': título e texto em de vêm juntos');
+    ok(e.titulo.fr === undefined || temT, 'enciclopédia ' + e.id + ' devia ter de (tem fr)');
+    if (temT && temX) { nEncDe++; grafia('enciclopédia ' + e.id + ' título', e.titulo.de); grafia('enciclopédia ' + e.id + ' texto', e.texto.de); ok(!/ {2}|\s[.,;:!?]/.test(e.texto.de), 'enciclopédia ' + e.id + ' em de: espaços a mais'); ok(!/\blagar\b/.test(e.texto.de + e.titulo.de), 'enciclopédia ' + e.id + ': «Lagar» com maiúscula'); }
+    if (e.texto.pt.indexOf('Fygmo II') !== -1) ok(/Fygmo II/.test(e.texto.de || ''), 'enciclopédia ' + e.id + ' em de devia dizer «Fygmo II»');
+    if (e.texto.pt.indexOf('YoshiCat') !== -1) ok(/YoshiCat/.test(e.texto.de || ''), 'enciclopédia ' + e.id + ' em de devia dizer «YoshiCat»');
+  });
+  ok(nEncDe === ENC.length, 'todas as entradas da enciclopédia têm de (' + nEncDe + ' de ' + ENC.length + ')');
+  let nFalas = 0;
+  HIS.forEach(function (h) {
+    h.falas.forEach(function (f, i) {
+      nFalas++;
+      grafia('história ' + h.id + ' fala ' + (i + 1), f.texto.de);
+      if (typeof f.texto.de === 'string') ok(!/ {2}|\s[.,;:!?]/.test(f.texto.de), 'história ' + h.id + ' fala ' + (i + 1) + ' em de: espaços a mais');
+    });
+  });
+  ok(nFalas >= 40, 'as histórias deviam ter pelo menos 40 falas (' + nFalas + ')');
+  ok(HIS.some(function (h) { return h.falas.some(function (f) { return /YoshiCat/.test(f.texto.de); }); }), 'as histórias em de dizem «YoshiCat»');
+  // Provas às cegas em de: sem números, tempo nem Fygmo; descrições sem nome de cor; a linha que ensina diz só a sua cor.
+  const PROIBIDO_DE = /\d|\b(tage?n?|stunden?|jahre?n?|monate?n?|wochen?|uhr)\b|fygmo/i;
+  const COR_DE = { 1: /jung/i, 2: /gold/i, 3: /bernstein/i, 4: /kupfer/i };
+  const ensinoDe = {};
+  PRV.forEach(function (p) {
+    const x = p.texto.de;
+    grafia('prova ' + p.id, x);
+    if (typeof x !== 'string') return;
+    ok(x.trim().length >= 20, 'prova ' + p.id + ' em de: texto curto de mais');
+    ok(!PROIBIDO_DE.test(x), 'prova ' + p.id + ' em de: tem números, palavras de tempo ou «Fygmo»: ' + x);
+    const nomes = [1, 2, 3, 4].filter(function (c) { return COR_DE[c].test(x); });
+    if (p.ensino === true) { ensinoDe[p.cor] = x; ok(nomes.length === 1 && nomes[0] === p.cor, 'prova ' + p.id + ' em de: a linha que ensina diz só o nome da sua cor: ' + x); }
+    else ok(nomes.length === 0, 'prova ' + p.id + ' em de: a descrição diz o nome de uma cor: ' + x);
+  });
+  ok(Object.keys(ensinoDe).length === 4, 'em de há uma linha que ensina por cor');
+  ok(new Set(PRV.map(function (p) { return p.texto.de; })).size === PRV.length, 'as provas em de são todas diferentes');
+  [1, 2, 3, 4].forEach(function (c) { ok(PRV.filter(function (p) { return p.cor === c && p.ensino !== true; }).length >= 4, 'em de há pelo menos 4 descrições da cor ' + c); });
+  const SO_DE = [[3, /kandierte[rn]? orange/i], [4, /feige/i], [4, /walnuss|walnüss/i], [3, /trockenfr[üu]cht/i]];
+  SO_DE.forEach(function (c) {
+    const fora = PRV.filter(function (p) { return p.cor !== c[0] && c[1].test(p.texto.de); }).map(function (p) { return p.id; });
+    ok(fora.length === 0, 'em de ' + c[1] + ' só na cor ' + c[0] + ' (está em ' + fora.join(', ') + ')');
+    ok(PRV.some(function (p) { return p.cor === c[0] && c[1].test(p.texto.de); }), 'em de ' + c[1] + ' aparece na cor ' + c[0]);
+  });
+  // O validador recusa as palavras de tempo e as cores também no ensino de outra cor.
+  ok(provaTeste('teste_de_p7', 2, false, 'Einige Wochen Ruhe, mit Honig.') === false, 'uma descrição em de com «Wochen» devia ser recusada');
+  ok(provaTeste('teste_de_p8', 2, false, 'Wenige Monate im Fass, riecht nach Blüten.') === false, 'uma descrição em de com «Monate» devia ser recusada');
+  ok(provaTeste('teste_de_p9', 2, false, 'Einige Stunden an der Luft, riecht nach Honig.') === false, 'uma descrição em de com «Stunden» devia ser recusada');
+  ok(provaTeste('teste_de_p10', 4, false, 'Rötliche Reflexe wie bei Kupfer, riecht nach Feige.') === false, 'uma descrição em de com «Kupfer» devia ser recusada');
   // Com o alemão desligado o jogo continua em português.
   ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
 })();
