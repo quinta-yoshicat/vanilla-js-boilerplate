@@ -2849,7 +2849,7 @@ const TRANSLATIONS = {
     'perfil.apagarAviso': 'Vais apagar o teu progresso neste celular e na tua conta do Telegram. Não dá para desfazer. Os avisos do bot não se apagam aqui: para isso, escreve /apagar no chat do bot.',
     'prova.fala1': 'Nada mau. O nariz está aprendendo; a desconfiança ainda não.'
   },
-  // Alemão: opcional e ainda desligado (ver LINGUA_DE_ATIVA). Tem exatamente as chaves de fr (tratamento por «Du»); onde falte uma, cai para pt.
+  // Alemão: opcional e já ligado (ver LINGUA_DE_ATIVA). Tem exatamente as chaves de fr (tratamento por «Du»); onde falte uma, cai para pt.
   de: {
     'home.title': 'YoshiCat und die Quinta do Moscatel',
     'home.subtitle': 'Beschütze den Weinberg. Mach den besten Moscatel.',
@@ -3529,11 +3529,10 @@ const LINGUA_FR_ATIVA = true;
 // caem para pt; os dicionários inteiros juntam-se com juntarComReserva() (abaixo).
 const LINGUA_PTBR_ATIVA = true;
 
-// Alemão (de): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'de', nem por parâmetro
-// de endereço; um save com state.lang = 'de' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
-// chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt. Os textos já estão em alemão (ecrãs, dados/, Enciclopédia
-// em js/explorar.js e prova às cegas); ligá-lo (true) é um passo à parte, depois de revisto por quem fale alemão.
-const LINGUA_DE_ATIVA = false;
+// Alemão (de): língua OPCIONAL, já ligada (à espera de revisão por quem fale alemão). Com esta constante a false o botão «Deutsch» fica
+// escondido e o jogo não aceita 'de', nem por parâmetro de endereço (um save com state.lang = 'de' lê-se como português, sem ser reposto).
+// A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt.
+const LINGUA_DE_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };

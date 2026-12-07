@@ -50,7 +50,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Nos textos do jogo, em nenhuma língua, aparecem as palavras «Mestre», «bot» nem «IA».
 
 5.2 ALEMÃO (de)
-- O alemão já tem textos em todo o jogo e na Enciclopédia, mas ainda está DESLIGADO (sem botão na escolha da língua) até alguém que fale alemão o rever. O Mestre ainda só escreve pt, en, es e fr: não escrevas `de` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `de` for ligado ao Mestre.
+- O alemão já está ligado no jogo (o botão «Deutsch» aparece na escolha da língua), à espera de revisão por uma pessoa que fale alemão: escreve-o com o mesmo cuidado das outras línguas. O Mestre ainda só escreve pt, en, es e fr: não escrevas `de` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `de` for ligado ao Mestre.
 - Alemão simples e caloroso, com «Du» (nunca «Sie»). Traduz fielmente: sem acrescentar nem tirar factos. Revê as maiúsculas dos substantivos, os artigos e os casos.
 - «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem (sem artigo: «YoshiCat sagt…»). «Sr. Valentim» passa a «Herr Valentim», «Dr. Henrique» fica «Dr. Henrique»; nos vizinhos, «Sr.» passa a «Herr» e «Dona» fica «Dona».
 - «Lagar» escreve-se sempre com maiúscula (plural «Lagares»). Plurais à alemã, nunca à portuguesa: «Moscatels» (não «Moscatéis»).
