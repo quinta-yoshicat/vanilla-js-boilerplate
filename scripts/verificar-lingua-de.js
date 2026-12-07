@@ -109,8 +109,10 @@ function constDe(ficheiro, nome) {
   const i = src.indexOf('const ' + nome + ' = ');
   ok(i !== -1, nome + ' devia existir em js/' + ficheiro);
   if (i === -1) return {};
-  const fim = src.indexOf('\n};', i);
-  return vm.runInNewContext('(' + src.slice(i + ('const ' + nome + ' = ').length, fim + 2) + ')');
+  const ini = i + ('const ' + nome + ' = ').length;
+  const lista = src[ini] === '[';
+  const fim = src.indexOf(lista ? '\n];' : '\n};', i);
+  return vm.runInNewContext('(' + src.slice(ini, fim + (lista ? 2 : 2)) + ')');
 }
 (function () {
   const PROT = constDe('proteger.js', 'PROTEGER_STRINGS');
@@ -172,6 +174,38 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
     if (FESTAS[festa].de !== undefined) comparar('festa ' + festa, FESTAS[festa].fr, FESTAS[festa].de);
   });
   ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
+  // Parte 5: Caderno e Estrada (e as falas neutras de quem os usa).
+  const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');
+  ok(CADERNO.length >= 15, 'o Caderno devia ter pelo menos 15 páginas');
+  CADERNO.forEach(function (p) {
+    ok(p.de !== undefined, 'a página ' + p.id + ' do Caderno devia ter de');
+    if (!p.de) return;
+    grafia('Caderno ' + p.id + ' título', p.de.titulo);
+    grafia('Caderno ' + p.id + ' corpo', p.de.corpo);
+    ok(p.de.corpo.indexOf('Fygmo2') === -1, 'Caderno ' + p.id + ' em de: «Fygmo II», nunca «Fygmo2»');
+    ok(Object.keys(p.de).sort().join() === 'corpo,titulo', 'Caderno ' + p.id + ' em de só tem titulo e corpo');
+  });
+  ok(CADERNO.some(function (p) { return p.de && /Fygmo II/.test(p.de.corpo); }), 'o Caderno em de devia dizer «Fygmo II»');
+  const ESTRADA_NOMES = ['ESTRADA_VIZINHOS', 'ESTRADA_BENS', 'ESTRADA_TROCA', 'ESTRADA_PEDIDOS', 'ESTRADA_PEDIDO_FALAS', 'ESTRADA_OFERTA', 'ESTRADA_OFERTA_FALAS', 'ESTRADA_MESA_SADO', 'ESTRADA_MESA_AZEITAO', 'ESTRADA_MESA_SESIMBRA', 'ESTRADA_MESA_PALMELA', 'ESTRADA_MESA_ALCACER', 'ESTRADA_MESA_MONTADO', 'ESTRADA_MOINHO_MARE'];
+  let nFr = 0, nDe = 0;
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.fr === 'string') {
+      nFr++;
+      ok(typeof no.de === 'string', rotulo + ' devia ter de (tem fr)');
+      if (typeof no.de === 'string') { nDe++; grafia('Estrada ' + rotulo, no.de); ok(!/\blagar\b/.test(no.de), 'Estrada ' + rotulo + ': «Lagar» com maiúscula'); }
+    }
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  // estrada-dados.js é só dados: corre-se inteiro num contexto vazio e leem-se as constantes.
+  const ctxEstrada = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8'), ctxEstrada);
+  const estradaConst = function (n) { return vm.runInContext(n, ctxEstrada); };
+  ESTRADA_NOMES.forEach(function (n) { andar(n, estradaConst(n)); });
+  ok(nFr >= 117 && nFr === nDe, 'a Estrada devia ter de em todos os textos que têm fr (' + nDe + ' de ' + nFr + ')');
+  const viz = estradaConst('ESTRADA_VIZINHOS');
+  ok(viz.every(function (v) { return /^(Dona|Herr) \S+$|^Tomás$/.test(v.nome.de); }), 'os nomes dos vizinhos em de: «Dona …», «Herr …» ou só o nome');
+  ok(!/Sr\.|\bM\.|Mme/.test(JSON.stringify(viz.map(function (v) { return v.nome.de; }))), 'os nomes dos vizinhos em de não usam Sr./M./Mme');
   // Com o alemão desligado o jogo continua em português.
   ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
 })();
