@@ -49,6 +49,15 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Provas às cegas em fr: nada de números nem de «jour(s)», «heure(s)», «an(s)», «année(s)», «mois», «semaine(s)», nem «Fygmo»; e a descrição nunca diz o nome da cor (jeune, doré, ambré, cuivré); só a linha que ensina diz a sua cor.
 - Nos textos do jogo, em nenhuma língua, aparecem as palavras «Mestre», «bot» nem «IA».
 
+5.2 ALEMÃO (de)
+- O alemão já tem textos em todo o jogo e na Enciclopédia, mas ainda está DESLIGADO (sem botão na escolha da língua) até alguém que fale alemão o rever. O Mestre ainda só escreve pt, en, es e fr: não escrevas `de` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `de` for ligado ao Mestre.
+- Alemão simples e caloroso, com «Du» (nunca «Sie»). Traduz fielmente: sem acrescentar nem tirar factos. Revê as maiúsculas dos substantivos, os artigos e os casos.
+- «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem (sem artigo: «YoshiCat sagt…»). «Sr. Valentim» passa a «Herr Valentim», «Dr. Henrique» fica «Dr. Henrique»; nos vizinhos, «Sr.» passa a «Herr» e «Dona» fica «Dona».
+- «Lagar» escreve-se sempre com maiúscula (plural «Lagares»). Plurais à alemã, nunca à portuguesa: «Moscatels» (não «Moscatéis»).
+- Frases dirigidas ao jogador neutras quanto ao género: nunca «Du bist angekommen» com «Winzer»/«Winzerin»; usa uma forma sem género («Du hast gelernt…», «Bravo!»).
+- Aspas «», como em português. Sem espaço antes de : ; ? !
+- Provas às cegas em de: nada de números nem de «Tag(e)», «Stunde(n)», «Jahr(e)», «Monat(e)», «Woche(n)», nem «Fygmo»; e a descrição nunca diz o nome da cor (Jung, Gold, Bernstein, Kupfer); só a linha que ensina diz a sua cor.
+
 6. TEMPO E CLIMA
 - Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.
 - Os textos ficam para sempre. Nunca escrevas «hoje» nem datas: escreve algo que sirva em qualquer dia daquela época.
