@@ -368,7 +368,7 @@ const MUTACOES = [
   ['modo de teste abaixo do nível 6', 'prova-jogo.js', "    return p.ok || p.motivo === 'ja_hoje' ? 'pode' : 'escondido';", "    return 'pode';"],
   ['som ao errar', 'prova-jogo.js', '    if (provaVerificar(j.sessao, j.indice, cor)) {', '    if (true) {'],
   ['sem som ao acertar', 'prova-jogo.js', "      if (typeof tocarSom === 'function') tocarSom('objetivoCumprido');\n", ''],
-  ['o nome com o artigo', 'prova-jogo.js', ".replace(/^(o|a|el|la|the)\\s+/i, '')", ''],
+  ['o nome com o artigo', 'prova-jogo.js', ".replace(/^(o|a|el|la|the|il|lo|le)\\s+/i, '')", ''],
   ['a cara errada', 'prova-jogo.js', 'PERSONAGENS_CARAS_POR_ID.henrique ? PERSONAGENS_CARAS_POR_ID.henrique', 'PERSONAGENS_CARAS_POR_ID.marisa ? PERSONAGENS_CARAS_POR_ID.marisa'],
   ['sem a linha que ensina', 'prova-jogo.js', "      '<p class=\"prova-ensino\">' + provaEscapar(provaEnsino(ronda.cor, lingua)) + '</p>' +\n", ''],
   ['a descrição sempre em PT', 'prova-jogo.js', 'ronda.descricao.texto[lingua] || ronda.descricao.texto.pt', 'ronda.descricao.texto.pt'],
