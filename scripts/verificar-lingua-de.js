@@ -206,6 +206,39 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   const viz = estradaConst('ESTRADA_VIZINHOS');
   ok(viz.every(function (v) { return /^(Dona|Herr) \S+$|^Tomás$/.test(v.nome.de); }), 'os nomes dos vizinhos em de: «Dona …», «Herr …» ou só o nome');
   ok(!/Sr\.|\bM\.|Mme/.test(JSON.stringify(viz.map(function (v) { return v.nome.de; }))), 'os nomes dos vizinhos em de não usam Sr./M./Mme');
+  // Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) têm de; o código aceita de opcional.
+  const DADOS_FICHEIROS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras'];
+  DADOS_FICHEIROS.forEach(function (n) {
+    const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
+    const nFr = (src.match(/\bfr: /g) || []).length, nDe = (src.match(/\bde: /g) || []).length;
+    ok(nFr > 0 && nFr === nDe, 'dados/' + n + '.js devia ter de onde tem fr (' + nDe + ' de ' + nFr + ')');
+  });
+  ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("de") !== -1'), 'de devia ser língua opcional dos dados');
+  const textosDados = JSON.parse(ev('JSON.stringify({ niveis: NIVEIS_CONFIG.filter(function (n) { return n.nome; }).map(function (n) { return [n.id, n.nome]; }), caps: CAPITULOS_CONFIG.filter(function (c) { return typeof c.titulo === "object"; }).map(function (c) { return [c.id, c.titulo, c.objetivo, c.conclusao]; }), palavras: PALAVRAS_DA_QUINTA.map(function (p) { return [p.id, p.explicacao]; }), objetivos: [].concat(OBJETIVOS_POOL_A, OBJETIVOS_POOL_B).filter(function (o) { return o.dados === true; }).map(function (o) { return [o.id, o.texto, o.alvo]; }), visitas: VISITAS.filter(function (v) { return DADOS_ACRESCENTADOS.visitas.some(function (d) { return d.id === v.id; }); }).map(function (v) { return [v.id, v.texto]; }) })'));
+  const temDe = function (rotulo, t) { ok(t && typeof t.de === 'string', rotulo + ' devia ter de'); if (t && typeof t.de === 'string') grafia(rotulo, t.de); };
+  textosDados.niveis.forEach(function (x) { if (x[1].fr !== undefined) temDe('nível ' + x[0], x[1]); });
+  textosDados.caps.forEach(function (x) { for (let i = 1; i < x.length; i++) if (x[i] && x[i].fr !== undefined) temDe('capítulo ' + x[0] + ' #' + i, x[i]); });
+  textosDados.palavras.forEach(function (x) { if (x[1].fr !== undefined) temDe('palavra ' + x[0], x[1]); });
+  textosDados.visitas.forEach(function (x) { temDe('visita ' + x[0], x[1]); });
+  textosDados.objetivos.forEach(function (x) {
+    if (x[1].fr === undefined) return;
+    temDe('objetivo ' + x[0], x[1]);
+    if (typeof x[1].de === 'string') { const nums = x[1].de.match(/\d+/g) || []; ok(nums.length === 1 && Number(nums[0]) === x[2], 'objetivo ' + x[0] + ' em de devia trazer só o número do alvo (' + x[2] + ') em algarismos'); }
+  });
+  ok(textosDados.niveis.length >= 10 && textosDados.palavras.length >= 54 && textosDados.visitas.length >= 5 && textosDados.objetivos.length >= 2 && textosDados.caps.length >= 10, 'os dados de dados/ deviam estar carregados (níveis, capítulos, palavras, visitas, objetivos)');
+  ok(textosDados.palavras.filter(function (x) { return !/^teste_/.test(x[0]); }).every(function (x) { return x[1].de && x[1].de.trim().length > 10; }), 'todas as palavras da Quinta precisam de explicação em de');
+  // A validação das provas às cegas aceita de e continua a recusar números, tempo e nomes de cores nesta língua.
+  const provaTeste = function (id, cor, ensino, de) {
+    const e = { id: id, cor: cor, texto: { pt: ensino ? 'Dizem jovem.' : 'Nariz fresco.', en: ensino ? 'They say young.' : 'Fresh nose.', es: ensino ? 'Dicen joven.' : 'Nariz fresca.', de: de } };
+    if (ensino) e.ensino = true;
+    return ev('dadosAcrescentar("provas", ' + JSON.stringify(e) + ')');
+  };
+  ok(provaTeste('teste_de_p1', 2, false, 'Duft nach Frühlingsblumen.') === true, 'uma descrição da prova em de sem cor nem tempo devia entrar');
+  ok(provaTeste('teste_de_p2', 2, false, 'Nach drei Jahren im Fass.') === false, 'uma descrição da prova em de com «Jahren» devia ser recusada');
+  ok(provaTeste('teste_de_p3', 2, false, 'Nach 3 Tagen.') === false, 'uma descrição da prova em de com números devia ser recusada');
+  ok(provaTeste('teste_de_p4', 2, false, 'Ein goldener Schimmer.') === false, 'uma descrição da prova em de com «gold» devia ser recusada');
+  ok(provaTeste('teste_de_p5', 3, false, 'Ein Hauch von Bernstein.') === false, 'uma descrição da prova em de com «Bernstein» devia ser recusada');
+  ok(provaTeste('teste_de_p6', 1, false, 'Fygmo riecht daran.') === false, 'uma descrição da prova em de com «Fygmo» devia ser recusada');
   // Com o alemão desligado o jogo continua em português.
   ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
 })();

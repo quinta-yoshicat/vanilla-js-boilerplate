@@ -210,7 +210,7 @@ function objetivoRegistarDeDados(e) {
     dados: true,
     evento: e.evento,
     alvo: e.alvo,
-    texto: Object.assign({ pt: e.texto.pt, en: e.texto.en, es: e.texto.es }, e.texto.fr !== undefined ? { fr: e.texto.fr } : {}, e.texto.ptbr !== undefined ? { ptbr: e.texto.ptbr } : {}),
+    texto: Object.assign({ pt: e.texto.pt, en: e.texto.en, es: e.texto.es }, e.texto.fr !== undefined ? { fr: e.texto.fr } : {}, e.texto.ptbr !== undefined ? { ptbr: e.texto.ptbr } : {}, e.texto.de !== undefined ? { de: e.texto.de } : {}),
     elegivel: function () { return objetivoDeDadosElegivel(entrada); }
   };
   (noA ? OBJETIVOS_POOL_A : OBJETIVOS_POOL_B).push(entrada);
