@@ -242,6 +242,19 @@ const CAPITULOS_STRINGS = {
     cap8: { titulo: 'Trauben im Lagar', objetivo: 'Stampfe an 3 verschiedenen Tagen die Trauben im Lagar.' },
     cap9: { titulo: 'Weine auf der Probe', objetivo: 'Verkoste an 3 verschiedenen Tagen die Weine mit Dr. Henrique.' },
     cap10: { titulo: 'Ein Toast auf die Quinta', objetivo: 'Stoß an 3 verschiedenen Tagen mit dem Roten Moscatel an.' }
+  },
+  it: {
+    ui: { rotulo: 'Capitolo', proximo: 'Prossimo capitolo al Livello {n}', todos: 'Tutti i capitoli di adesso sono completati. Ne arrivano altri!' },
+    cap1: { titulo: 'Ridare vita al Vigneto', objetivo: 'Fai 4 lavori diversi nel Vigneto.' },
+    cap2: { titulo: 'Custodi del Raccolto', objetivo: 'Fai il 1° raccolto.' },
+    cap3: { titulo: 'Il primo Moscatel', objetivo: 'Prepara la tua prima bottiglia.' },
+    cap4: { titulo: 'L’invito del paese', objetivo: 'Scopri 6 voci dell’Enciclopedia.' },
+    cap5: { titulo: 'Quello che riposa più a lungo', objetivo: 'Lascia riposare una bottiglia nella Cella finché non diventa Ambrata.' },
+    cap6: { titulo: 'La Collezione', objetivo: 'Aggiungi alla tua Collezione una bottiglia di ogni colore: giovane, dorata, ambrata e rame.' },
+    cap7: { titulo: 'Vicini alla porta', objetivo: 'Scambia uva con i vicini e metti in Dispensa il formaggio, il sale e il miele.' },
+    cap8: { titulo: 'Uva al Lagar', objetivo: 'Pigia l’uva nel Lagar in 3 giorni diversi.' },
+    cap9: { titulo: 'Vini in degustazione', objetivo: 'Assaggia i vini con il Dr. Henrique in 3 giorni diversi.' },
+    cap10: { titulo: 'Un brindisi alla Quinta', objetivo: 'Brinda con il Moscatel Rosso in 3 giorni diversi.' }
   }
 };
 

@@ -128,5 +128,62 @@ ok(provaIt('teste_it_p12', 3, false, 'Fygmo lo annusa.') === false, 'uma descri�
 ev('delete PROVA_ENSINO[4]');   // só uma linha que ensina por cor: tira-se a do jogo para provar a nova
 ok(provaIt('teste_it_p13', 4, true, 'Ramato: il vino che ha riposato di più.') === true, 'a linha que ensina a cor em it, com o nome da sua cor, devia entrar');
 
+// Parte 3: Proteger, capítulos, visitas e encomendas têm italiano (mesmas chaves que de, mesmos {marcadores}, grafias certas).
+// proteger.js e encomendas.js não correm no ambiente simulado: lê-se só o objeto de dados (const NOME = {...};) do ficheiro.
+function constDe(ficheiro, nome) {
+  const src = fs.readFileSync(path.join(JS_DIR, ficheiro), 'utf8');
+  const i = src.indexOf('const ' + nome + ' = ');
+  ok(i !== -1, nome + ' devia existir em js/' + ficheiro);
+  if (i === -1) return {};
+  const fim = src.indexOf('\n};', i);
+  return vm.runInNewContext('(' + src.slice(i + ('const ' + nome + ' = ').length, fim + 2) + ')');
+}
+(function () {
+  const PROT = constDe('proteger.js', 'PROTEGER_STRINGS');
+  const FALAS_PEDIDO = constDe('encomendas.js', 'ENCOMENDAS_FALAS_PEDIDO');
+  const FALAS_OBRIGADO = constDe('encomendas.js', 'ENCOMENDAS_FALAS_OBRIGADO');
+  const marc = function (x) { return (String(x).match(/\{[^}]*\}/g) || []).sort().join(','); };
+  const grafia = function (rotulo, x) {
+    ok(typeof x === 'string' && x.trim() !== '', rotulo + ' em it devia ser um texto não vazio');
+    x = String(x);
+    ok(!/Fygmo 2|Yoshi_Cat|YoshiCat_|<|>|&/.test(x), rotulo + ' em it tem uma grafia errada (Fygmo 2, YoshiCat com _) ou < > &');
+    ok(x.indexOf("'") === -1, rotulo + ' em it devia usar o apóstrofo tipográfico ’ e não \'');
+    ok(!/\bSr\.|\bSra\.|\blagar\b|[äöüß]|\b(der|die|das|und|nicht)\b|\b(uma|não|você|para)\b/.test(x), rotulo + ' em it tem uma palavra de outra língua, «Sr.» ou «lagar» sem maiúscula');
+    ok(!/\b(il|una) [aeiouàèéìòù]/i.test(x), rotulo + ' em it: «il»/«una» antes de vogal pedem «l’» (l’orecchio, un’amica)');
+  };
+  // Proteger: o dicionário italiano tem exatamente as chaves do alemão.
+  const achatar = function (o, p, r) { Object.keys(o).forEach(function (k) { const n = p + '.' + k; if (typeof o[k] === 'function') r.push([n, o[k]('Fygmo II')]); else if (o[k] !== null && typeof o[k] === 'object') achatar(o[k], n, r); else r.push([n, o[k]]); }); return r; };
+  ok(PROT.it !== undefined, 'PROTEGER_STRINGS.it devia existir');
+  const folhasDe = achatar(PROT.de, '', []);
+  const folhas = achatar(PROT.it || {}, '', []);
+  ok(folhas.map(function (x) { return x[0]; }).join(',') === folhasDe.map(function (x) { return x[0]; }).join(','), 'PROTEGER_STRINGS.it devia ter exatamente as chaves (e listas do mesmo tamanho) de PROTEGER_STRINGS.de');
+  folhas.forEach(function (x, i) {
+    if (typeof x[1] === 'number') return;
+    grafia('Proteger ' + x[0], x[1]);
+    if (folhasDe[i]) ok(marc(x[1]) === marc(folhasDe[i][1]), 'Proteger ' + x[0] + ' em it devia ter os mesmos {marcadores} que de');
+  });
+  ok(folhas.some(function (x) { return /Fygmo II/.test(x[1]); }), 'Proteger em it devia dizer «Fygmo II»');
+  // Capítulos
+  const capDe = ev('Object.keys(CAPITULOS_STRINGS.de).sort().join(",")');
+  ok(ev('CAPITULOS_STRINGS.it !== undefined') && ev('Object.keys(CAPITULOS_STRINGS.it).sort().join(",")') === capDe, 'CAPITULOS_STRINGS.it devia ter as chaves de CAPITULOS_STRINGS.de');
+  const capTextos = JSON.parse(ev('JSON.stringify(CAPITULOS_STRINGS.it)'));
+  Object.keys(capTextos).forEach(function (k) { Object.keys(capTextos[k]).forEach(function (c) { grafia('capítulo ' + k + '.' + c, capTextos[k][c]); }); });
+  ok(marc(capTextos.ui.proximo) === '{n}', 'capítulos it.ui.proximo devia ter {n}');
+  ok(/Ambrata/.test(capTextos.cap5.objetivo) && !/\b(giorn[oi]|or[ae]|mes[ei]|ann[oi])\b/.test(capTextos.cap5.objetivo), 'o objetivo do capítulo 5 em it diz «Ambrata» e não fala em dias');
+  // Visitas e encomendas
+  const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visitas.some(function (d) { return d.id === v.id; }); })';
+  ok(ev(NOCODIGO + '.length > 0 && ' + NOCODIGO + '.every(function (v) { return typeof v.texto.it === "string" && v.texto.it.trim() !== ""; })'), 'todas as visitas de js/visitas.js precisam de texto.it');
+  ok(ev('VISITAS_PERSONAGENS.every(function (p) { return p.nome.it && p.papel.it; })'), 'as personagens precisam de nome.it e papel.it');
+  ok(ev('["valentim","marisa","henrique"].every(function (p) { return VISITAS_BAGACEIRA_FALAS[p].it; })'), 'as falas da bagaceira precisam de it');
+  ok(['valentim', 'marisa', 'henrique', 'geral'].every(function (p) { return FALAS_PEDIDO[p].it && FALAS_OBRIGADO[p].it; }), 'as falas das encomendas precisam de it');
+  const todos = JSON.parse(ev('JSON.stringify([].concat(' + NOCODIGO + '.map(function (v) { return v.texto.it; }), VISITAS_PERSONAGENS.map(function (p) { return p.nome.it + "|" + p.papel.it; }), Object.keys(VISITAS_BAGACEIRA_FALAS).map(function (k) { return VISITAS_BAGACEIRA_FALAS[k].it; })))'));
+  [FALAS_PEDIDO, FALAS_OBRIGADO].forEach(function (d) { Object.keys(d).forEach(function (k) { todos.push(d[k].it); }); });
+  todos.forEach(function (x, i) { grafia('visitas/encomendas #' + i, x); });
+  ok(ev('VISITAS_PERSONAGENS.every(function (p) { return /^Signor Valentim$|^Marisa$|^Dr\\. Henrique$/.test(p.nome.it); })'), 'os nomes das personagens em it: Signor Valentim, Marisa, Dr. Henrique');
+  ok(todos.some(function (x) { return /il signor Valentim/.test(x); }) && !todos.some(function (x) { return /\bsignor Valentim\b/.test(x.replace(/il signor Valentim|Signor Valentim/g, '')); }), 'nas frases em it o senhor é «il signor Valentim»');
+  // Com o italiano desligado o jogo continua a funcionar: a reserva é o português.
+  ok(ev('(function () { setLanguage("it"); return cStr("ui").rotulo; })()') === 'Capítulo', 'com o italiano desligado os capítulos saem em português');
+})();
+
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
 console.log('OK: o italiano é opcional e está ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_IT_ATIVA = ' + ativa + ').');

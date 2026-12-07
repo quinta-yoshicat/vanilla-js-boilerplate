@@ -77,7 +77,7 @@ function provaEscapar(x) {
 
 // «Dr. Henrique» (sem o artigo de visita.nome.henrique: «o Dr. Henrique», «el Dr. Henrique»).
 function provaNomeHenrique() {
-  return String(t('visita.nome.henrique')).replace(/^(o|a|el|la|the)\s+/i, '');
+  return String(t('visita.nome.henrique')).replace(/^(o|a|el|la|the|il|lo|le)\s+/i, '');
 }
 
 function provaNomeCor(cor) {
