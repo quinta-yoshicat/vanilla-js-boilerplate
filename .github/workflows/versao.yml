@@ -1,0 +1,56 @@
+# Cria uma tag anotada (uma versão, ex.: v1.0) no commit atual da master e publica-a. Só arranca à mão, no separador Actions.
+# Não substitui tags que já existam. Não toca no site (a publicação é a static.yml).
+name: Versão (criar tag)
+
+on:
+  workflow_dispatch:
+    inputs:
+      nome:
+        description: "Nome da tag (ex.: v1.0)"
+        required: true
+        type: string
+      mensagem:
+        description: "Mensagem da tag"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  versao:
+    name: versao
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout da master (histórico e tags completos)
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Criar e publicar a tag
+        # Os campos passam por env (nunca escritos no comando): o que se escreve nos campos não é executado como código.
+        shell: bash
+        env:
+          NOME: ${{ inputs.nome }}
+          MENSAGEM: ${{ inputs.mensagem }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NOME// }" ] || [ -z "${MENSAGEM// }" ]; then
+            echo "::error::O nome e a mensagem são obrigatórios."
+            exit 1
+          fi
+          if [[ "$NOME" == -* ]] || ! git check-ref-format "refs/tags/$NOME"; then
+            echo "::error::O nome «$NOME» não é um nome de tag válido (ex.: v1.0)."
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$NOME" >/dev/null || git ls-remote --exit-code --tags origin "refs/tags/$NOME" >/dev/null 2>&1; then
+            echo "::error::A tag «$NOME» já existe e não é substituída. Escolhe outro nome (ou apaga a tag antiga à mão, se for mesmo isso que queres)."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$NOME" -m "$MENSAGEM" HEAD
+          git push origin "refs/tags/$NOME"
+          echo "Tag «$NOME» criada no commit $(git rev-parse --short HEAD) da master e publicada."
