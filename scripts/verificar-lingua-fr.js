@@ -25,7 +25,7 @@ ok(typeof ativa === 'boolean', 'LINGUA_FR_ATIVA devia ser uma constante true/fal
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.fr"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Français» (lingua.fr) no ecrã Escolher Língua');
-ok(ev('Object.keys(TRANSLATIONS).filter(function (l) { return l !== "fr" && l !== "ptbr" && l !== "de"; }).every(function (l) { return TRANSLATIONS[l]["lingua.fr"] !== undefined; })'), 'lingua.fr devia existir em pt, en e es');
+ok(ev('Object.keys(TRANSLATIONS).filter(function (l) { return l !== "fr" && l !== "ptbr" && l !== "de" && l !== "it"; }).every(function (l) { return TRANSLATIONS[l]["lingua.fr"] !== undefined; })'), 'lingua.fr devia existir em pt, en e es');
 
 const chavesPt = Object.keys(ev('TRANSLATIONS.pt'));
 const fr = ev('TRANSLATIONS.fr');
@@ -68,8 +68,8 @@ if (ativa === true) {
   ev('selecionarLingua("fr")');
   ok(ev('localeAtual()') === 'fr-FR', 'em francês o locale das datas devia ser fr-FR');
   ok(ev('t("lingua.fr")') !== 'lingua.fr', 't() devia ter o nome da língua');
-  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["de","en","es","fr","pt","ptbr"]', 'as línguas pt, en, es e fr (e o ptbr e o de) devem existir');
-  ok((html.match(/selecionarLingua\('/g) || []).length === 6 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 6 botões de língua (pt, ptbr, en, es, fr, de; o do ptbr e o do de nascem com hidden e o ecrã mostra-os conforme as constantes)');
+  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["de","en","es","fr","it","pt","ptbr"]', 'as línguas pt, en, es e fr (e o ptbr, o de e o it) devem existir');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 7 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 7 botões de língua (pt, ptbr, en, es, fr, de, it; o do ptbr, o do de e o do it nascem com hidden e o ecrã mostra-os conforme as constantes)');
 }
 
 // b) fr nunca tem chaves a mais

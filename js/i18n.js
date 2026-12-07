@@ -732,6 +732,7 @@ const TRANSLATIONS = {
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
     'lingua.de': '🇩🇪 Deutsch',
+    'lingua.it': '🇮🇹 Italiano',
     'lingua.confirmado': 'Idioma alterado.'
   },
 
@@ -1435,6 +1436,7 @@ const TRANSLATIONS = {
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
     'lingua.de': '🇩🇪 Deutsch',
+    'lingua.it': '🇮🇹 Italiano',
     'lingua.confirmado': 'Language changed.'
   },
 
@@ -2138,6 +2140,7 @@ const TRANSLATIONS = {
     'lingua.es': '🇪🇸 Español',
     'lingua.fr': '🇫🇷 Français',
     'lingua.de': '🇩🇪 Deutsch',
+    'lingua.it': '🇮🇹 Italiano',
     'lingua.confirmado': 'Idioma cambiado.'
   },
   // Francês de França: opcional e já ligado (ver LINGUA_FR_ATIVA); onde falte uma chave, cai para pt. Mesmas chaves que pt.
@@ -2833,7 +2836,8 @@ const TRANSLATIONS = {
     'lingua.confirmado': 'Langue modifiée.',
     'lingua.ptbr': '🇧🇷 Português (Brasil)',
     'lingua.fr': '🇫🇷 Français',
-    'lingua.de': '🇩🇪 Deutsch'
+    'lingua.de': '🇩🇪 Deutsch',
+    'lingua.it': '🇮🇹 Italiano'
   },
   // Português do Brasil (ptbr): língua OPCIONAL, já ligada (LINGUA_PTBR_ATIVA). Este bloco traz SÓ o que muda em relação ao
   // português de Portugal (pt), chave a chave (por exemplo «ônibus» no lugar de «autocarro»): onde uma chave não exista aqui,
@@ -3513,7 +3517,12 @@ const TRANSLATIONS = {
     'lingua.es': '🇪🇸 Español',
     'lingua.confirmado': 'Sprache geändert.',
     'lingua.fr': '🇫🇷 Français',
-    'lingua.de': '🇩🇪 Deutsch'
+    'lingua.de': '🇩🇪 Deutsch',
+    'lingua.it': '🇮🇹 Italiano'
+  },
+  // Italiano: opcional e desligado (ver LINGUA_IT_ATIVA). Por agora só o nome da língua; o resto cai para pt.
+  it: {
+    'lingua.it': '🇮🇹 Italiano'
   }
 };
 
@@ -3534,6 +3543,11 @@ const LINGUA_PTBR_ATIVA = true;
 // A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt.
 const LINGUA_DE_ATIVA = true;
 
+// Italiano (it): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'it', nem por parâmetro
+// de endereço; um save com state.lang = 'it' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
+// chave, nunca o inglês. TRANSLATIONS.it só traz chaves que existam também em pt.
+const LINGUA_IT_ATIVA = false;
+
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };
 
@@ -3542,6 +3556,7 @@ function linguaDisponivel(lang) {
   if (lang === 'fr') return LINGUA_FR_ATIVA === true;
   if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;
   if (lang === 'de') return LINGUA_DE_ATIVA === true;
+  if (lang === 'it') return LINGUA_IT_ATIVA === true;
   return true;
 }
 
@@ -3614,7 +3629,7 @@ function applyTranslations() {
   });
 }
 
-const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' };
+const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT' };
 
 function localeAtual() {
   return LOCALE_DO_IDIOMA[currentLang] || 'pt-PT';
@@ -3646,4 +3661,6 @@ function renderLinguaScreen() {
   if (botaoPtbr) botaoPtbr.hidden = !LINGUA_PTBR_ATIVA;
   const botaoDe = document.getElementById('btn-lingua-de');
   if (botaoDe) botaoDe.hidden = !LINGUA_DE_ATIVA;
+  const botaoIt = document.getElementById('btn-lingua-it');
+  if (botaoIt) botaoIt.hidden = !LINGUA_IT_ATIVA;
 }
