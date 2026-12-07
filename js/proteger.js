@@ -373,6 +373,95 @@ const PROTEGER_STRINGS = {
         'Un éclair, deux cochons, aucune grappe. Fygmo jure que c’est la faute du tonnerre.'
       ]
     }
+  },
+
+  de: {
+    titulo: 'Die Quinta beschützen',
+    fechaduraSubtitulo: 'Das Schloss der Sonderreserve',
+    disfarcesSubtitulo: 'Wo verstecken sich die Traubenverkleidungen?',
+    disfarcesIntro: 'Einer der Traubenhaufen dort vorne… sieht nicht ganz echt aus.',
+    monteLabel: 'Haufen',
+    chizoSubtitulo: 'Weck Chizo rechtzeitig',
+    chizoExplicacao: 'Die Schweine nähern sich ganz von allein. Weck Chizo im richtigen Moment: nicht zu früh, nicht zu spät! Tipp, wenn Du die Schritte an der Tür hörst.',
+    chizoComecar: 'Anfangen',
+    iscoSubtitulo: 'Ein Köder für die Schweine?',
+    iscoPergunta: 'Traubentrester ist Schweinefutter: Ich lege eine Handvoll auf den Weg und schaue, wer kommt. Verbrauche 1 Trester.',
+    iscoBotao: 'Einen Köder auslegen (-1 Trester)',
+    iscoSem: 'Ohne Köder weitermachen',
+    iscoFala: function (porco) { return porco ? 'Der Köder hat schon ' + porco + ' angelockt. Er kommt.' : 'Der Geruch des Tresters ist schon von Schnauze zu Schnauze gegangen. Es kommt Besuch.'; },
+    escutarSubtitulo: 'An der Tür lauschen',
+    escutarPergunta: 'Vor der Tür des Kellers tut sich etwas. Soll ich das Ohr anlegen?',
+    escutarEncostar: 'Das Ohr anlegen',
+    escutarEntrar: 'Gleich hineingehen',
+    escutarFalas: [
+      'Wuff. Da ist jemand. Ich höre ein Monokel beschlagen und eine Schnauze schnaufen: Das ist Fygmo II, ganz sicher.',
+      'Psst. Auf der anderen Seite der Tür übt Fygmo II leise die Stimme eines Besuchers: «Guten Abend, ich komme zufällig vorbei.» Nicht einmal ein Hund würde das glauben.',
+      'Kleine Schritte von jemandem, der glaubt, niemand höre sie. Fygmo II sollte wissen, dass ich alles höre, sogar das Monokel, das am Ärmel geputzt wird.'
+    ],
+    chizoBotao: 'Chizo wecken!',
+    protegida: 'Die Quinta ist beschützt!',
+    naoCorreuBem: 'Diesmal ist es nicht gut gelaufen…',
+    jogarNovamente: 'Nochmal spielen',
+    tentarOutraVez: 'Noch einmal versuchen',
+    fechadura: [
+      { situacao: 'Fygmo II nimmt sein Monokel ab und vermisst das Schloss der Sonderreserve auf den Millimeter, auf der Suche nach der Schwachstelle.', opcoes: ['Das Schloss durch ein verstärktes Vorhängeschloss ersetzen', 'Ein Licht brennen lassen und hoffen, dass er aufgibt', '«Wer ist da?» in die Dunkelheit rufen'], correta: 0 },
+      { situacao: 'Ein Metallgeräusch hallt durch den Keller — Fygmo II probiert verschiedene Dietriche im Schloss aus.', opcoes: ['Schlafen gehen, das ist bestimmt nur der Wind', 'Einen zusätzlichen Riegel an der Tür anbringen', 'Die Tür öffnen, um zu sehen, wer es ist'], correta: 1 },
+      { situacao: 'Fygmo, im Treppenhaus des Kellers versteckt, richtet sein Fernglas aus und winkt Fygmo II weiter.', opcoes: ['Alle Lichter der Kellerei auf einmal einschalten', 'Warten, bis er die Tür öffnet, um ihn auf frischer Tat zu ertappen', 'Leise hinuntergehen, um sie zu überraschen'], correta: 0 },
+      { situacao: 'Das Monokel im Auge, legt Fygmo II das Ohr ans Schloss der Sonderreserve, um das Räderwerk zu belauschen.', opcoes: ['Ihn mit einem Eimer ablenken, der mit großem Krach umfällt', 'Die Tür von innen mit einem Stuhl blockieren', 'Ignorieren: Bei so vielen Riegeln kommt er nicht hinein'], correta: 0 }
+    ],
+    fechaduraSubtituloSemCave: 'Das Schloss der Kellerei',
+    fechaduraSituacoesSemCave: [
+      'Fygmo II nimmt sein Monokel ab und vermisst das Schloss der Kellerei auf den Millimeter, auf der Suche nach der Schwachstelle.',
+      'Ein Metallgeräusch hallt durch die Kellerei — Fygmo II probiert verschiedene Dietriche im Schloss aus.',
+      'Fygmo, hinter den Fässern der Kellerei versteckt, richtet sein Fernglas aus und winkt Fygmo II weiter.',
+      'Das Monokel im Auge, legt Fygmo II das Ohr ans Schloss der Kellerei, um das Räderwerk zu belauschen.'
+    ],
+    fechaduraVitoriaSemCave: 'Fygmo II steckt sein Monokel mit aller möglichen Würde ein und zieht sich durch den Weinberg zurück. Die Kellerei ist sicher.',
+    fechaduraVitoria: 'Fygmo II steckt sein Monokel mit aller möglichen Würde ein und zieht sich durch den Weinberg zurück. Die Sonderreserve ist gerettet.',
+    fechaduraDerrota: 'Zu spät… Fygmo II öffnet das Schloss, stolpert über ein Fass und flieht, ohne etwas mitzunehmen.',
+    fechaduraReservaFygmo: 'Hmpf… die Reserve ist davongekommen. Aber ihren Duft haben wir schon in der Nase!',
+    fechaduraReservaFygmo2: 'Ha! Für eine Schnauze… die Sonderreserve ist immer noch da. Wir kommen wieder!',
+    fechaduraDerrotaGarrafa: 'Fygmo II flieht mit leeren Pfoten. Deine Reserve {cor} bleibt sicher im Keller.',
+    fechaduraReservaFygmoCor: 'Hmpf… Deine Reserve {cor} ist davongekommen. Aber ihren Duft haben wir schon in der Nase!',
+    fechaduraReservaFygmo2Cor: 'Ha! Eine Reserve {cor} wie diese lässt man nicht entwischen. Beim nächsten Mal gehört sie uns!',
+    fechaduraReservaFygmoCobre: 'Hmpf… die Reserve Kupfer ist davongekommen. Die dunkelste im Keller… wir kriegen sie trotzdem!',
+    fechaduraReservaFygmo2Cobre: 'Ha! Die Reserve Kupfer ist die seltenste im Keller. Beim nächsten Mal gehört sie uns!',
+    disfarceVitoria: function (porco) { return 'Unter den Blättern steckte ' + porco + ', auf frischer Tat ertappt, wie er mit der Ernte floh!'; },
+    disfarceDerrota: function (porco) { return 'Das waren nur echte Trauben… ' + porco + ' rennt lachend davon, mit leerem Korb und vollem Stolz.'; },
+    chizoTurnos: [
+      'Fygmo und Fygmo II nähern sich leise der Kellerei, im Schatten versteckt…',
+      'Fygmo winkt Fygmo II, noch ein Stück weiterzugehen…',
+      'Man hört schon ihre Schritte an der Tür der Kellerei…',
+      'Fygmo öffnet schon die Tür der Kellerei!'
+    ],
+    chizoVitoria: 'Chizo wacht rechtzeitig auf und bellt! Fygmo und Fygmo II rennen mit leeren Händen davon.',
+    chizoCedo: 'Fehlalarm: Chizo schläft wieder ein. Die Schweine lachen, nehmen aber nichts mit.',
+    chizoTarde: 'Zu spät… die Schweine sind schon weg. Es bleiben nur die Fußspuren.',
+    cadernoPagina: 'Neue Seite im Notizbuch (Profil).',
+    cadernoCompleto: 'Die Schweine haben keine Papiere mehr zu verlieren.',
+    cadernoPremio: 'Notizbuch vollständig! +{rep} Ansehen.',
+    derrotaPista: {
+      vinha: [
+        'Der Traubenhaufen war am Ende das Schwein. Es rennt lachend davon, und der Weinberg bleibt unversehrt.',
+        'Die Verkleidung war zu gut. Das Schwein hat die Pose gehalten, aber keine einzige Traube genommen.'
+      ],
+      adega: [
+        'Du bist dem falschen Fass gefolgt: Es war nur Wasser darin. Die Schweine lachen, und der Branntwein bleibt unberührt.',
+        'Das richtige Fass hat wieder den Platz gewechselt. Die Schweine tun so, als würden sie inspizieren, und ziehen mit leeren Händen ab.'
+      ],
+      cave: [
+        'Das Schloss hat gehalten. Das Monokel ist beschlagen, und Fygmo II hat sich würdevoll zurückgezogen.',
+        'Drei Riegel, ein abgebrochener Zahnstocher, null Flaschen. Die Reserve schläft ruhig.'
+      ],
+      nevoeiro: [
+        'Im Nebel sehen alle Silhouetten wie Schweine aus. Diesmal waren es wirklich welche, aber sie zogen mit leeren Händen ab.',
+        'Chizo ist aufgewacht, der Nebel nicht. Die Schweine kamen vorbei, stolperten und gaben auf.'
+      ],
+      trovoada: [
+        'Das Gewitter hat Chaos gestiftet, und die Schweine hatten nur leere Körbe dabei. Sie zogen klatschnass ab.',
+        'Ein Blitz, zwei Schweine, keine Traube. Fygmo schwört, der Donner sei schuld.'
+      ]
+    }
   }
 };
 

@@ -229,6 +229,19 @@ const CAPITULOS_STRINGS = {
     cap8: { titulo: 'Des raisins au Lagar', objetivo: 'Foule les raisins au Lagar pendant 3 jours différents.' },
     cap9: { titulo: 'Des vins à l’épreuve', objetivo: 'Déguste les vins avec le Dr. Henrique pendant 3 jours différents.' },
     cap10: { titulo: 'Un toast à la Quinta', objetivo: 'Trinque au Moscatel Roxo pendant 3 jours différents.' }
+  },
+  de: {
+    ui: { rotulo: 'Kapitel', proximo: 'Nächstes Kapitel auf Stufe {n}', todos: 'Alle aktuellen Kapitel sind abgeschlossen. Weitere kommen!' },
+    cap1: { titulo: 'Dem Weinberg neues Leben geben', objetivo: 'Erledige 4 verschiedene Aufgaben im Weinberg.' },
+    cap2: { titulo: 'Hüter der Ernte', objetivo: 'Mach die 1. Ernte.' },
+    cap3: { titulo: 'Der erste Moscatel', objetivo: 'Stell Deine erste Flasche her.' },
+    cap4: { titulo: 'Die Einladung des Dorfes', objetivo: 'Entdecke 6 Einträge der Enzyklopädie.' },
+    cap5: { titulo: 'Was am längsten ruht', objetivo: 'Lass eine Flasche im Keller ruhen, bis sie Bernstein wird.' },
+    cap6: { titulo: 'Die Sammlung', objetivo: 'Füge Deiner Sammlung eine Flasche jeder Farbe hinzu: Jung, Gold, Bernstein und Kupfer.' },
+    cap7: { titulo: 'Nachbarn vor der Tür', objetivo: 'Tausch Trauben mit den Nachbarn und bewahre Käse, Salz und Honig in der Vorratskammer auf.' },
+    cap8: { titulo: 'Trauben im Lagar', objetivo: 'Stampfe an 3 verschiedenen Tagen die Trauben im Lagar.' },
+    cap9: { titulo: 'Weine auf der Probe', objetivo: 'Verkoste an 3 verschiedenen Tagen die Weine mit Dr. Henrique.' },
+    cap10: { titulo: 'Ein Toast auf die Quinta', objetivo: 'Stoß an 3 verschiedenen Tagen mit dem Roten Moscatel an.' }
   }
 };
 
