@@ -10,6 +10,7 @@
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const { abrirJogo } = require('./_jogo-vm');
 
 const RAIZ = path.join(__dirname, '..');
@@ -99,6 +100,59 @@ ok(ev('dadosAcrescentar("palavras", ' + palavra('teste_de_f', { pt: 'a', en: 'b'
 // A prova às cegas valida cada língua opcional que venha: de não pode rebentar nem deixar passar o nome de uma cor.
 ok(ev('dadosAcrescentar("provas", ' + JSON.stringify({ id: 'teste_de_prova', cor: 1, texto: { pt: 'Nariz fresco.', en: 'Fresh nose.', es: 'Nariz fresca.', de: 'Frische Nase.' } }) + ')') === true, 'uma descrição da prova com de devia entrar');
 ok(ev('dadosAcrescentar("provas", ' + JSON.stringify({ id: 'teste_de_prova2', cor: 1, texto: { pt: 'Nariz fresco.', en: 'Fresh nose.', es: 'Nariz fresca.', de: 'Ein Bernstein im Glas.' } }) + ')') === false, 'uma descrição da prova com o nome de uma cor em de devia ser ignorada');
+
+// Parte 3: Proteger, capítulos, visitas e encomendas têm alemão (mesmas chaves que fr, mesmos {marcadores}, grafias certas).
+// proteger.js e encomendas.js não correm no ambiente simulado: lê-se só o objeto de dados (const NOME = {...};) do ficheiro.
+function constDe(ficheiro, nome) {
+  const src = fs.readFileSync(path.join(JS_DIR, ficheiro), 'utf8');
+  const i = src.indexOf('const ' + nome + ' = ');
+  ok(i !== -1, nome + ' devia existir em js/' + ficheiro);
+  if (i === -1) return {};
+  const fim = src.indexOf('\n};', i);
+  return vm.runInNewContext('(' + src.slice(i + ('const ' + nome + ' = ').length, fim + 2) + ')');
+}
+(function () {
+  const PROT = constDe('proteger.js', 'PROTEGER_STRINGS');
+  const FALAS_PEDIDO = constDe('encomendas.js', 'ENCOMENDAS_FALAS_PEDIDO');
+  const FALAS_OBRIGADO = constDe('encomendas.js', 'ENCOMENDAS_FALAS_OBRIGADO');
+  const marc = function (x) { return (String(x).match(/\{[^}]*\}/g) || []).sort().join(','); };
+  const grafia = function (rotulo, x) {
+    ok(typeof x === 'string' && x.trim() !== '', rotulo + ' em de devia ser um texto não vazio');
+    ok(!/Fygmo 2|Yoshi_Cat|YoshiCat_|<|>|&/.test(String(x)), rotulo + ' em de tem uma grafia errada (Fygmo 2, YoshiCat com _) ou < > &');
+  };
+  // Proteger: o dicionário alemão tem exatamente as chaves do francês (um dicionário incompleto deixava buracos).
+  const achatar = function (o, p, r) { Object.keys(o).forEach(function (k) { const n = p + '.' + k; if (typeof o[k] === 'function') r.push([n, o[k]('Fygmo II')]); else if (o[k] !== null && typeof o[k] === 'object') achatar(o[k], n, r); else r.push([n, o[k]]); }); return r; };
+  ok(PROT.de !== undefined, 'PROTEGER_STRINGS.de devia existir');
+  const folhasFr = achatar(PROT.fr, '', []);
+  const folhas = achatar(PROT.de || {}, '', []);
+  ok(folhas.map(function (x) { return x[0]; }).join(',') === folhasFr.map(function (x) { return x[0]; }).join(','), 'PROTEGER_STRINGS.de devia ter exatamente as chaves (e listas do mesmo tamanho) de PROTEGER_STRINGS.fr');
+  folhas.forEach(function (x, i) {
+    if (typeof x[1] === 'number') return;
+    grafia('Proteger ' + x[0], x[1]);
+    if (folhasFr[i]) ok(marc(x[1]) === marc(folhasFr[i][1]), 'Proteger ' + x[0] + ' em de devia ter os mesmos {marcadores} que fr');
+  });
+  ok(folhas.some(function (x) { return /Fygmo II/.test(x[1]); }), 'Proteger em de devia dizer «Fygmo II»');
+  // Capítulos
+  const capFr = ev('Object.keys(CAPITULOS_STRINGS.fr).sort().join(",")');
+  ok(ev('CAPITULOS_STRINGS.de !== undefined') && ev('Object.keys(CAPITULOS_STRINGS.de).sort().join(",")') === capFr, 'CAPITULOS_STRINGS.de devia ter as chaves de CAPITULOS_STRINGS.fr');
+  const capTextos = JSON.parse(ev('JSON.stringify(CAPITULOS_STRINGS.de)'));
+  Object.keys(capTextos).forEach(function (k) { Object.keys(capTextos[k]).forEach(function (c) { grafia('capítulo ' + k + '.' + c, capTextos[k][c]); }); });
+  ok(marc(capTextos.ui.proximo) === '{n}', 'capítulos de.ui.proximo devia ter {n}');
+  ok(/Bernstein/.test(capTextos.cap5.objetivo) && !/\b(Tage?|Stunden?)\b/.test(capTextos.cap5.objetivo), 'o objetivo do capítulo 5 em de diz «Bernstein» e não fala em dias');
+  // Visitas e encomendas
+  // (as visitas que vêm de dados/ ficam para a parte dos dados)
+const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visitas.some(function (d) { return d.id === v.id; }); })';
+  ok(ev(NOCODIGO + '.length > 0 && ' + NOCODIGO + '.every(function (v) { return typeof v.texto.de === "string" && v.texto.de.trim() !== ""; })'), 'todas as visitas de js/visitas.js precisam de texto.de');
+  ok(ev('VISITAS_PERSONAGENS.every(function (p) { return p.nome.de && p.papel.de; })'), 'as personagens precisam de nome.de e papel.de');
+  ok(ev('["valentim","marisa","henrique"].every(function (p) { return VISITAS_BAGACEIRA_FALAS[p].de; })'), 'as falas da bagaceira precisam de de');
+  ok(['valentim', 'marisa', 'henrique', 'geral'].every(function (p) { return FALAS_PEDIDO[p].de && FALAS_OBRIGADO[p].de; }), 'as falas das encomendas precisam de de');
+  const todos = JSON.parse(ev('JSON.stringify([].concat(' + NOCODIGO + '.map(function (v) { return v.texto.de; }), VISITAS_PERSONAGENS.map(function (p) { return p.nome.de + "|" + p.papel.de; }), Object.keys(VISITAS_BAGACEIRA_FALAS).map(function (k) { return VISITAS_BAGACEIRA_FALAS[k].de; })))'));
+  [FALAS_PEDIDO, FALAS_OBRIGADO].forEach(function (d) { Object.keys(d).forEach(function (k) { todos.push(d[k].de); }); });
+  todos.forEach(function (x, i) { grafia('visitas/encomendas #' + i, x); });
+  ok(ev('VISITAS_PERSONAGENS.every(function (p) { return /^Herr Valentim$|^Marisa$|^Dr\\. Henrique$/.test(p.nome.de); })'), 'os nomes das personagens em de: Herr Valentim, Marisa, Dr. Henrique');
+  // Com o alemão desligado o jogo continua em português.
+  ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
+})();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
 console.log('OK: o alemão é opcional e está escondido (LINGUA_DE_ATIVA = ' + ativa + ').');
