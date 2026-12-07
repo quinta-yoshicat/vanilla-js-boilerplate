@@ -149,7 +149,7 @@ function suite(trocasMutacao) {
     // as ligações
     ok(/juntarComReserva\(CAPITULOS_STRINGS, currentLang\)/.test(lerJs('capitulos.js')), '(c) js/capitulos.js devia usar juntarComReserva');
     ok(/juntarComReserva\(PROTEGER_STRINGS, currentLang\)/.test(lerJs('proteger.js')), '(c) js/proteger.js devia usar juntarComReserva');
-    ok(/juntarListaComReserva\(ENCYCLOPEDIA_ENTRIES\.ptbr, ENCYCLOPEDIA_ENTRIES\.pt\)/.test(lerJs('explorar.js')), '(c) js/explorar.js devia usar juntarListaComReserva');
+    ok(/juntarListaComReserva\(ENCYCLOPEDIA_ENTRIES\[lingua\], ENCYCLOPEDIA_ENTRIES\.pt\)/.test(lerJs('explorar.js')), '(c) js/explorar.js devia usar juntarListaComReserva');
   }
 
   // ---------------------------------------------------------------- (d) dados: ptbr opcional
@@ -262,7 +262,7 @@ const MUTACOES = [
   ['juntarListaComReserva perde as entradas só de pt', { 'i18n.js': [['return p ? Object.assign({}, e, p) : e;', 'return p ? Object.assign({}, e, p) : null;']] }],
   ['os capítulos não juntam', { 'capitulos.js': [['juntarComReserva(CAPITULOS_STRINGS, currentLang)', '(CAPITULOS_STRINGS[currentLang] || CAPITULOS_STRINGS.pt)']] }],
   ['o Proteger não junta', { 'proteger.js': [['juntarComReserva(PROTEGER_STRINGS, currentLang)', '(PROTEGER_STRINGS[currentLang] || PROTEGER_STRINGS.pt)']] }],
-  ['a Enciclopédia não junta', { 'explorar.js': [["lingua === 'ptbr' ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES.ptbr, ENCYCLOPEDIA_ENTRIES.pt) : ", '']] }],
+  ['a Enciclopédia não junta', { 'explorar.js': [["(lingua === 'ptbr' || lingua === 'de') ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES[lingua], ENCYCLOPEDIA_ENTRIES.pt) : ", '']] }],
   ['o ptbr não é opcional nos dados', { 'dados.js': [["const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de'];", "const DADOS_LINGUAS_OPCIONAIS = ['fr', 'de'];"]] }],
   ['um ptbr vazio passa', { 'dados.js': [["if (!dadosTemTexto(opc)) return rotulo", "if (false) return rotulo"]] }],
   ['um ptbr com < passa', { 'dados.js': [["if (/[<>&]/.test(opc)) return rotulo", "if (false) return rotulo"]] }],
