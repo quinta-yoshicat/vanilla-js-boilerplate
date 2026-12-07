@@ -11,7 +11,7 @@ dadosAcrescentar('objetivos', {
     pt: 'Descobre 2 entradas novas em Explorar: o YoshiCat quer ver quem as encontra primeiro.',
     en: 'Discover 2 new entries in Explore: YoshiCat wants to see who finds them first.',
     es: 'Descubre 2 entradas nuevas en Explorar: el YoshiCat quiere ver quién las encuentra primero.',
-    fr: 'Découvre 2 nouvelles entrées dans Explorer : YoshiCat veut voir qui les trouvera en premier.'
+    fr: 'Découvre 2 nouvelles entrées dans Explorer : YoshiCat veut voir qui les trouvera en premier.', de: 'Entdecke 2 neue Einträge bei «Entdecken»: YoshiCat will sehen, wer sie zuerst findet.'
   }
 });
 
@@ -23,6 +23,6 @@ dadosAcrescentar('objetivos', {
     pt: 'Faz 3 montes de compostagem na vinha: o YoshiCat quer ver a terra a dormir bem.',
     en: 'Make 3 compost heaps in the vineyard: YoshiCat wants to see the soil sleep well.',
     es: 'Haz 3 montones de compostaje en la viña: el YoshiCat quiere ver la tierra dormir bien.',
-    fr: 'Fais 3 tas de compost dans la vigne : YoshiCat veut voir la terre bien dormir.'
+    fr: 'Fais 3 tas de compost dans la vigne : YoshiCat veut voir la terre bien dormir.', de: 'Mach 3 Komposthaufen im Weinberg: YoshiCat will die Erde gut schlafen sehen.'
   }
 });

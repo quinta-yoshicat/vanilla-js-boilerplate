@@ -212,7 +212,7 @@ function verificar(raiz, commit) {
   });
 
   // Regras 3 e 4: ids publicados.
-  // O fr e o ptbr são opcionais e acrescentam-se depois: só pt, en e es contam como «o texto publicado».
+  // O fr, o ptbr e o de são opcionais e acrescentam-se depois: só pt, en e es contam como «o texto publicado».
   const textoObrigatorio = function (t) { return t && typeof t === 'object' ? { pt: t.pt, en: t.en, es: t.es } : t; };
   const base = juntarEntradas(entradasBase);
   const agora = juntarEntradas(entradasAgora);
