@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// O alemão (de) é uma língua OPCIONAL, DESLIGADA (constante única LINGUA_DE_ATIVA, em js/i18n.js). Parte 1: só a preparação.
-// a) com LINGUA_DE_ATIVA a false: o botão «Deutsch» fica escondido e o jogo não aceita 'de' (nem por setLanguage, nem por
-//    selecionarLingua/parâmetro de endereço, nem por um save com 'de', que também não é reposto: lê-se como português);
+// O alemão (de) é uma língua OPCIONAL e está LIGADA (constante única LINGUA_DE_ATIVA = true, em js/i18n.js).
+// a) ligada: o botão «Deutsch» aparece, o jogo aceita 'de' (setLanguage, selecionarLingua, um save com 'de'), o <html lang> acompanha
+//    e a escolha fica guardada; o que não tenha alemão cai para o português. (Com a constante a false o botão voltava a esconder-se.);
 // b) a reserva é o português, chave a chave, nunca o inglês; se existir TRANSLATIONS.de, não tem chaves que não existam em pt;
 // c) js/dados.js: de é opcional (aceite se vier, nunca exigido; vazio ou com < > & é recusado); pt, en e es continuam obrigatórias;
 // d) o francês e o português do Brasil não mudaram.
@@ -23,28 +23,41 @@ const jogo = abrirJogo({ jsDir: JS_DIR, explorar: true, estadoGuardado: JSON.str
 const ev = jogo.ev;
 const ativa = ev('LINGUA_DE_ATIVA');
 ok(typeof ativa === 'boolean', 'LINGUA_DE_ATIVA devia ser uma constante true/false');
-ok(ativa === false, 'nesta parte o alemão tem de continuar DESLIGADO (LINGUA_DE_ATIVA = false): ligá-lo é um passo à parte');
+ok(ativa === true, 'o alemão está LIGADO (LINGUA_DE_ATIVA = true)');
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.de"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Deutsch» (lingua.de) no ecrã Escolher Língua');
 ok(ev('["pt", "en", "es", "fr", "de"].every(function (l) { return TRANSLATIONS[l]["lingua.de"] !== undefined; })'), 'lingua.de devia existir em pt, en, es, fr e de');
 
-if (ativa === false) {
-  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'com LINGUA_DE_ATIVA a false o botão «Deutsch» devia estar escondido (hidden)');
+if (ativa === true) {
+  // a) ligado: o botão «Deutsch» aparece, o jogo aceita 'de', o <html lang> acompanha e a escolha fica guardada
+  ev('document.documentElement = { lang: "" }');
+  ev('document.getElementById("btn-lingua-de").hidden = true');   // como está no index.html à partida
+  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'no index.html o botão «Deutsch» começa com hidden (o jogo é que o mostra)');
   ev('renderLinguaScreen()');
-  ok(ev('linguaDisponivel("de")') === false, 'com LINGUA_DE_ATIVA a false o alemão não devia estar disponível');
-  ok(ev('currentLang') === 'pt', 'um save com lang "de" devia ler-se como português enquanto o alemão está desligado');
-  ok(ev('state.lang') === 'de', 'o save com "de" não devia ser reposto (state.lang continua "de")');
-  ok(ev('document.getElementById("btn-lingua-de").hidden') === true, 'o botão «Deutsch» devia continuar escondido depois de desenhar o ecrã');
-  ev('setLanguage("de")');
-  ok(ev('currentLang') === 'pt' && ev('state.lang') === 'de', 'setLanguage("de") devia ser ignorado com o alemão desligado');
-  ev('selecionarLingua("de")');
-  ok(ev('currentLang') === 'pt', 'selecionarLingua("de") (também por parâmetro de endereço) devia ser ignorado');
-  ok(ev('t("lingua.de")') === '🇩🇪 Deutsch', 't() devia ter o nome da língua');
+  ok(ev('document.getElementById("btn-lingua-de").hidden') === false, 'com LINGUA_DE_ATIVA a true o botão «Deutsch» devia aparecer no ecrã Escolher Língua (sem hidden)');
+  ok(botao && /selecionarLingua\('de'\)/.test(botao[0]), 'o botão «Deutsch» devia chamar selecionarLingua(\'de\')');
+  ok(ev('linguaDisponivel("de")') === true, 'com LINGUA_DE_ATIVA a true o alemão devia estar disponível');
+  ok(ev('currentLang') === 'de' && ev('state.lang') === 'de', 'um save com lang "de" devia ler-se como alemão com o alemão ligado');
+  ok(ev('t("home.title")') === ev('TRANSLATIONS.de["home.title"]') && ev('t("home.title")') !== ev('TRANSLATIONS.pt["home.title"]'), 'com o save em alemão t() devia dar os textos em alemão');
+  // quem não tem alemão numa chave cai no português (nunca no inglês), como no francês
+  ok(ev('(function () { const k = "camara.fala", g = TRANSLATIONS.de[k]; delete TRANSLATIONS.de[k]; const r = t(k); TRANSLATIONS.de[k] = g; return r === TRANSLATIONS.pt[k] && r !== TRANSLATIONS.en[k]; })()'), 'uma chave sem alemão devia dar o português (pt) com o save em alemão, nunca o inglês');
+  ok(ev('textoNaLingua({ pt: "P", en: "E", es: "S", fr: "F" })') === 'P', 'um texto de dados sem de devia dar o português com o save em alemão');
+  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');   // o ecrã e o balão não existem aqui
   ev('setLanguage("en")');
-  ok(ev('currentLang') === 'en', 'as outras línguas continuam a escolher-se');
+  ok(ev('currentLang') === 'en' && ev('document.documentElement.lang') === 'en', 'as outras línguas continuam a escolher-se (e o <html lang> acompanha)');
   ev('setLanguage("fr")');
-  ok(ev('currentLang') === 'fr', 'o francês continua a escolher-se');
+  ok(ev('currentLang') === 'fr' && ev('document.documentElement.lang') === 'fr', 'o francês continua a escolher-se');
+  ev('selecionarLingua("de")');
+  ok(ev('currentLang') === 'de' && ev('state.lang') === 'de', 'escolher «Deutsch» devia mudar a língua para de e guardá-la em state.lang');
+  ok(ev('document.documentElement.lang') === 'de', 'ao escolher alemão o <html lang> devia passar a de');
+  ok(ev('__irPara') === 'home', 'escolher a língua devia voltar ao ecrã inicial');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'de', 'a escolha do alemão devia ficar guardada no save (lang = "de")');
+  ok(ev('localeAtual()') === 'de-DE', 'em alemão o locale das datas devia ser de-DE');
+  ok(ev('t("lingua.de")') === '🇩🇪 Deutsch', 't() devia ter o nome da língua');
+  ev('setLanguage("pt")');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'pt' && ev('document.documentElement.lang') === 'pt', 'voltar ao português também se guarda e o <html lang> acompanha');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 6, 'o ecrã Escolher Língua devia ter 6 botões de língua (pt, ptbr, en, es, fr, de)');
 }
 
 // b) a reserva é o português, nunca o inglês
@@ -329,18 +342,17 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   const i18nSrc = fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8');
   ok(!/Francês[^\n]*(DESLIGAD|desligad|escondid)/.test(i18nSrc) && /const LINGUA_FR_ATIVA = true;/.test(i18nSrc), 'os comentários de js/i18n.js não devem dizer que o francês está desligado');
   ok(!/Português do Brasil[^\n]*(DESLIGAD|desligad)/.test(i18nSrc) && !/ptbr[^\n]*desligada por LINGUA_PTBR_ATIVA/.test(i18nSrc), 'os comentários de js/i18n.js não devem dizer que o português do Brasil está desligado');
-  ok(!/Ainda não há textos em alemão/.test(i18nSrc), 'o comentário de LINGUA_DE_ATIVA não devia dizer que ainda não há textos em alemão');
+  ok(!/Ainda não há textos em alemão/.test(i18nSrc) && /const LINGUA_DE_ATIVA = true;/.test(i18nSrc) && !/Alemão[^\n]*(DESLIGAD|desligad)/.test(i18nSrc), 'os comentários de js/i18n.js não devem dizer que o alemão está desligado');
   // index.html: as versões dos ficheiros mexidos subiram.
   const verDe = function (f) { const m = new RegExp(f.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)"').exec(html); return m ? Number(m[1]) : 0; };
   ok(verDe('js/explorar.js') >= 70 && verDe('js/prova.js') >= 3 && verDe('js/i18n.js') >= 134, 'index.html: explorar.js (70+), prova.js (3+) e i18n.js (134+) deviam ter a versão subida (' + verDe('js/explorar.js') + ', ' + verDe('js/prova.js') + ', ' + verDe('js/i18n.js') + ')');
   // mestre/LIVRO.md com a secção do alemão.
   const livro = fs.readFileSync(path.join(RAIZ, 'mestre', 'LIVRO.md'), 'utf8');
   ok(/\n5\.2 ALEMÃO \(de\)\n/.test(livro), 'mestre/LIVRO.md devia ter a secção «5.2 ALEMÃO (de)»');
-  ok(/«Du»/.test(livro) && /Herr Valentim/.test(livro) && /Moscatels/.test(livro) && /Jung, Gold, Bernstein, Kupfer/.test(livro) && /Tag\(e\)/.test(livro) && /DESLIGADO/.test(livro), 'a secção do alemão do livro devia falar do «Du», do Herr Valentim, dos Moscatels, das cores, do tempo e de estar DESLIGADO');
+  ok(/«Du»/.test(livro) && /Herr Valentim/.test(livro) && /Moscatels/.test(livro) && /Jung, Gold, Bernstein, Kupfer/.test(livro) && /Tag\(e\)/.test(livro) && /já está ligado/.test(livro) && !/DESLIGADO/.test(livro), 'a secção do alemão do livro devia falar do «Du», do Herr Valentim, dos Moscatels, das cores, do tempo e de estar ligado');
   ok(/\nNota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas\.\n$/.test(livro), 'mestre/LIVRO.md devia continuar a acabar com a nota da versão 2');
-  // Com o alemão desligado o jogo continua em português.
-  ok(ev('currentLang') === 'en' || ev('currentLang') === 'fr' || ev('currentLang') === 'pt', 'a língua atual é uma das disponíveis');
+  ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
-console.log('OK: o alemão é opcional e está escondido (LINGUA_DE_ATIVA = ' + ativa + ').');
+console.log('OK: o alemão é opcional e está ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_DE_ATIVA = ' + ativa + ').');
