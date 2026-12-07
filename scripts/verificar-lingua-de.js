@@ -5,6 +5,7 @@
 // b) a reserva é o português, chave a chave, nunca o inglês; se existir TRANSLATIONS.de, não tem chaves que não existam em pt;
 // c) js/dados.js: de é opcional (aceite se vier, nunca exigido; vazio ou com < > & é recusado); pt, en e es continuam obrigatórias;
 // d) o francês e o português do Brasil não mudaram.
+// Parte 2: TRANSLATIONS.de com todas as chaves de fr (mesmos marcadores, tags e símbolos; YoshiCat e Fygmo II sem erros).
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-de.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -53,11 +54,32 @@ ok(de !== undefined, 'devia existir TRANSLATIONS.de (com pelo menos o nome da l�
 if (de) {
   const extra = Object.keys(de).filter(function (k) { return chavesPt.indexOf(k) === -1; });
   ok(extra.length === 0, 'TRANSLATIONS.de tem chaves que não existem em pt: ' + extra.slice(0, 5).join(', '));
-  const chave = chavesPt.filter(function (k) { return de[k] === undefined && k !== 'lingua.de'; })[0];
-  const esperado = ev('TRANSLATIONS.pt[' + JSON.stringify(chave) + ']');
-  const interruptor = ev('(function () { currentLang = "de"; const r = t(' + JSON.stringify(chave) + '); currentLang = "pt"; return r; })()');
-  ok(interruptor === esperado, 'uma chave sem alemão devia dar o português (pt), chave a chave, nunca o inglês');
-  ok(ev('TRANSLATIONS.pt[' + JSON.stringify(chave) + ']') !== ev('TRANSLATIONS.en[' + JSON.stringify(chave) + ']'), 'a chave de teste devia ser diferente em pt e en (para provar que a reserva não é en)');
+  // Parte 2: o alemão tem exatamente as chaves do francês (e as de pt), com os mesmos {marcadores}, tags e símbolos.
+  const chavesFr = Object.keys(ev('TRANSLATIONS.fr'));
+  const faltam = chavesFr.filter(function (k) { return de[k] === undefined || String(de[k]).trim() === ''; });
+  ok(faltam.length === 0, 'TRANSLATIONS.de devia ter todas as chaves de fr; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
+  ok(Object.keys(de).length === chavesFr.length, 'TRANSLATIONS.de devia ter ' + chavesFr.length + ' chaves (tem ' + Object.keys(de).length + ')');
+  const pt = ev('TRANSLATIONS.pt');
+  const marc = function (x) { return (String(x).match(/\{[^}]*\}/g) || []).sort().join(','); };
+  const tags = function (x) { return (String(x).match(/<[^>]*>/g) || []).join(''); };
+  const simb = function (x) { return (String(x).match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B05\u00D7\u00B7\u00AB\u00BB+%\u2026\u2014]/gu) || []).join(''); };
+  Object.keys(de).forEach(function (k) {
+    if (pt[k] === undefined) return;
+    ok(marc(de[k]) === marc(pt[k]), 'a chave ' + k + ' em de devia ter os mesmos {marcadores} que pt');
+    ok(tags(de[k]) === tags(pt[k]), 'a chave ' + k + ' em de devia ter as mesmas tags que pt');
+    ok(simb(de[k]) === simb(pt[k]), 'a chave ' + k + ' em de devia ter os mesmos símbolos que pt');
+    ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (termo) {
+      if (pt[k].indexOf(termo) !== -1) ok(String(de[k]).indexOf(termo) !== -1, 'a chave ' + k + ' em de devia manter «' + termo + '» sem traduzir');
+    });
+    ok(!/Fygmo 2|Yoshi_Cat|YoshiCat_|Fygmo Ii|Fygmo ii/.test(de[k]), 'a chave ' + k + ' em de tem uma grafia errada de YoshiCat/Fygmo II');
+    ok(!/[<>&]/.test(String(de[k]).replace(/<[^>]*>/g, '')), 'a chave ' + k + ' em de tem < > ou & fora de tags');
+  });
+  // A reserva é o português, chave a chave, nunca o inglês: tira-se uma chave a de e vê-se o que t() dá.
+  const chave = 'camara.fala';
+  ok(pt[chave] !== ev('TRANSLATIONS.en[' + JSON.stringify(chave) + ']'), 'a chave de teste devia ser diferente em pt e en (para provar que a reserva não é en)');
+  const r = ev('(function () { const k = ' + JSON.stringify(chave) + ', guardado = TRANSLATIONS.de[k]; delete TRANSLATIONS.de[k]; currentLang = "de"; const r = t(k); currentLang = "pt"; TRANSLATIONS.de[k] = guardado; return r; })()');
+  ok(r === pt[chave], 'uma chave sem alemão devia dar o português (pt), chave a chave, nunca o inglês');
+  ok(ev('(function () { currentLang = "de"; const r = t(' + JSON.stringify(chave) + '); currentLang = "pt"; return r; })()') === de[chave], 'com currentLang "de" t() devia dar o texto alemão');
 }
 ok(ev('(function () { currentLang = "de"; const r = textoNaLingua({ pt: "P", en: "E", es: "S" }); currentLang = "pt"; return r; })()') === 'P', 'textoNaLingua sem de devia dar o português');
 ok(ev('(function () { currentLang = "de"; const r = textoNaLingua({ pt: "P", en: "E", es: "S", de: "D" }); currentLang = "pt"; return r; })()') === 'D', 'textoNaLingua com de devia dar o alemão (quando a língua estiver ligada)');
