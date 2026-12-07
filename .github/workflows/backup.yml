@@ -1,0 +1,97 @@
+# Cópia de segurança do repositório: um «git bundle» com tudo (ramos e tags), enviado para o bucket yoshicat-backup do Cloudflare R2.
+# Corre todos os domingos às 03:17 UTC e também à mão, no separador Actions. Só lê o código; não publica nada no site.
+name: Backup (R2)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: backup
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout da master (histórico e tags completos)
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Criar o bundle e enviá-lo para o R2
+        shell: bash
+        # Os segredos passam só por env (nunca escritos no comando). O GitHub esconde os valores dos segredos nos logs.
+        env:
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          BUCKET: yoshicat-backup
+          PASTA: semanal
+          MANTER: "12"
+        run: |
+          set -euo pipefail
+
+          # 1. Faltam segredos? Falha logo, a dizer qual.
+          falta=0
+          if [ -z "${R2_ENDPOINT:-}" ]; then
+            echo "::error::Falta o segredo R2_ENDPOINT (Settings > Secrets and variables > Actions)."
+            falta=1
+          fi
+          if [ -z "${AWS_ACCESS_KEY_ID:-}" ]; then
+            echo "::error::Falta o segredo R2_ACCESS_KEY_ID (Settings > Secrets and variables > Actions)."
+            falta=1
+          fi
+          if [ -z "${AWS_SECRET_ACCESS_KEY:-}" ]; then
+            echo "::error::Falta o segredo R2_SECRET_ACCESS_KEY (Settings > Secrets and variables > Actions)."
+            falta=1
+          fi
+          if [ "$falta" -ne 0 ]; then
+            exit 1
+          fi
+
+          # 2. O bundle, com tudo (ramos e tags).
+          ficheiro="quinta-$(date -u +%Y-%m-%d-%H%M).bundle"
+          git bundle create "$ficheiro" --all
+          git bundle verify "$ficheiro"
+          echo "Bundle criado: $ficheiro ($(stat -c %s "$ficheiro") bytes)"
+
+          # 3. Envio para o R2.
+          destino="s3://$BUCKET/$PASTA/$ficheiro"
+          if ! aws s3 cp "$ficheiro" "$destino" --endpoint-url "$R2_ENDPOINT" --only-show-errors; then
+            echo "::error::Não consegui enviar o backup para o bucket $BUCKET. Confere os três segredos R2_* e o endpoint."
+            exit 1
+          fi
+
+          # 4. Confirmar que o ficheiro existe no bucket e que tem mais de 0 bytes.
+          tamanho=$(aws s3api head-object --bucket "$BUCKET" --key "$PASTA/$ficheiro" --endpoint-url "$R2_ENDPOINT" --query ContentLength --output text 2>/dev/null || echo "")
+          if ! [[ "$tamanho" =~ ^[0-9]+$ ]]; then
+            echo "::error::O backup $PASTA/$ficheiro não aparece no bucket $BUCKET depois do envio."
+            exit 1
+          fi
+          if [ "$tamanho" -le 0 ]; then
+            echo "::error::O backup $PASTA/$ficheiro está no bucket $BUCKET mas tem 0 bytes."
+            exit 1
+          fi
+          echo "Confirmado no bucket: $PASTA/$ficheiro ($tamanho bytes)."
+
+          # 5. Limpeza: ficam só as $MANTER cópias mais recentes (o nome tem a data UTC, por isso a ordem alfabética é a cronológica).
+          if ! chaves=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "$PASTA/" --endpoint-url "$R2_ENDPOINT" --query 'Contents[].Key' --output text); then
+            echo "::error::Não consegui listar as cópias em $PASTA/ para fazer a limpeza (o backup de hoje já foi enviado e confirmado)."
+            exit 1
+          fi
+          mapfile -t todas < <(printf '%s\n' "$chaves" | tr '\t' '\n' | grep -E "^$PASTA/quinta-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}\.bundle$" | sort)
+          total=${#todas[@]}
+          echo "Cópias em $PASTA/: $total (ficam as $MANTER mais recentes)."
+          if [ "$total" -gt "$MANTER" ]; then
+            for chave in "${todas[@]:0:$((total - MANTER))}"; do
+              echo "A apagar a cópia antiga: $chave"
+              aws s3api delete-object --bucket "$BUCKET" --key "$chave" --endpoint-url "$R2_ENDPOINT"
+            done
+          fi
+          echo "Backup concluído."
