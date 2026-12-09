@@ -14,7 +14,7 @@ const MENSAGEM =
 
 const ENSAIO = String(process.env.ENSAIO).toLowerCase() !== 'false';
 const MODELO = (process.env.MODELO || 'claude-sonnet-5-5').trim();
-const LIMITE = String(process.env.LIMITE_CENTIMOS || '500').trim();
+const LIMITE = String(process.env.LIMITE_CENTIMOS || '600').trim();
 const ANTHROPIC_KEY = process.env.ANTHROPIC_KEY || '';
 const GITHUB_LER = process.env.GITHUB_LER || '';
 
