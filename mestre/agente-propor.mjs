@@ -62,7 +62,7 @@ function erroCurto(e) {
   const estado = e && e.status ? `HTTP ${e.status}: ` : '';
   return limpar(estado + (e && e.message ? e.message : String(e))).slice(0, 600);
 }
-// gh com um token à escolha (o do Actions ou o AGENTE_GITHUB_ESCREVER). Nunca mostra o token.
+// gh com um token à escolha (o do Actions ou o AGENTE_GITHUB_ESCREVERQUINTA). Nunca mostra o token.
 function gh(args, token) {
   return execFileSync('gh', args, {
     encoding: 'utf8',
@@ -273,7 +273,7 @@ function relatorioDePreparacao() {
 if (ENSAIO) {
   const faltam = [];
   if (!ANTHROPIC_KEY) faltam.push('AGENTE_ANTHROPIC_KEY_CLAUDE_CODE');
-  if (!GITHUB_ESCREVER) faltam.push('AGENTE_GITHUB_ESCREVER');
+  if (!GITHUB_ESCREVER) faltam.push('AGENTE_GITHUB_ESCREVERQUINTA');
   const linhas = [
     `## Agente (propor nível), fase ${FASE}: ENSAIO`,
     '',
@@ -281,7 +281,7 @@ if (ENSAIO) {
     '',
     '**Segredos**',
     `- AGENTE_ANTHROPIC_KEY_CLAUDE_CODE: ${ANTHROPIC_KEY ? 'existe' : 'FALTA'}`,
-    `- AGENTE_GITHUB_ESCREVER: ${GITHUB_ESCREVER ? 'existe' : 'FALTA'}`,
+    `- AGENTE_GITHUB_ESCREVERQUINTA: ${GITHUB_ESCREVER ? 'existe' : 'FALTA'}`,
     '',
     '**Estado**',
     ...relatorioDePreparacao(),
@@ -289,7 +289,7 @@ if (ENSAIO) {
     '**Em modo a sério faria**',
     `1. Criar um agente com o modelo \`${MODELO}\` e as instruções de \`mestre/AGENTE-PROPOR.md\` (${instrucoes.length} caracteres), com \`web_search\` ligado e \`web_fetch\` desligado.`,
     '2. Criar um ambiente na nuvem com rede limitada (sem gestores de pacotes, nunca sem restrições).',
-    `3. Criar uma sessão com limite de custo de ${LIMITE} cêntimos (${dolares} USD) e montar \`${REPO_URL}\` em \`${MONTAGEM}\` com o token AGENTE_GITHUB_ESCREVER.`,
+    `3. Criar uma sessão com limite de custo de ${LIMITE} cêntimos (${dolares} USD) e montar \`${REPO_URL}\` em \`${MONTAGEM}\` com o token AGENTE_GITHUB_ESCREVERQUINTA.`,
     `4. Enviar a mensagem da fase ${FASE} e juntar as respostas do agente (tempo máximo: ${TEMPO_MAX_MIN[FASE]} minutos).`,
     FASE === 'A'
       ? `5. Publicar a proposta numa Issue «${PREFIXO_ISSUE}${N}): <tema>». Não escreve ficheiros nem abre PR.`
@@ -308,7 +308,7 @@ if (ENSAIO) {
 
 // ---------- Modo a sério ----------
 if (!ANTHROPIC_KEY || !GITHUB_ESCREVER) {
-  falhar('Faltam segredos (AGENTE_ANTHROPIC_KEY_CLAUDE_CODE e/ou AGENTE_GITHUB_ESCREVER).');
+  falhar('Faltam segredos (AGENTE_ANTHROPIC_KEY_CLAUDE_CODE e/ou AGENTE_GITHUB_ESCREVERQUINTA).');
   process.exit(1);
 }
 if (bloqueios.length) {

@@ -6,7 +6,7 @@
 # NUNCA mescla e nunca escreve na master (o programa confere que a master não mudou e só abre a PR se o ramo tocar em ficheiros permitidos).
 # Só arranca à mão (Actions → Agente (propor nível) → Run workflow); não tem agendamento. Corre primeiro em ENSAIO (por defeito):
 # não chama a API da Anthropic, só confirma os segredos, o próximo nível e (fase B) a Issue e as imagens.
-# Segredos próprios: AGENTE_ANTHROPIC_KEY_CLAUDE_CODE (o mesmo do «Agente (ler)») e AGENTE_GITHUB_ESCREVER (token novo, com escrita; ver
+# Segredos próprios: AGENTE_ANTHROPIC_KEY_CLAUDE_CODE (o mesmo do «Agente (ler)») e AGENTE_GITHUB_ESCREVERQUINTA (token novo, com escrita; ver
 # mestre/AGENTE-PROPOR.md e a descrição da PR para as permissões exatas).
 name: Agente (propor nível)
 
@@ -55,7 +55,7 @@ jobs:
       MODELO: ${{ inputs.modelo }}
       LIMITE_CENTIMOS: ${{ inputs.limite_centimos }}
       ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
-      GITHUB_ESCREVER: ${{ secrets.AGENTE_GITHUB_ESCREVER }}
+      GITHUB_ESCREVER: ${{ secrets.AGENTE_GITHUB_ESCREVERQUINTA }}
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
