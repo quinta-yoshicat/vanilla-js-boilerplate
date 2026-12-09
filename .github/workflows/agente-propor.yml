@@ -1,0 +1,86 @@
+# Agente (propor nível): um agente da Anthropic (Managed Agents) PROPÕE o próximo nível do jogo. Não altera o «Agente (ler)» nem o Mestre.
+# Duas fases, escolhidas no input «fase»:
+#   A: pesquisa o tema (só este agente tem pesquisa) e abre uma Issue com o tema, a história, as 3 entradas da Enciclopédia e as 2 imagens
+#      em falta (com o texto para o Yoshi_Cat as gerar). Não escreve ficheiros.
+#   B: com as 2 imagens já em imagens_JOGO_TELEGRAM/, escreve o nível completo no ramo agente/nivel-N e este workflow abre a PR.
+# NUNCA mescla e nunca escreve na master (o programa confere que a master não mudou e só abre a PR se o ramo tocar em ficheiros permitidos).
+# Só arranca à mão (Actions → Agente (propor nível) → Run workflow); não tem agendamento. Corre primeiro em ENSAIO (por defeito):
+# não chama a API da Anthropic, só confirma os segredos, o próximo nível e (fase B) a Issue e as imagens.
+# Segredos próprios: AGENTE_ANTHROPIC_KEY_CLAUDE_CODE (o mesmo do «Agente (ler)») e AGENTE_GITHUB_ESCREVER (token novo, com escrita; ver
+# mestre/AGENTE-PROPOR.md e a descrição da PR para as permissões exatas).
+name: Agente (propor nível)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ensaio:
+        description: 'Ensaio: não chama a API, só confirma os segredos e diz o que faria'
+        type: boolean
+        default: true
+      fase:
+        description: 'Fase: A = propor (Issue, sem imagens); B = escrever o nível numa PR (as imagens já têm de estar em imagens_JOGO_TELEGRAM/)'
+        type: choice
+        options:
+          - A
+          - B
+        default: 'A'
+      modelo:
+        description: 'Modelo do agente'
+        type: string
+        default: 'claude-sonnet-5-5'
+      limite_centimos:
+        description: 'Limite de custo da sessão, em cêntimos de dólar (300 = 3,00 USD)'
+        type: string
+        default: '300'
+
+# Só este workflow tem escrita: o ramo do agente (contents), a PR e a Issue.
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# Uma corrida de cada vez.
+concurrency:
+  group: agente-propor
+  cancel-in-progress: false
+
+jobs:
+  agente-propor:
+    name: agente-propor
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      ENSAIO: ${{ inputs.ensaio }}
+      FASE: ${{ inputs.fase }}
+      MODELO: ${{ inputs.modelo }}
+      LIMITE_CENTIMOS: ${{ inputs.limite_centimos }}
+      ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
+      GITHUB_ESCREVER: ${{ secrets.AGENTE_GITHUB_ESCREVER }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # O token do workflow não fica gravado no clone: o agente nunca o vê.
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Instalar o SDK da Anthropic
+        run: npm install --no-save @anthropic-ai/sdk
+
+      - name: Agente (propor nível)
+        run: node mestre/agente-propor.mjs
+
+      # Cópia do que o agente respondeu, para o caso de a Issue ou a PR não abrirem.
+      - name: Guardar a resposta como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-agente-propor
+          path: ${{ runner.temp }}/relatorio-agente-propor.md
+          if-no-files-found: ignore
