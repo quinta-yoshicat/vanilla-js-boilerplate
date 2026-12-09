@@ -210,3 +210,22 @@ dadosAcrescentar('capitulos', {
     fr: 'De Setúbal au Douro : il y a du Moscatel dans plus d’une terre, et notre chemin continue.', de: 'Von Setúbal zum Douro: Es gibt Moscatel in mehr als einer Gegend, und unser Weg geht weiter.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap22',
+  nivel: 22,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['douro_1756', 'douro_unesco', 'douro_vales'] }],
+  titulo: { pt: 'O Alto Douro', en: 'The Alto Douro', es: 'El Alto Duero', fr: 'Le Haut-Douro', de: 'Der Alto Douro' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias do Alto Douro na Enciclopédia.',
+    en: 'Discover the 3 stories about the Alto Douro in the Encyclopedia.',
+    es: 'Descubre las 3 historias del Alto Duero en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires du Haut-Douro dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten über den Alto Douro in der Enzyklopädie.'
+  },
+  conclusao: {
+    pt: 'O Douro guarda histórias antigas, e o nosso caminho continua.',
+    en: 'The Douro keeps old stories, and our road goes on.',
+    es: 'El Duero guarda historias antiguas, y nuestro camino continúa.',
+    fr: 'Le Douro garde de vieilles histoires, et notre chemin continue.', de: 'Der Douro bewahrt alte Geschichten, und unser Weg geht weiter.'
+  }
+});

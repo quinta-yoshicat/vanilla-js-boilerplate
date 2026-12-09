@@ -6,7 +6,7 @@ Um jogo para o Telegram (Mini App) feito só com JavaScript, HTML e CSS, sem bib
 
 Trabalha a **Vinha**, faz vinho na **Adega**, protege a quinta no **Proteger** e descobre coisas no **Explorar**. Tudo isso dá Reputação, e a Reputação faz subir de nível e abre ecrãs novos. Há objetivos diários ("Hoje na Quinta"), festas ligadas à data real (São Martinho), visitas à Quinta, e o tempo real de Setúbal (Open-Meteo) e a estação do ano mudam algumas coisas.
 
-## Os 21 níveis
+## Os 22 níveis
 
 | Nível | Nome | Reputação |
 |---|---|---|
@@ -31,8 +31,9 @@ Trabalha a **Vinha**, faz vinho na **Adega**, protege a quinta no **Proteger** e
 | 19 | Moscatel do Montado | 12350 |
 | 20 | Moscatel do Poeta | 13750 |
 | 21 | Moscatel de Favaios | 15150 |
+| 22 | Moscatel do Alto Douro | 16550 |
 
-Cada nível tem a sua história, um capítulo e (do 7 em diante) um ecrã próprio: A Estrada (7), O Lagar (8), A Câmara (9) e A Cepa Roxa (10). Os limiares e os nomes dos níveis 1 a 10 estão em `js/niveis.js` e em `js/i18n.js`; os dos níveis 11 a 21 (cada um com a sua história, os seus capítulos e as suas entradas da Enciclopédia) estão em `dados/` (ver `dados/LEIAME.md`). O jogo continua a crescer.
+Cada nível tem a sua história, um capítulo e (do 7 em diante) um ecrã próprio: A Estrada (7), O Lagar (8), A Câmara (9) e A Cepa Roxa (10). Os limiares e os nomes dos níveis 1 a 10 estão em `js/niveis.js` e em `js/i18n.js`; os dos níveis 11 a 22 (cada um com a sua história, os seus capítulos e as suas entradas da Enciclopédia) estão em `dados/` (ver `dados/LEIAME.md`). O jogo continua a crescer.
 
 ## Correr o jogo
 

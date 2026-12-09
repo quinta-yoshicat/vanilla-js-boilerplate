@@ -1,0 +1,48 @@
+{
+  "id": "moscatel_alto_douro",
+  "nome": "Moscatel do Alto Douro (nível 22)",
+  "estado": "em PR",
+  "fontes": [
+    "https://whc.unesco.org/document/151610",
+    "https://whc.unesco.org/document/217598",
+    "https://rr.pt/noticia/pais/2021/12/08/despovoamento-do-douro-patrimonio-mundial-preocupa-coordenador-da-candidatura/263797/",
+    "https://almatourism.unibo.it/article/download/4647/5044",
+    "https://ler.letras.up.pt/uploads/ficheiros/16118.pdf",
+    "https://www.winetourism.com/es/bodega/adega-cooperativa-de-favaios/"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "douro_1756",
+      "douro_unesco",
+      "douro_vales"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_22"
+    ],
+    "historias": [
+      "historia_22"
+    ],
+    "capitulos": [
+      "cap22"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/vale_do_douro.jpg",
+      "uso": "História do nível 22 (fala 1, campo foto)",
+      "descricao": "O vale e o rio Douro vistos de um miradouro.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/marco_do_douro.jpg",
+      "uso": "História do nível 22 (fala 3, campo foto) e entrada da Enciclopédia «douro_1756» (campo imagem)",
+      "descricao": "Um marco de pedra muito antigo numa vinha do Douro.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": []
+}
