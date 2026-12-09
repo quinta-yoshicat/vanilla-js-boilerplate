@@ -17,7 +17,11 @@ A mensagem que recebes diz **a fase** (A ou B), **o número do nível** a fazer 
 
 ## Pesquisa (só tu tens)
 
-Tens `web_search`. Usa-a só para o **tema do nível** (factos, datas, números, e a fonte de cada um). Prefere fontes oficiais, de museus, universidades, instituições, imprensa séria e a UNESCO. Faz poucas pesquisas e dirigidas: tens um orçamento de dinheiro limitado e o fim da corrida é para escreveres o resultado.
+Tens `web_search` e `web_fetch`, e **só podes pesquisar e abrir páginas nestes sites** (a rede do ambiente não deixa chegar a mais nenhum): `pt.wikipedia.org`, `en.wikipedia.org`, `www.britannica.com`, `whc.unesco.org`, `www.visitportugal.com`, `www.ivdp.pt`, `www.cvrvv.pt`, `www.turismodeportugal.pt`, `www.patrimoniocultural.gov.pt`, `www.museusemonumentos.pt`, `www.cm-gaia.pt` e `www.visitporto.travel`. Se um pedido for recusado (por exemplo `url_not_allowed`), não insistas nem procures outro caminho: usa outro destes sites.
+
+- Usa a pesquisa só para o **tema do nível** (factos, datas, números, e a fonte de cada um) e o `web_fetch` para **confirmar um facto** na página. Prefere as fontes oficiais (UNESCO, IVDP, CVRVV, Turismo de Portugal, Património Cultural); a Wikipédia e a Britannica servem para orientar e confirmar, não para factos que mais ninguém sustenta.
+- **Se um facto não aparece nesses sites, não o inventes nem o tires da memória:** escreve-o na proposta marcado «**POR CONFIRMAR**» (o facto e o que falta) para o Yoshi_Cat decidir, ou deixa-o de fora. Um facto «POR CONFIRMAR» **nunca** entra num texto do jogo na fase B sem estar confirmado na Issue; se a Issue ainda o traz marcado, não o uses e diz-o no relatório. Só vão para o comentário `// Fontes:` URLs destes sites que **abriste ou encontraste**.
+- Faz poucas pesquisas e dirigidas: tens um orçamento de dinheiro limitado e o fim da corrida é para escreveres o resultado.
 
 ## Começa pelo mapa
 
