@@ -191,3 +191,22 @@ dadosAcrescentar('capitulos', {
     fr: 'De Setúbal vers le monde : le poète est parti, et notre chemin continue aussi.', de: 'Von Setúbal in die Welt: Der Dichter ist fortgegangen, und unser Weg geht auch weiter.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap21',
+  nivel: 21,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['favaios_moscatel', 'favaios_adega', 'favaios_planalto'] }],
+  titulo: { pt: 'O Moscatel do Douro', en: 'The Moscatel of the Douro', es: 'El Moscatel del Duero', fr: 'Le Moscatel du Douro', de: 'Der Moscatel vom Douro' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias de Favaios na Enciclopédia.',
+    en: 'Discover the 3 stories about Favaios in the Encyclopedia.',
+    es: 'Descubre las 3 historias de Favaios en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires de Favaios dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten über Favaios in der Enzyklopädie.'
+  },
+  conclusao: {
+    pt: 'De Setúbal ao Douro: há Moscatel em mais de uma terra, e o nosso caminho continua.',
+    en: 'From Setúbal to the Douro: there is Moscatel in more than one land, and our road goes on.',
+    es: 'De Setúbal al Duero: hay Moscatel en más de una tierra, y nuestro camino continúa.',
+    fr: 'De Setúbal au Douro : il y a du Moscatel dans plus d’une terre, et notre chemin continue.', de: 'Von Setúbal zum Douro: Es gibt Moscatel in mehr als einer Gegend, und unser Weg geht weiter.'
+  }
+});

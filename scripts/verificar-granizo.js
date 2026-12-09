@@ -193,6 +193,8 @@ async function suite(fontes) {
     DA_LOJA.push('pascoa_festa.jpg', 'pascoa_dia_grande.jpg');
     // As 3 do pacote «Imagens já existentes (2)»: dois arrozais (entradas do arroz) e a cortiça (entrada da rolha), copiadas de propósito com o mesmo nome.
     DA_LOJA.push('arrozal_2.jpg', 'arrozal_personagens.jpg', 'cortica.jpg');
+    // As 2 do nível 21 (história e entrada «favaios_adega»): copiadas de propósito com o mesmo nome (ver verificar-nivel-21.js).
+    DA_LOJA.push('paisagem_de_favaios.jpg', 'adega_de_favaios.jpg');
     DA_LOJA.push('festa_vindima_pessoas.jpg', 'varios_talhoes_da_vinha.jpg', 'doencas_e_pragas.jpg', 'doencas_e_pragas_2.jpg', 'pragas_sol.jpg', 'pragas_sol_2.jpg');
     const outras = fs.existsSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM')) ? fs.readdirSync(path.join(RAIZ, 'imagens_JOGO_TELEGRAM')).filter(function (f) { return f !== 'granizo.jpg' && DA_LOJA.indexOf(f) === -1; }) : [];
     outras.forEach(function (f) { ok(!fs.existsSync(path.join(RAIZ, 'assets', 'ecras', f)) && !fs.existsSync(path.join(RAIZ, 'assets', 'vinha', f)) && !fs.existsSync(path.join(RAIZ, 'assets', f)), 'a imagem ' + f + ' não devia ter sido copiada para assets/'); });

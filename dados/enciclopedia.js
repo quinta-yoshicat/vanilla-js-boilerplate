@@ -728,3 +728,49 @@ dadosAcrescentar('enciclopedia', {
     de: 'Der 15. September ist Bocages Geburtstag und ein städtischer Feiertag in Setúbal.'
   }
 });
+
+// Nível 21, «Moscatel de Favaios» (o Douro): as 3 histórias que o capítulo 21 (dados/capitulos.js) pede. Só a adega leva imagem.
+// Fontes: Wines of Portugal, Vinho Moscatel (https://winesofportugal.com/en/portuguese-wines/wine-styles/vinho-moscatel/).
+dadosAcrescentar('enciclopedia', {
+  id: 'favaios_moscatel',
+  nivelMinimo: 21,
+  titulo: { pt: 'O Moscatel de Favaios', en: 'The Moscatel of Favaios', es: 'El Moscatel de Favaios', fr: 'Le Moscatel de Favaios', de: 'Der Moscatel von Favaios' },
+  texto: {
+    pt: 'O Moscatel de Favaios é um Moscatel fortificado do Douro, feito com a casta Moscatel Galego Branco. O Moscatel de Setúbal usa outra casta, a Moscatel de Alexandria.',
+    en: 'Moscatel de Favaios is a fortified Moscatel from the Douro, made with the Moscatel Galego Branco grape. Setúbal Moscatel uses another grape, Moscatel de Alexandria.',
+    es: 'El Moscatel de Favaios es un Moscatel fortificado del Duero, hecho con la uva Moscatel Galego Branco. El Moscatel de Setúbal usa otra uva, la Moscatel de Alexandria.',
+    fr: 'Le Moscatel de Favaios est un Moscatel fortifié du Douro, élaboré avec le cépage Moscatel Galego Branco. Le Moscatel de Setúbal utilise un autre cépage, le Moscatel de Alexandria.',
+    de: 'Der Moscatel de Favaios ist ein aufgespriteter Moscatel aus dem Douro, hergestellt aus der Rebsorte Moscatel Galego Branco. Der Moscatel de Setúbal verwendet eine andere Rebsorte, die Moscatel de Alexandria.'
+  }
+});
+
+// Fontes: Agroportal, «Adega de Favaios conquista seis medalhas de ouro no concurso internacional Mundus Vini» (https://www.agroportal.pt/adega-de-favaios-conquista-seis-medalhas-de-ouro-no-concurso-internacional-mundus-vini/);
+// WineTourism, Adega Cooperativa de Favaios (https://www.winetourism.com/es/bodega/adega-cooperativa-de-favaios/).
+dadosAcrescentar('enciclopedia', {
+  id: 'favaios_adega',
+  imagem: 'assets/ecras/adega_de_favaios.jpg',
+  nivelMinimo: 21,
+  titulo: { pt: 'A Adega de Favaios', en: 'The Adega de Favaios', es: 'La Adega de Favaios', fr: 'L’Adega de Favaios', de: 'Die Adega de Favaios' },
+  texto: {
+    pt: 'A Adega de Favaios é uma cooperativa com cerca de 550 associados. Produz desde 1952 e faz cerca de dois milhões de garrafas por ano de Moscatel Clássico.',
+    en: 'The Adega de Favaios is a cooperative with about 550 members. It has been producing since 1952 and makes about two million bottles a year of Moscatel Clássico.',
+    es: 'La Adega de Favaios es una cooperativa con unos 550 socios. Produce desde 1952 y elabora unos dos millones de botellas al año de Moscatel Clássico.',
+    fr: 'L’Adega de Favaios est une coopérative d’environ 550 associés. Elle produit depuis 1952 et fait environ deux millions de bouteilles par an de Moscatel Clássico.',
+    de: 'Die Adega de Favaios ist eine Genossenschaft mit etwa 550 Mitgliedern. Sie produziert seit 1952 und stellt etwa zwei Millionen Flaschen Moscatel Clássico pro Jahr her.'
+  }
+});
+
+// Fontes: Wines of Portugal, Vinho Moscatel (https://winesofportugal.com/en/portuguese-wines/wine-styles/vinho-moscatel/);
+// Agroportal (https://www.agroportal.pt/adega-de-favaios-conquista-seis-medalhas-de-ouro-no-concurso-internacional-mundus-vini/).
+dadosAcrescentar('enciclopedia', {
+  id: 'favaios_planalto',
+  nivelMinimo: 21,
+  titulo: { pt: 'O planalto e os três anos', en: 'The Plateau and the Three Years', es: 'La meseta y los tres años', fr: 'Le plateau et les trois ans', de: 'Das Hochplateau und die drei Jahre' },
+  texto: {
+    pt: 'O Moscatel Clássico tem um estágio mínimo de 3 anos. A casta cresce sobretudo à volta de Alijó e de Favaios, a grande altitude.',
+    en: 'Moscatel Clássico has a minimum ageing period of 3 years. The grape grows mostly around Alijó and Favaios, at high altitude.',
+    es: 'El Moscatel Clássico tiene un mínimo de 3 años de crianza. La uva crece sobre todo alrededor de Alijó y de Favaios, a gran altitud.',
+    fr: 'Le Moscatel Clássico a un vieillissement minimum de 3 ans. Le cépage pousse surtout autour d’Alijó et de Favaios, à haute altitude.',
+    de: 'Der Moscatel Clássico hat eine Mindestreifezeit von 3 Jahren. Die Rebsorte wächst vor allem rund um Alijó und Favaios in großer Höhe.'
+  }
+});

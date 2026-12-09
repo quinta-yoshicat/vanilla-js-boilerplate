@@ -61,3 +61,9 @@ dadosAcrescentar('niveis', {
   min: 13750,
   nome: { pt: 'Moscatel do Poeta', en: "Poet's Moscatel", es: 'Moscatel del Poeta', fr: 'Moscatel du Poète', de: 'Moscatel des Dichters' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_21',
+  min: 15150,
+  nome: { pt: 'Moscatel de Favaios', en: 'Favaios Moscatel', es: 'Moscatel de Favaios', fr: 'Moscatel de Favaios', de: 'Moscatel aus Favaios' }
+});
