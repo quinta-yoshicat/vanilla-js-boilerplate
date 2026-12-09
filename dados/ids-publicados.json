@@ -17,7 +17,8 @@
     "nivel_18",
     "nivel_19",
     "nivel_20",
-    "nivel_21"
+    "nivel_21",
+    "nivel_22"
   ],
   "historias": [
     "historia_11",
@@ -30,7 +31,8 @@
     "historia_18",
     "historia_19",
     "historia_20",
-    "historia_21"
+    "historia_21",
+    "historia_22"
   ],
   "capitulos": [
     "cap11",
@@ -43,7 +45,8 @@
     "cap18",
     "cap19",
     "cap20",
-    "cap21"
+    "cap21",
+    "cap22"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -99,7 +102,10 @@
     "bocage_dia",
     "favaios_moscatel",
     "favaios_adega",
-    "favaios_planalto"
+    "favaios_planalto",
+    "douro_1756",
+    "douro_unesco",
+    "douro_vales"
   ],
   "palavras": [
     "agua_ruca",

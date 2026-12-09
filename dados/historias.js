@@ -504,3 +504,48 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+dadosAcrescentar('historias', {
+  id: 'historia_22',
+  nivel: 22,
+  falas: [
+    {
+      foto: 'assets/ecras/vale_do_douro.jpg',
+      texto: {
+        pt: 'Seguimos viagem, eu e o Chizo, e chegámos a um miradouro. Lá em baixo estava o vale, com o rio Douro no fundo.',
+        en: 'Chizo and I went on with our journey and reached a viewpoint. Down below was the valley, with the Douro River at the bottom.',
+        es: 'Seguimos el viaje, Chizo y yo, y llegamos a un mirador. Allá abajo estaba el valle, con el río Duero en el fondo.',
+        fr: 'Nous avons poursuivi notre route, Chizo et moi, et nous sommes arrivés à un belvédère. En bas, il y avait la vallée, avec le fleuve Douro au fond.',
+        de: 'Chizo und ich sind weitergereist und haben einen Aussichtspunkt erreicht. Unten lag das Tal, und ganz unten floss der Fluss Douro.'
+      }
+    },
+    {
+      texto: {
+        pt: 'As vinhas crescem nestas encostas, tão íngremes, num vale fundo. Nunca vi nada assim, Chizo.',
+        en: 'The vines grow on these slopes, so steep, in a deep valley. I have never seen anything like it, Chizo.',
+        es: 'Las viñas crecen en estas laderas, tan empinadas, en un valle profundo. Nunca vi nada igual, Chizo.',
+        fr: 'Les vignes poussent sur ces pentes, si abruptes, dans une vallée profonde. Je n’ai jamais rien vu de pareil, Chizo.',
+        de: 'Die Reben wachsen an diesen Hängen, so steil, in einem tiefen Tal. So etwas habe ich noch nie gesehen, Chizo.'
+      }
+    },
+    {
+      foto: 'assets/ecras/marco_do_douro.jpg',
+      texto: {
+        pt: 'Numa das vinhas encontrámos um marco de pedra muito antigo. O Chizo cheirou-o de alto a baixo. Eu fiquei a pensar: o que será que ele marca?',
+        en: 'In one of the vineyards we found a very old stone marker. Chizo sniffed it from top to bottom. I wondered: what does it mark?',
+        es: 'En una de las viñas encontramos un mojón de piedra muy antiguo. Chizo lo olfateó de arriba abajo. Yo me quedé pensando: ¿qué señalará?',
+        fr: 'Dans l’une des vignes, nous avons trouvé une très vieille borne de pierre. Chizo l’a reniflée de haut en bas. Je me suis demandé : qu’est-ce qu’elle marque ?',
+        de: 'In einem der Weinberge fanden wir einen sehr alten Markstein aus Stein. Chizo beschnupperte ihn von oben bis unten. Ich fragte mich: Was er wohl markiert?'
+      }
+    },
+    {
+      texto: {
+        pt: 'Vamos descobrir mais sobre este lugar na Enciclopédia, Chizo?',
+        en: 'Shall we find out more about this place in the Encyclopedia, Chizo?',
+        es: '¿Descubrimos más sobre este lugar en la Enciclopedia, Chizo?',
+        fr: 'On en découvre davantage sur cet endroit dans l’Encyclopédie, Chizo ?',
+        de: 'Wollen wir in der Enzyklopädie mehr über diesen Ort herausfinden, Chizo?'
+      }
+    }
+  ]
+});

@@ -774,3 +774,51 @@ dadosAcrescentar('enciclopedia', {
     de: 'Der Moscatel Clássico hat eine Mindestreifezeit von 3 Jahren. Die Rebsorte wächst vor allem rund um Alijó und Favaios in großer Höhe.'
   }
 });
+
+// Nível 22, «Moscatel do Alto Douro» (o Douro, a seguir ao 21): as 3 histórias que o capítulo 22 (dados/capitulos.js) pede. Só a primeira leva imagem.
+// Fontes: UNESCO, Alto Douro Wine Region (https://whc.unesco.org/document/151610);
+// Renascença, «Despovoamento do Douro: património mundial preocupa coordenador da candidatura» (https://rr.pt/noticia/pais/2021/12/08/despovoamento-do-douro-patrimonio-mundial-preocupa-coordenador-da-candidatura/263797/).
+dadosAcrescentar('enciclopedia', {
+  id: 'douro_1756',
+  imagem: 'assets/ecras/marco_do_douro.jpg',
+  nivelMinimo: 22,
+  titulo: { pt: 'A região mais antiga', en: 'The Oldest Region', es: 'La región más antigua', fr: 'La plus ancienne région', de: 'Die älteste Region' },
+  texto: {
+    pt: 'A 10 de setembro de 1756, uma Carta Régia criou a Companhia Geral da Agricultura das Vinhas do Alto Douro e marcou a região. É a mais antiga região vitícola demarcada e regulamentada.',
+    en: 'On 10 September 1756, a Royal Charter created the General Company for the Agriculture of the Vineyards of the Alto Douro and demarcated the region. It is the oldest demarcated and regulated wine region.',
+    es: 'El 10 de septiembre de 1756, una Carta Regia creó la Compañía General de la Agricultura de las Viñas del Alto Duero y delimitó la región. Es la región vitícola delimitada y regulada más antigua.',
+    fr: 'Le 10 septembre 1756, une Charte royale a créé la Compagnie générale de l’agriculture des vignobles du Haut-Douro et a délimité la région. C’est la plus ancienne région viticole délimitée et réglementée.',
+    de: 'Am 10. September 1756 gründete ein königlicher Erlass die Allgemeine Gesellschaft für den Weinbau im Alto Douro und grenzte die Region ab. Sie ist die älteste abgegrenzte und geregelte Weinbauregion.'
+  }
+});
+
+// Fontes: UNESCO, Alto Douro Wine Region, documento da classificação (https://whc.unesco.org/document/217598);
+// Renascença (https://rr.pt/noticia/pais/2021/12/08/despovoamento-do-douro-patrimonio-mundial-preocupa-coordenador-da-candidatura/263797/).
+dadosAcrescentar('enciclopedia', {
+  id: 'douro_unesco',
+  nivelMinimo: 22,
+  titulo: { pt: 'Património Mundial', en: 'World Heritage', es: 'Patrimonio Mundial', fr: 'Patrimoine mondial', de: 'Welterbe' },
+  texto: {
+    pt: 'Em 2001, a UNESCO classificou 24 600 hectares do Alto Douro como Património Mundial. A classificação foi confirmada a 14 de dezembro de 2001.',
+    en: 'In 2001, UNESCO listed 24,600 hectares of the Alto Douro as a World Heritage Site. The listing was confirmed on 14 December 2001.',
+    es: 'En 2001, la UNESCO declaró 24 600 hectáreas del Alto Duero como Patrimonio Mundial. La declaración se confirmó el 14 de diciembre de 2001.',
+    fr: 'En 2001, l’UNESCO a classé 24 600 hectares du Haut-Douro au patrimoine mondial. Le classement a été confirmé le 14 décembre 2001.',
+    de: '2001 hat die UNESCO 24 600 Hektar des Alto Douro zum Welterbe erklärt. Die Eintragung wurde am 14. Dezember 2001 bestätigt.'
+  }
+});
+
+// Fontes: Alma Tourism, Università di Bologna (https://almatourism.unibo.it/article/download/4647/5044);
+// Letras da Universidade do Porto (https://ler.letras.up.pt/uploads/ficheiros/16118.pdf);
+// WineTourism, Adega Cooperativa de Favaios (https://www.winetourism.com/es/bodega/adega-cooperativa-de-favaios/).
+dadosAcrescentar('enciclopedia', {
+  id: 'douro_vales',
+  nivelMinimo: 22,
+  titulo: { pt: 'Vales fundos e três zonas', en: 'Deep Valleys and Three Zones', es: 'Valles profundos y tres zonas', fr: 'Vallées profondes et trois zones', de: 'Tiefe Täler und drei Zonen' },
+  texto: {
+    pt: 'A vinha do Douro cresce em vales fundos e encostas íngremes, ao longo do rio Douro e dos seus afluentes. A região tem três zonas: Baixo Corgo, Cima Corgo e Douro Superior. Favaios fica no Cima Corgo.',
+    en: 'The Douro vineyards grow in deep valleys and steep slopes along the Douro River and its tributaries. The region has three zones: Baixo Corgo, Cima Corgo and Douro Superior. Favaios is in the Cima Corgo.',
+    es: 'La viña del Duero crece en valles profundos y laderas empinadas, a lo largo del río Duero y de sus afluentes. La región tiene tres zonas: Baixo Corgo, Cima Corgo y Douro Superior. Favaios está en el Cima Corgo.',
+    fr: 'La vigne du Douro pousse dans des vallées profondes et sur des pentes abruptes, le long du fleuve Douro et de ses affluents. La région compte trois zones : Baixo Corgo, Cima Corgo et Douro Superior. Favaios se trouve dans le Cima Corgo.',
+    de: 'Der Wein im Douro wächst in tiefen Tälern und an steilen Hängen, entlang des Flusses Douro und seiner Nebenflüsse. Die Region hat drei Zonen: Baixo Corgo, Cima Corgo und Douro Superior. Favaios liegt im Cima Corgo.'
+  }
+});
