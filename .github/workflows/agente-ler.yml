@@ -1,0 +1,68 @@
+# Agente (ler): um agente da Anthropic (Managed Agents) LÊ o jogo e escreve um relatório. Só leitura:
+# não altera o jogo, o Mestre nem outros workflows, e não abre PR. O relatório vai para uma Issue e para o resumo da corrida.
+# Só arranca à mão (Actions → Agente (ler) → Run workflow); não tem agendamento. Corre primeiro em ENSAIO (por defeito):
+# não chama a API, só confirma que os segredos existem e diz no resumo o que faria.
+# Segredos próprios (não usa o ANTHROPIC_API_KEY do Mestre): AGENTE_ANTHROPIC_KEY_CLAUDE_CODE e AGENTE_GITHUB_LER (token só de leitura).
+name: Agente (ler)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ensaio:
+        description: 'Ensaio: não chama a API, só confirma os segredos e diz o que faria'
+        type: boolean
+        default: true
+      modelo:
+        description: 'Modelo do agente'
+        type: string
+        default: 'claude-sonnet-5-5'
+      limite_centimos:
+        description: 'Limite de custo da sessão, em cêntimos de dólar (500 = 5,00 USD)'
+        type: string
+        default: '500'
+
+permissions:
+  contents: read
+  issues: write
+
+# Uma corrida de cada vez.
+concurrency:
+  group: agente-ler
+  cancel-in-progress: false
+
+jobs:
+  agente-ler:
+    name: agente-ler
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ENSAIO: ${{ inputs.ensaio }}
+      MODELO: ${{ inputs.modelo }}
+      LIMITE_CENTIMOS: ${{ inputs.limite_centimos }}
+      ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
+      GITHUB_LER: ${{ secrets.AGENTE_GITHUB_LER }}
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Instalar o SDK da Anthropic
+        run: npm install --no-save @anthropic-ai/sdk
+
+      - name: Agente (ler)
+        run: node mestre/agente-ler.mjs
+
+      # Cópia do relatório, para o caso de as Issues estarem desativadas.
+      - name: Guardar o relatório como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-agente-ler
+          path: ${{ runner.temp }}/relatorio-agente-ler.md
+          if-no-files-found: ignore
