@@ -205,6 +205,8 @@ Esta lista foi feita a partir do que se vê nos ficheiros (nome e sítio do cód
 | `assets/ecras/yoshi_sobreiro.jpg` | história do nível 19 (fala 3) | gerada com IA (Gemini, Grok ou ChatGPT), confirmado pelo Yoshi_Cat a 17/10/2026 |
 | `assets/ecras/casa_bocage.jpg` | história do nível 20 (fala 1) | gerada com IA (Gemini, Grok ou ChatGPT), confirmado pelo Yoshi_Cat a 17/10/2026 |
 | `assets/ecras/yoshicat_chizo_no_cais_de_setubal.jpg` | história do nível 20 (fala 3) | gerada com IA (Gemini, Grok ou ChatGPT), confirmado pelo Yoshi_Cat a 17/10/2026 |
+| `assets/ecras/paisagem_de_favaios.jpg` | história do nível 21 (fala 1) | imagem enviada pelo Yoshi_Cat a 09/12/2026 (original `imagens_JOGO_TELEGRAM/paisagem_de_favaios.jpg`; JPEG 720x1280, 450 KB); como as outras imagens do jogo, gerada com IA segundo o Yoshi_Cat, mas a ferramenta exata não está confirmada |
+| `assets/ecras/adega_de_favaios.jpg` | história do nível 21 (fala 3) e Enciclopédia (favaios_adega) | imagem enviada pelo Yoshi_Cat a 09/12/2026 (original `imagens_JOGO_TELEGRAM/adega_de_favaios.jpg`; JPEG 720x1280, 372 KB); como as outras imagens do jogo, gerada com IA segundo o Yoshi_Cat, mas a ferramenta exata não está confirmada |
 
 ### Cartões do Explorar (`assets/explorar/`)
 Versões pequenas (JPEG 640x340, até 60 KB cada) feitas só para os cartões do Explorar (`js/explorar.js`). São recortes dos originais, que não se apagaram; a origem é a dos originais.

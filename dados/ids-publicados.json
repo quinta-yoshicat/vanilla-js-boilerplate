@@ -16,7 +16,8 @@
     "nivel_17",
     "nivel_18",
     "nivel_19",
-    "nivel_20"
+    "nivel_20",
+    "nivel_21"
   ],
   "historias": [
     "historia_11",
@@ -28,7 +29,8 @@
     "historia_17",
     "historia_18",
     "historia_19",
-    "historia_20"
+    "historia_20",
+    "historia_21"
   ],
   "capitulos": [
     "cap11",
@@ -40,7 +42,8 @@
     "cap17",
     "cap18",
     "cap19",
-    "cap20"
+    "cap20",
+    "cap21"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -93,7 +96,10 @@
     "sobreiro_rolha",
     "bocage_poeta",
     "bocage_casa",
-    "bocage_dia"
+    "bocage_dia",
+    "favaios_moscatel",
+    "favaios_adega",
+    "favaios_planalto"
   ],
   "palavras": [
     "agua_ruca",

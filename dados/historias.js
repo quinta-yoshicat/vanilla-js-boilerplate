@@ -459,3 +459,48 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+dadosAcrescentar('historias', {
+  id: 'historia_21',
+  nivel: 21,
+  falas: [
+    {
+      foto: 'assets/ecras/paisagem_de_favaios.jpg',
+      texto: {
+        pt: 'O poeta partiu de Setúbal e eu fiquei a olhar para o mapa. Muito longe daqui, no Douro, há outro Moscatel. Hoje fui com o Chizo ver as vinhas de Favaios.',
+        en: 'The poet left Setúbal and I stayed looking at the map. Far from here, in the Douro, there is another Moscatel. Today Chizo and I went to see the vineyards of Favaios.',
+        es: 'El poeta salió de Setúbal y yo me quedé mirando el mapa. Muy lejos de aquí, en el Duero, hay otro Moscatel. Hoy fui con Chizo a ver los viñedos de Favaios.',
+        fr: 'Le poète a quitté Setúbal et je suis resté à regarder la carte. Très loin d’ici, dans le Douro, il y a un autre Moscatel. Aujourd’hui, je suis allé avec Chizo voir les vignes de Favaios.',
+        de: 'Der Dichter hat Setúbal verlassen, und ich habe auf die Karte geschaut. Weit weg von hier, im Douro, gibt es einen anderen Moscatel. Heute bin ich mit Chizo losgezogen, um die Weinberge von Favaios zu sehen.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Estas vinhas são de uma casta diferente da nossa. Em Setúbal, o nosso Moscatel faz-se com a casta Moscatel de Alexandria; aqui, no Douro, usam a casta Moscatel Galego Branco.',
+        en: 'These vines are a different grape from ours. In Setúbal, our Moscatel is made with the Moscatel de Alexandria grape; here in the Douro they use the Moscatel Galego Branco grape.',
+        es: 'Estas viñas son de una uva distinta de la nuestra. En Setúbal, nuestro Moscatel se hace con la uva Moscatel de Alexandria; aquí, en el Duero, usan la uva Moscatel Galego Branco.',
+        fr: 'Ces vignes sont d’un cépage différent du nôtre. À Setúbal, notre Moscatel est fait avec le cépage Moscatel de Alexandria ; ici, dans le Douro, on utilise le cépage Moscatel Galego Branco.',
+        de: 'Diese Reben sind eine andere Rebsorte als unsere. In Setúbal wird unser Moscatel aus der Rebsorte Moscatel de Alexandria gemacht; hier im Douro nimmt man die Rebsorte Moscatel Galego Branco.'
+      }
+    },
+    {
+      foto: 'assets/ecras/adega_de_favaios.jpg',
+      texto: {
+        pt: 'Depois seguimos para a adega de Favaios. O Chizo cheirou tudo à volta, mas desta vez ficou quieto.',
+        en: 'Then we went on to the Favaios winery. Chizo sniffed everything around, but this time he stayed calm.',
+        es: 'Después seguimos hasta la bodega de Favaios. Chizo olfateó todo a su alrededor, pero esta vez se quedó tranquilo.',
+        fr: 'Ensuite, nous avons continué jusqu’au chai de Favaios. Chizo a tout reniflé autour de lui, mais cette fois, il est resté tranquille.',
+        de: 'Danach gingen wir weiter zur Kellerei von Favaios. Chizo hat alles ringsum beschnuppert, aber diesmal blieb er ruhig.'
+      }
+    },
+    {
+      texto: {
+        pt: 'É outro Moscatel, de outra casta e de outra terra, Chizo. Vamos descobrir mais sobre ele?',
+        en: 'It is another Moscatel, from another grape and another land, Chizo. Shall we find out more about it?',
+        es: 'Es otro Moscatel, de otra uva y de otra tierra, Chizo. ¿Descubrimos más sobre él?',
+        fr: 'C’est un autre Moscatel, d’un autre cépage et d’une autre terre, Chizo. On en découvre davantage ?',
+        de: 'Das ist ein anderer Moscatel, von einer anderen Rebsorte und aus einer anderen Gegend, Chizo. Wollen wir mehr darüber herausfinden?'
+      }
+    }
+  ]
+});

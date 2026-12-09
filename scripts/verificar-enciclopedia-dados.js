@@ -145,7 +145,8 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
     { nome: 'Alcácer', nivel: 17, ids: ['sal_alcacer', 'sal_setubal', 'sal_redura'], imagens: { sal_alcacer: 'assets/ecras/sal_alcacer.jpg', sal_setubal: 'assets/ecras/sal_setubal.jpg', sal_redura: 'assets/ecras/sal_redura.jpg' } },
     { nome: 'Comporta', nivel: 18, ids: ['arroz_arrozais', 'arroz_carolino', 'arroz_consumo'], imagens: { arroz_arrozais: 'assets/ecras/arrozal_personagens.jpg', arroz_carolino: 'assets/ecras/arrozal_2.jpg' } },
     { nome: 'Montado', nivel: 19, ids: ['sobreiro_cortica', 'sobreiro_assobiador', 'sobreiro_rolha'], imagens: { sobreiro_assobiador: 'assets/ecras/sobreiro_assobiador.jpg', sobreiro_rolha: 'assets/ecras/cortica.jpg' } },
-    { nome: 'Bocage', nivel: 20, ids: ['bocage_poeta', 'bocage_casa', 'bocage_dia'], imagens: { bocage_casa: 'assets/ecras/casa_bocage.jpg' } }
+    { nome: 'Bocage', nivel: 20, ids: ['bocage_poeta', 'bocage_casa', 'bocage_dia'], imagens: { bocage_casa: 'assets/ecras/casa_bocage.jpg' } },
+    { nome: 'Favaios', nivel: 21, ids: ['favaios_moscatel', 'favaios_adega', 'favaios_planalto'], imagens: { favaios_adega: 'assets/ecras/adega_de_favaios.jpg' } }
   ];
   // GRUPOS são as entradas já publicadas, com o conteúdo fixo (não mudam). Uma entrada nova de dados/ não precisa de entrar aqui: basta estar
   // no instantâneo de ids e cumprir a forma de uma entrada (NOVAS, mais abaixo).
