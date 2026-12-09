@@ -13,6 +13,23 @@ const REPO_URL = 'https://github.com/quinta-yoshicat/vanilla-js-boilerplate';
 const MONTAGEM = '/workspace/jogo';
 const BASE = 'master';
 const TEMPO_MAX_MIN = { A: 30, B: 55 };
+// Os ÚNICOS sites onde o agente pode pesquisar (web_search) e abrir páginas (web_fetch). É também a lista de allowed_hosts da rede do
+// ambiente: a API exige que os domínios das ferramentas do agente estejam contidos em allowed_hosts (senão a sessão falha com erro 400),
+// por isso as duas listas vêm desta mesma constante. Para acrescentar ou tirar um site, muda só aqui (nomes exatos, sem https:// nem /).
+const FONTES_FIAVEIS = [
+  'pt.wikipedia.org',
+  'en.wikipedia.org',
+  'www.britannica.com',
+  'whc.unesco.org',
+  'www.visitportugal.com',
+  'www.ivdp.pt',
+  'www.cvrvv.pt',
+  'www.turismodeportugal.pt',
+  'www.patrimoniocultural.gov.pt',
+  'www.museusemonumentos.pt',
+  'www.cm-gaia.pt',
+  'www.visitporto.travel',
+];
 // Só estes sítios podem mudar numa PR do agente (o programa recusa abrir a PR se o ramo tocar noutros).
 const PERMITIDOS = [
   /^dados\/[A-Za-z0-9_.-]+\.(js|json)$/,
@@ -82,6 +99,10 @@ if (!/^[1-9][0-9]*$/.test(LIMITE)) {
 }
 if (!/^[A-Za-z0-9._-]+$/.test(MODELO)) {
   falhar('O nome do modelo tem caracteres que não são aceites.');
+  process.exit(1);
+}
+if (!FONTES_FIAVEIS.length || !FONTES_FIAVEIS.every((h) => /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(h)) || new Set(FONTES_FIAVEIS).size !== FONTES_FIAVEIS.length) {
+  falhar('FONTES_FIAVEIS tem de ser uma lista de nomes de sites exatos, sem repetidos (sem https:// nem /).');
   process.exit(1);
 }
 if (FASE !== 'A' && FASE !== 'B') {
@@ -287,7 +308,7 @@ if (ENSAIO) {
     ...relatorioDePreparacao(),
     '',
     '**Em modo a sério faria**',
-    `1. Criar um agente com o modelo \`${MODELO}\` e as instruções de \`mestre/AGENTE-PROPOR.md\` (${instrucoes.length} caracteres), com \`web_search\` ligado e \`web_fetch\` desligado.`,
+    `1. Criar um agente com o modelo \`${MODELO}\` e as instruções de \`mestre/AGENTE-PROPOR.md\` (${instrucoes.length} caracteres), com \`web_search\` e \`web_fetch\` ligados, só nestes ${FONTES_FIAVEIS.length} sites: ${FONTES_FIAVEIS.join(', ')}.`,
     '2. Criar um ambiente na nuvem com rede limitada (sem gestores de pacotes, nunca sem restrições).',
     `3. Criar uma sessão com limite de custo de ${LIMITE} cêntimos (${dolares} USD) e montar \`${REPO_URL}\` em \`${MONTAGEM}\` com o token AGENTE_GITHUB_ESCREVERQUINTA.`,
     `4. Enviar a mensagem da fase ${FASE} e juntar as respostas do agente (tempo máximo: ${TEMPO_MAX_MIN[FASE]} minutos).`,
@@ -363,7 +384,7 @@ const cru = (v) => '```json\n' + limpar(JSON.stringify(v, null, 2)) + '\n```';
 let linhasEstado = [];
 
 try {
-  // 1) Agente: só ele tem pesquisa. Sem busca de páginas.
+  // 1) Agente: só ele tem pesquisa e busca de páginas, e só nos FONTES_FIAVEIS (que também são os allowed_hosts do ambiente, abaixo).
   agente = await client.beta.agents.create({
     name: `Agente (propor nível ${FASE}) ${hoje}`,
     model: MODELO,
@@ -372,8 +393,8 @@ try {
       {
         type: 'agent_toolset_20260401',
         configs: [
-          { name: 'web_search', enabled: true },
-          { name: 'web_fetch', enabled: false },
+          { name: 'web_search', enabled: true, allowed_domains: FONTES_FIAVEIS },
+          { name: 'web_fetch', enabled: true, allowed_domains: FONTES_FIAVEIS },
         ],
       },
     ],
@@ -385,7 +406,7 @@ try {
     name: `agente-propor-${FASE.toLowerCase()}-${hoje}-${Date.now()}`,
     config: {
       type: 'cloud',
-      networking: { type: 'limited', allow_package_managers: false },
+      networking: { type: 'limited', allow_package_managers: false, allowed_hosts: FONTES_FIAVEIS },
     },
   });
   log('Ambiente criado:', ambiente.id);
