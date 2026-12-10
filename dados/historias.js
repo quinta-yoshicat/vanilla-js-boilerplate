@@ -549,3 +549,48 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+dadosAcrescentar('historias', {
+  id: 'historia_23',
+  nivel: 23,
+  falas: [
+    {
+      foto: 'assets/ecras/rio_douro_margem.jpg',
+      texto: {
+        pt: 'Deixámos o miradouro e descemos até ao rio, eu e o Chizo. Na margem do Douro havia barcos antigos, de vela quadrada, amarrados junto à água.',
+        en: 'Chizo and I left the viewpoint and went down to the river. On the bank of the Douro there were old boats with square sails, moored beside the water.',
+        es: 'Dejamos el mirador y bajamos hasta el río, Chizo y yo. En la orilla del Duero había barcos antiguos, de vela cuadrada, amarrados junto al agua.',
+        fr: 'Nous avons quitté le belvédère et sommes descendus jusqu’au fleuve, Chizo et moi. Sur la rive du Douro, il y avait de vieux bateaux à voile carrée, amarrés au bord de l’eau.',
+        de: 'Wir haben den Aussichtspunkt verlassen und sind zum Fluss hinuntergegangen, Chizo und ich. Am Ufer des Douro lagen alte Boote mit viereckigem Segel, die am Wasser festgemacht waren.'
+      }
+    },
+    {
+      texto: {
+        pt: 'São barcos rabelos, Chizo. Têm o fundo chato e levavam as pipas de vinho pelo rio, desde as vinhas até ao Porto.',
+        en: 'These are rabelo boats, Chizo. They have a flat bottom and carried the wine barrels down the river, from the vineyards to Porto.',
+        es: 'Son barcos rabelos, Chizo. Tienen el fondo plano y llevaban las pipas de vino por el río, desde las viñas hasta Oporto.',
+        fr: 'Ce sont des bateaux rabelos, Chizo. Ils ont le fond plat et transportaient les pipes de vin sur le fleuve, des vignes jusqu’à Porto.',
+        de: 'Das sind Rabelo-Boote, Chizo. Sie haben einen flachen Boden und brachten die Weinfässer den Fluss hinunter, von den Weinbergen bis nach Porto.'
+      }
+    },
+    {
+      foto: 'assets/ecras/barco_rabelo_pipas.jpg',
+      texto: {
+        pt: 'Este rabelo tem pipas a bordo e, lá atrás, um remo muito comprido para o guiar. O Chizo quis logo saltar lá para dentro, mas eu segurei-o.',
+        en: 'This rabelo has barrels on board and, at the back, a very long oar to steer it. Chizo wanted to jump straight in, but I held him back.',
+        es: 'Este rabelo lleva pipas a bordo y, allá atrás, un remo muy largo para guiarlo. Chizo quiso saltar enseguida adentro, pero yo lo sujeté.',
+        fr: 'Ce rabelo a des pipes à bord et, tout à l’arrière, une très longue rame pour le diriger. Chizo a voulu sauter dedans tout de suite, mais je l’ai retenu.',
+        de: 'Dieses Rabelo hat Fässer an Bord und, ganz hinten, ein sehr langes Ruder zum Steuern. Chizo wollte sofort hineinspringen, aber ich habe ihn festgehalten.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Imagino as pipas de vinho a descer o rio, Chizo. Vamos descobrir mais sobre estes barcos na Enciclopédia?',
+        en: 'I can picture the wine barrels floating down the river, Chizo. Shall we find out more about these boats in the Encyclopedia?',
+        es: 'Imagino las pipas de vino bajando por el río, Chizo. ¿Descubrimos más sobre estos barcos en la Enciclopedia?',
+        fr: 'J’imagine les pipes de vin qui descendent le fleuve, Chizo. On en découvre davantage sur ces bateaux dans l’Encyclopédie ?',
+        de: 'Ich stelle mir die Weinfässer vor, wie sie den Fluss hinunterfahren, Chizo. Wollen wir in der Enzyklopädie mehr über diese Boote herausfinden?'
+      }
+    }
+  ]
+});

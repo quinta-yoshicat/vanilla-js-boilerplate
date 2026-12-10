@@ -1,0 +1,46 @@
+{
+  "id": "moscatel_rabelo",
+  "nome": "Moscatel do Rabelo (nível 23)",
+  "estado": "em PR",
+  "fontes": [
+    "https://pt.wikipedia.org/wiki/Barco_Rabelo",
+    "https://en.wikipedia.org/wiki/Rabelo_boat",
+    "https://www.ivdp.pt/pt/comunicacao/noticias/xl-regata-dos-barcos-rabelos-2024/",
+    "https://www.visitportugal.com/en/node/329677"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "rabelo_barco",
+      "rabelo_gaia",
+      "rabelo_regata"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_23"
+    ],
+    "historias": [
+      "historia_23"
+    ],
+    "capitulos": [
+      "cap23"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/rio_douro_margem.jpg",
+      "uso": "História do nível 23 (fala 1, campo foto)",
+      "descricao": "O YoshiCat e o Chizo na margem do rio Douro, com barcos rabelos amarrados e as vinhas em socalcos do outro lado.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/barco_rabelo_pipas.jpg",
+      "uso": "História do nível 23 (fala 3, campo foto) e entrada da Enciclopédia «rabelo_barco» (campo imagem)",
+      "descricao": "Um barco rabelo com pipas a bordo e um remo muito comprido na popa.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": []
+}

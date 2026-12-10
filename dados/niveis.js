@@ -73,3 +73,9 @@ dadosAcrescentar('niveis', {
   min: 16550,
   nome: { pt: 'Moscatel do Alto Douro', en: 'Alto Douro Moscatel', es: 'Moscatel del Alto Duero', fr: 'Moscatel du Haut-Douro', de: 'Moscatel vom Alto Douro' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_23',
+  min: 17950,
+  nome: { pt: 'Moscatel do Rabelo', en: 'Rabelo Moscatel', es: 'Moscatel del Rabelo', fr: 'Moscatel du Rabelo', de: 'Moscatel vom Rabelo' }
+});

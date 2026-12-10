@@ -166,7 +166,7 @@ const casos = [
   ['enc com id que já existe', boaEnc('cave_idade_rotulo'), JA_EXISTE],
   ['enc com tema repetido', boaEnc('t_e_tema', { titulo: T('O Moinho de Maré da Mourisca', 'The Tide Mill', 'El molino de mareas', 'Le moulin à marée') }), /tema repete/],
   ['enc com nivelMinimo 0', boaEnc('t_e_n0', { nivelMinimo: 0 }), /nivelMinimo/],
-  ['enc com nivelMinimo acima do último nível', boaEnc('t_e_n23', { nivelMinimo: 23 }), /nivelMinimo/],
+  ['enc com nivelMinimo acima do último nível', boaEnc('t_e_n24', { nivelMinimo: 24 }), /nivelMinimo/],
   ['enc com nivelMinimo que não é inteiro', boaEnc('t_e_nx', { nivelMinimo: '3' }), /nivelMinimo/],
   ['enc com imagem inventada', boaEnc('t_e_imagem', { imagem: 'assets/ecras/inventada.jpg' }), /campos que não existem|nunca inventa imagens/],
   ['enc com foto inventada', boaEnc('t_e_foto', { foto: 'assets/x.jpg' }), /campos que não existem|nunca inventa imagens/],

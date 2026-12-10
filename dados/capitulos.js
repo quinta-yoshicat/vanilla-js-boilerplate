@@ -229,3 +229,24 @@ dadosAcrescentar('capitulos', {
     fr: 'Le Douro garde de vieilles histoires, et notre chemin continue.', de: 'Der Douro bewahrt alte Geschichten, und unser Weg geht weiter.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap23',
+  nivel: 23,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['rabelo_barco', 'rabelo_gaia', 'rabelo_regata'] }],
+  titulo: { pt: 'O Rabelo do Douro', en: 'The Rabelo of the Douro', es: 'El Rabelo del Duero', fr: 'Le Rabelo du Douro', de: 'Das Rabelo vom Douro' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias do rabelo na Enciclopédia.',
+    en: 'Discover the 3 stories about the rabelo in the Encyclopedia.',
+    es: 'Descubre las 3 historias del rabelo en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires du rabelo dans l’Encyclopédie.',
+    de: 'Entdecke die 3 Geschichten über das Rabelo in der Enzyklopädie.'
+  },
+  conclusao: {
+    pt: 'O rio ainda tem muito para contar, e o nosso caminho continua.',
+    en: 'The river still has plenty to tell, and our road goes on.',
+    es: 'El río aún tiene mucho que contar, y nuestro camino continúa.',
+    fr: 'Le fleuve a encore beaucoup à raconter, et notre chemin continue.',
+    de: 'Der Fluss hat noch viel zu erzählen, und unser Weg geht weiter.'
+  }
+});
