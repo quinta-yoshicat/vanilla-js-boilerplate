@@ -822,3 +822,50 @@ dadosAcrescentar('enciclopedia', {
     de: 'Der Wein im Douro wächst in tiefen Tälern und an steilen Hängen, entlang des Flusses Douro und seiner Nebenflüsse. Die Region hat drei Zonen: Baixo Corgo, Cima Corgo und Douro Superior. Favaios liegt im Cima Corgo.'
   }
 });
+
+// Fontes: Wikipédia, Barco Rabelo (https://pt.wikipedia.org/wiki/Barco_Rabelo);
+// Wikipedia, Rabelo boat (https://en.wikipedia.org/wiki/Rabelo_boat);
+// IVDP, XL Regata dos Barcos Rabelos 2024 (https://www.ivdp.pt/pt/comunicacao/noticias/xl-regata-dos-barcos-rabelos-2024/).
+dadosAcrescentar('enciclopedia', {
+  id: 'rabelo_barco',
+  imagem: 'assets/ecras/barco_rabelo_pipas.jpg',
+  nivelMinimo: 23,
+  titulo: { pt: 'O barco rabelo', en: 'The Rabelo Boat', es: 'El barco rabelo', fr: 'Le bateau rabelo', de: 'Das Rabelo-Boot' },
+  texto: {
+    pt: 'O rabelo é um barco típico do Douro, de fundo chato e vela quadrada. Levava as pipas de vinho rio abaixo e governava-se com um remo muito comprido, na popa.',
+    en: 'The rabelo is a typical Douro boat, with a flat bottom and a square sail. It carried the wine barrels down the river and was steered with a very long oar at the stern.',
+    es: 'El rabelo es un barco típico del Duero, de fondo plano y vela cuadrada. Llevaba las pipas de vino río abajo y se gobernaba con un remo muy largo, en la popa.',
+    fr: 'Le rabelo est un bateau typique du Douro, à fond plat et à voile carrée. Il transportait les pipes de vin en descendant le fleuve et se manœuvrait avec une très longue rame, à la poupe.',
+    de: 'Das Rabelo ist ein typisches Boot des Douro, mit flachem Boden und viereckigem Segel. Es brachte die Weinfässer den Fluss hinunter und wurde mit einem sehr langen Ruder am Heck gesteuert.'
+  }
+});
+
+// Fontes: Visit Portugal (https://www.visitportugal.com/en/node/329677);
+// IVDP, XL Regata dos Barcos Rabelos 2024 (https://www.ivdp.pt/pt/comunicacao/noticias/xl-regata-dos-barcos-rabelos-2024/).
+dadosAcrescentar('enciclopedia', {
+  id: 'rabelo_gaia',
+  nivelMinimo: 23,
+  titulo: { pt: 'Do Douro às caves de Gaia', en: 'From the Douro to the Gaia Cellars', es: 'Del Duero a las bodegas de Gaia', fr: 'Du Douro aux caves de Gaia', de: 'Vom Douro zu den Kellern von Gaia' },
+  texto: {
+    pt: 'Os rabelos levavam as pipas de vinho das vinhas do Alto Douro até às caves de Vila Nova de Gaia, em frente ao Porto. É lá que o vinho do Porto envelhece, antes de seguir para o mundo.',
+    en: 'The rabelos carried the wine barrels from the Alto Douro vineyards to the cellars of Vila Nova de Gaia, across from Porto. That is where Port wine ages, before travelling on to the world.',
+    es: 'Los rabelos llevaban las pipas de vino desde las viñas del Alto Duero hasta las bodegas de Vila Nova de Gaia, frente a Oporto. Allí envejece el vino de Oporto, antes de seguir hacia el mundo.',
+    fr: 'Les rabelos transportaient les pipes de vin des vignes du Haut-Douro jusqu’aux caves de Vila Nova de Gaia, en face de Porto. C’est là que le vin de Porto vieillit, avant de partir vers le monde.',
+    de: 'Die Rabelos brachten die Weinfässer von den Weinbergen des Alto Douro zu den Kellern von Vila Nova de Gaia, gegenüber von Porto. Dort reift der Portwein, bevor er in die Welt hinausfährt.'
+  }
+});
+
+// Fontes: Wikipedia, Rabelo boat (https://en.wikipedia.org/wiki/Rabelo_boat);
+// IVDP, XL Regata dos Barcos Rabelos 2024 (https://www.ivdp.pt/pt/comunicacao/noticias/xl-regata-dos-barcos-rabelos-2024/).
+dadosAcrescentar('enciclopedia', {
+  id: 'rabelo_regata',
+  nivelMinimo: 23,
+  titulo: { pt: 'A regata dos rabelos', en: 'The Rabelo Regatta', es: 'La regata de los rabelos', fr: 'La régate des rabelos', de: 'Die Rabelo-Regatta' },
+  texto: {
+    pt: 'Todos os anos, a 24 de junho, os rabelos fazem uma regata nas festas de São João do Porto. Em 2024 foi a 40.ª, com as velas erguidas e o nome de cada marca de vinho.',
+    en: 'Every year, on 24 June, the rabelos hold a regatta during the São João festivities in Porto. In 2024 it was the 40th, with sails raised and the name of each wine brand.',
+    es: 'Todos los años, el 24 de junio, los rabelos hacen una regata en las fiestas de San Juan de Oporto. En 2024 fue la 40.ª, con las velas izadas y el nombre de cada marca de vino.',
+    fr: 'Chaque année, le 24 juin, les rabelos font une régate pendant les fêtes de la Saint-Jean à Porto. En 2024, c’était la 40ᵉ, avec les voiles hissées et le nom de chaque marque de vin.',
+    de: 'Jedes Jahr am 24. Juni veranstalten die Rabelos eine Regatta beim Johannisfest in Porto. 2024 war es die 40., mit gesetzten Segeln und dem Namen jeder Weinmarke.'
+  }
+});

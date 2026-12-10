@@ -1,8 +1,8 @@
 # Mapa do jogo (para o Agente (propor nível))
 
-Mapa curto do jogo «YoshiCat e a Quinta do Moscatel», feito a partir do código no nível 22. **Lê isto primeiro e só abre ficheiros extra quando precisares.** Se algo aqui não bater com o código, o código manda. Quando um nível novo é publicado, a PR dele atualiza este ficheiro (ver o fim).
+Mapa curto do jogo «YoshiCat e a Quinta do Moscatel», feito a partir do código no nível 23. **Lê isto primeiro e só abre ficheiros extra quando precisares.** Se algo aqui não bater com o código, o código manda. Quando um nível novo é publicado, a PR dele atualiza este ficheiro (ver o fim).
 
-## 1. Níveis, capítulos e histórias (1 a 22)
+## 1. Níveis, capítulos e histórias (1 a 23)
 
 Limiares em `js/niveis.js` (1 a 10) e `dados/niveis.js` (11 em diante). Capítulos em `js/capitulos.js` (1 a 10) e `dados/capitulos.js`. Histórias em `js/historia.js` (2 a 10) e `dados/historias.js` (11 em diante). O nível 1 não tem história de subida (é o início do jogo).
 
@@ -30,8 +30,9 @@ Limiares em `js/niveis.js` (1 a 10) e `dados/niveis.js` (11 em diante). Capítul
 | 20 | Moscatel do Poeta | 13750 | cap20: O Poeta que Partiu | `temIds:encyclopedia.unlocked` | `1:assets/ecras/casa_bocage.jpg`; `3:assets/ecras/yoshicat_chizo_no_cais_de_setubal.jpg` |
 | 21 | Moscatel de Favaios | 15150 | cap21: O Moscatel do Douro | `temIds:encyclopedia.unlocked` | `1:assets/ecras/paisagem_de_favaios.jpg`; `3:assets/ecras/adega_de_favaios.jpg` |
 | 22 | Moscatel do Alto Douro | 16550 | cap22: O Alto Douro | `temIds:encyclopedia.unlocked` | `1:assets/ecras/vale_do_douro.jpg`; `3:assets/ecras/marco_do_douro.jpg` |
+| 23 | Moscatel do Rabelo | 17950 | cap23: O Rabelo do Douro | `temIds:encyclopedia.unlocked` | `1:assets/ecras/rio_douro_margem.jpg`; `3:assets/ecras/barco_rabelo_pipas.jpg` |
 
-Partes (só existem nos comentários dos `scripts/verificar-nivel-NN.js`, não no código): níveis 12 a 20 = «Parte 2, A Terra» (o 11, Arrábida, não traz etiqueta; a ordem é Arrábida, Sado, Palmela, Azeitão, Sesimbra, Setúbal, Alcácer, Comporta, Montado, Bocage); níveis 21 e 22 = «Parte 3, O País» (o Douro: Favaios e o Alto Douro). O fio: o YoshiCat, o Chizo e o Moscatel; a viagem sai de Setúbal e vai por Portugal. O poeta Bocage fecha a Parte 2 («O poeta que partiu») e o nível 21 abre a Parte 3 («outro Moscatel, muito longe, no Douro»). Os níveis 21 e 22 contam a viagem **na 1.ª pessoa** do YoshiCat com o Chizo (sem personagens novas).
+Partes (só existem nos comentários dos `scripts/verificar-nivel-NN.js`, não no código): níveis 12 a 20 = «Parte 2, A Terra» (o 11, Arrábida, não traz etiqueta; a ordem é Arrábida, Sado, Palmela, Azeitão, Sesimbra, Setúbal, Alcácer, Comporta, Montado, Bocage); níveis 21 a 23 = «Parte 3, O País» (o Douro: Favaios, o Alto Douro e o rio com o barco rabelo). O fio: o YoshiCat, o Chizo e o Moscatel; a viagem sai de Setúbal e vai por Portugal. O poeta Bocage fecha a Parte 2 («O poeta que partiu») e o nível 21 abre a Parte 3 («outro Moscatel, muito longe, no Douro»). Os níveis 21 a 23 contam a viagem **na 1.ª pessoa** do YoshiCat com o Chizo (sem personagens novas).
 
 ## 2. O que cada nível 2 a 10 abre (ecrãs)
 
@@ -46,11 +47,11 @@ Fonte: `NIVEL_NECESSARIO_POR_ECRA` em `js/niveis.js`.
 - Nível 9: camara
 - Nível 10: roxo
 
-Os níveis 11 a 22 **não abrem ecrãs nem mecânicas**: são só dados (nível, história, capítulo e 3 entradas da Enciclopédia). Um nível novo sem código é sempre assim.
+Os níveis 11 a 23 **não abrem ecrãs nem mecânicas**: são só dados (nível, história, capítulo e 3 entradas da Enciclopédia). Um nível novo sem código é sempre assim.
 
 ## 3. Enciclopédia (entradas por nível mínimo)
 
-Total hoje: 91 entradas (34 de origem em `js/explorar.js`, as 57 de `dados/enciclopedia.js`: as «soltas» dos níveis 5 a 10 e as dos pacotes dos níveis 11 a 22). `*` = leva imagem. Cada nível 11 a 22 tem exatamente 3 entradas (13, 14 e 15 têm uma 4.ª, de festa ou de cultura, nascida de outro pacote).
+Total hoje: 94 entradas (34 de origem em `js/explorar.js`, as 60 de `dados/enciclopedia.js`: as «soltas» dos níveis 5 a 10 e as dos pacotes dos níveis 11 a 23). `*` = leva imagem. Cada nível 11 a 23 tem exatamente 3 entradas (13, 14 e 15 têm uma 4.ª, de festa ou de cultura, nascida de outro pacote).
 
 - origem (sem nível mínimo): origem, terroir, secagem, estagio, reconhecimento, protecao, vindima, poda*, aguardente, regiao, vindimasMaisCedo, repousoInverno, choroVideira, floracao, pintor, epocaVindima, quedaFolha, bagacoAlambique, aguardenteAdega, curtimenta, lendaSaoMartinho*, jeropiga, mildio*, oidio, eutipiose, magusto*, consoada, boloRei, entrudo, caretos, folar, ovosAmendoas, janeiras, santosPopulares
 - nível 5: cave_idade_rotulo, cave_varias_colheitas, cave_estufa
@@ -71,10 +72,11 @@ Total hoje: 91 entradas (34 de origem em `js/explorar.js`, as 57 de `dados/encic
 - nível 20: bocage_poeta, bocage_casa*, bocage_dia
 - nível 21: favaios_moscatel, favaios_adega*, favaios_planalto
 - nível 22: douro_1756*, douro_unesco, douro_vales
+- nível 23: rabelo_barco*, rabelo_gaia, rabelo_regata
 
 ## 4. Imagens
 
-- Imagens dos níveis e da Enciclopédia: `assets/ecras/` (178 ficheiros hoje), em JPG **720x1280** (vertical, 9:16). As do nível N têm o nome do lugar ou do tema (ex.: `vale_do_douro.jpg`, `marco_do_douro.jpg`).
+- Imagens dos níveis e da Enciclopédia: `assets/ecras/` (180 ficheiros hoje), em JPG **720x1280** (vertical, 9:16). As do nível N têm o nome do lugar ou do tema (ex.: `vale_do_douro.jpg`, `marco_do_douro.jpg`).
 - O Yoshi_Cat gera as imagens fora do jogo e carrega-as em `imagens_JOGO_TELEGRAM/` (PNG 941x1672 ou JPG). Na PR do nível, o agente copia-as para `assets/ecras/` convertidas para **JPEG 720x1280** (os originais ficam em `imagens_JOGO_TELEGRAM/`). Estilo: pintura a óleo, com o YoshiCat (gato de chapéu de cowboy) e o Chizo (rafeiro de guarda).
 - Cada imagem em `assets/` precisa de uma linha em `CREDITOS.md` (tabela «Imagens e sons que o jogo usa») e de uma entrada em `imagens` do pacote em `dados/pacotes/`.
 - Cada nível usa 2 imagens: a foto da fala 1 e a foto da fala 3 da história; a foto da fala 3 é também o campo `imagem` de UMA das 3 entradas da Enciclopédia (a 1.ª no nível 22, a da adega no 21); as outras 2 entradas não levam imagem. As falas 2 e 4 não levam foto (o jogo mantém a anterior). Nenhuma fala leva som.
@@ -84,7 +86,7 @@ Total hoje: 91 entradas (34 de origem em `js/explorar.js`, as 57 de `dados/encic
 
 Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22`), `dados/capitulos.js` (`cap22`), `dados/enciclopedia.js` (`douro_*`), `dados/pacotes/moscatel_alto_douro.json`, `scripts/verificar-nivel-22.js`.
 
-- **Nível**: `{ id: 'nivel_N', min: <reputação>, nome: { pt, en, es, fr, de } }`. O `min` sobe 1400 em relação ao anterior (15150 → 16550); o nível 23 fica em **17950**, salvo ordem em contrário do Yoshi_Cat. Nome «Moscatel de/do/da …».
+- **Nível**: `{ id: 'nivel_N', min: <reputação>, nome: { pt, en, es, fr, de } }`. O `min` sobe 1400 em relação ao anterior (16550 → 17950); o nível 24 fica em **19350**, salvo ordem em contrário do Yoshi_Cat. Nome «Moscatel de/do/da …».
 - **História**: `{ id: 'historia_N', nivel: N, falas: [ 4 × { foto?, texto: { pt, en, es, fr, de } } ] }`. Primeira pessoa do YoshiCat; a fala 4 convida a ir à Enciclopédia. Fotos só nas falas 1 e 3.
 - **Capítulo**: `{ id: 'capN', nivel: N, criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: [3 ids] }], titulo, objetivo, conclusao }`, cada um em 5 línguas. A conclusão nunca soa a fim.
 - **Enciclopédia**: 3 entradas `{ id, imagem? (só a 1.ª), nivelMinimo: N, titulo, texto }` em 5 línguas, cerca de 160 caracteres em PT (as de 21 e 22 têm 140 a 210); antes de cada uma, um comentário `// Fontes: nome (url);` com as fontes reais. Facto real e com fonte, sem inventar.
@@ -92,7 +94,7 @@ Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22
 - Línguas: pt, en, es, fr e de. `ptbr` é opcional e não se escreve. Regras de língua e de tom: `mestre/LIVRO.md` secções 5, 5.1 e 5.2 (fr: apóstrofo ’ e espaço inseparável antes de `: ; ? !` e dentro de « »; de: «Du»).
 - Termos fixos: «YoshiCat» sem `_` nos textos do jogador (nunca «Yoshi_Cat»), «Fygmo II» (nunca «Fygmo 2»), «Chizo», «Dr. Henrique». Nunca nomes reais de pessoas, nunca `< > &`, nunca as palavras «Mestre», «bot» nem «IA», nunca despedidas nem «fim» (o jogo nunca acaba; `scripts/verificar-textos-sem-fim.js`).
 
-## 6. Ficheiros que um nível novo toca (lista do nível 22; o 21 foi igual)
+## 6. Ficheiros que um nível novo toca (lista do nível 23; o 22 e o 21 foram iguais)
 
 1. `dados/niveis.js`, `dados/historias.js`, `dados/capitulos.js`, `dados/enciclopedia.js`: uma entrada nova de cada (as de nível: 1 nível, 1 história, 1 capítulo, 3 entradas).
 2. `dados/pacotes/<id>.json`: pacote novo.
@@ -106,7 +108,7 @@ Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22
    - `scripts/verificar-dados-carregar.js`: a linha com `NIVEIS_CONFIG[N-1].id === 'nivel_N'` e `CAPITULOS_CONFIG[N-1].id === 'capN'` (e as contagens);
    - `scripts/verificar-mestre.js`: «enc com nivelMinimo acima do último nível» sobe para N+1;
    - `scripts/verificar-granizo.js`: só se uma imagem JPG vier com o mesmo nome em `imagens_JOGO_TELEGRAM/`.
-8. Documentação: `README.md` (tabela «Os N níveis», título e o texto «níveis 11 a N»), `dados/LEIAME.md` (secção nova «O nível N» e as contagens: entradas da Enciclopédia, entradas de pacotes, grupos de `nivelMinimo`) e `scripts/LEIAME.md` (linha nova do `verificar-nivel-N.js` e as contagens). Procura com `grep -n` os números do nível anterior (91 entradas, 57 de pacotes, «Doze grupos», «11 a 22») e atualiza-os um a um.
+8. Documentação: `README.md` (tabela «Os N níveis», título e o texto «níveis 11 a N»), `dados/LEIAME.md` (secção nova «O nível N» e as contagens: entradas da Enciclopédia, entradas de pacotes, grupos de `nivelMinimo`) e `scripts/LEIAME.md` (linha nova do `verificar-nivel-N.js` e as contagens). Procura com `grep -n` os números do nível anterior (94 entradas, 60 de pacotes, «Treze grupos», «11 a 23») e atualiza-os um a um.
 9. `mestre/mapa-jogo.md` (este ficheiro): acrescenta a linha do nível, as entradas e as imagens.
 
 ## 7. Como se testa
@@ -117,4 +119,4 @@ Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22
 
 ## 8. Temas já usados (não repitas)
 
-Ver `dados/ids-publicados.json` (todos os ids) e `dados/pacotes/*.json` (cada pacote tem o tema e as fontes). Temas dos níveis: Arrábida, Sado (golfinhos, Tróia), Palmela (castelo, Castelão), Azeitão (queijo, adega, palácio), Sesimbra, Setúbal (forte, Moscatel Roxo, famílias), sal de Alcácer, arroz da Comporta, sobreiro e cortiça, Bocage, Favaios (Moscatel Galego, adega cooperativa, planalto), Alto Douro (1756, UNESCO, vales e zonas). Das culturas soltas: azeitona, cortiça, sal, mel, choco, arroz, queijo, pinhão, castanhas, feira de Sant’Iago, vindimas de Palmela, moinho de maré, torta de Azeitão, peixe-espada preto.
+Ver `dados/ids-publicados.json` (todos os ids) e `dados/pacotes/*.json` (cada pacote tem o tema e as fontes). Temas dos níveis: Arrábida, Sado (golfinhos, Tróia), Palmela (castelo, Castelão), Azeitão (queijo, adega, palácio), Sesimbra, Setúbal (forte, Moscatel Roxo, famílias), sal de Alcácer, arroz da Comporta, sobreiro e cortiça, Bocage, Favaios (Moscatel Galego, adega cooperativa, planalto), Alto Douro (1756, UNESCO, vales e zonas), rabelo (o barco, Gaia, a regata). Das culturas soltas: azeitona, cortiça, sal, mel, choco, arroz, queijo, pinhão, castanhas, feira de Sant’Iago, vindimas de Palmela, moinho de maré, torta de Azeitão, peixe-espada preto.

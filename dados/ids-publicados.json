@@ -18,7 +18,8 @@
     "nivel_19",
     "nivel_20",
     "nivel_21",
-    "nivel_22"
+    "nivel_22",
+    "nivel_23"
   ],
   "historias": [
     "historia_11",
@@ -32,7 +33,8 @@
     "historia_19",
     "historia_20",
     "historia_21",
-    "historia_22"
+    "historia_22",
+    "historia_23"
   ],
   "capitulos": [
     "cap11",
@@ -46,7 +48,8 @@
     "cap19",
     "cap20",
     "cap21",
-    "cap22"
+    "cap22",
+    "cap23"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -105,7 +108,10 @@
     "favaios_planalto",
     "douro_1756",
     "douro_unesco",
-    "douro_vales"
+    "douro_vales",
+    "rabelo_barco",
+    "rabelo_gaia",
+    "rabelo_regata"
   ],
   "palavras": [
     "agua_ruca",

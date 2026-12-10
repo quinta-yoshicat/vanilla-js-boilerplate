@@ -6,7 +6,7 @@
 //   total(tipo)    quantos são
 //   ficheiro(f)    os ids que devem estar no ficheiro dados/f (ex.: 'palavras.js' -> os de 'palavras')
 //   soltas()       os ids da Enciclopédia que NÃO são de um pacote de nível (os que entram no grupo «antes do nível 11»: níveis 5 a 10
-//                  e entradas soltas), pela ordem do instantâneo; PACOTES_DE_NIVEL são os ids dos pacotes dos níveis 11 a 22 (e as 3
+//                  e entradas soltas), pela ordem do instantâneo; PACOTES_DE_NIVEL são os ids dos pacotes dos níveis 11 a 23 (e as 3
 //                  entradas extra dos níveis 13, 14 e 15), que não mudam
 //   soltasAteNivel(n)  quantas das soltas já existem para um jogador de nível n (as que têm nivelMinimo <= n; lido de dados/enciclopedia.js)
 //   igual(a, b)    as duas listas têm os mesmos ids (sem olhar à ordem; a ordem de carga prova-se noutro sítio)
@@ -18,7 +18,7 @@ const CAMINHO = path.join(__dirname, '..', 'dados', 'ids-publicados.json');
 const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos', 'rimas'];
 const FICHEIRO_DO_TIPO = { 'visitas.js': 'visitas', 'niveis.js': 'niveis', 'historias.js': 'historias', 'capitulos.js': 'capitulos', 'objetivos.js': 'objetivos', 'enciclopedia.js': 'enciclopedia', 'palavras.js': 'palavras', 'provas.js': 'provas', 'rimas.js': 'rimas' };
 
-// Os pacotes dos níveis 11 a 22 (3 entradas da Enciclopédia cada) e as 3 extra que ficam a seguir às de Palmela, Azeitão e Sesimbra.
+// Os pacotes dos níveis 11 a 23 (3 entradas da Enciclopédia cada) e as 3 extra que ficam a seguir às de Palmela, Azeitão e Sesimbra.
 const PACOTES_DE_NIVEL = [
   'arrabida_biosfera', 'arrabida_plantas', 'arrabida_mar',
   'sado_reserva', 'sado_golfinhos', 'sado_troia',
@@ -31,7 +31,8 @@ const PACOTES_DE_NIVEL = [
   'sobreiro_cortica', 'sobreiro_assobiador', 'sobreiro_rolha',
   'bocage_poeta', 'bocage_casa', 'bocage_dia',
   'favaios_moscatel', 'favaios_adega', 'favaios_planalto',
-  'douro_1756', 'douro_unesco', 'douro_vales'
+  'douro_1756', 'douro_unesco', 'douro_vales',
+  'rabelo_barco', 'rabelo_gaia', 'rabelo_regata'
 ];
 
 const dados = JSON.parse(fs.readFileSync(CAMINHO, 'utf8'));
