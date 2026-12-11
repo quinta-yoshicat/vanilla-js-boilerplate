@@ -16,7 +16,7 @@ dadosAcrescentar('palavras', {
     pt: 'Líquido aguado que sai da prensa junto com o azeite e depois se separa dele.',
     en: 'Watery liquid that runs from the press with the oil and is later separated from it.',
     es: 'Líquido acuoso que sale de la prensa junto al aceite y luego se separa de él.',
-    fr: 'Liquide aqueux qui sort du pressoir avec l’huile d’olive et s’en sépare ensuite.', de: 'Wässrige Flüssigkeit, die zusammen mit dem Olivenöl aus der Presse kommt und sich danach davon trennt.'
+    fr: 'Liquide aqueux qui sort du pressoir avec l’huile d’olive et s’en sépare ensuite.', de: 'Wässrige Flüssigkeit, die zusammen mit dem Olivenöl aus der Presse kommt und sich danach davon trennt.', it: 'Liquido acquoso che esce dal torchio insieme all’olio d’oliva e poi se ne separa.'
   }
 });
 
@@ -27,7 +27,7 @@ dadosAcrescentar('palavras', {
     pt: 'aguardente feita a partir de vinho. Junta-se ao mosto para fazer vinhos como o Moscatel.',
     en: 'a spirit made from wine. It is added to the must to make wines like Moscatel.',
     es: 'aguardiente hecho a partir de vino. Se añade al mosto para hacer vinos como el Moscatel.',
-    fr: 'eau-de-vie faite à partir de vin. On l’ajoute au moût pour faire des vins comme le Moscatel.', de: 'Branntwein aus Wein. Er wird dem Most zugesetzt, um Weine wie den Moscatel zu machen.'
+    fr: 'eau-de-vie faite à partir de vin. On l’ajoute au moût pour faire des vins comme le Moscatel.', de: 'Branntwein aus Wein. Er wird dem Most zugesetzt, um Weine wie den Moscatel zu machen.', it: 'acquavite fatta con il vino. Si aggiunge al mosto per fare vini come il Moscatel.'
   }
 });
 
@@ -38,7 +38,7 @@ dadosAcrescentar('palavras', {
     pt: 'aparelho onde se ferve o vinho ou o bagaço para fazer aguardente.',
     en: 'a device in which wine or pomace is boiled to make a spirit.',
     es: 'aparato donde se hierve el vino o el orujo para hacer aguardiente.',
-    fr: 'appareil où l’on fait bouillir le vin ou le marc pour faire de l’eau-de-vie.', de: 'Gerät, in dem Wein oder Trester gekocht wird, um Branntwein zu gewinnen.'
+    fr: 'appareil où l’on fait bouillir le vin ou le marc pour faire de l’eau-de-vie.', de: 'Gerät, in dem Wein oder Trester gekocht wird, um Branntwein zu gewinnen.', it: 'apparecchio dove si fa bollire il vino o la vinaccia per fare l’acquavite.'
   }
 });
 
@@ -49,7 +49,7 @@ dadosAcrescentar('palavras', {
     pt: 'documento oficial em que o rei, ou outra autoridade, dá licença para fazer alguma coisa. O da feira era um alvará régio, isto é, do rei.',
     en: 'an official paper in which the king, or another authority, gives permission to do something. The fair\'s was a royal alvará, that is, one from the king.',
     es: 'documento oficial en el que el rey, u otra autoridad, da licencia para hacer algo. El de la feria era un alvará real, es decir, del rey.',
-    fr: 'acte officiel par lequel le roi, ou une autre autorité, donne la permission de faire quelque chose. Celui de la foire était un alvará royal, c’est-à-dire du roi.', de: 'Offizielles Dokument, in dem der König oder eine andere Behörde die Erlaubnis gibt, etwas zu tun. Das des Jahrmarkts war ein königlicher «Alvará», also vom König.'
+    fr: 'acte officiel par lequel le roi, ou une autre autorité, donne la permission de faire quelque chose. Celui de la foire était un alvará royal, c’est-à-dire du roi.', de: 'Offizielles Dokument, in dem der König oder eine andere Behörde die Erlaubnis gibt, etwas zu tun. Das des Jahrmarkts war ein königlicher «Alvará», also vom König.', it: 'documento ufficiale con cui il re, o un’altra autorità, dà il permesso di fare qualcosa. Quello della fiera era un alvará regio, cioè del re.'
   }
 });
 
@@ -60,7 +60,7 @@ dadosAcrescentar('palavras', {
     pt: 'Pessoa que cuida das colmeias e recolhe o mel das abelhas.',
     en: 'Person who looks after the beehives and collects the honey from the bees.',
     es: 'Persona que cuida de las colmenas y recoge la miel de las abejas.',
-    fr: 'Personne qui s’occupe des ruches et récolte le miel des abeilles.', de: 'Person, die sich um die Bienenstöcke kümmert und den Honig der Bienen erntet.'
+    fr: 'Personne qui s’occupe des ruches et récolte le miel des abeilles.', de: 'Person, die sich um die Bienenstöcke kümmert und den Honig der Bienen erntet.', it: 'Persona che si occupa delle arnie e raccoglie il miele delle api.'
   }
 });
 
@@ -71,7 +71,7 @@ dadosAcrescentar('palavras', {
     pt: 'Campo alagado onde se cultiva o arroz.',
     en: 'Flooded field where rice is grown.',
     es: 'Campo inundado donde se cultiva el arroz.',
-    fr: 'Champ inondé où l’on cultive le riz.', de: 'Überflutetes Feld, auf dem Reis angebaut wird.'
+    fr: 'Champ inondé où l’on cultive le riz.', de: 'Überflutetes Feld, auf dem Reis angebaut wird.', it: 'Campo allagato dove si coltiva il riso.'
   }
 });
 
@@ -82,7 +82,7 @@ dadosAcrescentar('palavras', {
     pt: 'videira nova, acabada de plantar.',
     en: 'a young vine, just planted.',
     es: 'vid joven, recién plantada.',
-    fr: 'jeune vigne, tout juste plantée.', de: 'Junge Rebe, gerade erst gepflanzt.'
+    fr: 'jeune vigne, tout juste plantée.', de: 'Junge Rebe, gerade erst gepflanzt.', it: 'vite giovane, appena piantata.'
   }
 });
 
@@ -93,7 +93,7 @@ dadosAcrescentar('palavras', {
     pt: 'aguardente feita com o bagaço, destilada no alambique.',
     en: 'a spirit made from the pomace (bagaço), distilled in the still.',
     es: 'aguardiente hecho con el orujo (bagaço), destilado en el alambique.',
-    fr: 'eau-de-vie faite avec le marc, distillée à l’alambic.', de: 'Branntwein aus Trester, in der Brennblase destilliert.'
+    fr: 'eau-de-vie faite avec le marc, distillée à l’alambic.', de: 'Branntwein aus Trester, in der Brennblase destilliert.', it: 'acquavite fatta con la vinaccia, distillata nell’alambicco.'
   }
 });
 
@@ -104,7 +104,7 @@ dadosAcrescentar('palavras', {
     pt: 'o que sobra das uvas depois de prensadas: as cascas e as grainhas.',
     en: 'what is left of the grapes after pressing: the skins and the seeds.',
     es: 'lo que queda de las uvas después de prensarlas: los hollejos y las pepitas.',
-    fr: 'ce qui reste des raisins après le pressage : les peaux et les pépins.', de: 'Das, was von den Trauben nach dem Pressen übrig bleibt: die Schalen und die Kerne.'
+    fr: 'ce qui reste des raisins après le pressage : les peaux et les pépins.', de: 'Das, was von den Trauben nach dem Pressen übrig bleibt: die Schalen und die Kerne.', it: 'ciò che resta dell’uva dopo la pressatura: le bucce e i vinaccioli.'
   }
 });
 
@@ -115,7 +115,7 @@ dadosAcrescentar('palavras', {
     pt: 'Água quente juntada à pasta antes de uma segunda prensagem.',
     en: 'Hot water added to the paste before a second pressing.',
     es: 'Agua caliente añadida a la pasta antes de un segundo prensado.',
-    fr: 'Eau chaude ajoutée à la pâte avant un second pressage.', de: 'Heißes Wasser, das vor einem zweiten Pressen unter die Masse gemischt wird.'
+    fr: 'Eau chaude ajoutée à la pâte avant un second pressage.', de: 'Heißes Wasser, das vor einem zweiten Pressen unter die Masse gemischt wird.', it: 'Acqua calda aggiunta alla pasta prima di una seconda pressatura.'
   }
 });
 
@@ -126,7 +126,7 @@ dadosAcrescentar('palavras', {
     pt: 'Planta de flor roxa que nasce sozinha no monte; a sua flor serve de coalho.',
     en: 'Plant with a purple flower that grows wild in the countryside; its flower is used as rennet.',
     es: 'Planta de flor morada que nace sola en el monte; su flor sirve de cuajo.',
-    fr: 'Plante à fleur violette qui pousse toute seule sur la colline ; sa fleur sert de présure.', de: 'Pflanze mit violetter Blüte, die von allein auf dem Hügel wächst; ihre Blüte dient als Lab.'
+    fr: 'Plante à fleur violette qui pousse toute seule sur la colline ; sa fleur sert de présure.', de: 'Pflanze mit violetter Blüte, die von allein auf dem Hügel wächst; ihre Blüte dient als Lab.', it: 'Pianta dal fiore viola che nasce da sola sul monte; il suo fiore serve da caglio.'
   }
 });
 
@@ -137,7 +137,7 @@ dadosAcrescentar('palavras', {
     pt: 'o tipo de uva, como o Moscatel ou o Castelão.',
     en: 'the type of grape, like Moscatel or Castelão.',
     es: 'el tipo de uva, como el Moscatel o el Castelão.',
-    fr: 'le type de raisin, comme le Moscatel ou le Castelão.', de: 'Die Art der Traube, wie der Moscatel oder der Castelão.'
+    fr: 'le type de raisin, comme le Moscatel ou le Castelão.', de: 'Die Art der Traube, wie der Moscatel oder der Castelão.', it: 'il tipo di uva, come il Moscatel o il Castelão.'
   }
 });
 
@@ -148,7 +148,7 @@ dadosAcrescentar('palavras', {
     pt: 'Animal marinho de corpo mole, parente do polvo e da lula, muito pescado no estuário do Sado.',
     en: 'Soft-bodied sea animal, a relative of the octopus and the squid, widely fished in the Sado estuary.',
     es: 'Animal marino de cuerpo blando, pariente del pulpo y del calamar, muy pescado en el estuario del Sado.',
-    fr: 'Animal marin au corps mou, parent du poulpe et du calmar, très pêché dans l’estuaire du Sado.', de: 'Weiches Meerestier, verwandt mit Oktopus und Tintenfisch, das in der Sado-Mündung viel gefangen wird.'
+    fr: 'Animal marin au corps mou, parent du poulpe et du calmar, très pêché dans l’estuaire du Sado.', de: 'Weiches Meerestier, verwandt mit Oktopus und Tintenfisch, das in der Sado-Mündung viel gefangen wird.', it: 'Animale marino dal corpo molle, parente del polpo e del calamaro, molto pescato nell’estuario del Sado.'
   }
 });
 
@@ -159,7 +159,7 @@ dadosAcrescentar('palavras', {
     pt: 'Aquilo que faz o leite coalhar e virar queijo. No queijo de Azeitão vem da flor de cardo.',
     en: 'What makes milk curdle and turn into cheese. In Azeitão cheese it comes from the cardoon flower.',
     es: 'Lo que hace cuajar la leche y convertirla en queso. En el queso de Azeitão procede de la flor de cardo.',
-    fr: 'Ce qui fait cailler le lait et le transforme en fromage. Dans le fromage d’Azeitão, elle vient de la fleur de chardon.', de: 'Das, was die Milch gerinnen lässt und zu Käse macht. Beim Käse aus Azeitão kommt es von der Distelblüte.'
+    fr: 'Ce qui fait cailler le lait et le transforme en fromage. Dans le fromage d’Azeitão, elle vient de la fleur de chardon.', de: 'Das, was die Milch gerinnen lässt und zu Käse macht. Beim Käse aus Azeitão kommt es von der Distelblüte.', it: 'Ciò che fa cagliare il latte e lo trasforma in formaggio. Nel formaggio di Azeitão viene dal fiore del cardo.'
   }
 });
 
@@ -170,7 +170,7 @@ dadosAcrescentar('palavras', {
     pt: 'Ave de bico comprido e achatado na ponta, como uma colher, que procura comida na água pouco funda.',
     en: 'Bird with a long bill, flattened at the tip like a spoon, that looks for food in shallow water.',
     es: 'Ave de pico largo y aplanado en la punta, como una cuchara, que busca comida en el agua poco profunda.',
-    fr: 'Oiseau au long bec aplati au bout, comme une cuillère, qui cherche sa nourriture dans l’eau peu profonde.', de: 'Vogel mit langem Schnabel, der an der Spitze flach ist wie ein Löffel und im seichten Wasser nach Futter sucht.'
+    fr: 'Oiseau au long bec aplati au bout, comme une cuillère, qui cherche sa nourriture dans l’eau peu profonde.', de: 'Vogel mit langem Schnabel, der an der Spitze flach ist wie ein Löffel und im seichten Wasser nach Futter sucht.', it: 'Uccello dal becco lungo e appiattito in punta, come un cucchiaio, che cerca il cibo nell’acqua poco profonda.'
   }
 });
 
@@ -181,7 +181,7 @@ dadosAcrescentar('palavras', {
     pt: 'Caixa onde vive uma colónia de abelhas e onde elas fazem o mel.',
     en: 'Box where a colony of bees lives and makes its honey.',
     es: 'Caja donde vive una colonia de abejas y donde hacen la miel.',
-    fr: 'Caisse où vit une colonie d’abeilles et où elles font le miel.', de: 'Kasten, in dem ein Bienenvolk lebt und in dem die Bienen den Honig machen.'
+    fr: 'Caisse où vit une colonie d’abeilles et où elles font le miel.', de: 'Kasten, in dem ein Bienenvolk lebt und in dem die Bienen den Honig machen.', it: 'Cassetta dove vive una colonia di api e dove esse fanno il miele.'
   }
 });
 
@@ -192,7 +192,7 @@ dadosAcrescentar('palavras', {
     pt: 'Armadilha de pesca, como uma gaiola, onde o choco ou o polvo entram e já não saem.',
     en: 'Fishing trap, like a cage, that cuttlefish or octopus go into and cannot get out of.',
     es: 'Trampa de pesca, como una jaula, en la que el choco o el pulpo entran y ya no salen.',
-    fr: 'Piège de pêche, comme une cage, où la seiche ou le poulpe entrent et ne ressortent plus.', de: 'Fangvorrichtung wie ein Käfig, in die der Tintenfisch oder der Oktopus hineingeht und nicht mehr herauskommt.'
+    fr: 'Piège de pêche, comme une cage, où la seiche ou le poulpe entrent et ne ressortent plus.', de: 'Fangvorrichtung wie ein Käfig, in die der Tintenfisch oder der Oktopus hineingeht und nicht mehr herauskommt.', it: 'Trappola da pesca, simile a una gabbia, dove la seppia o il polpo entrano e non escono più.'
   }
 });
 
@@ -203,7 +203,7 @@ dadosAcrescentar('palavras', {
     pt: 'Tanque raso onde o sal cristaliza no fim do circuito da salina.',
     en: 'Shallow pond where the salt crystallizes at the end of the salina circuit.',
     es: 'Estanque poco profundo donde cristaliza la sal al final del circuito de la salina.',
-    fr: 'Bassin peu profond où le sel cristallise à la fin du circuit de la saline.', de: 'Flaches Becken, in dem das Salz am Ende des Salinenkreislaufs kristallisiert.'
+    fr: 'Bassin peu profond où le sel cristallise à la fin du circuit de la saline.', de: 'Flaches Becken, in dem das Salz am Ende des Salinenkreislaufs kristallisiert.', it: 'Vasca bassa dove il sale cristallizza alla fine del circuito della salina.'
   }
 });
 
@@ -216,7 +216,7 @@ dadosAcrescentar('palavras', {
     es: 'el tiempo en que el mosto está en contacto con los hollejos, para ganar color y aroma.',
     fr: 'le temps pendant lequel le moût reste en contact avec les peaux, pour gagner en couleur et en arôme.',
     ptbr: 'o tempo em que o mosto fica em contato com as cascas, para ganhar cor e aroma.',
-    de: 'Die Zeit, in der der Most mit den Schalen in Kontakt bleibt, um Farbe und Aroma zu gewinnen.'
+    de: 'Die Zeit, in der der Most mit den Schalen in Kontakt bleibt, um Farbe und Aroma zu gewinnen.', it: 'il tempo in cui il mosto resta a contatto con le bucce, per acquistare colore e aroma.'
   }
 });
 
@@ -227,7 +227,7 @@ dadosAcrescentar('palavras', {
     pt: 'Primeiro descortiçamento de um sobreiro.',
     en: 'First stripping of a cork oak.',
     es: 'Primer descorche de un alcornoque.',
-    fr: 'Premier démasclage d’un chêne-liège.', de: 'Erste Schälung einer Korkeiche.'
+    fr: 'Premier démasclage d’un chêne-liège.', de: 'Erste Schälung einer Korkeiche.', it: 'Prima scortecciatura di una quercia da sughero.'
   }
 });
 
@@ -238,7 +238,7 @@ dadosAcrescentar('palavras', {
     pt: 'Denominação de Origem Protegida: um nome protegido por lei, que só se usa se o produto vier daquela região.',
     en: 'PDO (Protected Designation of Origin): a name protected by law, used only if the product comes from that region.',
     es: 'DOP (Denominación de Origen Protegida): un nombre protegido por ley, que solo se usa si el producto viene de esa región.',
-    fr: 'Appellation d’Origine Protégée : un nom protégé par la loi, qu’on ne peut utiliser que si le produit vient de cette région.', de: 'Geschützte Ursprungsbezeichnung: ein gesetzlich geschützter Name, der nur verwendet werden darf, wenn das Erzeugnis aus dieser Region kommt.'
+    fr: 'Appellation d’Origine Protégée : un nom protégé par la loi, qu’on ne peut utiliser que si le produit vient de cette région.', de: 'Geschützte Ursprungsbezeichnung: ein gesetzlich geschützter Name, der nur verwendet werden darf, wenn das Erzeugnis aus dieser Region kommt.', it: 'Denominazione di Origine Protetta: un nome protetto dalla legge, che si può usare solo se il prodotto viene da quella regione.'
   }
 });
 
@@ -249,7 +249,7 @@ dadosAcrescentar('palavras', {
     pt: 'Camada viva por baixo da cortiça, que o machado não pode ferir.',
     en: 'Living layer under the cork that the axe must not hurt.',
     es: 'Capa viva bajo el corcho que el hacha no debe dañar.',
-    fr: 'Couche vivante sous le liège, que la hache ne doit pas blesser.', de: 'Lebendige Schicht unter dem Kork, die die Axt nicht verletzen darf.'
+    fr: 'Couche vivante sous le liège, que la hache ne doit pas blesser.', de: 'Lebendige Schicht unter dem Kork, die die Axt nicht verletzen darf.', it: 'Strato vivo sotto il sughero, che l’ascia non deve ferire.'
   }
 });
 
@@ -260,7 +260,7 @@ dadosAcrescentar('palavras', {
     pt: 'o sítio onde um rio entra no mar e a água doce se mistura com a salgada.',
     en: 'the place where a river meets the sea and fresh water mixes with salt water.',
     es: 'el lugar donde un río entra en el mar y el agua dulce se mezcla con la salada.',
-    fr: 'l’endroit où un fleuve se jette dans la mer et où l’eau douce se mélange à l’eau salée.', de: 'Der Ort, an dem ein Fluss ins Meer mündet und sich das Süßwasser mit dem Salzwasser mischt.'
+    fr: 'l’endroit où un fleuve se jette dans la mer et où l’eau douce se mélange à l’eau salée.', de: 'Der Ort, an dem ein Fluss ins Meer mündet und sich das Süßwasser mit dem Salzwasser mischt.', it: 'il luogo dove un fiume sfocia nel mare e l’acqua dolce si mescola con quella salata.'
   }
 });
 
@@ -271,7 +271,7 @@ dadosAcrescentar('palavras', {
     pt: 'pessoa que vende numa feira, na sua banca.',
     en: 'a person who sells at a fair, at their stall.',
     es: 'persona que vende en una feria, en su puesto.',
-    fr: 'personne qui vend dans une foire, à son stand.', de: 'Person, die auf einem Jahrmarkt an ihrem Stand verkauft.'
+    fr: 'personne qui vend dans une foire, à son stand.', de: 'Person, die auf einem Jahrmarkt an ihrem Stand verkauft.', it: 'persona che vende in una fiera, al suo banco.'
   }
 });
 
@@ -282,7 +282,7 @@ dadosAcrescentar('palavras', {
     pt: 'Película fina de cristais que se forma à superfície da água da salina quando há evaporação intensa e tempo estável.',
     en: 'Thin film of crystals that forms on the surface of the salina water when evaporation is intense and the weather is stable.',
     es: 'Fina película de cristales que se forma en la superficie del agua de la salina cuando hay evaporación intensa y tiempo estable.',
-    fr: 'Fine pellicule de cristaux qui se forme à la surface de l’eau de la saline quand l’évaporation est intense et le temps stable.', de: 'Dünne Haut aus Kristallen, die sich bei starker Verdunstung und beständigem Wetter auf der Wasseroberfläche der Saline bildet.'
+    fr: 'Fine pellicule de cristaux qui se forme à la surface de l’eau de la saline quand l’évaporation est intense et le temps stable.', de: 'Dünne Haut aus Kristallen, die sich bei starker Verdunstung und beständigem Wetter auf der Wasseroberfläche der Saline bildet.', it: 'Sottile pellicola di cristalli che si forma sulla superficie dell’acqua della salina quando l’evaporazione è intensa e il tempo è stabile.'
   }
 });
 
@@ -293,7 +293,7 @@ dadosAcrescentar('palavras', {
     pt: 'juntar aguardente ao mosto para parar a fermentação: o vinho fica doce e mais forte.',
     en: 'to add spirit to the must to stop the fermentation: the wine stays sweet and gets stronger.',
     es: 'añadir aguardiente al mosto para detener la fermentación: el vino queda dulce y más fuerte.',
-    fr: 'ajouter de l’eau-de-vie au moût pour arrêter la fermentation : le vin reste doux et devient plus fort.', de: 'Branntwein in den Most geben, um die Gärung zu stoppen: Der Wein wird süß und stärker.'
+    fr: 'ajouter de l’eau-de-vie au moût pour arrêter la fermentation : le vin reste doux et devient plus fort.', de: 'Branntwein in den Most geben, um die Gärung zu stoppen: Der Wein wird süß und stärker.', it: 'aggiungere acquavite al mosto per fermare la fermentazione: il vino resta dolce e diventa più forte.'
   }
 });
 
@@ -304,7 +304,7 @@ dadosAcrescentar('palavras', {
     pt: 'Mó de pedra que esmaga a azeitona no lagar.',
     en: 'Stone wheel that crushes the olives in the mill.',
     es: 'Rueda de piedra que machaca la aceituna en la almazara.',
-    fr: 'Meule de pierre qui écrase l’olive au Lagar.', de: 'Steinmühle, die im Lagar die Oliven zerquetscht.'
+    fr: 'Meule de pierre qui écrase l’olive au Lagar.', de: 'Steinmühle, die im Lagar die Oliven zerquetscht.', it: 'Macina di pietra che schiaccia l’oliva nel frantoio.'
   }
 });
 
@@ -315,7 +315,7 @@ dadosAcrescentar('palavras', {
     pt: 'bebida doce feita com mosto e aguardente, típica de festas como o São Martinho.',
     en: 'a sweet drink made from must and spirit, typical of festivals like St. Martin.',
     es: 'bebida dulce hecha con mosto y aguardiente, típica de fiestas como San Martín.',
-    fr: 'boisson douce faite de moût et d’eau-de-vie, typique de fêtes comme la Saint-Martin.', de: 'Süßes Getränk aus Most und Branntwein, typisch für Feste wie Sankt Martin.'
+    fr: 'boisson douce faite de moût et d’eau-de-vie, typique de fêtes comme la Saint-Martin.', de: 'Süßes Getränk aus Most und Branntwein, typisch für Feste wie Sankt Martin.', it: 'bevanda dolce fatta con mosto e acquavite, tipica di feste come San Martino.'
   }
 });
 
@@ -326,7 +326,7 @@ dadosAcrescentar('palavras', {
     pt: 'o sítio onde se pisam e espremem as uvas.',
     en: 'the place where grapes are trodden and pressed.',
     es: 'el lugar donde se pisan y se exprimen las uvas.',
-    fr: 'l’endroit où l’on foule et presse les raisins.', de: 'Der Ort, an dem die Trauben gestampft und ausgepresst werden.'
+    fr: 'l’endroit où l’on foule et presse les raisins.', de: 'Der Ort, an dem die Trauben gestampft und ausgepresst werden.', it: 'il luogo dove si pigiano e si spremono le uve.'
   }
 });
 
@@ -337,7 +337,7 @@ dadosAcrescentar('palavras', {
     pt: 'festa de outono, por volta do São Martinho, em que se assam castanhas na fogueira e se prova o vinho novo.',
     en: "an autumn festival, around St. Martin's Day, where chestnuts are roasted on the bonfire and the new wine is tasted.",
     es: 'fiesta de otoño, en torno a San Martín, en la que se asan castañas en la hoguera y se prueba el vino nuevo.',
-    fr: 'fête d’automne, vers la Saint-Martin, où l’on grille des châtaignes au feu et où l’on goûte le vin nouveau.', de: 'Herbstfest um Sankt Martin, bei dem man Kastanien am Feuer röstet und den neuen Wein kostet.'
+    fr: 'fête d’automne, vers la Saint-Martin, où l’on grille des châtaignes au feu et où l’on goûte le vin nouveau.', de: 'Herbstfest um Sankt Martin, bei dem man Kastanien am Feuer röstet und den neuen Wein kostet.', it: 'festa d’autunno, verso San Martino, in cui si arrostiscono le castagne sul fuoco e si assaggia il vino nuovo.'
   }
 });
 
@@ -348,7 +348,7 @@ dadosAcrescentar('palavras', {
     pt: 'bairro de Setúbal onde fica o Parque Sant\'Iago, que é onde se faz a feira.',
     en: 'a neighbourhood of Setúbal where Parque Sant\'Iago is, which is where the fair is held.',
     es: 'barrio de Setúbal donde está el Parque Sant\'Iago, que es donde se hace la feria.',
-    fr: 'quartier de Setúbal où se trouve le Parc Sant’Iago, là où se tient la foire.', de: 'Stadtteil von Setúbal, in dem der Sant’Iago-Park liegt, wo der Jahrmarkt stattfindet.'
+    fr: 'quartier de Setúbal où se trouve le Parc Sant’Iago, là où se tient la foire.', de: 'Stadtteil von Setúbal, in dem der Sant’Iago-Park liegt, wo der Jahrmarkt stattfindet.', it: 'quartiere di Setúbal dove si trova il Parco Sant’Iago, che è dove si tiene la fiera.'
   }
 });
 
@@ -359,7 +359,7 @@ dadosAcrescentar('palavras', {
     pt: 'Pagamento em azeite que se dava ao lagar pelo trabalho.',
     en: 'Payment in olive oil given to the mill for its work.',
     es: 'Pago en aceite que se daba a la almazara por su trabajo.',
-    fr: 'Paiement en huile d’olive que l’on donnait au Lagar pour le travail.', de: 'Bezahlung in Olivenöl, die man der Ölmühle für die Arbeit gab.'
+    fr: 'Paiement en huile d’olive que l’on donnait au Lagar pour le travail.', de: 'Bezahlung in Olivenöl, die man der Ölmühle für die Arbeit gab.', it: 'Pagamento in olio d’oliva che si dava al frantoio per il lavoro.'
   }
 });
 
@@ -370,7 +370,7 @@ dadosAcrescentar('palavras', {
     pt: 'Salineiro que governa a água, a salinidade e a colheita numa salina.',
     en: 'Salt worker who manages the water, the salinity and the harvest in a salina.',
     es: 'Salinero que gobierna el agua, la salinidad y la cosecha en una salina.',
-    fr: 'Saunier qui gère l’eau, la salinité et la récolte dans une saline.', de: 'Salinenarbeiter, der in einer Saline das Wasser, den Salzgehalt und die Ernte lenkt.'
+    fr: 'Saunier qui gère l’eau, la salinité et la récolte dans une saline.', de: 'Salinenarbeiter, der in einer Saline das Wasser, den Salzgehalt und die Ernte lenkt.', it: 'Salinaro che governa l’acqua, la salinità e la raccolta in una salina.'
   }
 });
 
@@ -381,7 +381,7 @@ dadosAcrescentar('palavras', {
     pt: 'doença da vinha que aparece com humidade e chuva.',
     en: 'a vine disease that appears with humidity and rain.',
     es: 'enfermedad de la vid que aparece con humedad y lluvia.',
-    fr: 'maladie de la vigne qui apparaît avec l’humidité et la pluie.', de: 'Rebkrankheit, die bei Feuchtigkeit und Regen auftritt.'
+    fr: 'maladie de la vigne qui apparaît avec l’humidité et la pluie.', de: 'Rebkrankheit, die bei Feuchtigkeit und Regen auftritt.', it: 'malattia della vite che compare con l’umidità e la pioggia.'
   }
 });
 
@@ -392,7 +392,7 @@ dadosAcrescentar('palavras', {
     pt: 'A parte branca de dentro do pinhão, depois de tirada a casca.',
     en: 'The white part inside the pine nut, after the shell is removed.',
     es: 'La parte blanca del interior del piñón, una vez quitada la cáscara.',
-    fr: 'La partie blanche à l’intérieur du pignon, une fois la coque retirée.', de: 'Der weiße Teil im Inneren des Pinienkerns, nachdem die Schale entfernt wurde.'
+    fr: 'La partie blanche à l’intérieur du pignon, une fois la coque retirée.', de: 'Der weiße Teil im Inneren des Pinienkerns, nachdem die Schale entfernt wurde.', it: 'La parte bianca all’interno del pinolo, dopo aver tolto il guscio.'
   }
 });
 
@@ -403,7 +403,7 @@ dadosAcrescentar('palavras', {
     pt: 'Quem recolhe as pranchas de cortiça que se soltam do sobreiro.',
     en: 'Worker who gathers the cork planks that come off the tree.',
     es: 'Trabajador que recoge las planchas de corcho que se sueltan del árbol.',
-    fr: 'Celui qui ramasse les planches de liège détachées du chêne-liège.', de: 'Wer die Korkplatten einsammelt, die sich von der Korkeiche lösen.'
+    fr: 'Celui qui ramasse les planches de liège détachées du chêne-liège.', de: 'Wer die Korkplatten einsammelt, die sich von der Korkeiche lösen.', it: 'Chi raccoglie le plance di sughero che si staccano dalla quercia da sughero.'
   }
 });
 
@@ -414,7 +414,7 @@ dadosAcrescentar('palavras', {
     pt: 'paisagem de sobreiros, com pasto por baixo.',
     en: 'a landscape of cork oaks, with pasture underneath.',
     es: 'paisaje de alcornoques, con pasto debajo.',
-    fr: 'paysage de chênes-lièges, avec des pâturages en dessous.', de: 'Landschaft aus Korkeichen mit Weide darunter.'
+    fr: 'paysage de chênes-lièges, avec des pâturages en dessous.', de: 'Landschaft aus Korkeichen mit Weide darunter.', it: 'paesaggio di querce da sughero, con il pascolo sotto.'
   }
 });
 
@@ -427,7 +427,7 @@ dadosAcrescentar('palavras', {
     es: 'el zumo de las uvas, antes de convertirse en vino.',
     fr: 'le jus des raisins, avant qu’il devienne du vin.',
     ptbr: 'o suco das uvas, antes de virar vinho.',
-    de: 'Der Saft der Trauben, bevor er zu Wein wird.'
+    de: 'Der Saft der Trauben, bevor er zu Wein wird.', it: 'il succo dell’uva, prima che diventi vino.'
   }
 });
 
@@ -438,7 +438,7 @@ dadosAcrescentar('palavras', {
     pt: 'Líquido açucarado que as flores produzem e de que as abelhas fazem o mel.',
     en: 'Sugary liquid that flowers produce and that bees turn into honey.',
     es: 'Líquido azucarado que producen las flores y con el que las abejas hacen la miel.',
-    fr: 'Liquide sucré que produisent les fleurs et dont les abeilles font le miel.', de: 'Zuckerhaltige Flüssigkeit, die die Blüten bilden und aus der die Bienen den Honig machen.'
+    fr: 'Liquide sucré que produisent les fleurs et dont les abeilles font le miel.', de: 'Zuckerhaltige Flüssigkeit, die die Blüten bilden und aus der die Bienen den Honig machen.', it: 'Liquido zuccherino che i fiori producono e di cui le api fanno il miele.'
   }
 });
 
@@ -449,7 +449,7 @@ dadosAcrescentar('palavras', {
     pt: 'doença da vinha que aparece com calor, e deixa um pó esbranquiçado nas folhas.',
     en: 'a vine disease that appears with heat, and leaves a whitish powder on the leaves.',
     es: 'enfermedad de la vid que aparece con calor y deja un polvo blanquecino en las hojas.',
-    fr: 'maladie de la vigne qui apparaît avec la chaleur et laisse une poudre blanchâtre sur les feuilles.', de: 'Rebkrankheit, die bei Hitze auftritt und einen weißlichen Staub auf den Blättern hinterlässt.'
+    fr: 'maladie de la vigne qui apparaît avec la chaleur et laisse une poudre blanchâtre sur les feuilles.', de: 'Rebkrankheit, die bei Hitze auftritt und einen weißlichen Staub auf den Blättern hinterlässt.', it: 'malattia della vite che compare con il caldo e lascia una polvere biancastra sulle foglie.'
   }
 });
 
@@ -460,7 +460,7 @@ dadosAcrescentar('palavras', {
     pt: 'a cápsula espinhosa que protege as castanhas e se abre no outono (não é o animal).',
     en: 'the spiny husk that protects the chestnuts and opens in autumn (not the animal).',
     es: 'la cápsula espinosa que protege las castañas y se abre en otoño (no es el animal).',
-    fr: 'l’enveloppe épineuse qui protège les châtaignes et s’ouvre en automne (ce n’est pas l’animal).', de: 'Die stachelige Hülle, die die Kastanien schützt und sich im Herbst öffnet (nicht das Tier).'
+    fr: 'l’enveloppe épineuse qui protège les châtaignes et s’ouvre en automne (ce n’est pas l’animal).', de: 'Die stachelige Hülle, die die Kastanien schützt und sich im Herbst öffnet (nicht das Tier).', it: 'il baccello spinoso che protegge le castagne e si apre in autunno (non è l’animale).'
   }
 });
 
@@ -471,7 +471,7 @@ dadosAcrescentar('palavras', {
     pt: 'Fruto do pinheiro, em forma de ovo, que guarda os pinhões lá dentro.',
     en: 'The fruit of the pine tree, egg-shaped, that keeps the pine nuts inside.',
     es: 'Fruto del pino, con forma de huevo, que guarda los piñones dentro.',
-    fr: 'Fruit du pin, en forme d’œuf, qui garde les pignons à l’intérieur.', de: 'Frucht der Pinie, eiförmig, die die Pinienkerne in ihrem Inneren birgt.'
+    fr: 'Fruit du pin, en forme d’œuf, qui garde les pignons à l’intérieur.', de: 'Frucht der Pinie, eiförmig, die die Pinienkerne in ihrem Inneren birgt.', it: 'Frutto del pino, a forma di uovo, che custodisce i pinoli al suo interno.'
   }
 });
 
@@ -482,7 +482,7 @@ dadosAcrescentar('palavras', {
     pt: 'Floresta de pinheiros.',
     en: 'A forest of pine trees.',
     es: 'Bosque de pinos.',
-    fr: 'Forêt de pins.', de: 'Wald aus Pinien.'
+    fr: 'Forêt de pins.', de: 'Wald aus Pinien.', it: 'Foresta di pini.'
   }
 });
 
@@ -493,7 +493,7 @@ dadosAcrescentar('palavras', {
     pt: 'terra deixada a descansar, sem plantar nada.',
     en: 'land left to rest, with nothing planted.',
     es: 'tierra que se deja descansar, sin plantar nada.',
-    fr: 'terre laissée au repos, sans rien planter.', de: 'Land, das ruhen gelassen wird, ohne dass etwas gepflanzt wird.'
+    fr: 'terre laissée au repos, sans rien planter.', de: 'Land, das ruhen gelassen wird, ohne dass etwas gepflanzt wird.', it: 'terra lasciata a riposo, senza piantare niente.'
   }
 });
 
@@ -504,7 +504,7 @@ dadosAcrescentar('palavras', {
     pt: 'a colheita do sal nas salinas.',
     en: 'the salt harvest in the salt pans.',
     es: 'la cosecha de la sal en las salinas.',
-    fr: 'la récolte du sel dans les salines.', de: 'Die Ernte des Salzes in den Salinen.'
+    fr: 'la récolte du sel dans les salines.', de: 'Die Ernte des Salzes in den Salinen.', it: 'la raccolta del sale nelle saline.'
   }
 });
 
@@ -515,7 +515,7 @@ dadosAcrescentar('palavras', {
     pt: 'Terreno que se rega com água de albufeiras ou canais, para as culturas crescerem no verão.',
     en: 'Land that is watered from reservoirs or canals so that crops can grow in summer.',
     es: 'Terreno que se riega con agua de embalses o canales para que los cultivos crezcan en verano.',
-    fr: 'Terrain que l’on irrigue avec l’eau de retenues ou de canaux, pour que les cultures poussent en été.', de: 'Gelände, das mit Wasser aus Stauseen oder Kanälen bewässert wird, damit die Kulturen im Sommer wachsen.'
+    fr: 'Terrain que l’on irrigue avec l’eau de retenues ou de canaux, pour que les cultures poussent en été.', de: 'Gelände, das mit Wasser aus Stauseen oder Kanälen bewässert wird, damit die Kulturen im Sommer wachsen.', it: 'Terreno che si irriga con l’acqua di bacini o canali, perché le colture crescano d’estate.'
   }
 });
 
@@ -526,7 +526,7 @@ dadosAcrescentar('palavras', {
     pt: 'Golfinho grande e robusto; no Sado vive uma comunidade que ali fica o ano inteiro.',
     en: 'Large, robust dolphin; in the Sado estuary there is a community that stays there all year round.',
     es: 'Delfín grande y robusto; en el Sado vive una comunidad que se queda allí todo el año.',
-    fr: 'Grand dauphin robuste ; dans le Sado vit une communauté qui y reste toute l’année.', de: 'Großer, kräftiger Delfin; im Sado lebt eine Gemeinschaft, die das ganze Jahr dort bleibt.'
+    fr: 'Grand dauphin robuste ; dans le Sado vit une communauté qui y reste toute l’année.', de: 'Großer, kräftiger Delfin; im Sado lebt eine Gemeinschaft, die das ganze Jahr dort bleibt.', it: 'Delfino grande e robusto; nel Sado vive una comunità che ci resta tutto l’anno.'
   }
 });
 
@@ -537,7 +537,7 @@ dadosAcrescentar('palavras', {
     pt: 'Planta aromática de flores roxas, parecida com a lavanda, comum nas serras e boa para as abelhas.',
     en: 'Aromatic plant with purple flowers, similar to lavender, common in the hills and good for bees.',
     es: 'Planta aromática de flores moradas, parecida a la lavanda, común en las sierras y buena para las abejas.',
-    fr: 'Plante aromatique à fleurs violettes, semblable à la lavande, courante dans les montagnes et bonne pour les abeilles.', de: 'Aromatische Pflanze mit violetten Blüten, dem Lavendel ähnlich, häufig in den Bergen und gut für die Bienen.'
+    fr: 'Plante aromatique à fleurs violettes, semblable à la lavande, courante dans les montagnes et bonne pour les abeilles.', de: 'Aromatische Pflanze mit violetten Blüten, dem Lavendel ähnlich, häufig in den Bergen und gut für die Bienen.', it: 'Pianta aromatica dai fiori viola, simile alla lavanda, comune sulle montagne e buona per le api.'
   }
 });
 
@@ -548,7 +548,7 @@ dadosAcrescentar('palavras', {
     pt: 'Cesto redondo, de esparto, onde se põe a pasta da azeitona para a prensa.',
     en: 'Round esparto basket that holds the olive paste for the press.',
     es: 'Cesto redondo de esparto que sostiene la pasta de aceituna en la prensa.',
-    fr: 'Panier rond, en sparte, où l’on met la pâte d’olive pour le pressoir.', de: 'Runder Korb aus Espartogras, in den die Olivenmasse für die Presse gelegt wird.'
+    fr: 'Panier rond, en sparte, où l’on met la pâte d’olive pour le pressoir.', de: 'Runder Korb aus Espartogras, in den die Olivenmasse für die Presse gelegt wird.', it: 'Cesto rotondo, di sparto, dove si mette la pasta delle olive per il torchio.'
   }
 });
 
@@ -559,7 +559,7 @@ dadosAcrescentar('palavras', {
     pt: 'Líquido que sai do queijo quando se espreme a massa.',
     en: 'Liquid that comes out of the cheese when the curd is pressed.',
     es: 'Líquido que sale del queso cuando se prensa la masa.',
-    fr: 'Liquide qui sort du fromage quand on presse la pâte.', de: 'Flüssigkeit, die aus dem Käse austritt, wenn die Masse ausgepresst wird.'
+    fr: 'Liquide qui sort du fromage quand on presse la pâte.', de: 'Flüssigkeit, die aus dem Käse austritt, wenn die Masse ausgepresst wird.', it: 'Liquido che esce dal formaggio quando si spreme la massa.'
   }
 });
 
@@ -570,7 +570,7 @@ dadosAcrescentar('palavras', {
     pt: 'pomar de castanheiros.',
     en: 'an orchard of chestnut trees.',
     es: 'castañar: terreno poblado de castaños.',
-    fr: 'verger de châtaigniers.', de: 'Obstgarten aus Kastanienbäumen.'
+    fr: 'verger de châtaigniers.', de: 'Obstgarten aus Kastanienbäumen.', it: 'frutteto di castagni.'
   }
 });
 
@@ -581,7 +581,7 @@ dadosAcrescentar('palavras', {
     pt: 'Campanha de extração da cortiça, de maio a agosto.',
     en: 'The cork harvest season, from May to August.',
     es: 'Campaña de extracción del corcho, de mayo a agosto.',
-    fr: 'Campagne de levée du liège, de mai à août.', de: 'Die Zeit des Korkschälens, von Mai bis August.'
+    fr: 'Campagne de levée du liège, de mai à août.', de: 'Die Zeit des Korkschälens, von Mai bis August.', it: 'Campagna di estrazione del sughero, da maggio ad agosto.'
   }
 });
 
@@ -592,7 +592,7 @@ dadosAcrescentar('palavras', {
     pt: 'vinho que ia de barco para terras distantes e voltava: a viagem melhorava-o.',
     en: 'wine that went by ship to faraway lands and came back: the voyage improved it.',
     es: 'vino que iba en barco a tierras lejanas y volvía: el viaje lo mejoraba.',
-    fr: 'vin qui partait en bateau vers des terres lointaines et revenait : le voyage l’améliorait.', de: 'Wein, der per Schiff in ferne Länder fuhr und zurückkam: Die Reise machte ihn besser.'
+    fr: 'vin qui partait en bateau vers des terres lointaines et revenait : le voyage l’améliorait.', de: 'Wein, der per Schiff in ferne Länder fuhr und zurückkam: Die Reise machte ihn besser.', it: 'vino che partiva in barca verso terre lontane e tornava: il viaggio lo migliorava.'
   }
 });
 
@@ -603,6 +603,6 @@ dadosAcrescentar('palavras', {
     pt: 'vinho a que se junta aguardente, por isso é mais forte e doce.',
     en: 'wine to which spirit is added, so it is stronger and sweet.',
     es: 'vino al que se añade aguardiente, por eso es más fuerte y dulce.',
-    fr: 'vin auquel on ajoute de l’eau-de-vie, ce qui le rend plus fort et plus doux.', de: 'Wein, dem Branntwein zugesetzt wird, weshalb er stärker und süßer ist.'
+    fr: 'vin auquel on ajoute de l’eau-de-vie, ce qui le rend plus fort et plus doux.', de: 'Wein, dem Branntwein zugesetzt wird, weshalb er stärker und süßer ist.', it: 'vino a cui si aggiunge acquavite, perciò è più forte e dolce.'
   }
 });
