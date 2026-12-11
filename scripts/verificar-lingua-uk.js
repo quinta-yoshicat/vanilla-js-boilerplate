@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// O ucraniano (uk) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_UK_ATIVA = false, em js/i18n.js).
-// a) desligada: o botão «Українська» está escondido, o jogo recusa 'uk' (setLanguage, selecionarLingua, um save com 'uk')
-//    e as outras línguas continuam a escolher-se;
+// O ucraniano (uk) é uma língua OPCIONAL e está LIGADA (constante única LINGUA_UK_ATIVA = true, em js/i18n.js).
+// a) ligada: o botão «🇺🇦 Українська» aparece, escolhê-lo muda a língua, o <html lang> (uk) e o locale (uk-UA) e fica no save;
+//    uma chave sem uk cai no português; a Nunito tem o cirílico (o botão mostra-se na fonte do jogo). Com a constante a false
+//    o botão esconde-se e o jogo recusa 'uk' (setLanguage, selecionarLingua, um save com 'uk');
 // b) a reserva é o português, chave a chave, nunca o inglês; TRANSLATIONS.uk não tem chaves que não existam em pt;
 // c) js/dados.js: uk é opcional (aceite se vier, nunca exigido; vazio ou com < > & é recusado) e a prova às cegas tem regras em uk.
 // Parte 1 (textos base): TRANSLATIONS.uk com todas as chaves de it (mesmos marcadores, tags e símbolos que pt), Proteger,
@@ -16,8 +17,9 @@
 // grafia, os números iguais aos de pt, as palavras que ficam em português (marnoto, redura, desbóia, entrecasco, maquia,
 // alvará régio, pousada, Assobiador…), o vocabulário fixo (Припливний млин, олійня, каракатиця, риба-шабля) e as provas às
 // cegas em uk (sem números, tempo nem Fygmo; descrições sem nome de cor; só a linha que ensina diz a sua).
-// No fim conta onde há fr sem uk: nas partes 1 a 3 tem de ser zero; o resto (a lista da Enciclopédia no código e as rimas)
-// fica para a parte 4 e só se mostra com UK_COMPLETO_VERBOSO=1.
+// Parte 4: a Enciclopédia no código (ENCYCLOPEDIA_ENTRIES.uk, mesmos ids, ordem e atributos que pt), a prova com uk (js/prova.js)
+// e as 12 rimas do dia em uk (a certa rima com a linha1, as erradas não). No fim conta onde há fr sem uk: tem de ser zero em
+// tudo (i18n, festas, dados, Estrada, Caderno, Enciclopédia, rimas); UK_COMPLETO_RELATORIO=1 mostra a contagem.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-uk.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -42,6 +44,55 @@ ok(botao !== null, 'o index.html devia ter o botão «Українська» (li
 ok(botao && /selecionarLingua\('uk'\)/.test(botao[0]) && /id="btn-lingua-uk"/.test(botao[0]), 'o botão «Українська» devia ter id btn-lingua-uk e chamar selecionarLingua(\'uk\')');
 ok((html.match(/selecionarLingua\('/g) || []).length === 8, 'o ecrã Escolher Língua devia ter 8 botões de língua (pt, ptbr, en, es, fr, de, it, uk)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk"].every(function (l) { return TRANSLATIONS[l]["lingua.uk"] === "🇺🇦 Українська"; })'), 'lingua.uk devia existir em pt, en, es, fr, de, it e uk');
+
+if (ativa === true) {
+  // a) ligado: o botão «🇺🇦 Українська» aparece, o jogo aceita 'uk', o <html lang> acompanha e a escolha fica guardada.
+  ev('document.documentElement = { lang: "" }');
+  ev('document.getElementById("btn-lingua-uk").hidden = true');   // como está no index.html à partida
+  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'no index.html o botão «Українська» começa com hidden (o jogo é que o mostra)');
+  ev('renderLinguaScreen()');
+  ok(ev('document.getElementById("btn-lingua-uk").hidden') === false, 'com LINGUA_UK_ATIVA a true o botão «Українська» devia aparecer no ecrã Escolher Língua (sem hidden)');
+  ok(botao && />🇺🇦 Українська</.test(html.slice(html.indexOf(botao[0]), html.indexOf('</button>', html.indexOf(botao[0])) + 1)), 'o botão diz «🇺🇦 Українська»');
+  ok(ev('linguaDisponivel("uk")') === true, 'com LINGUA_UK_ATIVA a true o ucraniano devia estar disponível');
+  ok(ev('currentLang') === 'uk' && ev('state.lang') === 'uk', 'um save com lang "uk" devia ler-se como ucraniano com o ucraniano ligado');
+  ok(ev('t("home.title")') === ev('TRANSLATIONS.uk["home.title"]') && ev('t("home.title")') !== ev('TRANSLATIONS.pt["home.title"]'), 'com o save em ucraniano t() devia dar os textos em ucraniano');
+  ok(ev('localeAtual()') === 'uk-UA', 'o locale (datas, meses) em ucraniano é uk-UA');
+  // Quem não tem ucraniano numa chave cai no português (nunca no inglês).
+  ok(ev('(function () { const k = "camara.fala", c = Object.assign({}, TRANSLATIONS.uk); delete TRANSLATIONS.uk[k]; const r = t(k); Object.keys(TRANSLATIONS.uk).forEach(function (x) { delete TRANSLATIONS.uk[x]; }); Object.assign(TRANSLATIONS.uk, c); return r === TRANSLATIONS.pt[k] && r !== TRANSLATIONS.en[k]; })()'), 'uma chave sem ucraniano devia dar o português (pt) com o save em ucraniano, nunca o inglês');
+  ok(ev('textoNaLingua({ pt: "P", en: "E", es: "S", fr: "F" })') === 'P', 'um texto de dados sem uk devia dar o português com o save em ucraniano');
+  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');   // o ecrã e o balão não existem aqui
+  ['en', 'fr', 'de', 'it'].forEach(function (l) {
+    ev('setLanguage("' + l + '")');
+    ok(ev('currentLang') === l && ev('document.documentElement.lang') === l, 'a língua ' + l + ' continua a escolher-se (e o <html lang> acompanha)');
+  });
+  ev('selecionarLingua("uk")');
+  ok(ev('currentLang') === 'uk' && ev('state.lang') === 'uk', 'escolher «Українська» devia mudar a língua para uk e guardá-la em state.lang');
+  ok(ev('document.documentElement.lang') === 'uk', 'ao escolher ucraniano o <html lang> devia passar a uk');
+  ok(ev('__irPara') === 'home', 'escolher a língua devia voltar ao ecrã inicial');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'uk', 'a escolha do ucraniano devia ficar guardada no save (lang = "uk")');
+  ok(ev('t("home.title")') === ev('TRANSLATIONS.uk["home.title"]'), 'depois de escolher, t() dá ucraniano');
+  ev('setLanguage("pt")');
+}
+// A fonte do botão (#screen-lingua .btn: Nunito) tem cirílico: um @font-face da Nunito com um ficheiro local cujo unicode-range
+// cobre todas as letras de «Українська» e do alfabeto ucraniano (Ґ, Є, І, Ї).
+(function () {
+  const css = /#screen-lingua \.btn \{[^}]*font-family:\s*'Nunito'/.test(html);
+  ok(css, 'o botão de língua devia usar a Nunito (#screen-lingua .btn)');
+  const faces = (html.match(/@font-face \{[^}]*\}/g) || []).filter(function (f) { return /font-family: 'Nunito'/.test(f); });
+  const cobre = function (ch) {
+    const c = ch.codePointAt(0);
+    return faces.some(function (f) {
+      const m = /unicode-range: ([^;]+);/.exec(f), src = /url\('([^']+)'\)/.exec(f);
+      if (!m || !src || !fs.existsSync(path.join(path.dirname(INDEX_HTML), src[1]))) return false;
+      return m[1].split(',').some(function (r) { const p = r.trim().replace('U+', '').split('-'); const a = parseInt(p[0], 16), b = parseInt(p[1] || p[0], 16); return c >= a && c <= b; });
+    });
+  };
+  const letras = 'Українська' + 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя’';
+  const falta = Array.from(letras).filter(function (ch) { return !cobre(ch); });
+  ok(falta.length === 0, 'a Nunito do jogo devia ter o cirílico ucraniano (falta: ' + falta.join('') + ')');
+  const fich = path.join(path.dirname(INDEX_HTML), 'assets/fontes/nunito-cyrillic-wght-normal.woff2');
+  ok(fs.existsSync(fich) && fs.readFileSync(fich).slice(0, 4).toString() === 'wOF2', 'assets/fontes/nunito-cyrillic-wght-normal.woff2 devia ser um ficheiro woff2');
+})();
 
 if (ativa === false) {
   ok(botao && /\shidden[\s>=]/.test(botao[0]), 'com LINGUA_UK_ATIVA a false o botão «Українська» devia estar escondido (hidden)');
@@ -240,11 +291,11 @@ function constDe(ficheiro, nome) {
     return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
   });
   ok(faltasParte1.length === 0, 'textos da parte 1 com fr e sem uk: ' + faltasParte1.slice(0, 8).join('; '));
-  const PARTE4 = /^(ENCYCLOPEDIA_ENTRIES|RIMAS)[. ]/;
-  const faltasAte3 = completo.faltas.filter(function (f) { return !PARTE4.test(f); });
-  ok(faltasAte3.length === 0, 'textos das partes 1 a 3 com fr e sem uk: ' + faltasAte3.slice(0, 8).join('; ') + (faltasAte3.length > 8 ? ' … (' + faltasAte3.length + ')' : ''));
+  // Parte 4: já não pode faltar nada em lado nenhum (i18n, festas, dados, Estrada, Caderno, Enciclopédia, rimas…).
+  ok(completo.faltas.length === 0, 'textos com fr e sem uk: ' + completo.faltas.slice(0, 8).join('; ') + (completo.faltas.length > 8 ? ' … (' + completo.faltas.length + ')' : ''));
+  if (process.env.UK_COMPLETO_RELATORIO) console.log('RELATÓRIO fr sem uk: ' + completo.faltas.length + ' em ' + completo.nos + ' textos com fr percorridos; chaves de i18n: fr ' + chavesFr.length + ', uk ' + chavesUk.size + ', fr sem uk ' + semUk.length);
   if (process.env.UK_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', uk: ' + chavesUk.size + '; sem uk (parte 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', uk: ' + chavesUk.size + '; sem uk: ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
@@ -415,6 +466,65 @@ function constDe(ficheiro, nome) {
   ok(provaTeste('teste_uk_d1', 2, 'Аромат весняних квітів і меду.') === true, 'uma descrição da prova em uk sem cor nem tempo devia entrar');
   ok(provaTeste('teste_uk_d2', 2, 'Кілька тижнів у бочці.') === false, 'uma descrição da prova em uk com «тижнів» devia ser recusada');
   ok(provaTeste('teste_uk_d3', 4, 'Відблиски міді, пахне інжиром.') === false, 'uma descrição da prova em uk com «міді» devia ser recusada');
+})();
+
+// Parte 4: a Enciclopédia no código (ENCYCLOPEDIA_ENTRIES.uk), a prova com uk (js/prova.js) e as rimas do dia em uk.
+(function () {
+  const pt = JSON.parse(ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES.pt.filter(function (e) { return !DADOS_ACRESCENTADOS.enciclopedia.some(function (d) { return d.id === e.id; }); }))'));
+  const ukJs = ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES.uk || null)');
+  const ukTodas = JSON.parse(ukJs);
+  ok(Array.isArray(ukTodas), 'devia existir a lista ENCYCLOPEDIA_ENTRIES.uk (js/explorar.js)');
+  if (!Array.isArray(ukTodas)) return;
+  const uk = ukTodas.filter(function (e) { return pt.some(function (p) { return p.id === e.id; }); });
+  ok(uk.map(function (e) { return e.id; }).join() === pt.map(function (e) { return e.id; }).join(), 'ENCYCLOPEDIA_ENTRIES.uk devia ter os mesmos ids, pela mesma ordem, que pt');
+  const semAcento = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/’/g, '\''); };
+  const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  const latim = function (r, x, ptx) {
+    (x.match(/[A-Za-zÀ-ÿ]+(?:’[A-Za-zÀ-ÿ]+)*/g) || []).forEach(function (w) {
+      if (NOMES_LATIM.indexOf(w) !== -1 || w === 'II') return;
+      ok(semAcento(ptx).indexOf(semAcento(w)) !== -1, r + ' em uk: «' + w + '» está em latino mas o pt não o tem');
+    });
+  };
+  const MANTER_PT = ['Consoada', 'Bolo-Rei', 'Folar', 'Manjerico', 'Janeiras', 'Jeropiga', 'rabanadas', 'filhós', 'arraia', 'marnoto', 'redura', 'desb[óo]ia', 'entrecasco', 'maquia'];
+  uk.forEach(function (e, i) {
+    const p = pt[i], r = 'Enciclopédia ' + e.id;
+    if (!p || p.id !== e.id) return;
+    const atrib = function (o) { return Object.keys(o).filter(function (k) { return k !== 'titulo' && k !== 'texto'; }).sort().map(function (k) { return k + '=' + JSON.stringify(o[k]); }).join(';'); };
+    ok(atrib(e) === atrib(p), r + ' em uk devia ter os mesmos atributos que pt (' + atrib(e) + ' ≠ ' + atrib(p) + ')');
+    grafia(r + ' título', e.titulo); grafia(r + ' texto', e.texto);
+    ok(numeros(e.texto) === numeros(p.texto), r + ' em uk: os números têm de ser os de pt (' + numeros(e.texto) + ' ≠ ' + numeros(p.texto) + ')');
+    latim(r + ' título', e.titulo, p.titulo + ' ' + p.texto); latim(r, e.texto, p.texto + ' ' + p.titulo);
+    MANTER_PT.forEach(function (w) { const re = new RegExp(w, 'i'); if (re.test(p.texto)) ok(re.test(e.texto), r + ' em uk: «' + w + '» fica em português, como em pt'); });
+    ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (w) { if (p.texto.indexOf(w) !== -1) ok(e.texto.indexOf(w) !== -1, r + ' em uk devia dizer «' + w + '»'); });
+  });
+  ok(uk.length >= 34, 'a Enciclopédia em uk no código devia ter as 34 entradas de pt (tem ' + uk.length + ')');
+  const tudo = JSON.stringify(uk);
+  ok(/виноградн\S* горілк/.test(tudo) && !/граппа|бренді/i.test(tudo), 'a bagaceira em uk é «виноградна горілка»');
+  ok(/укріп/.test(tudo) && !/закріп|фортиф/.test(tudo), 'fortificar em uk é «укріпити»');
+  ok(/Аламбік/.test(tudo), 'o alambique em uk é «Аламбік»');
+  // Como no italiano, a Enciclopédia em uk junta-se com a de pt (o que faltar aparece em português).
+  ok(/lingua === 'uk'\) \? juntarListaComReserva/.test(fs.readFileSync(path.join(JS_DIR, 'explorar.js'), 'utf8')), 'js/explorar.js devia juntar ENCYCLOPEDIA_ENTRIES.uk com pt (juntarListaComReserva), como o it');
+  ok(ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES.uk.map(function (e) { return e.id; }).sort()) === JSON.stringify(ENCYCLOPEDIA_ENTRIES.pt.map(function (e) { return e.id; }).sort())'), 'com os dados carregados, ENCYCLOPEDIA_ENTRIES.uk tem as mesmas entradas que pt (código + dados/enciclopedia.js)');
+  // A prova copia o uk das descrições.
+  ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", uk: "у" }).uk') === 'у', 'js/prova.js (provaTextoDaDescricao) devia copiar o uk');
+  ok(ev('PROVA_DESCRICOES.every(function (d) { return typeof d.texto.uk === "string"; })'), 'as descrições da prova carregadas deviam ter uk');
+  // Rimas do dia em uk: 12, uma por rima, com a forma certa e grafia certa.
+  const rimas = JSON.parse(ev('JSON.stringify(RIMAS)'));
+  ok(rimas.length >= 12, 'deviam existir pelo menos 12 rimas');
+  rimas.forEach(function (r) {
+    const u = r.uk, rot = 'rima ' + r.id;
+    ok(u && typeof u === 'object', rot + ' devia ter uk');
+    if (!u) return;
+    grafia(rot + ' linha1', u.linha1); grafia(rot + ' linha2', u.linha2.replace('___', 'X'));
+    [u.certa].concat(u.erradas).forEach(function (w) { ok(/^[а-яіїєґ’]+$/i.test(w), rot + ' em uk: «' + w + '» devia ser uma palavra em cirílico'); });
+    ok(u.linha1.indexOf('___') === -1 && u.linha2.split('___').length === 2 && /___$/.test(u.linha2), rot + ' em uk: o «___» só na linha2, no fim');
+    ok(new Set([u.certa, u.erradas[0], u.erradas[1]].map(function (w) { return w.toLowerCase(); })).size === 3, rot + ' em uk: as 3 palavras são diferentes');
+    // A certa rima com o fim da linha1 (pelo menos as duas últimas letras iguais); as erradas não.
+    const fim = function (w) { return w.toLowerCase().replace(/[^а-яіїєґ]/g, '').slice(-2); };
+    const ultima = u.linha1.replace(/[^а-яіїєґА-ЯІЇЄҐ’ ]/g, ' ').trim().split(/\s+/).pop();
+    ok(fim(u.certa) === fim(ultima), rot + ' em uk: a certa («' + u.certa + '») devia rimar com «' + ultima + '»');
+    u.erradas.forEach(function (w) { ok(fim(w) !== fim(ultima), rot + ' em uk: a errada «' + w + '» não devia rimar com «' + ultima + '»'); });
+  });
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }

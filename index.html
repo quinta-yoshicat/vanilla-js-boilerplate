@@ -9,7 +9,9 @@
     /* Tipos de letra locais (assets/fontes/), sem pedidos ao Google Fonts.
        Fontes variáveis (licença OFL, ver LICENSE-*-OFL.txt): Fraunces com
        eixos opsz+wght (pesos 500-700 usados no jogo) e Nunito com wght
-       (pesos 400-800). Só os alfabetos latin e latin-ext. */
+       (pesos 400-800). Alfabetos latin e latin-ext; a Nunito também em cirílico
+       (para o ucraniano). A Fraunces não tem cirílico: os títulos em ucraniano
+       caem para Georgia/serif. */
     @font-face {
       font-family: 'Fraunces';
       font-style: normal;
@@ -41,6 +43,14 @@
       font-display: swap;
       src: url('assets/fontes/nunito-latin-wght-normal.woff2') format('woff2');
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    }
+    @font-face {
+      font-family: 'Nunito';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('assets/fontes/nunito-cyrillic-wght-normal.woff2') format('woff2');
+      unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
     }
 
     * {
@@ -2678,7 +2688,7 @@
   <script src="js/festas.js?v=80"></script>
   <script src="js/vigiar.js?v=1"></script>
   <script src="js/vinha.js?v=60"></script>
-  <script src="js/explorar.js?v=73"></script>
+  <script src="js/explorar.js?v=74"></script>
   <script src="js/assaltos.js?v=5"></script>
   <script src="js/caderno.js?v=8"></script>
   <script src="js/barril.js?v=2"></script>
@@ -2700,7 +2710,7 @@
   <!-- Encomendas (só regras, ainda invisíveis): DEPOIS de visitas.js (visitaPorId) e de garrafa.js -->
   <script src="js/encomendas.js?v=7"></script>
   <!-- Prova às cegas (só regras, ainda invisível): as listas PROVA_DESCRICOES / PROVA_ENSINO ANTES de dados.js, que as enche a partir de dados/provas.js -->
-  <script src="js/prova.js?v=5"></script>
+  <script src="js/prova.js?v=6"></script>
   <!-- Rima do dia (nível 20+): a lista RIMAS e as regras, ANTES de dados.js, que a enche a partir de dados/rimas.js (vazio por agora) -->
   <script src="js/rima.js?v=1"></script>
   <!-- Palavras da Quinta (o glossário): a lista, as contas e o ecrã; ANTES de dados.js, que enche a lista a partir de dados/palavras.js -->
@@ -2715,7 +2725,7 @@
   <script src="dados/enciclopedia.js?v=44"></script>
   <script src="dados/palavras.js?v=16"></script>
   <script src="dados/provas.js?v=6"></script>
-  <script src="dados/rimas.js?v=3"></script>
+  <script src="dados/rimas.js?v=4"></script>
   <script src="js/estrada-dados.js?v=22"></script>
   <script src="js/despensa.js?v=13"></script>
   <script src="js/estrada.js?v=20"></script>
