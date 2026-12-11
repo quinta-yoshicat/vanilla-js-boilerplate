@@ -121,7 +121,7 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 
 ## Ficam em português (escritos em latino, sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
-Nos dados (Enciclopédia, palavras, visitas): marnoto, redura, desbóia, entrecasco, maquia, alvará régio, pousada, Assobiador.
+Nos dados (Enciclopédia, palavras, visitas): marnoto, redura, desbóia, entrecasco, maquia, alvará régio, pousada, Assobiador, só onde o texto pt também os tem. Nas Palavras da Quinta o ecrã já mostra a palavra: a explicação uk não a repete no fim (nem «Українською: …»).
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também em latino as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino.
 
 ## Regras

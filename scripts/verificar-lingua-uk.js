@@ -346,6 +346,7 @@ function constDe(ficheiro, nome) {
   const MANTER_PT = ['marnoto', 'redura', 'desb[óo]ia', 'entrecasco', 'maquia', 'alvará régio', 'pousada', 'Assobiador', 'Consoada', 'Bolo-Rei', 'Folar', 'Manjerico', 'Sardinhada', 'Arraial', 'Janeiras', 'Jeropiga', 'rabanadas', 'filhós', 'água-pé'];
   const VOCATIVO = palavraUk('сусіде|сусідко|друже|подруго|любий|люба');
   const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  const semAcento = function (x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, '\''); };
   const textos = [];
   const andar = function (rotulo, no) {
     if (no === null || typeof no !== 'object') return;
@@ -363,6 +364,13 @@ function constDe(ficheiro, nome) {
     ok(!VOCATIVO.test(o.uk), r + ' em uk chama o jogador com uma palavra de género (сусіде, друже…): ' + o.uk);
     ok(numeros(o.uk) === numeros(o.pt), r + ' em uk: os números têm de ser os de pt (' + numeros(o.uk) + ' ≠ ' + numeros(o.pt) + ')');
     MANTER_PT.forEach(function (w) { const re = new RegExp(w, 'i'); if (re.test(o.pt)) ok(re.test(o.uk), r + ' em uk: «' + w + '» fica em português, como em pt'); });
+    // E ao contrário: uma palavra em latino no uk (termo português, topónimo) só onde o pt também a tem; fora disso só os
+    // nomes fixos (YoshiCat, Fygmo, Chizo, Quinta, Moscatel). O ecrã já mostra a palavra à frente da explicação: não se repete.
+    (o.uk.match(/[A-Za-zÀ-ÿ]+(?:’[A-Za-zÀ-ÿ]+)*/g) || []).forEach(function (w) {
+      if (NOMES_LATIM.indexOf(w) !== -1 || w === 'II') return;
+      ok(semAcento(o.pt).indexOf(semAcento(w)) !== -1, r + ' em uk: «' + w + '» está em latino mas o pt não o tem (só ficam termos portugueses onde o pt os usa)');
+    });
+    ok(!/Українською/.test(o.uk), r + ' em uk: sem «Українською: …» (a explicação não traduz a palavra à parte)');
     ['YoshiCat', 'Fygmo II'].forEach(function (w) { if (o.pt.indexOf(w) !== -1) ok(o.uk.indexOf(w) !== -1, r + ' em uk devia dizer «' + w + '»'); });
   });
   ok(nFr >= 300 && nFr === nUk, 'dados/ devia ter uk em todos os textos que têm fr (' + nUk + ' de ' + nFr + ')');

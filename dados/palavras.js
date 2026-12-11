@@ -227,7 +227,7 @@ dadosAcrescentar('palavras', {
     pt: 'Primeiro descortiçamento de um sobreiro.',
     en: 'First stripping of a cork oak.',
     es: 'Primer descorche de un alcornoque.',
-    fr: 'Premier démasclage d’un chêne-liège.', de: 'Erste Schälung einer Korkeiche.', it: 'Prima scortecciatura di una quercia da sughero.', uk: 'Перше знімання корку з коркового дуба: desbóia.'
+    fr: 'Premier démasclage d’un chêne-liège.', de: 'Erste Schälung einer Korkeiche.', it: 'Prima scortecciatura di una quercia da sughero.', uk: 'Перше знімання корку з коркового дуба.'
   }
 });
 
@@ -238,7 +238,7 @@ dadosAcrescentar('palavras', {
     pt: 'Denominação de Origem Protegida: um nome protegido por lei, que só se usa se o produto vier daquela região.',
     en: 'PDO (Protected Designation of Origin): a name protected by law, used only if the product comes from that region.',
     es: 'DOP (Denominación de Origen Protegida): un nombre protegido por ley, que solo se usa si el producto viene de esa región.',
-    fr: 'Appellation d’Origine Protégée : un nom protégé par la loi, qu’on ne peut utiliser que si le produit vient de cette région.', de: 'Geschützte Ursprungsbezeichnung: ein gesetzlich geschützter Name, der nur verwendet werden darf, wenn das Erzeugnis aus dieser Region kommt.', it: 'Denominazione di Origine Protetta: un nome protetto dalla legge, che si può usare solo se il prodotto viene da quella regione.', uk: 'Захищене найменування за походженням (DOP): назва, захищена законом, яку можна вживати, лише якщо продукт походить із того краю.'
+    fr: 'Appellation d’Origine Protégée : un nom protégé par la loi, qu’on ne peut utiliser que si le produit vient de cette région.', de: 'Geschützte Ursprungsbezeichnung: ein gesetzlich geschützter Name, der nur verwendet werden darf, wenn das Erzeugnis aus dieser Region kommt.', it: 'Denominazione di Origine Protetta: un nome protetto dalla legge, che si può usare solo se il prodotto viene da quella regione.', uk: 'Захищене найменування за походженням: назва, захищена законом, яку можна вживати, лише якщо продукт походить із того краю.'
   }
 });
 
@@ -249,7 +249,7 @@ dadosAcrescentar('palavras', {
     pt: 'Camada viva por baixo da cortiça, que o machado não pode ferir.',
     en: 'Living layer under the cork that the axe must not hurt.',
     es: 'Capa viva bajo el corcho que el hacha no debe dañar.',
-    fr: 'Couche vivante sous le liège, que la hache ne doit pas blesser.', de: 'Lebendige Schicht unter dem Kork, die die Axt nicht verletzen darf.', it: 'Strato vivo sotto il sughero, che l’ascia non deve ferire.', uk: 'Жива шкірка під корком, якої сокира не сміє поранити: entrecasco.'
+    fr: 'Couche vivante sous le liège, que la hache ne doit pas blesser.', de: 'Lebendige Schicht unter dem Kork, die die Axt nicht verletzen darf.', it: 'Strato vivo sotto il sughero, che l’ascia non deve ferire.', uk: 'Жива шкірка під корком, якої сокира не сміє поранити.'
   }
 });
 
@@ -293,7 +293,7 @@ dadosAcrescentar('palavras', {
     pt: 'juntar aguardente ao mosto para parar a fermentação: o vinho fica doce e mais forte.',
     en: 'to add spirit to the must to stop the fermentation: the wine stays sweet and gets stronger.',
     es: 'añadir aguardiente al mosto para detener la fermentación: el vino queda dulce y más fuerte.',
-    fr: 'ajouter de l’eau-de-vie au moût pour arrêter la fermentation : le vin reste doux et devient plus fort.', de: 'Branntwein in den Most geben, um die Gärung zu stoppen: Der Wein wird süß und stärker.', it: 'aggiungere acquavite al mosto per fermare la fermentazione: il vino resta dolce e diventa più forte.', uk: 'додати спирт до сусла, щоб зупинити бродіння: вино стає солодким і міцнішим. Українською: укріпити вино.'
+    fr: 'ajouter de l’eau-de-vie au moût pour arrêter la fermentation : le vin reste doux et devient plus fort.', de: 'Branntwein in den Most geben, um die Gärung zu stoppen: Der Wein wird süß und stärker.', it: 'aggiungere acquavite al mosto per fermare la fermentazione: il vino resta dolce e diventa più forte.', uk: 'додати спирт до сусла, щоб зупинити бродіння: вино стає солодким і міцнішим.'
   }
 });
 
@@ -315,7 +315,7 @@ dadosAcrescentar('palavras', {
     pt: 'bebida doce feita com mosto e aguardente, típica de festas como o São Martinho.',
     en: 'a sweet drink made from must and spirit, typical of festivals like St. Martin.',
     es: 'bebida dulce hecha con mosto y aguardiente, típica de fiestas como San Martín.',
-    fr: 'boisson douce faite de moût et d’eau-de-vie, typique de fêtes comme la Saint-Martin.', de: 'Süßes Getränk aus Most und Branntwein, typisch für Feste wie Sankt Martin.', it: 'bevanda dolce fatta con mosto e acquavite, tipica di feste come San Martino.', uk: 'солодкий напій із сусла й спирту, типовий для свят, як-от День святого Мартина: jeropiga.'
+    fr: 'boisson douce faite de moût et d’eau-de-vie, typique de fêtes comme la Saint-Martin.', de: 'Süßes Getränk aus Most und Branntwein, typisch für Feste wie Sankt Martin.', it: 'bevanda dolce fatta con mosto e acquavite, tipica di feste come San Martino.', uk: 'солодкий напій із сусла й спирту, типовий для свят, як-от День святого Мартина.'
   }
 });
 
@@ -359,7 +359,7 @@ dadosAcrescentar('palavras', {
     pt: 'Pagamento em azeite que se dava ao lagar pelo trabalho.',
     en: 'Payment in olive oil given to the mill for its work.',
     es: 'Pago en aceite que se daba a la almazara por su trabajo.',
-    fr: 'Paiement en huile d’olive que l’on donnait au Lagar pour le travail.', de: 'Bezahlung in Olivenöl, die man der Ölmühle für die Arbeit gab.', it: 'Pagamento in olio d’oliva che si dava al frantoio per il lavoro.', uk: 'Плата оливковою олією, яку давали олійні за роботу: maquia.'
+    fr: 'Paiement en huile d’olive que l’on donnait au Lagar pour le travail.', de: 'Bezahlung in Olivenöl, die man der Ölmühle für die Arbeit gab.', it: 'Pagamento in olio d’oliva che si dava al frantoio per il lavoro.', uk: 'Плата оливковою олією, яку давали олійні за роботу.'
   }
 });
 
@@ -370,7 +370,7 @@ dadosAcrescentar('palavras', {
     pt: 'Salineiro que governa a água, a salinidade e a colheita numa salina.',
     en: 'Salt worker who manages the water, the salinity and the harvest in a salina.',
     es: 'Salinero que gobierna el agua, la salinidad y la cosecha en una salina.',
-    fr: 'Saunier qui gère l’eau, la salinité et la récolte dans une saline.', de: 'Salinenarbeiter, der in einer Saline das Wasser, den Salzgehalt und die Ernte lenkt.', it: 'Salinaro che governa l’acqua, la salinità e la raccolta in una salina.', uk: 'Солевар, який керує водою, солоністю й збором солі в солеварні: marnoto.'
+    fr: 'Saunier qui gère l’eau, la salinité et la récolte dans une saline.', de: 'Salinenarbeiter, der in einer Saline das Wasser, den Salzgehalt und die Ernte lenkt.', it: 'Salinaro che governa l’acqua, la salinità e la raccolta in una salina.', uk: 'Солевар, який керує водою, солоністю й збором солі в солеварні.'
   }
 });
 
@@ -504,7 +504,7 @@ dadosAcrescentar('palavras', {
     pt: 'a colheita do sal nas salinas.',
     en: 'the salt harvest in the salt pans.',
     es: 'la cosecha de la sal en las salinas.',
-    fr: 'la récolte du sel dans les salines.', de: 'Die Ernte des Salzes in den Salinen.', it: 'la raccolta del sale nelle saline.', uk: 'збір солі в солеварнях: redura.'
+    fr: 'la récolte du sel dans les salines.', de: 'Die Ernte des Salzes in den Salinen.', it: 'la raccolta del sale nelle saline.', uk: 'збір солі в солеварнях.'
   }
 });
 
