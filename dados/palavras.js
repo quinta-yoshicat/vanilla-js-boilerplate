@@ -460,7 +460,7 @@ dadosAcrescentar('palavras', {
     pt: 'a cápsula espinhosa que protege as castanhas e se abre no outono (não é o animal).',
     en: 'the spiny husk that protects the chestnuts and opens in autumn (not the animal).',
     es: 'la cápsula espinosa que protege las castañas y se abre en otoño (no es el animal).',
-    fr: 'l’enveloppe épineuse qui protège les châtaignes et s’ouvre en automne (ce n’est pas l’animal).', de: 'Die stachelige Hülle, die die Kastanien schützt und sich im Herbst öffnet (nicht das Tier).', it: 'il baccello spinoso che protegge le castagne e si apre in autunno (non è l’animale).'
+    fr: 'l’enveloppe épineuse qui protège les châtaignes et s’ouvre en automne (ce n’est pas l’animal).', de: 'Die stachelige Hülle, die die Kastanien schützt und sich im Herbst öffnet (nicht das Tier).', it: 'il riccio, l’involucro spinoso che protegge le castagne e si apre in autunno (non è l’animale).'
   }
 });
 
