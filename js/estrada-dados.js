@@ -442,7 +442,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Com um cálice de Moscatel ao lado, nem se fala!',
           en: "With a glass of Moscatel beside it, you can't beat it!",
-          es: '¡Con una copita de Moscatel al lado, no hay nada igual!', fr: 'Avec un petit verre de Moscatel à côté, ne m’en parle pas !', de: 'Mit einem Gläschen Moscatel dazu, da kannst Du Dir den Rest sparen!', it: 'Con un calice di Moscatel accanto, non se ne parla nemmeno!'
+          es: '¡Con una copita de Moscatel al lado, no hay nada igual!', fr: 'Avec un petit verre de Moscatel à côté, ne m’en parle pas !', de: 'Mit einem Gläschen Moscatel dazu, da kannst Du Dir den Rest sparen!', it: 'Con un calice di Moscatel accanto, non c’è niente di meglio!'
         },
         semFacto: true
       }
@@ -479,7 +479,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Aqui em Alcácer dizem que esta terra é o «solar do pinhão».',
           en: "Here in Alcácer they say this land is the 'home of the pine nut'.",
-          es: "Aquí en Alcácer dicen que esta tierra es el 'solar del piñón'.", fr: 'Ici, à Alcácer, on dit que cette terre est le « fief du pignon ».', de: 'Hier in Alcácer sagt man, dieses Land sei das «Stammhaus des Pinienkerns».', it: 'Qui ad Alcácer dicono che questa terra è la «casa madre del pinolo».'
+          es: "Aquí en Alcácer dicen que esta tierra es el 'solar del piñón'.", fr: 'Ici, à Alcácer, on dit que cette terre est le « fief du pignon ».', de: 'Hier in Alcácer sagt man, dieses Land sei das «Stammhaus des Pinienkerns».', it: 'Qui ad Alcácer dicono che questa terra è la «culla del pinolo».'
         },
         fonte: ['agroportal_pinheiro_manso', 'agroportal_pinhao_alcacer']
       },
