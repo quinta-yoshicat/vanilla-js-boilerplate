@@ -3520,7 +3520,7 @@ const TRANSLATIONS = {
     'lingua.de': '🇩🇪 Deutsch',
     'lingua.it': '🇮🇹 Italiano'
   },
-  // Italiano: opcional e desligado (ver LINGUA_IT_ATIVA). Tem exatamente as chaves de de (tratamento por «tu»); onde falte uma, cai para pt.
+  // Italiano: opcional e já ligado (ver LINGUA_IT_ATIVA). Tem exatamente as chaves de de (tratamento por «tu»); onde falte uma, cai para pt.
   it: {
     'home.title': 'YoshiCat e la Quinta do Moscatel',
     'home.subtitle': 'Proteggi il vigneto. Fai il miglior Moscatel.',
@@ -4206,10 +4206,10 @@ const LINGUA_PTBR_ATIVA = true;
 // A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt.
 const LINGUA_DE_ATIVA = true;
 
-// Italiano (it): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'it', nem por parâmetro
-// de endereço; um save com state.lang = 'it' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
-// chave, nunca o inglês. TRANSLATIONS.it só traz chaves que existam também em pt.
-const LINGUA_IT_ATIVA = false;
+// Italiano (it): língua OPCIONAL, já ligada (à espera de revisão por quem fale italiano). Com esta constante a false o botão «Italiano» fica
+// escondido e o jogo não aceita 'it', nem por parâmetro de endereço (um save com state.lang = 'it' lê-se como português, sem ser reposto).
+// A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.it só traz chaves que existam também em pt.
+const LINGUA_IT_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };

@@ -262,7 +262,7 @@ const MUTACOES = [
   ['juntarListaComReserva perde as entradas só de pt', { 'i18n.js': [['return p ? Object.assign({}, e, p) : e;', 'return p ? Object.assign({}, e, p) : null;']] }],
   ['os capítulos não juntam', { 'capitulos.js': [['juntarComReserva(CAPITULOS_STRINGS, currentLang)', '(CAPITULOS_STRINGS[currentLang] || CAPITULOS_STRINGS.pt)']] }],
   ['o Proteger não junta', { 'proteger.js': [['juntarComReserva(PROTEGER_STRINGS, currentLang)', '(PROTEGER_STRINGS[currentLang] || PROTEGER_STRINGS.pt)']] }],
-  ['a Enciclopédia não junta', { 'explorar.js': [["(lingua === 'ptbr' || lingua === 'de') ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES[lingua], ENCYCLOPEDIA_ENTRIES.pt) : ", '']] }],
+  ['a Enciclopédia não junta', { 'explorar.js': [["(lingua === 'ptbr' || lingua === 'de' || lingua === 'it') ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES[lingua], ENCYCLOPEDIA_ENTRIES.pt) : ", '']] }],
   ['o ptbr não é opcional nos dados', { 'dados.js': [["const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it'];", "const DADOS_LINGUAS_OPCIONAIS = ['fr', 'de', 'it'];"]] }],
   ['um ptbr vazio passa', { 'dados.js': [["if (!dadosTemTexto(opc)) return rotulo", "if (false) return rotulo"]] }],
   ['um ptbr com < passa', { 'dados.js': [["if (/[<>&]/.test(opc)) return rotulo", "if (false) return rotulo"]] }],

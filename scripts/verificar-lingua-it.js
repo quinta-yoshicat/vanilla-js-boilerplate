@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// O italiano (it) é uma língua OPCIONAL, DESLIGADA (constante única LINGUA_IT_ATIVA, em js/i18n.js).
-// a) com LINGUA_IT_ATIVA a false: o botão «Italiano» fica escondido e o jogo não aceita 'it' (nem por setLanguage, nem por
-//    selecionarLingua/parâmetro de endereço, nem por um save com 'it', que também não é reposto: lê-se como português);
+// O italiano (it) é uma língua OPCIONAL e está LIGADA (constante única LINGUA_IT_ATIVA = true, em js/i18n.js).
+// a) ligada: o botão «Italiano» aparece, o jogo aceita 'it' (setLanguage, selecionarLingua, um save com 'it'), o <html lang> acompanha
+//    e a escolha fica guardada; o que não tenha italiano cai para o português. (Com a constante a false o botão voltava a esconder-se.);
 // b) a reserva é o português, chave a chave, nunca o inglês; TRANSLATIONS.it não tem chaves que não existam em pt;
 // c) js/dados.js: it é opcional (aceite se vier, nunca exigido; vazio ou com < > & é recusado); pt, en e es continuam obrigatórias;
 // d) o francês, o português do Brasil e o alemão não mudaram.
 // Parte 2: TRANSLATIONS.it com todas as chaves de de (mesmos marcadores, tags e símbolos; YoshiCat e Fygmo II sem erros).
 // Parte 3: Proteger, capítulos, visitas e encomendas em italiano.
+// Parte 7: a Enciclopédia em it no código, a prova, o lang do html, o livro do Mestre, as rimas e a verificação de que nada falta onde há fr.
 // Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) em italiano e as regras da prova às cegas.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-it.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
@@ -25,30 +26,44 @@ const jogo = abrirJogo({ jsDir: JS_DIR, explorar: true, estadoGuardado: JSON.str
 const ev = jogo.ev;
 const ativa = ev('LINGUA_IT_ATIVA');
 ok(typeof ativa === 'boolean', 'LINGUA_IT_ATIVA devia ser uma constante true/false');
-ok(ativa === false, 'o italiano tem de continuar DESLIGADO (LINGUA_IT_ATIVA = false): ligá-lo é um passo à parte');
+ok(ativa === true, 'o italiano está LIGADO (LINGUA_IT_ATIVA = true)');
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.it"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Italiano» (lingua.it) no ecrã Escolher Língua');
 ok(ev('["pt", "en", "es", "fr", "de", "it"].every(function (l) { return TRANSLATIONS[l]["lingua.it"] !== undefined; })'), 'lingua.it devia existir em pt, en, es, fr, de e it');
 
-if (ativa === false) {
-  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'com LINGUA_IT_ATIVA a false o botão «Italiano» devia estar escondido (hidden)');
+if (ativa === true) {
+  // a) ligado: o botão «Italiano» aparece, o jogo aceita 'it', o <html lang> acompanha e a escolha fica guardada
+  ev('document.documentElement = { lang: "" }');
+  ev('document.getElementById("btn-lingua-it").hidden = true');   // como está no index.html à partida
+  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'no index.html o botão «Italiano» começa com hidden (o jogo é que o mostra)');
   ev('renderLinguaScreen()');
-  ok(ev('linguaDisponivel("it")') === false, 'com LINGUA_IT_ATIVA a false o italiano não devia estar disponível');
-  ok(ev('currentLang') === 'pt', 'um save com lang "it" devia ler-se como português enquanto o italiano está desligado');
-  ok(ev('state.lang') === 'it', 'o save com "it" não devia ser reposto (state.lang continua "it")');
-  ok(ev('document.getElementById("btn-lingua-it").hidden') === true, 'o botão «Italiano» devia continuar escondido depois de desenhar o ecrã');
-  ev('setLanguage("it")');
-  ok(ev('currentLang') === 'pt' && ev('state.lang') === 'it', 'setLanguage("it") devia ser ignorado com o italiano desligado');
-  ev('selecionarLingua("it")');
-  ok(ev('currentLang') === 'pt', 'selecionarLingua("it") (também por parâmetro de endereço) devia ser ignorado');
-  ok(ev('t("lingua.it")') === '🇮🇹 Italiano', 't() devia ter o nome da língua');
+  ok(ev('document.getElementById("btn-lingua-it").hidden') === false, 'com LINGUA_IT_ATIVA a true o botão «Italiano» devia aparecer no ecrã Escolher Língua (sem hidden)');
+  ok(botao && /selecionarLingua\('it'\)/.test(botao[0]), 'o botão «Italiano» devia chamar selecionarLingua(\'it\')');
+  ok(ev('linguaDisponivel("it")') === true, 'com LINGUA_IT_ATIVA a true o italiano devia estar disponível');
+  ok(ev('currentLang') === 'it' && ev('state.lang') === 'it', 'um save com lang "it" devia ler-se como italiano com o italiano ligado');
+  ok(ev('t("home.title")') === ev('TRANSLATIONS.it["home.title"]') && ev('t("home.title")') !== ev('TRANSLATIONS.pt["home.title"]'), 'com o save em italiano t() devia dar os textos em italiano');
+  // quem não tem italiano numa chave cai no português (nunca no inglês), como no francês
+  ok(ev('(function () { const k = "camara.fala", c = Object.assign({}, TRANSLATIONS.it); delete TRANSLATIONS.it[k]; const r = t(k); Object.keys(TRANSLATIONS.it).forEach(function (x) { delete TRANSLATIONS.it[x]; }); Object.assign(TRANSLATIONS.it, c); return r === TRANSLATIONS.pt[k] && r !== TRANSLATIONS.en[k]; })()'), 'uma chave sem italiano devia dar o português (pt) com o save em italiano, nunca o inglês');
+  ok(ev('textoNaLingua({ pt: "P", en: "E", es: "S", fr: "F" })') === 'P', 'um texto de dados sem it devia dar o português com o save em italiano');
+  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');   // o ecrã e o balão não existem aqui
   ev('setLanguage("en")');
-  ok(ev('currentLang') === 'en', 'as outras línguas continuam a escolher-se');
+  ok(ev('currentLang') === 'en' && ev('document.documentElement.lang') === 'en', 'as outras línguas continuam a escolher-se (e o <html lang> acompanha)');
   ev('setLanguage("fr")');
-  ok(ev('currentLang') === 'fr', 'o francês continua a escolher-se');
+  ok(ev('currentLang') === 'fr' && ev('document.documentElement.lang') === 'fr', 'o francês continua a escolher-se');
   ev('setLanguage("de")');
-  ok(ev('currentLang') === 'de', 'o alemão continua a escolher-se');
+  ok(ev('currentLang') === 'de' && ev('document.documentElement.lang') === 'de', 'o alemão continua a escolher-se');
+  ev('selecionarLingua("it")');
+  ok(ev('currentLang') === 'it' && ev('state.lang') === 'it', 'escolher «Italiano» devia mudar a língua para it e guardá-la em state.lang');
+  ok(ev('document.documentElement.lang') === 'it', 'ao escolher italiano o <html lang> devia passar a it');
+  ok(ev('__irPara') === 'home', 'escolher a língua devia voltar ao ecrã inicial');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'it', 'a escolha do italiano devia ficar guardada no save (lang = "it")');
+  ok(ev('localeAtual()') === 'it-IT', 'em italiano o locale das datas devia ser it-IT');
+  ok(ev('t("lingua.it")') === '🇮🇹 Italiano', 't() devia ter o nome da língua');
+  ev('setLanguage("pt")');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'pt' && ev('document.documentElement.lang') === 'pt', 'voltar ao português também se guarda e o <html lang> acompanha');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 7, 'o ecrã Escolher Língua devia ter 7 botões de língua (pt, ptbr, en, es, fr, de, it)');
+  ev('setLanguage("it")');
 }
 
 // b) a reserva é o português, nunca o inglês
@@ -354,8 +369,61 @@ function constDe(ficheiro, nome) {
   ok(provaTeste('teste_it_q8', 2, false, 'Pochi mesi in botte, profuma di fiori.') === false, 'uma descrição em it com «mesi» devia ser recusada');
   ok(provaTeste('teste_it_q9', 2, false, 'Qualche ora all’aria, profuma di miele.') === false, 'uma descrição em it com «ora» devia ser recusada');
   ok(provaTeste('teste_it_q10', 4, false, 'Riflessi come il rame, profuma di fico.') === false, 'uma descrição em it com «rame» devia ser recusada');
-  // Com o italiano desligado o jogo continua a funcionar: a reserva é o português.
-  ok(ev('(function () { setLanguage("it"); return cStr("ui").rotulo; })()') === 'Capítulo', 'com o italiano desligado os capítulos saem em português');
+  // Parte 7: a Enciclopédia em italiano no código, a prova com it, o lang do html, o livro do Mestre e nada em falta onde há fr.
+  const listas = JSON.parse(ev('JSON.stringify({ pt: ENCYCLOPEDIA_ENTRIES.pt, fr: ENCYCLOPEDIA_ENTRIES.fr, de: ENCYCLOPEDIA_ENTRIES.de, it: ENCYCLOPEDIA_ENTRIES.it })'));
+  ok(Array.isArray(listas.it), 'ENCYCLOPEDIA_ENTRIES.it devia existir (js/explorar.js)');
+  if (Array.isArray(listas.it)) {
+    ok(listas.it.length === listas.pt.length && listas.it.length === listas.fr.length && listas.it.length === listas.de.length, 'a Enciclopédia em it devia ter as mesmas entradas que pt, fr e de (' + listas.it.length + ', ' + listas.pt.length + ', ' + listas.fr.length + ', ' + listas.de.length + ')');
+    ok(listas.it.map(function (e) { return e.id; }).join() === listas.pt.map(function (e) { return e.id; }).join(), 'a Enciclopédia em it devia ter os mesmos ids, pela mesma ordem, que pt');
+    listas.it.forEach(function (e, i) {
+      const p = listas.pt[i];
+      grafia('Enciclopédia ' + e.id + ' título', e.titulo); grafia('Enciclopédia ' + e.id + ' texto', e.texto);
+      ['nivelMinimo', 'imagem', 'meses', 'estacao', 'manual'].forEach(function (k) { ok(JSON.stringify(e[k]) === JSON.stringify(p[k]), 'Enciclopédia ' + e.id + ' em it: «' + k + '» devia ser igual ao de pt'); });
+      ok(!espacos(e.texto), 'Enciclopédia ' + e.id + ' em it: espaços a mais');
+      ok(!/Moscat[ée]is|moscat[ée]is|\blagar\b|Lagars|Moscatels/.test(e.titulo + ' ' + e.texto), 'Enciclopédia ' + e.id + ' em it: «Moscatel» é invariável e «il Lagar» tem maiúscula');
+      ['Fygmo II', 'YoshiCat', 'Chizo'].forEach(function (nome) { if (p.texto.indexOf(nome) !== -1) ok(e.texto.indexOf(nome) !== -1, 'Enciclopédia ' + e.id + ' em it devia dizer «' + nome + '»'); });
+      const dig = function (x) { return (x.match(/\d[\d ]*\d|\d/g) || []).map(function (n) { return n.replace(/ /g, ''); }).sort().join(','); };
+      ok(dig(e.texto) === dig(p.texto), 'Enciclopédia ' + e.id + ' em it: os números têm de ser os de pt');
+    });
+    ok(listas.it.length >= 90, 'a Enciclopédia em it devia ter as entradas do jogo e dos dados (' + listas.it.length + ')');
+    ok(ev('(function () { const a = currentLang; currentLang = "it"; const e = encyclopediaEntries().filter(function (x) { return x.id === "origem"; })[0]; currentLang = a; return e.titulo; })()') === 'Le Origini del Moscatel', 'a Enciclopédia em it devia dar os títulos em italiano');
+    ok(ev('(function () { const a = currentLang; ENCYCLOPEDIA_ENTRIES.pt.push({ id: "teste_sem_it", titulo: "T", texto: "X" }); currentLang = "it"; const n = encyclopediaEntriesDe("it").filter(function (x) { return x.id === "teste_sem_it"; }).length; currentLang = a; ENCYCLOPEDIA_ENTRIES.pt.pop(); return n; })()') === 1, 'uma entrada sem it devia aparecer em português na Enciclopédia em it');
+    ok(ev('encyclopediaEntriesDe("it").filter(function (x) { return x.id === "origem"; })[0].titulo') === 'Le Origini del Moscatel', 'encyclopediaEntriesDe("it") devia dar a Enciclopédia em italiano');
+  }
+  // A prova às cegas copia o it das descrições para as rondas.
+  ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", it: "d" }).it') === 'd', 'provaTextoDaDescricao devia copiar o it');
+  ok(ev('"it" in provaTextoDaDescricao({ pt: "a", en: "b", es: "c" })') === false && ev('"it" in provaTextoDaDescricao({ pt: "a", en: "b", es: "c", it: "" })') === false, 'provaTextoDaDescricao não devia pôr it quando falta (ou está vazio)');
+  ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", fr: "f", de: "g", it: "d" }).de') === 'g', 'provaTextoDaDescricao continua a copiar o de');
+  const rondas = JSON.parse(ev('JSON.stringify(provaRondasDoDia("2026-03-04"))'));
+  ok(rondas.length === 3 && rondas.every(function (r) { return typeof r.descricao.texto.it === 'string' && r.descricao.texto.it.length > 20; }), 'as 3 rondas do dia trazem a descrição em italiano');
+  // <html lang>: «it» (o que se escreve é o código do jogo, menos ptbr).
+  ok(ev('HTML_LANG_DO_IDIOMA.it') === undefined && ev('(HTML_LANG_DO_IDIOMA.it || "it")') === 'it', 'o lang do html em italiano devia ser «it»');
+  const i18nSrc = fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8');
+  ok(/documentElement\.lang = HTML_LANG_DO_IDIOMA\[currentLang\] \|\| currentLang/.test(i18nSrc), 'applyTranslations devia pôr o lang do html');
+  ok(!/Francês[^\n]*(DESLIGAD|desligad|escondid)/.test(i18nSrc) && !/Alemão[^\n]*(DESLIGAD|desligad)/.test(i18nSrc) && !/Italiano[^\n]*(DESLIGAD|desligad)/.test(i18nSrc) && /const LINGUA_IT_ATIVA = true;/.test(i18nSrc) && !/Português do Brasil[^\n]*(DESLIGAD|desligad)/.test(i18nSrc), 'os comentários de js/i18n.js não devem dizer que o francês, o alemão ou o português do Brasil estão desligados');
+  ok(!/Ainda não há textos em italiano/.test(i18nSrc), 'o comentário de LINGUA_IT_ATIVA não devia dizer que ainda não há textos em italiano');
+  const verIt = function (f) { const m = new RegExp(f.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)"').exec(html); return m ? Number(m[1]) : 0; };
+  ok(verIt('js/explorar.js') >= 73 && verIt('js/prova.js') >= 5 && verIt('js/i18n.js') >= 141 && verIt('dados/rimas.js') >= 2, 'index.html: explorar.js, prova.js, i18n.js e rimas.js deviam ter a versão subida');
+  const livro = fs.readFileSync(path.join(RAIZ, 'mestre', 'LIVRO.md'), 'utf8');
+  ok(/\n5\.3 ITALIANO \(it\)\n/.test(livro), 'mestre/LIVRO.md devia ter a secção «5.3 ITALIANO (it)»');
+  ok(/«tu»/.test(livro) && /Signor Valentim/.test(livro) && /invariável/.test(livro) && /giovane, dorato, ambra, rame/.test(livro) && /giorno\/giorni/.test(livro) && /Cantina/.test(livro) && /seppia/.test(livro) && /cantine di Gaia/.test(livro) && /já está ligado/.test(livro) && !/DESLIGADO/.test(livro.split('5.3 ITALIANO')[1].split('\n6. ')[0]), 'a secção do italiano do livro devia falar de estar ligado, do «tu», do Signor Valentim, de «Moscatel» invariável, das cores, do tempo e dos termos fixos');
+  ok(/\nNota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas\.\n$/.test(livro), 'mestre/LIVRO.md devia continuar a acabar com a nota da versão 2');
+  // As rimas do dia em it: a forma que o validador pede e as mesmas ids que em fr.
+  const RIM = lerDados('rimas');
+  ok(RIM.length >= 12 && RIM.every(function (r) { return r.fr && r.it && r.it.linha2.split('___').length === 2 && r.it.erradas.length === 2 && new Set([r.it.certa, r.it.erradas[0], r.it.erradas[1]]).size === 3; }), 'todas as rimas com fr têm it (forma certa, 3 palavras diferentes)');
+  RIM.forEach(function (r) { if (r.it) { grafia('rima ' + r.id + ' linha1', r.it.linha1); grafia('rima ' + r.id + ' linha2', r.it.linha2); grafia('rima ' + r.id + ' palavras', [r.it.certa].concat(r.it.erradas).join(' ')); ok(!/\s/.test(r.it.certa) && r.it.erradas.every(function (w) { return !/\s/.test(w); }), 'rima ' + r.id + ': as palavras do it são uma só palavra'); } });
+  // COMPLETO: em nenhum sítio do jogo (chaves de i18n, festas, dados, Estrada, Caderno, listas de código) há fr sem it.
+  const chavesFr = ev('Object.keys(TRANSLATIONS.fr)'), chavesIt = new Set(ev('Object.keys(TRANSLATIONS.it)'));
+  const semIt = chavesFr.filter(function (k) { return !chavesIt.has(k); });
+  ok(semIt.length === 0, 'chaves de i18n com fr e sem it: ' + semIt.slice(0, 8).join(', ') + (semIt.length > 8 ? ' … (' + semIt.length + ')' : ''));
+  ok(chavesIt.size >= chavesFr.length && ev('Object.keys(TRANSLATIONS.it).every(function (k) { return typeof TRANSLATIONS.it[k] === "string" && TRANSLATIONS.it[k].trim() !== ""; })'), 'todas as chaves de it têm texto');
+  const nomesConst = [];
+  fs.readdirSync(JS_DIR).forEach(function (f) { if (/\.js$/.test(f)) (fs.readFileSync(path.join(JS_DIR, f), 'utf8').match(/^(?:const|let|var) [A-Z][A-Z0-9_]+(?= =)/gm) || []).forEach(function (m) { nomesConst.push(m.split(' ')[1]); }); });
+  const completo = JSON.parse(ev('(function (nomes) { const faltas = [], vistos = new Set(); let nos = 0; function achatar(o, p, r) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { achatar(o[k], p + "." + k, r); }); else r.push(p); return r; } function andar(o, p, d) { if (!o || typeof o !== "object" || vistos.has(o) || d > 12) return; vistos.add(o); if (Object.prototype.hasOwnProperty.call(o, "fr") && (typeof o.fr === "string" || typeof o.fr === "object")) { nos++; if (o.it === undefined) faltas.push(p + " (sem it)"); else { const a = achatar(o.fr, "", []), b = new Set(achatar(o.it, "", [])); a.forEach(function (k) { if (!b.has(k)) faltas.push(p + k + " (it não tem a chave)"); }); } } Object.keys(o).forEach(function (k) { if (k !== "it") andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let v; try { v = eval(n); } catch (e) { return; } andar(v, n, 0); }); return JSON.stringify({ nos: nos, faltas: faltas }); })(' + JSON.stringify(nomesConst) + ')'));
+  ok(completo.nos >= 200, 'a verificação de textos em falta devia percorrer pelo menos 200 textos com fr (percorreu ' + completo.nos + ')');
+  ok(completo.faltas.length === 0, 'textos com fr e sem it: ' + completo.faltas.slice(0, 8).join('; ') + (completo.faltas.length > 8 ? ' … (' + completo.faltas.length + ')' : ''));
+  if (process.env.IT_COMPLETO_VERBOSO) console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', it: ' + chavesIt.size + '; sem it: ' + completo.faltas.length + ' + ' + semIt.length);
+  ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr', 'it'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }

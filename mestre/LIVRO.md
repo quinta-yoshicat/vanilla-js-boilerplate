@@ -58,6 +58,16 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Aspas «», como em português. Sem espaço antes de : ; ? !
 - Provas às cegas em de: nada de números nem de «Tag(e)», «Stunde(n)», «Jahr(e)», «Monat(e)», «Woche(n)», nem «Fygmo»; e a descrição nunca diz o nome da cor (Jung, Gold, Bernstein, Kupfer); só a linha que ensina diz a sua cor.
 
+5.3 ITALIANO (it)
+- O italiano já está ligado no jogo (o botão «Italiano» aparece na escolha da língua), à espera de revisão por uma pessoa que fale italiano: escreve-o com o mesmo cuidado das outras línguas. O Mestre ainda só escreve pt, en, es e fr: não escrevas `it` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `it` for ligado ao Mestre.
+- Italiano simples e caloroso, com «tu» (nunca «Lei»). Traduz fielmente: sem acrescentar nem tirar factos. Atenção aos artigos e às elisões («l’», «un’», «dell’»).
+- «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem (sem artigo: «Chizo dice…»). Nos nomes das personagens: «Signor Valentim», «Dr. Henrique»; nos vizinhos, «Dona» fica «Dona»; no meio da frase, «il signor Valentim» (minúscula).
+- Termos fixos: Cantina (Adega), Cella (Cave), Cella di Riserva, Gocce, Uve, Alambicco, Dispensa, grappa (bagaceira), acquavite di vino, «frantoio» (lagar de azeite), «il Lagar» (o Lagar da Quinta, sempre com maiúscula), «seppia» (choco), «il riccio» (ouriço da castanha), «cantine di Gaia» (as caves de Gaia), «culla del pinolo». «Moscatel» é invariável («i Moscatel»).
+- Ficam em português: Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
+- Frases dirigidas ao jogador neutras quanto ao género: nunca «sei arrivato/arrivata», «sei pronto/pronta»; usa uma forma sem género («hai imparato», «Ottimo lavoro!»).
+- Aspas «», como em português. Apóstrofo tipográfico (’) e nunca «'». Sem espaço antes de , . ; : ? !
+- Provas às cegas em it: nada de números nem de «giorno/giorni», «ora/ore», «anno/anni», «mese/mesi», «settimana/settimane», nem «Fygmo»; e a descrição nunca diz o nome da cor (giovane, dorato, ambra, rame); só a linha que ensina diz a sua cor.
+
 6. TEMPO E CLIMA
 - Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.
 - Os textos ficam para sempre. Nunca escrevas «hoje» nem datas: escreve algo que sirva em qualquer dia daquela época.
