@@ -255,6 +255,19 @@ const CAPITULOS_STRINGS = {
     cap8: { titulo: 'Uva al Lagar', objetivo: 'Pigia l’uva nel Lagar in 3 giorni diversi.' },
     cap9: { titulo: 'Vini in degustazione', objetivo: 'Assaggia i vini con il Dr. Henrique in 3 giorni diversi.' },
     cap10: { titulo: 'Un brindisi alla Quinta', objetivo: 'Brinda con il Moscatel Rosso in 3 giorni diversi.' }
+  },
+  uk: {
+    ui: { rotulo: 'Розділ', proximo: 'Наступний розділ на Рівні {n}', todos: 'Усі нинішні розділи пройдено. Скоро будуть нові!' },
+    cap1: { titulo: 'Повернути життя Винограднику', objetivo: 'Виконай 4 різні роботи у Винограднику.' },
+    cap2: { titulo: 'Охоронці Врожаю', objetivo: 'Збери 1-й урожай.' },
+    cap3: { titulo: 'Перший Moscatel', objetivo: 'Зроби першу пляшку.' },
+    cap4: { titulo: 'Запрошення з містечка', objetivo: 'Відкрий 6 записів Енциклопедії.' },
+    cap5: { titulo: 'Той, що відпочиває найдовше', objetivo: 'Дай пляшці відпочити в Льоху, доки вона не стане Бурштиновою.' },
+    cap6: { titulo: 'Колекція', objetivo: 'Додай до своєї Колекції пляшку кожного кольору: молоде, золотисте, бурштинове й мідне.' },
+    cap7: { titulo: 'Сусіди біля воріт', objetivo: 'Обміняй виноград у сусідів і поклади в Комору сир, сіль і мед.' },
+    cap8: { titulo: 'Виноград у Лагар', objetivo: 'Потопчи виноград у Лагарі в 3 різні дні.' },
+    cap9: { titulo: 'Вина на дегустації', objetivo: 'Скуштуй вина з доктором Енріке в 3 різні дні.' },
+    cap10: { titulo: 'Тост за Quinta', objetivo: 'Підніми келих із Moscatel Roxo в 3 різні дні.' }
   }
 };
 

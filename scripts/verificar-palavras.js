@@ -81,7 +81,7 @@ entradas.forEach(function (e) {
   if (e && e.nivel !== undefined) ok(Number.isInteger(e.nivel) && e.nivel >= 1, onde + ': o nivel, se existir, devia ser um inteiro >= 1');
   // (c) as 3 línguas
   const ex = e && e.explicacao;
-  ok(ex && typeof ex === 'object' && !Array.isArray(ex) && Object.keys(ex).filter(function (k) { return k !== 'fr' && k !== 'ptbr' && k !== 'de' && k !== 'it'; }).sort().join() === 'en,es,pt' && ['fr', 'ptbr', 'de', 'it'].every(function (o) { return ex[o] === undefined || (typeof ex[o] === 'string' && ex[o].trim() !== ''); }), onde + ': a explicação devia ter pt, en e es (e, se tiver, fr, ptbr e de com texto)');
+  ok(ex && typeof ex === 'object' && !Array.isArray(ex) && Object.keys(ex).filter(function (k) { return k !== 'fr' && k !== 'ptbr' && k !== 'de' && k !== 'it' && k !== 'uk'; }).sort().join() === 'en,es,pt' && ['fr', 'ptbr', 'de', 'it', 'uk'].every(function (o) { return ex[o] === undefined || (typeof ex[o] === 'string' && ex[o].trim() !== ''); }), onde + ': a explicação devia ter pt, en e es (e, se tiver, fr, ptbr e de com texto)');
   LINGUAS.forEach(function (l) {
     const t = ex && ex[l];
     ok(temTexto(t), onde + ': falta a explicação em ' + l);
