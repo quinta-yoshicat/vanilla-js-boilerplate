@@ -38,12 +38,13 @@ function provaHash(semente) {
   return h;
 }
 
-// Copia o texto de uma descrição: pt, en e es e, se existirem, o fr, o de e o it (se faltar, o jogo cai para o português).
+// Copia o texto de uma descrição: pt, en e es e, se existirem, o fr, o de, o it e o uk (se faltar, o jogo cai para o português).
 function provaTextoDaDescricao(texto) {
   const copia = { pt: texto.pt, en: texto.en, es: texto.es };
   if (typeof texto.fr === 'string' && texto.fr !== '') copia.fr = texto.fr;
   if (typeof texto.de === 'string' && texto.de !== '') copia.de = texto.de;
   if (typeof texto.it === 'string' && texto.it !== '') copia.it = texto.it;
+  if (typeof texto.uk === 'string' && texto.uk !== '') copia.uk = texto.uk;
   if (typeof texto.ptbr === 'string' && texto.ptbr !== '') copia.ptbr = texto.ptbr;
   return copia;
 }

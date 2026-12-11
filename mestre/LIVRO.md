@@ -68,6 +68,17 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Aspas «», como em português. Apóstrofo tipográfico (’) e nunca «'». Sem espaço antes de , . ; : ? !
 - Provas às cegas em it: nada de números nem de «giorno/giorni», «ora/ore», «anno/anni», «mese/mesi», «settimana/settimane», nem «Fygmo»; e a descrição nunca diz o nome da cor (giovane, dorato, ambra, rame); só a linha que ensina diz a sua cor.
 
+5.4 UCRANIANO (uk)
+- O ucraniano já está ligado no jogo (o botão «🇺🇦 Українська» aparece na escolha da língua), à espera de revisão por uma pessoa que fale ucraniano. O Mestre ainda só escreve pt, en, es e fr: não escrevas `uk` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `uk` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-UK.md.
+- Ucraniano simples e caloroso, com «ти». Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português.
+- Nunca o passado na 2.ª pessoa dirigido ao jogador (o passado ucraniano tem género: «ти зробив/зробила»): usa o presente, o futuro ou uma forma impessoal. Nas falas das personagens o passado pode ser usado, com o género certo (YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim e o Dr. Henrique masculinos; a Marisa feminina). Ninguém chama o jogador por «сусіде», «друже» ou «любий/люба».
+- «YoshiCat», «Fygmo II», «Chizo», «Quinta», «Moscatel» e os topónimos portugueses (Setúbal, Arrábida, Azeitão, Sado, Douro…) ficam em latino e sem declinação. As personagens: «Пан Валентін», «Маріза», «Доктор Енріке»; no meio da frase «пан Валентін».
+- Termos fixos: Виноградник (Vinha), Винарня (Adega), Льох (Cave), Лагар (o do vinho, sempre com maiúscula), олійня (lagar de azeite), Аламбік, Комора (Despensa), Припливний млин (Moinho de Maré), укріпити (fortificar), виноградна горілка (bagaceira), винний спирт (aguardente vínica), каракатиця (choco), риба-шабля (peixe-espada preto).
+- Ficam em português (em latino): Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé, marnoto, redura, desbóia, entrecasco, maquia; só onde o texto português também os usa (nunca a repetir a palavra no fim de uma explicação).
+- Sem letras russas (ы, э, ъ, ё) nem russismos: «припливний», «укріпити», «наступний», «отримати», «протягом». Aspas «», apóstrofo tipográfico (’) e nunca «'».
+- Provas às cegas em uk: nada de números nem de «день/дні», «година», «рік/роки», «місяць», «тиждень», nem «Fygmo»; a descrição nunca diz o nome da cor (молод-, золот-, бурштин-, мідн-/мідь); só a linha que ensina diz a sua.
+- Rimas em uk: rimas a sério (não traduções à letra); a certa rima com o fim da linha1, a errada do Fygmo faz graça e a normal faz sentido mas não rima.
+
 6. TEMPO E CLIMA
 - Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.
 - Os textos ficam para sempre. Nunca escrevas «hoje» nem datas: escreve algo que sirva em qualquer dia daquela época.

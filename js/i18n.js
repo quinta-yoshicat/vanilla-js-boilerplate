@@ -4193,7 +4193,7 @@ const TRANSLATIONS = {
     'lingua.it': '🇮🇹 Italiano',
     'lingua.uk': '🇺🇦 Українська'
   },
-  // Ucraniano: opcional e desligado (ver LINGUA_UK_ATIVA). Tem exatamente as chaves de it (tratamento por «ти»); onde falte uma, cai para pt.
+  // Ucraniano: opcional e já ligado (ver LINGUA_UK_ATIVA). Tem exatamente as chaves de it (tratamento por «ти»); onde falte uma, cai para pt.
   uk: {
     'home.title': 'YoshiCat і Quinta do Moscatel',
     'home.subtitle': 'Захищай виноградник. Зроби найкращий Moscatel.',
@@ -4885,10 +4885,11 @@ const LINGUA_DE_ATIVA = true;
 // A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.it só traz chaves que existam também em pt.
 const LINGUA_IT_ATIVA = true;
 
-// Ucraniano (uk): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'uk', nem por parâmetro
-// de endereço; um save com state.lang = 'uk' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
-// chave, nunca o inglês. TRANSLATIONS.uk só traz chaves que existam também em pt. Glossário: mestre/GLOSSARIO-UK.md.
-const LINGUA_UK_ATIVA = false;
+// Ucraniano (uk): língua OPCIONAL, já ligada (à espera de revisão por quem fale ucraniano). Com esta constante a false o botão «Українська»
+// fica escondido e o jogo não aceita 'uk', nem por parâmetro de endereço (um save com state.lang = 'uk' lê-se como português, sem ser
+// reposto). A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.uk só traz chaves que existam também em pt.
+// Glossário: mestre/GLOSSARIO-UK.md. O cirílico usa a Nunito (subconjunto cyrillic em assets/fontes/).
+const LINGUA_UK_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };
