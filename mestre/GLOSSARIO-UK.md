@@ -84,6 +84,23 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 | enólogo / trabalhadora da vindima / provador | винороб / збирачка винограду / дегустатор |
 | Dona X (vizinhas) | пані X |
 | Sr. X (vizinhos) | пан X |
+| vizinhos da Estrada | Пані Амелія, Пан Жоакін, Томаш, Пан Армінду, Пані Наталія, Пан Албану, Пані Фернанда, Пан Ансельму, Пані Роза, Пан Алвару, Пані Лурдеш, Пан Зеферіну, Пані Марія (nomes em cirílico, terminação portuguesa -o lida «-у») |
+
+## Festas
+| Português | Ucraniano |
+|---|---|
+| São Martinho | День святого Мартина |
+| Natal / Consoada / Missa do Galo | Різдво / Consoada / нічна різдвяна меса |
+| Carnaval / corso / Quarta-feira de Cinzas | Карнавал / карнавальна хода / Попільна середа |
+| Páscoa / amêndoas | Великдень / мигдаль (у цукрі) |
+| Dia de Reis / a fava (do bolo-rei) | День Трьох Царів / біб |
+| Santos Populares (Santo António, São João, São Pedro) | Santos Populares (святий Антоній, святий Іван, святий Петро) |
+| quadra (do manjerico) | віршик |
+| Feira de Sant’Iago / São Tiago | ярмарок Sant’Iago / святий Яків |
+| Festa das Vindimas / Rainha das Vindimas | Свято збору винограду / Королева збору винограду |
+| bacalhau | тріска |
+| castanhas / assador | каштани / жаровня |
+| fogueira | багаття |
 
 ## Ficam em português (escritos em latino, sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
@@ -93,6 +110,7 @@ Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em min�
 - Em ucraniano o passado concorda com o género (ти зробив / ти зробила). Nas frases dirigidas ao jogador nunca uses o passado na 2.ª pessoa: usa o presente, o futuro ou formas impessoais («Пляшку зроблено», «Готово!»).
 - Títulos e conquistas que falam do jogador não têm género: «Допитливість» (Curioso), «Мудрість» (Sábio), «На варті історії Moscatel» (Guardião), «Надійне постачання» (Fornecedor de confiança).
 - As personagens (YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim, o Dr. Henrique) são masculinas e a Marisa feminina: nas falas delas o passado pode ser usado.
+- Ninguém chama o jogador por uma palavra com género: sem «сусіде», «друже», «люба/любий» (o «vizinho» do português cai: «Бери торт!»). O teste recusa-as.
 - Números com substantivos mudam de forma (1 пляшка, 2 пляшки, 5 пляшок). Com {n}, prefere «Пляшки: {n}» ou uma forma que sirva a qualquer número.
 - Nas chaves de js/i18n.js o símbolo «—» (e « » + % … × ·) só onde o português o tem (o teste compara os símbolos de cada chave com pt): em vez de «X — Y» escreve «X: Y» ou reescreve a frase.
 - Sem russismos: «припливний» (nunca «приливний»), «укріпити» o vinho (nunca «закріпити»), «наступний» (nunca «слідуючий»), «отримати» (nunca «получити»), «протягом» (nunca «на протязі»). O teste recusa os mais óbvios.

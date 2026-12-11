@@ -8,8 +8,12 @@
 // capítulos, visitas e encomendas em ucraniano. A grafia aceita cirílico e latim (os nomes YoshiCat, Fygmo II, Chizo, Quinta
 // e Moscatel ficam em latim), recusa letras russas, o apóstrofo ' (é ’), palavras misturadas (cirílico+latim) e frases no
 // passado com «ти» (dependem do género de quem joga). O glossário fixo está em mestre/GLOSSARIO-UK.md.
-// No fim conta onde há fr sem uk: nas partes da parte 1 tem de ser zero; o resto (festas, Estrada, Caderno, dados, Enciclopédia)
-// fica para as partes 2 a 4 e só se mostra com UK_COMPLETO_VERBOSO=1.
+// Parte 2: as 8 festas (FESTAS_STRINGS.*.uk com a forma de fr: chaves, listas e opção certa), a Estrada (js/estrada-dados.js:
+// vizinhos «Пан …»/«Пані …», falas, bens, trocas e agradecimentos), o Caderno (js/caderno.js) e as frases neutras (nada que
+// dependa do género de quem joga: sem passado com «ти», sem «сусіде»/«друже» a chamar o jogador). Os nomes portugueses das
+// festas (Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé) ficam.
+// No fim conta onde há fr sem uk: nas partes 1 e 2 tem de ser zero; o resto (dados/, Enciclopédia, histórias, rimas)
+// fica para as partes 3 e 4 e só se mostra com UK_COMPLETO_VERBOSO=1.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-uk.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -214,8 +218,8 @@ function constDe(ficheiro, nome) {
   ok(fnProva !== null, 'js/prova-jogo.js devia ter provaNomeHenrique()');
   if (fnProva) ok(vm.runInNewContext(fnProva[0] + '; provaNomeHenrique()', { t: function (k) { return uk[k]; } }) === 'доктор Енріке', 'na prova o nome do Dr. Henrique em uk é «доктор Енріке»');
 
-  // Onde há fr e falta uk. A parte 1 cobre i18n, Proteger, capítulos, visitas e encomendas: aí não pode faltar nada.
-  // O resto (festas, Estrada, Caderno, dados/, Enciclopédia, rimas) chega nas partes 2 a 4.
+  // Onde há fr e falta uk. As partes 1 e 2 cobrem i18n, Proteger, capítulos, visitas, encomendas, festas, Estrada e Caderno:
+  // aí não pode faltar nada. O resto (dados/, Enciclopédia, histórias, rimas) chega nas partes 3 e 4.
   const chavesFr = ev('Object.keys(TRANSLATIONS.fr)'), chavesUk = new Set(ev('Object.keys(TRANSLATIONS.uk)'));
   const semUk = chavesFr.filter(function (k) { return !chavesUk.has(k); });
   ok(semUk.length === 0, 'chaves de i18n com fr e sem uk: ' + semUk.slice(0, 8).join(', ') + (semUk.length > 8 ? ' … (' + semUk.length + ')' : ''));
@@ -223,7 +227,7 @@ function constDe(ficheiro, nome) {
   fs.readdirSync(JS_DIR).forEach(function (f) { if (/\.js$/.test(f)) (fs.readFileSync(path.join(JS_DIR, f), 'utf8').match(/^(?:const|let|var) [A-Z][A-Z0-9_]+(?= =)/gm) || []).forEach(function (m) { nomesConst.push(m.split(' ')[1]); }); });
   const completo = JSON.parse(ev('(function (nomes) { const faltas = [], vistos = new Set(); let nos = 0; function achatar(o, p, r) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { achatar(o[k], p + "." + k, r); }); else r.push(p); return r; } function andar(o, p, d) { if (!o || typeof o !== "object" || vistos.has(o) || d > 12) return; vistos.add(o); if (Object.prototype.hasOwnProperty.call(o, "fr") && (typeof o.fr === "string" || typeof o.fr === "object")) { nos++; if (o.uk === undefined) faltas.push(p + " (sem uk)"); else { const a = achatar(o.fr, "", []), b = new Set(achatar(o.uk, "", [])); a.forEach(function (k) { if (!b.has(k)) faltas.push(p + k + " (uk não tem a chave)"); }); } } Object.keys(o).forEach(function (k) { if (k !== "uk") andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let v; try { v = eval(n); } catch (e) { return; } andar(v, n, 0); }); return JSON.stringify({ nos: nos, faltas: faltas }); })(' + JSON.stringify(nomesConst) + ')'));
   ok(completo.nos >= 200, 'a verificação de textos em falta devia percorrer pelo menos 200 textos com fr (percorreu ' + completo.nos + ')');
-  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO)\./;
+  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO|FESTAS_STRINGS|FESTAS_CONFIG|CADERNO_PAGINAS|ESTRADA_[A-Z_]+)\./;
   const visitasDoCodigo = new Set(JSON.parse(ev('JSON.stringify(' + NOCODIGO + '.map(function (v) { return v.id; }))')));
   const faltasParte1 = completo.faltas.filter(function (f) {
     if (PARTE1.test(f)) return true;
@@ -232,12 +236,90 @@ function constDe(ficheiro, nome) {
   });
   ok(faltasParte1.length === 0, 'textos da parte 1 com fr e sem uk: ' + faltasParte1.slice(0, 8).join('; '));
   if (process.env.UK_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', uk: ' + chavesUk.size + '; sem uk (partes 2 a 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', uk: ' + chavesUk.size + '; sem uk (partes 3 e 4): ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
   }
   ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr', 'it'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
+})();
+
+// Parte 2: festas, Estrada, Caderno e frases neutras.
+(function () {
+  const MANTER_PT = ['Consoada', 'Bolo-Rei', 'Folar', 'Manjerico', 'Sardinhada', 'Arraial', 'Janeiras', 'Jeropiga', 'rabanadas', 'filhós', 'água-pé'];
+  const VOCATIVO = palavraUk('сусіде|сусідко|друже|подруго|любий|люба');
+  const neutra = function (rotulo, x) {
+    ok(!VOCATIVO.test(String(x)), rotulo + ' em uk chama o jogador com uma palavra de género (сусіде, друже…): ' + x);
+  };
+  // Festas: o bloco uk de cada festa tem exatamente a forma do fr (mesmas chaves, mesmas listas, mesma opção certa).
+  const FESTAS = constDe('festas.js', 'FESTAS_STRINGS');
+  let nFestas = 0;
+  const comparar = function (rotulo, fr, uk, pt) {
+    if (typeof fr === 'function') return;
+    if (fr !== null && typeof fr === 'object') {
+      ok(uk !== null && typeof uk === 'object' && Array.isArray(fr) === Array.isArray(uk), rotulo + ' em uk devia ter a mesma forma que fr');
+      if (uk === null || typeof uk !== 'object') return;
+      ok(Object.keys(uk).sort().join(',') === Object.keys(fr).sort().join(','), rotulo + ' em uk devia ter as mesmas chaves (e o mesmo número de itens) que fr');
+      Object.keys(fr).forEach(function (k) { if (uk[k] !== undefined) comparar(rotulo + '.' + k, fr[k], uk[k], pt && pt[k]); });
+      return;
+    }
+    if (typeof fr === 'number') { ok(uk === fr, rotulo + ' (opção certa) em uk devia ser igual à de fr'); return; }
+    nFestas++;
+    // Um texto que em fr começa por espaço (continua outra frase) começa também por espaço em uk.
+    ok(typeof uk === 'string' && (fr.charAt(0) === ' ') === (uk.charAt(0) === ' '), rotulo + ' em uk devia começar por espaço só quando fr começa');
+    grafia(rotulo, typeof uk === 'string' && fr.charAt(0) === ' ' ? uk.slice(1) : uk);
+    neutra(rotulo, uk);
+    ok(marc(uk) === marc(fr), rotulo + ' em uk devia ter os mesmos {marcadores} que fr');
+    if (typeof pt === 'string') MANTER_PT.forEach(function (w) {
+      if (pt.toLowerCase().indexOf(w.toLowerCase()) !== -1) ok(String(uk).toLowerCase().indexOf(w.toLowerCase()) !== -1, rotulo + ' em uk devia manter «' + w + '» em português: ' + uk);
+    });
+  };
+  Object.keys(FESTAS).forEach(function (festa) {
+    ok(FESTAS[festa].uk !== undefined, 'a festa ' + festa + ' devia ter o bloco uk');
+    if (FESTAS[festa].uk !== undefined) comparar('festa ' + festa, FESTAS[festa].fr, FESTAS[festa].uk, FESTAS[festa].pt);
+  });
+  ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
+  ok(nFestas >= 300, 'as festas em uk deviam ter pelo menos 300 textos (têm ' + nFestas + ')');
+  ok(/Fygmo II/.test(JSON.stringify(Object.keys(FESTAS).map(function (f) { return FESTAS[f].uk; }))), 'as festas em uk deviam dizer «Fygmo II»');
+  // Caderno
+  const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');
+  ok(CADERNO.length >= 15, 'o Caderno devia ter pelo menos 15 páginas');
+  CADERNO.forEach(function (p) {
+    ok(p.uk !== undefined, 'a página ' + p.id + ' do Caderno devia ter uk');
+    if (!p.uk) return;
+    ok(Object.keys(p.uk).sort().join() === 'corpo,titulo', 'Caderno ' + p.id + ' em uk só tem titulo e corpo');
+    grafia('Caderno ' + p.id + ' título', p.uk.titulo);
+    grafia('Caderno ' + p.id + ' corpo', p.uk.corpo);
+    neutra('Caderno ' + p.id, p.uk.corpo);
+    ok(p.uk.corpo.indexOf('Fygmo2') === -1, 'Caderno ' + p.id + ' em uk: «Fygmo II», nunca «Fygmo2»');
+  });
+  ok(CADERNO.some(function (p) { return p.uk && /Fygmo II/.test(p.uk.corpo); }), 'o Caderno em uk devia dizer «Fygmo II»');
+  // Estrada: todos os textos com fr têm uk.
+  const ESTRADA_NOMES = ['ESTRADA_VIZINHOS', 'ESTRADA_BENS', 'ESTRADA_TROCA', 'ESTRADA_PEDIDOS', 'ESTRADA_PEDIDO_FALAS', 'ESTRADA_OFERTA', 'ESTRADA_OFERTA_FALAS', 'ESTRADA_MESA_SADO', 'ESTRADA_MESA_AZEITAO', 'ESTRADA_MESA_SESIMBRA', 'ESTRADA_MESA_PALMELA', 'ESTRADA_MESA_ALCACER', 'ESTRADA_MESA_MONTADO', 'ESTRADA_MOINHO_MARE'];
+  const ctxEstrada = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8'), ctxEstrada);
+  const estradaConst = function (n) { return vm.runInContext(n, ctxEstrada); };
+  let nFr = 0, nUk = 0;
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.fr === 'string') {
+      nFr++;
+      ok(typeof no.uk === 'string', rotulo + ' devia ter uk (tem fr)');
+      if (typeof no.uk === 'string') { nUk++; grafia('Estrada ' + rotulo, no.uk); neutra('Estrada ' + rotulo, no.uk); }
+    }
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  ESTRADA_NOMES.forEach(function (n) { andar(n, estradaConst(n)); });
+  // Constantes da Estrada que não estejam na lista acima também não podem ter fr sem uk.
+  const outras = (fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8').match(/^const [A-Z][A-Z0-9_]+(?= =)/gm) || []).map(function (m) { return m.slice(6); }).filter(function (n) { return ESTRADA_NOMES.indexOf(n) === -1; });
+  outras.forEach(function (n) { andar(n, estradaConst(n)); });
+  ok(nFr >= 117 && nFr === nUk, 'a Estrada devia ter uk em todos os textos que têm fr (' + nUk + ' de ' + nFr + ')');
+  const viz = estradaConst('ESTRADA_VIZINHOS');
+  ok(viz.every(function (v) { return /^(Пані|Пан) [А-ЯІЇЄҐ][а-яіїєґ’]+$|^Томаш$/.test(v.nome.uk); }), 'os nomes dos vizinhos em uk: «Пані …», «Пан …» ou só o nome (Томаш): ' + viz.map(function (v) { return v.nome.uk; }).join(', '));
+  ok(viz.every(function (v) { return /^Pan|^Pani|Dona|Sr\./.test(v.nome.uk) === false; }), 'os nomes dos vizinhos em uk não usam Dona/Sr. nem Pan/Pani em latino');
+  ok(viz.every(function (v) { return /^[а-яіїєґ]/.test(v.papel.uk); }), 'os papéis dos vizinhos em uk começam com minúscula (como em pt)');
+  // A Marisa fala no feminino; nunca «ти врятувала/врятував»: a ação de quem joga diz-se no presente.
+  ok(/^Сир! Ти рятуєш/.test(estradaConst('ESTRADA_OFERTA_FALAS').marisa.queijo_azeitao.texto.uk), 'a Marisa agradece o queijo no presente («Ти рятуєш мені обід»), sem passado com «ти»');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
