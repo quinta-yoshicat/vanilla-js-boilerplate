@@ -7,6 +7,7 @@
 // d) o francês, o português do Brasil e o alemão não mudaram.
 // Parte 2: TRANSLATIONS.it com todas as chaves de de (mesmos marcadores, tags e símbolos; YoshiCat e Fygmo II sem erros).
 // Parte 3: Proteger, capítulos, visitas e encomendas em italiano.
+// Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) em italiano e as regras da prova às cegas.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-it.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -240,6 +241,41 @@ function constDe(ficheiro, nome) {
   const viz = estradaConst('ESTRADA_VIZINHOS');
   ok(viz.every(function (v) { return /^(Dona|Signor) \S+$|^Tomás$/.test(v.nome.it); }), 'os nomes dos vizinhos em it: «Dona …», «Signor …» ou só o nome');
   ok(!/Sr\.|\bM\.|Mme|Herr/.test(JSON.stringify(viz.map(function (v) { return v.nome.it; }))), 'os nomes dos vizinhos em it não usam Sr./M./Mme/Herr');
+  // Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) têm it; o código aceita it opcional.
+  ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras'].forEach(function (n) {
+    const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
+    const nFr = (src.match(/\bfr: /g) || []).length, nIt = (src.match(/\bit: /g) || []).length;
+    ok(nFr > 0 && nFr === nIt, 'dados/' + n + '.js devia ter it onde tem fr (' + nIt + ' de ' + nFr + ')');
+  });
+  ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("it") !== -1'), 'it devia ser língua opcional dos dados');
+  const textosDados = JSON.parse(ev('JSON.stringify({ niveis: NIVEIS_CONFIG.filter(function (n) { return n.nome; }).map(function (n) { return [n.id, n.nome]; }), caps: CAPITULOS_CONFIG.filter(function (c) { return typeof c.titulo === "object"; }).map(function (c) { return [c.id, c.titulo, c.objetivo, c.conclusao]; }), palavras: PALAVRAS_DA_QUINTA.map(function (p) { return [p.id, p.explicacao]; }), objetivos: [].concat(OBJETIVOS_POOL_A, OBJETIVOS_POOL_B).filter(function (o) { return o.dados === true; }).map(function (o) { return [o.id, o.texto, o.alvo]; }), visitas: VISITAS.filter(function (v) { return DADOS_ACRESCENTADOS.visitas.some(function (d) { return d.id === v.id; }); }).map(function (v) { return [v.id, v.texto]; }) })'));
+  const temIt = function (rotulo, t) { ok(t && typeof t.it === 'string', rotulo + ' devia ter it'); if (t && typeof t.it === 'string') grafia(rotulo, t.it); };
+  textosDados.niveis.forEach(function (x) { if (x[1].fr !== undefined) temIt('nível ' + x[0], x[1]); });
+  textosDados.caps.forEach(function (x) { for (let i = 1; i < x.length; i++) if (x[i] && x[i].fr !== undefined) temIt('capítulo ' + x[0] + ' #' + i, x[i]); });
+  textosDados.palavras.forEach(function (x) { if (x[1].fr !== undefined) temIt('palavra ' + x[0], x[1]); });
+  textosDados.visitas.forEach(function (x) { temIt('visita ' + x[0], x[1]); });
+  textosDados.objetivos.forEach(function (x) {
+    if (x[1].fr === undefined) return;
+    temIt('objetivo ' + x[0], x[1]);
+    if (typeof x[1].it === 'string') { const nums = x[1].it.match(/\d+/g) || []; ok(nums.length === 1 && Number(nums[0]) === x[2], 'objetivo ' + x[0] + ' em it devia trazer só o número do alvo (' + x[2] + ') em algarismos'); }
+  });
+  ok(textosDados.niveis.length >= 13 && textosDados.palavras.length >= 54 && textosDados.visitas.length >= 5 && textosDados.objetivos.length >= 2 && textosDados.caps.length >= 13, 'os dados de dados/ deviam estar carregados (níveis, capítulos, palavras, visitas, objetivos)');
+  ok(textosDados.palavras.filter(function (x) { return !/^teste_/.test(x[0]); }).every(function (x) { return x[1].it && x[1].it.trim().length > 10; }), 'todas as palavras da Quinta precisam de explicação em it');
+  ok(textosDados.niveis.every(function (x) { return /^Moscatel /.test(x[1].it); }), 'os nomes dos níveis em it começam por «Moscatel»');
+  ok(textosDados.caps.every(function (x) { return !/\b(sei|ti sei|sarai) (arrivat|stat|pront|content)[oa]\b/.test(x[2].it + ' ' + x[3].it); }), 'os capítulos em it não dependem do género do jogador');
+  ok(textosDados.visitas.every(function (x) { return !/\b(sei|sarai) (arrivat|stat|pront|content|solo|sol)[oa]?\b/.test(x[1].it); }), 'as visitas em it não dependem do género do jogador');
+  // A validação das provas às cegas aceita it e continua a recusar números, tempo e nomes de cores nesta língua.
+  const provaTeste = function (id, cor, ensino, it) {
+    const e = { id: id, cor: cor, texto: { pt: ensino ? 'Dizem jovem.' : 'Nariz fresco.', en: ensino ? 'They say young.' : 'Fresh nose.', es: ensino ? 'Dicen joven.' : 'Nariz fresca.', it: it } };
+    if (ensino) e.ensino = true;
+    return ev('dadosAcrescentar("provas", ' + JSON.stringify(e) + ')');
+  };
+  ok(provaTeste('teste_it_q1', 2, false, 'Profumo di fiori di primavera.') === true, 'uma descrição da prova em it sem cor nem tempo devia entrar');
+  ok(provaTeste('teste_it_q2', 2, false, 'Dopo tre anni in botte.') === false, 'uma descrição da prova em it com «anni» devia ser recusada');
+  ok(provaTeste('teste_it_q3', 2, false, 'Dopo 3 giorni.') === false, 'uma descrição da prova em it com números devia ser recusada');
+  ok(provaTeste('teste_it_q4', 2, false, 'Un riflesso dorato.') === false, 'uma descrição da prova em it com «dorato» devia ser recusada');
+  ok(provaTeste('teste_it_q5', 3, false, 'Un tocco d’ambra.') === false, 'uma descrição da prova em it com «ambra» devia ser recusada');
+  ok(provaTeste('teste_it_q6', 1, false, 'Fygmo lo annusa.') === false, 'uma descrição da prova em it com «Fygmo» devia ser recusada');
   // Com o italiano desligado o jogo continua a funcionar: a reserva é o português.
   ok(ev('(function () { setLanguage("it"); return cStr("ui").rotulo; })()') === 'Capítulo', 'com o italiano desligado os capítulos saem em português');
 })();
