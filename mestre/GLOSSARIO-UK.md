@@ -118,6 +118,13 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 | frutos secos (prova, só Âmbar) | сухофрукти |
 | laranja cristalizada (prova, só Âmbar) | зацукрований апельсин |
 | figo, noz (prova, só Cobre) | інжир, волоський горіх |
+| míldio / oídio / eutipiose | мілдью / оїдіум / евтипоз |
+| poda / videira | обрізка / лоза |
+| vinhos generosos | кріплені вина |
+| Natal / Páscoa / Carnaval / Quaresma | Різдво / Великдень / Карнавал / Великий піст |
+| Dia de Reis | День Трьох Царів |
+| Santo António, São João, São Pedro | святий Антоній, святий Іван, святий Петро |
+| Magusto, Entrudo, caretos, curtimenta, pintor, Torna-Viagem, Santos Populares | ficam em latino (o pt usa-os) |
 
 ## Ficam em português (escritos em latino, sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
