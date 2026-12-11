@@ -1253,7 +1253,7 @@ const FESTAS_STRINGS = {
       quemEstaMascaradoCenas: [
         { situacao: 'Un mascherato con un lungo mantello gira intorno al tavolo dei dolci, con due orecchie rosa che spuntano dal cappuccio e un’andatura per nulla convincente.', opcoes: ['Salutarlo con cerimonia e offrirgli un posto a tavola', 'Riconoscere Fygmo dalle orecchie e ordinargli di lasciare i dolci', 'Fare i complimenti per il travestimento e lasciarlo servirsi, è Carnevale'], correta: 1 },
         { situacao: 'Due mascherati cercano di entrare nel corso fingendo di essere uno solo: Fygmo sulle spalle di Fygmo II, con un lungo cappotto sopra.', opcoes: ['Applaudire il signore con due teste, così misterioso', 'Chiudere il cancello del corso perché non entri più nessuno', 'Contare le orecchie e invitarli a sfilare a viso scoperto'], correta: 2 },
-        { situacao: 'Fygmo II ha messo una maschera da gatto e miagola piano dietro YoshiCat, per provare a prendergli il cappello.', opcoes: ['Voltarti di scatto: «Buonasera, Fygmo II»', 'Rispondere con un miagolio e lasciargli il cappello, per cortesia', 'Scappare, un gatto sconosciuto porta male'], correta: 0 }
+        { situacao: 'Fygmo II ha messo una maschera da gatto e miagola piano dietro YoshiCat, per provare a prendergli il cappello.', opcoes: ['Voltarsi di scatto: «Buonasera, Fygmo II»', 'Rispondere con un miagolio e lasciargli il cappello, per cortesia', 'Scappare, un gatto sconosciuto porta male'], correta: 0 }
       ],
       quemEstaMascaradoVitoria: 'Smascherati. Fygmo e Fygmo II si tolgono la maschera, ridono e promettono di fare i bravi fino al Mercoledì delle Ceneri. Il corso continua, ora con tutti a viso scoperto.',
       quemEstaMascaradoDerrota: 'Stavolta il mascherato se l’è cavata fischiettando, con il mantello al vento. Nessuno ce l’ha con lui: è Carnevale, e non si è perso nulla.'
@@ -2164,7 +2164,7 @@ const FESTAS_STRINGS = {
       faixa: 'C’è la Fiera di Sant’Iago alla Quinta! Dal 23 luglio al 2 agosto.',
       titulo: 'La Fiera di Sant’Iago',
       subtitulo: 'Bancarelle, artigianato e musica al Parco Sant’Iago. Fygmo II è già andato avanti a vedere le bancarelle del cibo.',
-      diaGrandeAviso: 'Oggi è il 25 luglio, giorno di San Giacomo! I premi valgono il doppio.',
+      diaGrandeAviso: 'Oggi è il 25 luglio, giorno di Sant’Iago! I premi valgono il doppio.',
       tarefaFeitaHoje: 'già fatta oggi',
       modoTesteAviso: '(Modalità di prova: non è stato salvato nulla.)',
       btnBanca: 'Tenere la bancarella',
