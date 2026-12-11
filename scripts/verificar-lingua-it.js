@@ -242,7 +242,7 @@ function constDe(ficheiro, nome) {
   ok(viz.every(function (v) { return /^(Dona|Signor) \S+$|^Tomás$/.test(v.nome.it); }), 'os nomes dos vizinhos em it: «Dona …», «Signor …» ou só o nome');
   ok(!/Sr\.|\bM\.|Mme|Herr/.test(JSON.stringify(viz.map(function (v) { return v.nome.it; }))), 'os nomes dos vizinhos em it não usam Sr./M./Mme/Herr');
   // Parte 6a: dados/ (niveis, objetivos, capitulos, visitas, palavras) têm it; o código aceita it opcional.
-  ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras'].forEach(function (n) {
+  ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras', 'enciclopedia', 'historias', 'provas'].forEach(function (n) {
     const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
     const nFr = (src.match(/\bfr: /g) || []).length, nIt = (src.match(/\bit: /g) || []).length;
     ok(nFr > 0 && nFr === nIt, 'dados/' + n + '.js devia ter it onde tem fr (' + nIt + ' de ' + nFr + ')');
@@ -276,6 +276,84 @@ function constDe(ficheiro, nome) {
   ok(provaTeste('teste_it_q4', 2, false, 'Un riflesso dorato.') === false, 'uma descrição da prova em it com «dorato» devia ser recusada');
   ok(provaTeste('teste_it_q5', 3, false, 'Un tocco d’ambra.') === false, 'uma descrição da prova em it com «ambra» devia ser recusada');
   ok(provaTeste('teste_it_q6', 1, false, 'Fygmo lo annusa.') === false, 'uma descrição da prova em it com «Fygmo» devia ser recusada');
+  // Parte 6b: enciclopedia, historias e provas têm it; as regras das provas às cegas também valem em italiano.
+  const lerDados = function (tipo) {
+    const lista = [];
+    vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', tipo + '.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === tipo) lista.push(e); } });
+    return lista;
+  };
+  const ENC = lerDados('enciclopedia'), HIS = lerDados('historias'), PRV = lerDados('provas');
+  ok(ENC.length >= 60 && HIS.length >= 13 && PRV.length >= 24, 'os dados da enciclopédia, das histórias e das provas deviam estar lidos (' + ENC.length + ', ' + HIS.length + ', ' + PRV.length + ')');
+  const espacos = function (x) { return / {2}|\s[.,;:!?]/.test(x); };
+  let nEncIt = 0;
+  ENC.forEach(function (e) {
+    const temT = e.titulo.it !== undefined, temX = e.texto.it !== undefined;
+    ok(temT === temX, 'enciclopédia ' + e.id + ': título e texto em it vêm juntos');
+    ok(e.titulo.fr === undefined || temT, 'enciclopédia ' + e.id + ' devia ter it (tem fr)');
+    if (temT && temX) {
+      nEncIt++;
+      grafia('enciclopédia ' + e.id + ' título', e.titulo.it); grafia('enciclopédia ' + e.id + ' texto', e.texto.it);
+      ok(!espacos(e.texto.it), 'enciclopédia ' + e.id + ' em it: espaços a mais');
+      ok(!/\bSant'|\bSant’Iago\b.*\bSan Giacomo|San Giacomo/.test(e.texto.it + e.titulo.it), 'enciclopédia ' + e.id + ' em it: Sant’Iago, não «San Giacomo»');
+      ok(!/\b(baccello|ouriço)\b/i.test(e.texto.it), 'enciclopédia ' + e.id + ' em it: o ouriço da castanha é «il riccio»');
+      ok(!/\blagar\b|\bcave\b|\badega\b/i.test(e.texto.it + e.titulo.it), 'enciclopédia ' + e.id + ' em it: usar «frantoio», «Cella» e «Cantina»');
+    }
+    if (e.texto.pt.indexOf('Fygmo II') !== -1) ok(/Fygmo II/.test(e.texto.it || ''), 'enciclopédia ' + e.id + ' em it devia dizer «Fygmo II»');
+    if (e.texto.pt.indexOf('YoshiCat') !== -1) ok(/YoshiCat/.test(e.texto.it || ''), 'enciclopédia ' + e.id + ' em it devia dizer «YoshiCat»');
+  });
+  ok(nEncIt === ENC.length, 'todas as entradas da enciclopédia têm it (' + nEncIt + ' de ' + ENC.length + ')');
+  ok(ENC.some(function (e) { return /\bric(cio|ci)\b/.test(e.texto.it || ''); }), 'a enciclopédia em it diz «riccio/ricci» (ouriço da castanha)');
+  ok(ENC.some(function (e) { return /frantoio/.test(e.texto.it || ''); }) && ENC.some(function (e) { return /Cantina/.test((e.titulo.it || '') + (e.texto.it || '')); }), 'a enciclopédia em it usa «frantoio» e «Cantina»');
+  // Os números de cada texto (anos, medidas, percentagens) são os mesmos que em pt.
+  ENC.forEach(function (e) {
+    if (e.texto.it === undefined) return;
+    const dig = function (x) { return (x.match(/\d[\d ]*\d|\d/g) || []).map(function (n) { return n.replace(/ /g, ''); }).sort().join(','); };
+    ok(dig(e.texto.it) === dig(e.texto.pt), 'enciclopédia ' + e.id + ' em it: os números têm de ser os de pt (' + dig(e.texto.it) + ' ≠ ' + dig(e.texto.pt) + ')');
+  });
+  let nFalas = 0;
+  HIS.forEach(function (h) {
+    h.falas.forEach(function (f, i) {
+      nFalas++;
+      grafia('história ' + h.id + ' fala ' + (i + 1), f.texto.it);
+      if (typeof f.texto.it === 'string') {
+        ok(!espacos(f.texto.it), 'história ' + h.id + ' fala ' + (i + 1) + ' em it: espaços a mais');
+        const dig = function (x) { return (x.match(/\d[\d ]*\d|\d/g) || []).map(function (n) { return n.replace(/ /g, ''); }).sort().join(','); };
+        ok(dig(f.texto.it) === dig(f.texto.pt), 'história ' + h.id + ' fala ' + (i + 1) + ' em it: os números têm de ser os de pt');
+        ok(!/\b(sono|sei|ero|ti sei) (rimast|andat|arrivat|salit|sceso|sces|stat|pront|content)[oa]\b/.test(f.texto.it), 'história ' + h.id + ' fala ' + (i + 1) + ' em it: sem particípios no masculino/feminino singular');
+      }
+    });
+  });
+  ok(nFalas >= 52, 'as histórias deviam ter pelo menos 52 falas (' + nFalas + ')');
+  ok(HIS.some(function (h) { return h.falas.some(function (f) { return /YoshiCat/.test(f.texto.it); }); }), 'as histórias em it dizem «YoshiCat»');
+  // Provas às cegas em it: sem números, tempo nem Fygmo; descrições sem nome de cor; a linha que ensina diz só a sua cor.
+  const PROIBIDO_IT = /\d|\b(giorn[oi]|or[ae]|ann[oi]|mes[ei]|settiman[ae]|minut[oi])\b|fygmo/i;
+  const COR_IT = { 1: /giovan/i, 2: /dorat[oaie]/i, 3: /\bambr(a|ato|ata|ati|ate)\b/i, 4: /\bram(e|ato|ata|ati|ate)\b/i };
+  const ensinoIt = {};
+  PRV.forEach(function (p) {
+    const x = p.texto.it;
+    grafia('prova ' + p.id, x);
+    if (typeof x !== 'string') return;
+    ok(x.trim().length >= 20, 'prova ' + p.id + ' em it: texto curto de mais');
+    ok(!PROIBIDO_IT.test(x), 'prova ' + p.id + ' em it: tem números, palavras de tempo ou «Fygmo»: ' + x);
+    const nomes = [1, 2, 3, 4].filter(function (c) { return COR_IT[c].test(x); });
+    if (p.ensino === true) { ensinoIt[p.cor] = x; ok(nomes.length === 1 && nomes[0] === p.cor, 'prova ' + p.id + ' em it: a linha que ensina diz só o nome da sua cor: ' + x); }
+    else ok(nomes.length === 0, 'prova ' + p.id + ' em it: a descrição diz o nome de uma cor: ' + x);
+  });
+  ok(Object.keys(ensinoIt).length === 4, 'em it há uma linha que ensina por cor');
+  ok(new Set(PRV.map(function (p) { return p.texto.it; })).size === PRV.length, 'as provas em it são todas diferentes');
+  [1, 2, 3, 4].forEach(function (c) { ok(PRV.filter(function (p) { return p.cor === c && p.ensino !== true; }).length >= 4, 'em it há pelo menos 4 descrições da cor ' + c); });
+  const SO_IT = [[3, /arancia candita/i], [4, /\bfic(o|hi)\b/i], [4, /\bnoc(e|i)\b/i], [3, /frutta secca/i]];
+  SO_IT.forEach(function (c) {
+    const fora = PRV.filter(function (p) { return p.cor !== c[0] && c[1].test(p.texto.it); }).map(function (p) { return p.id; });
+    ok(fora.length === 0, 'em it ' + c[1] + ' só na cor ' + c[0] + ' (está em ' + fora.join(', ') + ')');
+    ok(PRV.some(function (p) { return p.cor === c[0] && c[1].test(p.texto.it); }), 'em it ' + c[1] + ' aparece na cor ' + c[0]);
+  });
+  ok(PRV.every(function (p) { return !/cave/i.test(p.texto.it); }), 'as provas em it dizem «Cella», não «cave»');
+  // O validador recusa as palavras de tempo e as cores também no ensino de outra cor.
+  ok(provaTeste('teste_it_q7', 2, false, 'Qualche settimana di riposo, con miele.') === false, 'uma descrição em it com «settimane» devia ser recusada');
+  ok(provaTeste('teste_it_q8', 2, false, 'Pochi mesi in botte, profuma di fiori.') === false, 'uma descrição em it com «mesi» devia ser recusada');
+  ok(provaTeste('teste_it_q9', 2, false, 'Qualche ora all’aria, profuma di miele.') === false, 'uma descrição em it com «ora» devia ser recusada');
+  ok(provaTeste('teste_it_q10', 4, false, 'Riflessi come il rame, profuma di fico.') === false, 'uma descrição em it com «rame» devia ser recusada');
   // Com o italiano desligado o jogo continua a funcionar: a reserva é o português.
   ok(ev('(function () { setLanguage("it"); return cStr("ui").rotulo; })()') === 'Capítulo', 'com o italiano desligado os capítulos saem em português');
 })();
