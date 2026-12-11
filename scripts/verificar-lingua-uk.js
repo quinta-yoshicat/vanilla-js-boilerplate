@@ -37,7 +37,7 @@ const jogo = abrirJogo({ jsDir: JS_DIR, explorar: true, estadoGuardado: JSON.str
 const ev = jogo.ev;
 const ativa = ev('LINGUA_UK_ATIVA');
 ok(typeof ativa === 'boolean', 'LINGUA_UK_ATIVA devia ser uma constante true/false');
-ok(ativa === false, 'o ucraniano tem de continuar DESLIGADO (LINGUA_UK_ATIVA = false): ligá-lo é um passo à parte');
+ok(ativa === true, 'o ucraniano está LIGADO (LINGUA_UK_ATIVA = true)');
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.uk"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Українська» (lingua.uk) no ecrã Escolher Língua');
