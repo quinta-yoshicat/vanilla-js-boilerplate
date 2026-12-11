@@ -751,6 +751,40 @@ const FESTAS_STRINGS = {
       provaJaFeitaHoje: 'Du hast den Wein heute schon verkostet. Komm morgen wieder, um mehr zu verkosten.',
       provaSemVinho: 'Im Keller ruht noch kein Wein. Spritte einen Ansatz in der Kellerei auf, damit Du am nächsten Sankt Martin etwas zu verkosten hast.',
       provaComVinho: 'Als YoshiCat im Keller ankommt, sind die Fygmos schon da, das Glas in der Hand, und verkosten den neuen Wein, ohne um Erlaubnis zu fragen!'
+    },
+    it: {
+      faixa: 'È San Martino alla Quinta!',
+      titulo: 'San Martino alla Quinta',
+      subtitulo: 'Dall’8 al 14 novembre, con il giorno grande l’11.',
+      diaGrandeAviso: 'Oggi è San Martino! I premi valgono il doppio.',
+      veraoAviso: 'È l’estate di San Martino! ☀️',
+      tarefaFeitaHoje: 'già fatta oggi',
+      btnCastanhas: 'Arrostire le Castagne',
+      btnJeropiga: 'Fare la Jeropiga',
+      btnProva: 'Assaggiare il Vino Nuovo',
+      btnVoltar: 'Indietro',
+
+      castanhasTitulo: 'Il Braciere delle Castagne',
+      castanhasSubtitulo: 'Chizo ti aiuta a difendere il braciere',
+      castanhasCenas: [
+        { situacao: 'Il braciere è rovente e la prima dozzina ha già aperto la buccia. Dall’altra parte del muro, Fygmo finge di venire solo a scaldarsi le mani, ma non stacca gli occhi dalla teglia.', opcoes: ['Coprire il braciere con il coperchio prima che arrivi', 'Offrirgli un bicchiere di água-pé e fare due chiacchiere', 'Far finta di non vederlo e continuare a sbucciare'], correta: 0 },
+        { situacao: 'Fygmo II striscia sotto la panca, con gli occhi sulle castagne più dorate e l’aria di chi cerca solo una moneta caduta.', opcoes: ['Andare a prendere legna, il fuoco sta calando', 'Chiamare Chizo con un fischio breve e secco', 'Appoggiare la teglia sul muro, fuori portata'], correta: 1 },
+        { situacao: 'I due maiali confabulano in disparte: uno distrae, l’altro ruba. Hanno già provato, si vede.', opcoes: ['Voltare le spalle un attimo per prendere altre castagne', 'Mettere Chizo proprio accanto al braciere, a fare la guardia', 'Sorvegliare solo quello che distrae; l’altro lascerà perdere'], correta: 1 },
+        { situacao: 'L’odore delle castagne attira uno stormo di passeri, e i maiali approfittano della confusione.', opcoes: ['Scacciare solo i passeri, che fanno più rumore', 'Mettere una rete grande intorno a tutto il braciere', 'Fischiare forte per svegliare Chizo dal sonnellino'], correta: 2 }
+      ],
+      castanhasVitoria: 'Chizo abbaia una volta e Fygmo e Fygmo II battono in ritirata a mani vuote: le castagne restano tutte nella teglia.',
+      castanhasDerrota: 'Troppo tardi: Fygmo e Fygmo II scappano con un cartoccio di castagne ancora fumanti, soffiandosi sulle dita. Ci sono castagne che valgono la scottatura.',
+      castanhasBonusVerao: ' Con questo sole di San Martino, il braciere ha dato ancora più castagne!',
+
+      jeropigaTitulo: 'La Jeropiga di San Martino',
+      jeropigaFalta: 'Per la jeropiga manca ancora mosto o acquavite. Spremi più Uve e distilla di più nell’Alambicco.',
+      jeropigaJaFeitaHoje: 'Hai già fatto la jeropiga oggi. Torna domani per farne altra.',
+      jeropigaSucesso: 'Il mosto incontra l’acquavite e nasce la jeropiga: dolce, forte, color miele. Una bottiglia di Edizione San Martino è pronta.',
+
+      provaTitulo: 'L’Assaggio del Vino Nuovo',
+      provaJaFeitaHoje: 'Hai già assaggiato il vino oggi. Torna domani per assaggiarne ancora.',
+      provaSemVinho: 'Nella Cella non c’è ancora vino che riposa. Fortifica un lotto in Cantina per avere qualcosa da assaggiare il prossimo San Martino.',
+      provaComVinho: 'Quando YoshiCat arriva nella Cella, i Fygmo sono già lì, calice in mano, ad assaggiare il vino nuovo senza chiedere permesso!'
     }
   },
   natal: {
@@ -988,6 +1022,53 @@ const FESTAS_STRINGS = {
       ],
       boloReiVitoria: 'Der Bolo-Rei ist gerettet. Fygmo und Fygmo II betrachten die Krümel, die es nicht gibt, seufzen und versprechen, bis zum Dreikönigstag brav zu sein.',
       boloReiDerrota: 'Zu spät: Fygmo und Fygmo II sind schon auf dem Weg in den Wald, jeder mit einem Stück. Wer die Bohne findet, zahlt den nächsten Bolo-Rei. Nichts ist verloren.'
+    },
+    it: {
+      faixa: 'È Natale alla Quinta!',
+      titulo: 'Natale alla Quinta',
+      subtitulo: 'Una settimana di Natale, con il giorno grande il giorno di Natale.',
+      diaGrandeAviso: 'Oggi è Natale! I premi valgono il doppio.',
+      tarefaFeitaHoje: 'già fatta oggi',
+      modoTesteAviso: '(Modalità di prova: non è stato salvato nulla.)',
+      btnConsoada: 'La Consoada',
+      btnDoces: 'Dolci della Quinta',
+      btnBoloRei: 'Il Bolo-Rei',
+      btnVoltar: 'Indietro',
+
+      consoadaTitulo: 'La Consoada alla Quinta',
+      consoadaJaFeitaHoje: 'Hai già apparecchiato oggi. La consoada di domani sarà domani.',
+      consoadaSubtitulo: 'Fygmo e Fygmo II vogliono aiutare per la Vigilia',
+      consoadaCenas: [
+        { situacao: 'Il baccalà è in ammollo da ieri. Fygmo si china sulla bacinella e annuncia che l’acqua va assaggiata, per sicurezza.', opcoes: ['Lasciargli assaggiare un solo sorso, per cortesia', 'Cambiare l’acqua e coprire bene la bacinella', 'Raccontargli la storia del baccalà essiccato'], correta: 1 },
+        { situacao: 'Fygmo II conta tre volte le sedie della consoada e assicura che ne manca una. La sua, naturalmente, e preferibilmente accanto alle rabanadas.', opcoes: ['Mettergli un piatto in fondo al tavolo, lontano dai dolci', 'Dargli la sedia vicino alle rabanadas, è Natale', 'Contare le sedie con lui una quarta volta'], correta: 0 },
+        { situacao: 'Nel presepe ci sono un bue, una mucca e un animale rosa che ieri non c’era. Respira piano e guarda verso la cucina.', opcoes: ['Aggiungergli una stella, starà bene', 'Spostare tutto il presepe lontano dalla cucina', 'Contare gli animali e far uscire quello di troppo'], correta: 2 },
+        { situacao: 'I due maiali si offrono di andare a prendere i cavoli per la consoada. Tornano con sei foglie, tutte mordicchiate in punta, molto soddisfatti.', opcoes: ['Andare nell’orto con Chizo e scegliere i cavoli', 'Ringraziarli molto e cuocere le foglie così come sono', 'Rimandarli, stavolta con un cesto'], correta: 0 },
+        { situacao: 'La famiglia parte per la Messa di Mezzanotte. Fygmo e Fygmo II restano alla porta e dicono, molto solennemente, che fanno la guardia alla casa.', opcoes: ['Accettare e lasciare le rabanadas bene in vista', 'Chiedere loro di sorvegliare la tavola fino al ritorno', 'Chiudere la cucina e portarsi via la chiave in tasca'], correta: 2 },
+        { situacao: 'Fygmo II si offre di sbucciare le patate. Dopo un quarto d’ora c’è una patata sbucciata e tre sparite.', opcoes: ['Dargli invece i tovaglioli da piegare', 'Lasciarlo continuare, si sta facendo esperienza', 'Contare le patate e aspettare che tornino'], correta: 0 },
+        { situacao: 'Le rabanadas si raffreddano sul davanzale. Fuori, Fygmo appoggia una cassa al muro e ci sale con calma olimpica.', opcoes: ['Aprire bene la finestra per dargli la buonanotte', 'Mettere le rabanadas sul tavolo e Chizo alla finestra', 'Spostare la cassa mentre lui sale'], correta: 1 }
+      ],
+      consoadaVitoria: 'La tavola della consoada è apparecchiata e nessuno pensa a contare le sedie. YoshiCat si siede, Chizo si sistema sotto la tavola in attesa di ciò che cadrà, e la Quinta si scalda.',
+      consoadaDerrota: 'Stavolta i Fygmo sono stati più veloci e in cucina manca qualcosa. La tavola si apparecchia comunque. Non si è perso nulla.',
+
+      docesTitulo: 'I Dolci della Quinta',
+      docesJaFeitaHoje: 'Hai già fatto i dolci oggi. Quelli di domani saranno domani.',
+      docesFalta: 'Per i dolci mancano ancora Gocce. Mettine insieme di più e torna.',
+      docesSucesso: 'La cucina della Quinta sa di Natale: rabanadas che dorano, filhós che lievitano. Fygmo e Fygmo II giurano di essere passati di lì solo per «assaggiare la qualità».',
+
+      boloReiTitulo: 'Il Bolo-Rei',
+      boloReiSubtitulo: 'Fygmo e Fygmo II si aggirano intorno al dolce',
+      boloReiJaFeitaHoje: 'Oggi il bolo-rei è già stato difeso. Domani c’è un altro giro.',
+      boloReiCenas: [
+        { situacao: 'Il bolo-rei si raffredda sul tavolo della consoada. Fygmo e Fygmo II lo guardano con il rispetto di chi ha già scelto la propria fetta.', opcoes: ['Chiedere loro di aspettare la mezzanotte, come vuole la tradizione', 'Coprire il dolce con un panno e lasciare che Chizo lo sorvegli', 'Servire subito una fetta grossa a ciascuno, per chiudere la questione'], correta: 1 },
+        { situacao: 'Fygmo II sale su una sedia e allunga il muso verso il bolo-rei, con l’aria di chi viene solo a controllare se è ben cotto.', opcoes: ['Mettere il dolce sull’armadio, dove la sedia non arriva', 'Spiegargli che il bolo-rei si mangia solo dopo la Messa di Mezzanotte', 'Allontanare piano la sedia con lui ancora sopra'], correta: 0 },
+        { situacao: 'Fygmo attacca discorso sul prezzo del baccalà mentre Fygmo II aggira il tavolo in punta di zampe, in direzione del dolce.', opcoes: ['Rispondere con pazienza, il baccalà è una cosa seria', 'Nascondere il dolce sotto il cappotto e svignarsela con discrezione', 'Chiamare Chizo a fare la guardia al dolce e a tutta la tavola'], correta: 2 },
+        { situacao: 'Fygmo II arriva con la fava in zampa e annuncia che, a questo punto, il prossimo bolo-rei è tutto suo.', opcoes: ['Congratularsi e dargli l’intero bolo-rei, naturalmente', 'Ricordargli che chi trova la fava paga il dolce', 'Nascondere la fava in un’altra fetta'], correta: 1 },
+        { situacao: 'Il bolo-rei è appena uscito dal forno e si raffredda sul davanzale. Giù in strada, Fygmo ha già appoggiato una scala al muro.', opcoes: ['Portare dentro il dolce e chiudere la finestra', 'Togliergli la scala e lasciare il dolce dov’è', 'Chiedere a Fygmo di tenere bene ferma la scala'], correta: 0 },
+        { situacao: 'Fygmo propone di tagliare il bolo-rei in tre parti: una per lui, una per Fygmo II e una per tutta la famiglia.', opcoes: ['Accettare, la sua matematica è originale', 'Tagliare solo due parti e darne una per ciascuno', 'Tagliare parti uguali per tutti'], correta: 2 },
+        { situacao: 'Il bolo-rei arriva in tavola senza un solo frutto candito. Fygmo e Fygmo II hanno il muso verde e rosso.', opcoes: ['Chiedere a Chizo se ha visto qualcosa', 'Complimentarsi per i loro colori e servire il dolce così com’è', 'Chiedere loro di restituire i frutti, uno per uno'], correta: 2 }
+      ],
+      boloReiVitoria: 'Il bolo-rei è salvo. Fygmo e Fygmo II guardano le briciole che non ci sono, sospirano e promettono di fare i bravi fino al giorno dei Re.',
+      boloReiDerrota: 'Troppo tardi: Fygmo e Fygmo II sono già in cammino verso il bosco, una fetta a testa. Chi troverà la fava pagherà il prossimo bolo-rei. Non si è perso nulla.'
     }
   },
   carnaval: {
@@ -1145,6 +1226,37 @@ const FESTAS_STRINGS = {
       ],
       quemEstaMascaradoVitoria: 'Entlarvt. Fygmo und Fygmo II nehmen die Masken ab, lachen und versprechen, bis Aschermittwoch brav zu sein. Der Corso geht weiter, jetzt mit allen unverhüllt.',
       quemEstaMascaradoDerrota: 'Diesmal ist der Maskierte pfeifend davongekommen, den Umhang im Wind. Niemand nimmt es ihm übel: Es ist Karneval, und nichts ist verloren.'
+    },
+    it: {
+      faixa: 'È Carnevale alla Quinta!',
+      titulo: 'Carnevale alla Quinta',
+      subtitulo: 'Qualche giorno di Carnevale, con il giorno grande il martedì.',
+      diaGrandeAviso: 'Oggi è Martedì Grasso! I premi valgono il doppio.',
+      tarefaFeitaHoje: 'già fatta oggi',
+      btnCorso: 'Il Corso',
+      btnFantasias: 'I Costumi',
+      btnQuemEstaMascarado: 'Chi È Mascherato?',
+      btnVoltar: 'Indietro',
+
+      corsoTitulo: 'Il Corso alla Quinta',
+      corsoJaFeitaHoje: 'Oggi il corso c’è già stato. Quello di domani sarà domani.',
+      corsoSucesso: 'Il corso attraversa la Quinta in gran festa: carri decorati, musica e coriandoli fin dentro le orecchie di Chizo. YoshiCat sfila a testa alta e la Quinta si fa la fama di festaiola.',
+
+      fantasiasTitulo: 'I Costumi',
+      fantasiasJaFeitaHoje: 'Hai già i costumi per oggi. Quelli di domani saranno domani.',
+      fantasiasFalta: 'Per i costumi mancano ancora Gocce. Mettine insieme di più e torna.',
+      fantasiasSucesso: 'Maschere, piume, paillettes e tanta colla: i costumi sono pronti! Chizo rifiuta di mettere un cappello, ma accetta un fiocco.',
+
+      quemEstaMascaradoTitulo: 'Chi È Mascherato?',
+      quemEstaMascaradoSubtitulo: 'Fygmo e Fygmo II sono venuti mascherati',
+      quemEstaMascaradoJaFeitaHoje: 'Oggi hai già smascherato i mascherati. Domani ci sono altri travestimenti.',
+      quemEstaMascaradoCenas: [
+        { situacao: 'Un mascherato con un lungo mantello gira intorno al tavolo dei dolci, con due orecchie rosa che spuntano dal cappuccio e un’andatura per nulla convincente.', opcoes: ['Salutarlo con cerimonia e offrirgli un posto a tavola', 'Riconoscere Fygmo dalle orecchie e ordinargli di lasciare i dolci', 'Fare i complimenti per il travestimento e lasciarlo servirsi, è Carnevale'], correta: 1 },
+        { situacao: 'Due mascherati cercano di entrare nel corso fingendo di essere uno solo: Fygmo sulle spalle di Fygmo II, con un lungo cappotto sopra.', opcoes: ['Applaudire il signore con due teste, così misterioso', 'Chiudere il cancello del corso perché non entri più nessuno', 'Contare le orecchie e invitarli a sfilare a viso scoperto'], correta: 2 },
+        { situacao: 'Fygmo II ha messo una maschera da gatto e miagola piano dietro YoshiCat, per provare a prendergli il cappello.', opcoes: ['Voltarti di scatto: «Buonasera, Fygmo II»', 'Rispondere con un miagolio e lasciargli il cappello, per cortesia', 'Scappare, un gatto sconosciuto porta male'], correta: 0 }
+      ],
+      quemEstaMascaradoVitoria: 'Smascherati. Fygmo e Fygmo II si tolgono la maschera, ridono e promettono di fare i bravi fino al Mercoledì delle Ceneri. Il corso continua, ora con tutti a viso scoperto.',
+      quemEstaMascaradoDerrota: 'Stavolta il mascherato se l’è cavata fischiettando, con il mantello al vento. Nessuno ce l’ha con lui: è Carnevale, e non si è perso nulla.'
     }
   },
   pascoa: {
@@ -1302,6 +1414,37 @@ const FESTAS_STRINGS = {
       ],
       ovosVitoria: 'Ei gefunden. Fygmo und Fygmo II seufzen, schwören, sie seien nur auf der Durchreise gewesen, und das Ei kommt zurück auf den Tisch, neben den Folar.',
       ovosDerrota: 'Diesmal verfehlt: Das Ei hat den Besitzer gewechselt. Nichts ist verloren: Morgen gibt es ein neues Versteck.'
+    },
+    it: {
+      faixa: 'È Pasqua alla Quinta!',
+      titulo: 'Pasqua alla Quinta',
+      subtitulo: 'Qualche giorno di Pasqua, con il giorno grande la domenica.',
+      diaGrandeAviso: 'Oggi è domenica di Pasqua! I premi valgono il doppio.',
+      tarefaFeitaHoje: 'già fatta oggi',
+      btnFolar: 'Folar',
+      btnAmendoas: 'Mandorle',
+      btnOvos: 'Le Uova',
+      btnVoltar: 'Indietro',
+
+      folarTitulo: 'Il Folar',
+      folarJaFeitaHoje: 'Oggi il folar c’è già stato. Quello di domani sarà domani.',
+      folarSucesso: 'Il folar esce dal forno caldo e profumato. YoshiCat taglia le fette per tutti, e perfino Chizo aspetta la sua.',
+
+      amendoasTitulo: 'Le Mandorle',
+      amendoasJaFeitaHoje: 'Hai già le mandorle per oggi. Quelle di domani saranno domani.',
+      amendoasFalta: 'Per le mandorle mancano ancora Gocce. Mettine insieme di più e torna.',
+      amendoasSucesso: 'Le mandorle sono pronte, dolci e croccanti, in sacchettini legati con un nastro. YoshiCat ne assaggia una, e Fygmo II giura di non aver visto niente.',
+
+      ovosTitulo: 'Le Uova',
+      ovosSubtitulo: 'Dov’è l’uovo?',
+      ovosJaFeitaHoje: 'Oggi hai già trovato l’uovo. Domani c’è un altro nascondiglio.',
+      ovosCenas: [
+        { situacao: 'YoshiCat ha nascosto l’uovo dove il muso di Fygmo non arriva: in alto, fuori portata per qualunque maiale ambizioso.', opcoes: ['Nel cesto del cortile, nascosto sotto un panno', 'In cima alla mensola, dietro le pentole di rame', 'Sotto il tavolo, nessuno cerca dove si mangia'], correta: 1 },
+        { situacao: 'Fygmo II finge di dormire e di non sapere nulla. Ma YoshiCat ha visto l’uovo in un posto morbido e caldo, dove le galline comandano.', opcoes: ['Nel secchio dell’acqua, dove nessuno guarderebbe', 'Sul muro di pietra del cortile, al sole del mattino', 'Nella paglia del pollaio, ancora tiepida'], correta: 2 },
+        { situacao: 'Chizo non stacca il naso da terra e scodinzola: l’uovo è dove l’aria sa di folar appena sfornato.', opcoes: ['Vicino al forno, dove il folar fuma ancora', 'Vicino al pozzo, dove c’è solo odore di muschio', 'Vicino all’orto, dove c’è odore di terra e di cavoli'], correta: 0 }
+      ],
+      ovosVitoria: 'Uovo trovato. Fygmo e Fygmo II sospirano, giurano di essere solo di passaggio, e l’uovo torna sul tavolo, accanto al folar.',
+      ovosDerrota: 'Mancato stavolta: l’uovo ha cambiato padrone. Non si è perso nulla: domani c’è un altro nascondiglio.'
     }
   },
   reis: {
@@ -1509,6 +1652,47 @@ const FESTAS_STRINGS = {
       boloReisJaFeitaHoje: 'Du hast heute schon den Bolo-Rei gemacht. Der von morgen kommt morgen.',
       boloReisFalta: 'Für den Bolo-Rei fehlen noch Tropfen. Sammle mehr und komm wieder.',
       boloReisSucesso: 'Ein runder Bolo-Rei kommt aus dem Ofen, voller kandierter Früchte, und die Küche der Quinta riecht nach Dreikönigstag. Fygmo und Fygmo II schlagen vor, ihn zur Sicherheit als Erste zu probieren.'
+    },
+    it: {
+      faixa: 'Ci sono le Janeiras alla Quinta!',
+      titulo: 'Re e Janeiras alla Quinta',
+      subtitulo: 'Da Capodanno all’Epifania, con il giorno grande il giorno dei Re.',
+      diaGrandeAviso: 'Oggi è il giorno dei Re! I premi valgono il doppio.',
+      tarefaFeitaHoje: 'già fatta oggi',
+      modoTesteAviso: '(Modalità di prova: non è stato salvato nulla.)',
+      btnJaneiras: 'Cantare le Janeiras',
+      btnFava: 'La Fava',
+      btnBoloReis: 'Bolo-Rei dei Re',
+      btnVoltar: 'Indietro',
+
+      janeirasTitulo: 'Le Janeiras',
+      janeirasSubtitulo: 'Fygmo e Fygmo II si uniscono al gruppo',
+      janeirasJaFeitaHoje: 'Hai già cantato le Janeiras oggi. Domani ci sono altre porte.',
+      janeirasCenas: [
+        { situacao: 'Alla prima porta, Fygmo si unisce al gruppo e canta così forte e così stonato che i vicini chiudono le finestre.', opcoes: ['Cantare ancora più forte, solo per coprirlo', 'Chiedergli di fare solo il coro, a bassa voce', 'Cambiare strada e lasciarlo cantare da solo'], correta: 1 },
+        { situacao: 'Fygmo II corre avanti e bussa a tutte le porte prima che arrivi il gruppo, per tenersi quello che offrono i vicini.', opcoes: ['Metterlo in fondo al gruppo, accanto a Chizo', 'Lasciarlo fare, così il gruppo risparmia fatica', 'Bussare anche noi alle porte, ma più in fretta'], correta: 0 },
+        { situacao: 'A metà canzone, YoshiCat dimentica le parole. Fygmo gli suggerisce una versione nuova, tutta sulle ghiande.', opcoes: ['Cantare la versione delle ghiande fino in fondo, senza paura', 'Far finta che la canzone finisca lì', 'Ripartire dall’inizio e cantare le parole giuste'], correta: 2 },
+        { situacao: 'Una vicina offre al gruppo un vassoio di filhós. I due maiali hanno già il muso in mezzo al vassoio.', opcoes: ['Ringraziare e dividere le filhós tra tutti', 'Lasciare il vassoio ai maiali, per bontà', 'Nascondere il vassoio dietro Chizo'], correta: 0 }
+      ],
+      janeirasVitoria: 'La canzone finisce giusta e ben intonata. I vicini augurano buon anno al gruppo, Chizo scodinzola a ogni porta e Fygmo e Fygmo II giurano di aver cantato anche loro.',
+      janeirasDerrota: 'Stavolta la canzone è deragliata e una porta non si è nemmeno aperta. Nessuno se la prende: domani ci sono altre porte. Non si è perso nulla.',
+
+      favaTitulo: 'La Fava',
+      favaSubtitulo: 'Chi ha la fava? I Fygmo lo sanno',
+      favaJaFeitaHoje: 'Oggi la fava è già stata chiarita. Domani c’è un’altra fetta.',
+      favaCenas: [
+        { situacao: 'Il bolo-rei arriva in tavola. Fygmo taglia la sua fetta aggirando con cura la fava e la lascia nel piatto.', opcoes: ['Complimentarsi per la precisione', 'Ricordargli che la fava è nella sua fetta', 'Togliere la fava e nasconderla nel tovagliolo'], correta: 1 },
+        { situacao: 'Fygmo II ha trovato la fava e giura che è stato Chizo a metterla nella sua fetta, apposta.', opcoes: ['Credergli, Chizo ha l’aria colpevole', 'Chiedere a Chizo di pagare il prossimo dolce', 'Ricordargli: chi ha la fava paga il dolce'], correta: 2 },
+        { situacao: 'I due maiali propongono di cercare la fava con il muso prima di tagliare il dolce, per guadagnare tempo.', opcoes: ['Tagliare le fette e lasciar decidere la sorte', 'Lasciarli cercare, ma con una zampa sola', 'Tagliare il dolce a metà e darne loro una metà'], correta: 0 },
+        { situacao: 'Il bolo-rei è finito e nessuno ha trovato la fava. Fygmo fischietta piano e guarda il soffitto.', opcoes: ['Contare tutte le briciole del tavolo, una per una', 'Concludere che questo dolce è proprio venuto senza fava', 'Chiedere con calma a Fygmo dov’è la fava'], correta: 2 }
+      ],
+      favaVitoria: 'La fava salta fuori e la regola si applica: chi l’ha trovata paga il prossimo bolo-rei. Fygmo e Fygmo II sospirano e promettono di occuparsene.',
+      favaDerrota: 'Stavolta la fava è rimasta senza spiegazione e i Fygmo se ne sono andati fischiettando. Non è costato nulla: domani c’è un’altra fetta.',
+
+      boloReisTitulo: 'Il Bolo-Rei dei Re',
+      boloReisJaFeitaHoje: 'Hai già fatto il bolo-rei oggi. Quello di domani sarà domani.',
+      boloReisFalta: 'Per il bolo-rei mancano ancora Gocce. Mettine insieme di più e torna.',
+      boloReisSucesso: 'Un bolo-rei rotondo esce dal forno, pieno di frutta candita, e la cucina della Quinta sa di giorno dei Re. Fygmo e Fygmo II si offrono di assaggiarlo per primi, per sicurezza.'
     }
   },
   santos: {
@@ -1734,6 +1918,50 @@ const FESTAS_STRINGS = {
       ],
       arraialVitoria: 'Das Feuer brennt ohne Zwischenfall, und der Arraial kommt in Schwung. Fygmo und Fygmo II tanzen in ihrer Ecke, Chizo bewacht die Glut, und niemand ist versengt.',
       arraialDerrota: 'Diesmal wurde das Feuer den Fygmos anvertraut, und der Korb mit den Eicheln riecht ein wenig angesengt. Der Arraial geht weiter. Nichts ist verloren.'
+    },
+    it: {
+      faixa: 'Ci sono i Santi Popolari alla Quinta!',
+      titulo: 'Santi Popolari alla Quinta',
+      subtitulo: 'Sant’Antonio, San Giovanni e San Pietro: tre giorni grandi, con premi doppi.',
+      diaGrandeAviso: 'Oggi è un giorno grande! I premi valgono il doppio.',
+      diaGrandeAvisos: { 13: 'Oggi è Sant’Antonio! I premi valgono il doppio.', 24: 'Oggi è San Giovanni! I premi valgono il doppio.', 29: 'Oggi è San Pietro! I premi valgono il doppio.' },
+      tarefaFeitaHoje: 'già fatta oggi',
+      modoTesteAviso: '(Modalità di prova: non è stato salvato nulla.)',
+      btnManjerico: 'Il Manjerico',
+      btnSardinhada: 'La Sardinhada',
+      btnArraial: 'L’Arraial',
+      btnVoltar: 'Indietro',
+
+      manjericoTitulo: 'Il Manjerico',
+      manjericoSubtitulo: 'Fygmo e Fygmo II vogliono aiutare con la quartina',
+      manjericoJaFeitaHoje: 'Hai già curato il manjerico oggi. Domani c’è un altro vaso.',
+      manjericoCenas: [
+        { situacao: 'Fygmo legge ad alta voce la quartina del manjerico e sostituisce l’ultima rima con «ghianda». I vicini applaudono, senza capire.', opcoes: ['Applaudire anche noi, la ghianda è una rima di circostanza', 'Chiedergli di leggere la quartina com’è scritta', 'Nascondere il bigliettino e inventare un’altra quartina'], correta: 1 },
+        { situacao: 'Fygmo II annusa il manjerico con tanto entusiasmo che il vaso è mezzo vuoto. Giura che voleva solo confermare il profumo.', opcoes: ['Lasciarlo annusare a suo piacere, la pianta resiste', 'Affidargli il vaso, è persona di fiducia', 'Mettere il vaso sul davanzale, lontano dal suo muso'], correta: 2 },
+        { situacao: 'Un vicino viene a chiedere un manjerico da regalare. Fygmo è già arrivato con una dozzina, tutti senza quartina e tutti morsicati a metà.', opcoes: ['Scegliere un solo manjerico e metterci una quartina', 'Dare tutta la dozzina e chiedere al vicino di non tornare', 'Dargli quelli morsicati e tenere i migliori per noi'], correta: 0 },
+        { situacao: 'Fygmo promette di scrivere la quartina del manjerico. Un’ora dopo ha una riga: «O manjerico, o ghianda».', opcoes: ['Lodare la rima e appendere il biglietto al vaso', 'Aiutarlo a finire la quartina, verso dopo verso', 'Dirgli che le quartine sono per gli altri'], correta: 1 },
+        { situacao: 'Fygmo II pensa che il manjerico abbia bisogno di compagnia e gli ha già portato una cipolla e un cappello.', opcoes: ['Mettergli il cappello, il manjerico sarà buffo', 'Piantare la cipolla accanto, per fargli compagnia', 'Ringraziare e lasciare in pace il manjerico'], correta: 2 }
+      ],
+      manjericoVitoria: 'Il manjerico resta nel suo vaso, con la quartina giusta e tutto il suo profumo. Fygmo e Fygmo II sospirano e promettono di trattarlo con molto rispetto.',
+      manjericoDerrota: 'Stavolta il manjerico ha ereditato la quartina di Fygmo, tutta sulle ghiande. Nessuno se la prende: domani c’è un altro vaso. Non si è perso nulla.',
+
+      sardinhadaTitulo: 'La Sardinhada',
+      sardinhadaJaFeitaHoje: 'Hai già grigliato sardine oggi. Quelle di domani saranno domani.',
+      sardinhadaFalta: 'Per la sardinhada mancano ancora Gocce. Mettine insieme di più e torna.',
+      sardinhadaSucesso: 'L’odore delle sardine alla griglia sale per la Quinta e riunisce tutti a tavola. Fygmo e Fygmo II giurano di essere venuti solo a contare le lische.',
+
+      arraialTitulo: 'L’Arraial e il Falò',
+      arraialSubtitulo: 'Fygmo e Fygmo II vogliono un posto vicino al fuoco',
+      arraialJaFeitaHoje: 'Hai già vegliato sull’arraial oggi. Domani c’è un’altra serata.',
+      arraialCenas: [
+        { situacao: 'Fygmo vuole saltare il fuoco di corsa, dal fondo dello spiazzo. La legna ha appena preso.', opcoes: ['Chiedergli di aspettare braci più basse', 'Dargli la rincorsa e contare fino a tre, a voce alta', 'Dirgli che è il fuoco a saltare per primo, per cortesia'], correta: 0 },
+        { situacao: 'Fygmo II si offre di attizzare il fuoco. Arriva con un fascio di rami e la scatola di fiammiferi, serissimo.', opcoes: ['Lasciarlo attizzare, non ha mai combinato nessuna sciocchezza', 'Dargli i fiammiferi e guardare, molto lontano', 'Tenere i fiammiferi e lasciarlo impilare i rami'], correta: 2 },
+        { situacao: 'La musica comincia e Fygmo II balla con tanto entusiasmo che calpesta tutto ciò che si muove.', opcoes: ['Ballare con lui e chiedere a Chizo di restare di riserva', 'Insegnargli il passo, piano, in un angolo dello spiazzo', 'Chiedergli di ballare solo quando non c’è nessuno vicino'], correta: 1 },
+        { situacao: 'Fygmo monta una bancarella all’arraial e fa pagare una ghianda a persona, senza dire per cosa.', opcoes: ['Chiedergli cosa vende e solo dopo pagare', 'Dargli due ghiande perché sia contento', 'Pagare la ghianda e aspettare di vedere cosa esce'], correta: 0 },
+        { situacao: 'È tardi. Fygmo e Fygmo II si addormentano vicino al fuoco, stretti l’uno all’altro, con l’arraial a metà.', opcoes: ['Lasciarli dormire vicino alle braci, senza nessuno intorno', 'Mettere loro una coperta e allontanarli dal fuoco', 'Svegliarli per vedere chi resta sveglio più a lungo'], correta: 1 }
+      ],
+      arraialVitoria: 'Il fuoco brucia senza intoppi e l’arraial si anima. Fygmo e Fygmo II ballano nel loro angolo, Chizo sorveglia le braci e nessuno si è bruciacchiato.',
+      arraialDerrota: 'Stavolta il fuoco è stato affidato ai Fygmo e il cesto di ghiande sa un po’ di bruciato. L’arraial continua. Non si è perso nulla.'
     }
   },
   santiago: {
@@ -1931,6 +2159,45 @@ const FESTAS_STRINGS = {
       ],
       noiteVitoria: 'Was für ein Abend! Es gab Musik, Lichter, und niemand hat sich verlaufen.',
       noiteDerrota: 'Der Abend lief nicht so, wie Du gehofft hattest, aber morgen gibt es wieder Musik.'
+    },
+    it: {
+      faixa: 'C’è la Fiera di Sant’Iago alla Quinta! Dal 23 luglio al 2 agosto.',
+      titulo: 'La Fiera di Sant’Iago',
+      subtitulo: 'Bancarelle, artigianato e musica al Parco Sant’Iago. Fygmo II è già andato avanti a vedere le bancarelle del cibo.',
+      diaGrandeAviso: 'Oggi è il 25 luglio, giorno di San Giacomo! I premi valgono il doppio.',
+      tarefaFeitaHoje: 'già fatta oggi',
+      modoTesteAviso: '(Modalità di prova: non è stato salvato nulla.)',
+      btnBanca: 'Tenere la bancarella',
+      btnArtesanato: 'Comprare artigianato',
+      btnNoite: 'Andare al concerto',
+      btnVoltar: 'Indietro',
+
+      bancaTitulo: 'La bancarella di formaggio e miele',
+      bancaSubtitulo: 'Fygmo II vuole aiutare a servire i clienti',
+      bancaJaFeitaHoje: 'Oggi hai già tenuto la bancarella. Domani ci saranno altri clienti!',
+      bancaCenas: [
+        { situacao: 'Un cliente vuole portarsi via tre formaggi e chiede uno sconto.', opcoes: ['Rifiutare senza una parola e voltargli le spalle.', 'Fare un piccolo sconto, con un sorriso.', 'Alzare il prezzo e chiamarlo «il prezzo della fiera».'], correta: 1 },
+        { situacao: 'È metà pomeriggio e il caldo schiaccia. Il formaggio sulla bancarella comincia a sudare.', opcoes: ['Metterlo all’ombra, coperto con un panno umido.', 'Lasciarlo al sole perché stagioni più in fretta.', 'Mettergli un cappello di paglia, perché resti fresco.'], correta: 0 },
+        { situacao: 'Fygmo II si avvicina alla bancarella con aria innocente, gli occhi sul miele.', opcoes: ['Lasciarlo assaggiare «solo un pochino»… ancora una volta.', 'Nascondere i vasetti di miele dietro Chizo.', 'Chiedergli di pagare prima, come tutti.'], correta: 2 }
+      ],
+      bancaVitoria: 'Bravo! La bancarella non si è fermata un attimo e i clienti se ne sono andati contenti.',
+      bancaDerrota: 'Stavolta la bancarella è andata male, ma domani ci saranno altri clienti.',
+
+      artesanatoTitulo: 'La bancarella dell’artigiano',
+      artesanatoJaFeitaHoje: 'Oggi hai già comprato il tuo ricordo. Domani ci sono altri oggetti di artigianato.',
+      artesanatoFalta: 'Ti servono 30 Gocce per comprare un pezzo di artigianato.',
+      artesanatoSucesso: 'Hai comprato un pezzo fatto a mano. L’artigiano è contento e la tua reputazione alla fiera è salita!',
+
+      noiteTitulo: 'La serata della fiera',
+      noiteSubtitulo: 'Fygmo II vuole godersi tutta la serata',
+      noiteJaFeitaHoje: 'Oggi hai già vissuto la serata della fiera. Domani c’è ancora musica!',
+      noiteCenas: [
+        { situacao: 'C’è una fila enorme per la giostra e Fygmo II cerca di passare davanti.', opcoes: ['Inventare una fila nuova, solo per Fygmo II.', 'Fingere di essere il proprietario della giostra, con aria seria.', 'Restare in fila e aspettare il proprio turno, come tutti.'], correta: 2 },
+        { situacao: 'Il concerto comincia e la musica è così forte che Chizo si spaventa.', opcoes: ['Mettergli un cappello perché non senta la musica.', 'Allontanarsi dall’altoparlante e accarezzarlo.', 'Salire sul palco con lui, per vedere da vicino.'], correta: 1 },
+        { situacao: 'Fygmo II vuole prendere il bis per la quarta volta alla bancarella del cibo.', opcoes: ['Dirgli che tre bastano, e andare a riposare.', 'Pagargli la quarta, è giorno di fiera.', 'Nascondergli il portafoglio in un cesto.'], correta: 0 }
+      ],
+      noiteVitoria: 'Che serata! C’è stata musica, luci e nessuno si è perso.',
+      noiteDerrota: 'La serata non è andata come speravi, ma domani c’è ancora musica.'
     }
   },
   vindimas: {
@@ -2128,6 +2395,45 @@ const FESTAS_STRINGS = {
       ],
       arraialVitoria: 'Was für ein Abend! Es gab Musik, Tanz, und die Weinkönigin wurde bejubelt.',
       arraialDerrota: 'Der Arraial lief nicht so, wie Du gehofft hattest, aber morgen gibt es wieder Musik.'
+    },
+    it: {
+      faixa: 'C’è la Festa della Vendemmia di Palmela alla Quinta! A inizio settembre.',
+      titulo: 'La Festa della Vendemmia di Palmela',
+      subtitulo: 'Corteo, mosto nuovo e arraial a Palmela. Dona Lurdes, la vendemmiatrice, ti porta a vedere la festa.',
+      diaGrandeAviso: 'Oggi è il giorno grande della Festa della Vendemmia! I premi valgono il doppio.',
+      tarefaFeitaHoje: 'già fatta oggi',
+      modoTesteAviso: '(Modalità di prova: non è stato salvato nulla.)',
+      btnCortejo: 'Vedere il corteo',
+      btnMosto: 'Assaggiare il mosto nuovo',
+      btnArraial: 'Andare all’arraial',
+      btnVoltar: 'Indietro',
+
+      cortejoTitulo: 'Il corteo della vendemmia',
+      cortejoSubtitulo: 'Fygmo II vuole vedere il carro da vicino',
+      cortejoJaFeitaHoje: 'Oggi hai già visto il corteo. Domani passerà un altro carro!',
+      cortejoCenas: [
+        { situacao: 'Il carro decorato di grappoli passa lentamente e Fygmo II vuole afferrare un grappolo.', opcoes: ['Afferrare un grappolo per lui, senza che nessuno veda.', 'Chiedere un grappolo al conducente, con un sorriso.', 'Lasciarlo arrampicarsi sulla ruota per raggiungerlo.'], correta: 1 },
+        { situacao: 'I razzi scoppiano nel cielo e Chizo si spaventa.', opcoes: ['Accarezzarlo, lontano dal rumore.', 'Riderne e accendere un altro razzo, per vedere.', 'Metterlo sul carro, lassù in alto.'], correta: 0 },
+        { situacao: 'Fygmo II vuole salire sul carro, in mezzo ai grappoli.', opcoes: ['Dargli una piccola spinta per salire sul carro.', 'Lasciarlo salire da solo mentre il carro avanza.', 'Invitarlo a seguire a piedi, accanto al carro.'], correta: 2 }
+      ],
+      cortejoVitoria: 'Bravo! Il carro ha proseguito il suo cammino e nessuno si è confuso.',
+      cortejoDerrota: 'Stavolta il corteo si è un po’ confuso, ma domani passerà un altro carro.',
+
+      mostoTitulo: 'Il mosto nuovo',
+      mostoJaFeitaHoje: 'Oggi hai già assaggiato il mosto nuovo. Domani Dona Lurdes ne servirà ancora!',
+      mostoFalta: 'Ti servono 30 Gocce per assaggiare il mosto nuovo.',
+      mostoSucesso: 'Dona Lurdes ti ha servito un bicchiere di mosto nuovo, dolce e fresco. La tua reputazione alla festa è salita!',
+
+      arraialTitulo: 'L’arraial',
+      arraialSubtitulo: 'Fygmo II vuole godersi l’arraial fino alla fine',
+      arraialJaFeitaHoje: 'Oggi ti sei già goduto l’arraial. Domani c’è ancora musica!',
+      arraialCenas: [
+        { situacao: 'Si elegge la Regina della Vendemmia e Fygmo II vuole votare cinque volte.', opcoes: ['Passargli altre quattro schede di nascosto.', 'Nascondere l’urna dietro il fisarmonicista.', 'Dirgli che si vota una volta a testa, come tutti.'], correta: 2 },
+        { situacao: 'A YoshiCat chiedono di ballare in mezzo all’arraial.', opcoes: ['Scappare dietro il palco, con il cappello sul viso.', 'Ballare un giro con gli altri, ridendo.', 'Salire sul palco e chiedere il microfono al cantante.'], correta: 1 },
+        { situacao: 'È la fine della serata e Fygmo II non vuole andare via. Il vigneto aspetta tutti.', opcoes: ['Promettergli di tornare domani e rientrare a casa.', 'Lasciarlo ballare da solo fino al mattino.', 'Dirgli che il vigneto può aspettare una settimana.'], correta: 0 }
+      ],
+      arraialVitoria: 'Che veglia! C’è stata musica, ballo e la Regina della Vendemmia è stata applaudita.',
+      arraialDerrota: 'L’arraial non è andato come speravi, ma domani c’è ancora musica.'
     }
   }
 };

@@ -181,6 +181,26 @@ function constDe(ficheiro, nome) {
   todos.forEach(function (x, i) { grafia('visitas/encomendas #' + i, x); });
   ok(ev('VISITAS_PERSONAGENS.every(function (p) { return /^Signor Valentim$|^Marisa$|^Dr\\. Henrique$/.test(p.nome.it); })'), 'os nomes das personagens em it: Signor Valentim, Marisa, Dr. Henrique');
   ok(todos.some(function (x) { return /il signor Valentim/.test(x); }) && !todos.some(function (x) { return /\bsignor Valentim\b/.test(x.replace(/il signor Valentim|Signor Valentim/g, '')); }), 'nas frases em it o senhor é «il signor Valentim»');
+  // Parte 4: as festas. Cada festa tem um bloco it com exatamente a forma do de fr (mesmas chaves, mesmas listas, mesma opção certa).
+  const FESTAS = constDe('festas.js', 'FESTAS_STRINGS');
+  const comparar = function (rotulo, fr, it) {
+    if (typeof fr === 'function') return;
+    if (fr !== null && typeof fr === 'object') {
+      ok(it !== null && typeof it === 'object' && Array.isArray(fr) === Array.isArray(it), rotulo + ' em it devia ter a mesma forma que fr');
+      if (it === null || typeof it !== 'object') return;
+      ok(Object.keys(it).sort().join(',') === Object.keys(fr).sort().join(','), rotulo + ' em it devia ter as mesmas chaves (e o mesmo número de itens) que fr');
+      Object.keys(fr).forEach(function (k) { if (it[k] !== undefined) comparar(rotulo + '.' + k, fr[k], it[k]); });
+      return;
+    }
+    if (typeof fr === 'number') { ok(it === fr, rotulo + ' (opção certa) em it devia ser igual à de fr'); return; }
+    grafia(rotulo, it);
+    ok(marc(it) === marc(fr), rotulo + ' em it devia ter os mesmos {marcadores} que fr');
+  };
+  Object.keys(FESTAS).forEach(function (festa) {
+    ok(FESTAS[festa].it !== undefined, 'a festa ' + festa + ' devia ter o bloco it');
+    if (FESTAS[festa].it !== undefined) comparar('festa ' + festa, FESTAS[festa].fr, FESTAS[festa].it);
+  });
+  ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
   // Com o italiano desligado o jogo continua a funcionar: a reserva é o português.
   ok(ev('(function () { setLanguage("it"); return cStr("ui").rotulo; })()') === 'Capítulo', 'com o italiano desligado os capítulos saem em português');
 })();
