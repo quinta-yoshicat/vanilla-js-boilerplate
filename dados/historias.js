@@ -159,7 +159,7 @@ dadosAcrescentar('historias', {
         en: "Azeitão Cheese is made with sheep's milk on the Setúbal Peninsula. It has a soft, buttery paste, and its name is protected: it is a PDO.",
         es: 'El Queso de Azeitão se hace con leche de oveja, en la Península de Setúbal. Tiene pasta blanda y mantecosa, y su nombre está protegido: es DOP.',
         fr: 'Le Fromage d’Azeitão est fait avec du lait de brebis, dans la péninsule de Setúbal. Sa pâte est molle et onctueuse, et son nom est protégé : c’est une AOP.',
-        de: 'Der Käse von Azeitão wird aus Schafsmilch auf der Halbinsel Setúbal gemacht. Er hat einen weichen, butterigen Teig, und sein Name ist geschützt: Er ist DOP.', it: 'Il Queijo de Azeitão si fa con latte di pecora, nella Penisola di Setúbal. Ha la pasta molle e burrosa, e il nome è protetto: è DOP.'
+        de: 'Der Käse von Azeitão wird aus Schafsmilch auf der Halbinsel Setúbal gemacht. Er hat einen weichen, butterigen Teig, und sein Name ist geschützt: Er ist DOP.', it: 'Il formaggio di Azeitão si fa con latte di pecora, nella Penisola di Setúbal. Ha la pasta molle e burrosa, e il nome è protetto: è DOP.'
       }
     },
     {
@@ -408,7 +408,7 @@ dadosAcrescentar('historias', {
         en: "So many wine bottles depend on those stoppers. Even a Moscatel's stopper may have been born here.",
         es: 'De esos tapones dependen tantas botellas de vino. Hasta el tapón de un Moscatel puede haber nacido aquí.',
         fr: 'C’est de ces bouchons que vivent tant de bouteilles de vin. Même le bouchon d’un Moscatel peut être né ici.',
-        de: 'Von solchen Korken leben so viele Weinflaschen. Sogar der Korken eines Moscatel kann hier entstanden sein.', it: 'Da quei tappi vivono tante bottiglie di vino. Anche il tappo di un Moscatel può essere nato qui.'
+        de: 'Von solchen Korken leben so viele Weinflaschen. Sogar der Korken eines Moscatel kann hier entstanden sein.', it: 'Quei tappi chiudono tante bottiglie di vino. Anche il tappo di un Moscatel può essere nato qui.'
       }
     }
   ]
