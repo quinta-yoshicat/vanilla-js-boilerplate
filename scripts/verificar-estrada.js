@@ -128,7 +128,8 @@ function textosEmTresLinguas(objeto, onde) {
   if (objeto && objeto.fr !== undefined) ok(temTexto(objeto.fr), onde + ' (fr): texto vazio (fr é opcional, mas se existir tem de ter texto)');
   if (objeto && objeto.de !== undefined) ok(temTexto(objeto.de), onde + ' (de): texto vazio (de é opcional, mas se existir tem de ter texto)');
   if (objeto && objeto.it !== undefined) ok(temTexto(objeto.it), onde + ' (it): texto vazio (it é opcional, mas se existir tem de ter texto)');
-  ok(Object.keys(objeto || {}).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it'; }).sort().join() === 'en,es,pt', onde + ': línguas inesperadas: ' + Object.keys(objeto || {}));
+  if (objeto && objeto.uk !== undefined) ok(temTexto(objeto.uk), onde + ' (uk): texto vazio (uk é opcional, mas se existir tem de ter texto)');
+  ok(Object.keys(objeto || {}).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it' && k !== 'uk'; }).sort().join() === 'en,es,pt', onde + ': línguas inesperadas: ' + Object.keys(objeto || {}));
 }
 
 // Uma fala (ou bem) com facto precisa de fonte; sem facto, "semFacto: true" e mais nada.
