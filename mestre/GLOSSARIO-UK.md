@@ -52,7 +52,7 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 | Edição São Martinho | Видання святого Мартина |
 | São Martinho (a festa) | День святого Мартина |
 | Mesa do Sado / de Azeitão … | Стіл Sado / Стіл Azeitão … |
-| Moinho de Maré | Приливний млин |
+| Moinho de Maré | Припливний млин |
 | comporta | шлюз |
 | selo (dos objetivos do dia) | печатка |
 | porcos | свині |
@@ -65,7 +65,7 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 | aguardente vínica | винний спирт |
 | aguardente (no barril, em Proteger) | спирт («бочка зі спиртом») |
 | Alambique / destilar | Аламбік / перегнати |
-| fortificar (o lote) | закріпити (вино) |
+| fortificar (o lote) | укріпити (вино) |
 | lote | партія |
 | engarrafar | розлити в пляшки |
 | mosto | сусло |
@@ -95,4 +95,5 @@ Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em min�
 - As personagens (YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim, o Dr. Henrique) são masculinas e a Marisa feminina: nas falas delas o passado pode ser usado.
 - Números com substantivos mudam de forma (1 пляшка, 2 пляшки, 5 пляшок). Com {n}, prefere «Пляшки: {n}» ou uma forma que sirva a qualquer número.
 - Nas chaves de js/i18n.js o símbolo «—» (e « » + % … × ·) só onde o português o tem (o teste compara os símbolos de cada chave com pt): em vez de «X — Y» escreve «X: Y» ou reescreve a frase.
+- Sem russismos: «припливний» (nunca «приливний»), «укріпити» o vinho (nunca «закріпити»), «наступний» (nunca «слідуючий»), «отримати» (nunca «получити»), «протягом» (nunca «на протязі»). O teste recusa os mais óbvios.
 - Provas às cegas: sem números nem «день/дні», «година», «рік/роки», «місяць», «тиждень», nem «Fygmo»; a descrição nunca diz o nome da cor (молод-, золот-, бурштин-, мідн-); só a linha que ensina diz a sua.

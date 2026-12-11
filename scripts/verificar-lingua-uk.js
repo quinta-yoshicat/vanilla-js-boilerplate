@@ -67,6 +67,8 @@ const CIR = 'а-яіїєґА-ЯІЇЄҐ';
 const LAT = 'A-Za-zÀ-ÿ';
 const palavraUk = function (re) { return new RegExp('(?:^|[^' + CIR + '’])(?:' + re + ')(?![' + CIR + '’])', 'i'); };
 const PASSADO_TU = palavraUk('ти\\s+(?:вже\\s+|теж\\s+|сам[аи]?\\s+)?[' + CIR + '’]+(?:в|ла|ли|вся|лася)');
+// Russismos óbvios (recusados): «приливний» (é «припливний»), «слідуючий», «получати», «на протязі».
+const RUSSISMOS = new RegExp('приливн|слідуюч|на\\s+протязі|(?:^|[^' + CIR + '’])получ', 'i');
 const NOMES_LATIM = ['YoshiCat', 'Fygmo II', 'Fygmo', 'Chizo', 'Quinta', 'Moscatel'];
 function grafia(rotulo, x) {
   ok(typeof x === 'string' && x.trim() !== '', rotulo + ' em uk devia ser um texto não vazio');
@@ -75,6 +77,7 @@ function grafia(rotulo, x) {
   ok(!/[<>&]/.test(x.replace(/<[^>]*>/g, '')), rotulo + ' em uk tem < > ou & fora de tags');
   ok(x.indexOf("'") === -1, rotulo + ' em uk: o apóstrofo é o tipográfico (’), nunca \': ' + x);
   ok(!/[ыэъёЫЭЪЁ]/.test(x), rotulo + ' em uk tem letras russas (ы э ъ ё): ' + x);
+  ok(!RUSSISMOS.test(x), rotulo + ' em uk tem um russismo (приливн → приплив-, слідуюч → наступн-, получ- → отрима-, на протязі → протягом): ' + x);
   ok(!new RegExp('[' + LAT + '][' + CIR + ']|[' + CIR + '][' + LAT + ']').test(x), rotulo + ' em uk mistura letras latinas e cirílicas na mesma palavra: ' + x);
   ok(x === x.trim() && !/ {2}|\s[.,;:!?]/.test(x), rotulo + ' em uk tem espaços a mais: ' + x);
   ok(!/\b(Sr\.|Sra\.|Dona|Dr\.|não|você|também|está|estão|obrigad[oa]|então|para|uma|Signor|il|della|Herr|und|der|die|das|nicht)\b/.test(x.replace(/\{[^}]*\}/g, '')), rotulo + ' em uk tem uma palavra de outra língua (pt/it/de) ou «Sr./Dr.» em latim: ' + x);
@@ -106,6 +109,11 @@ if (uk) {
   // Termos fixos do glossário (mestre/GLOSSARIO-UK.md)
   ok(uk['nav.adega'] === 'Винарня', 'a Adega em uk é «Винарня»');
   ok(uk['adega.reservaTitulo'] === 'Резервний льох', 'a Cave de Reserva em uk é «Резервний льох»');
+  ok(uk['adega.btnFortificar'] === 'Укріпити' && /^Укріпи /.test(uk['objetivo.adega_fortificar']), 'fortificar em uk é «укріпити» (nunca «закріпити»)');
+  ok(/^Припливний млин/.test(uk['estrada.moinhoAltFechar']) && /^Припливний млин/.test(uk['estrada.moinhoAltSoltar']), 'o Moinho de Maré em uk é «Припливний млин»');
+  ok(!Object.keys(uk).some(function (k) { return /закріп/i.test(uk[k]); }), 'fortificar em uk é «укріпити»: nenhuma chave diz «закріп-»');
+  const glossario = fs.readFileSync(path.join(RAIZ, 'mestre', 'GLOSSARIO-UK.md'), 'utf8');
+  ok(/\| Moinho de Maré \| Припливний млин \|/.test(glossario) && /\| fortificar \(o lote\) \| укріпити \(вино\) \|/.test(glossario) && !RUSSISMOS.test(glossario.replace(/«[^»]*»/g, '')), 'mestre/GLOSSARIO-UK.md: «Припливний млин», «укріпити (вино)» e sem russismos fora das notas entre «»');
   ok(uk['adega.recursoBagaceira'] === 'Виноградна горілка' && uk['adega.recursoBagaco'] === 'Вичавки', 'bagaceira = «виноградна горілка», bagaço = «вичавки»');
   ok(uk['stat.gotas'] === 'Краплі', 'as Gotas em uk são «Краплі»');
   ok(/^пан Валентін$/.test(uk['visita.nome.valentim']) && /^доктор Енріке$/.test(uk['visita.nome.henrique']), 'os nomes das visitas em uk: «пан Валентін», «доктор Енріке»');
