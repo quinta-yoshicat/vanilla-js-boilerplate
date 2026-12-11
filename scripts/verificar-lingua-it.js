@@ -135,8 +135,10 @@ function constDe(ficheiro, nome) {
   const i = src.indexOf('const ' + nome + ' = ');
   ok(i !== -1, nome + ' devia existir em js/' + ficheiro);
   if (i === -1) return {};
-  const fim = src.indexOf('\n};', i);
-  return vm.runInNewContext('(' + src.slice(i + ('const ' + nome + ' = ').length, fim + 2) + ')');
+  const ini = i + ('const ' + nome + ' = ').length;
+  const lista = src[ini] === '[';
+  const fim = src.indexOf(lista ? '\n];' : '\n};', i);
+  return vm.runInNewContext('(' + src.slice(ini, fim + 2) + ')');
 }
 (function () {
   const PROT = constDe('proteger.js', 'PROTEGER_STRINGS');
@@ -201,6 +203,43 @@ function constDe(ficheiro, nome) {
     if (FESTAS[festa].it !== undefined) comparar('festa ' + festa, FESTAS[festa].fr, FESTAS[festa].it);
   });
   ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
+  // Parte 5: Caderno e Estrada (e as frases neutras: nada que dependa do género de quem joga).
+  const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');
+  ok(CADERNO.length >= 15, 'o Caderno devia ter pelo menos 15 páginas');
+  CADERNO.forEach(function (p) {
+    ok(p.it !== undefined, 'a página ' + p.id + ' do Caderno devia ter it');
+    if (!p.it) return;
+    grafia('Caderno ' + p.id + ' título', p.it.titulo);
+    grafia('Caderno ' + p.id + ' corpo', p.it.corpo);
+    ok(p.it.corpo.indexOf('Fygmo2') === -1, 'Caderno ' + p.id + ' em it: «Fygmo II», nunca «Fygmo2»');
+    ok(Object.keys(p.it).sort().join() === 'corpo,titulo', 'Caderno ' + p.id + ' em it só tem titulo e corpo');
+  });
+  ok(CADERNO.some(function (p) { return p.it && /Fygmo II/.test(p.it.corpo); }), 'o Caderno em it devia dizer «Fygmo II»');
+  const ESTRADA_NOMES = ['ESTRADA_VIZINHOS', 'ESTRADA_BENS', 'ESTRADA_TROCA', 'ESTRADA_PEDIDOS', 'ESTRADA_PEDIDO_FALAS', 'ESTRADA_OFERTA', 'ESTRADA_OFERTA_FALAS', 'ESTRADA_MESA_SADO', 'ESTRADA_MESA_AZEITAO', 'ESTRADA_MESA_SESIMBRA', 'ESTRADA_MESA_PALMELA', 'ESTRADA_MESA_ALCACER', 'ESTRADA_MESA_MONTADO', 'ESTRADA_MOINHO_MARE'];
+  let nFr = 0, nIt = 0;
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.fr === 'string') {
+      nFr++;
+      ok(typeof no.it === 'string', rotulo + ' devia ter it (tem fr)');
+      if (typeof no.it === 'string') {
+        nIt++;
+        grafia('Estrada ' + rotulo, no.it);
+        ok(!/\b[Ss]ignor [a-zà-ù]/.test(no.it), 'Estrada ' + rotulo + ': «signor» pede o nome com maiúscula (il signor Joaquim)');
+        ok(!/\bsei (arrivat|stat|tornat|pront|content)\w*/i.test(no.it), 'Estrada ' + rotulo + ' em it: frase neutra, sem concordância de género de quem joga');
+      }
+    }
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  // estrada-dados.js é só dados: corre-se inteiro num contexto vazio e leem-se as constantes.
+  const ctxEstrada = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8'), ctxEstrada);
+  const estradaConst = function (n) { return vm.runInContext(n, ctxEstrada); };
+  ESTRADA_NOMES.forEach(function (n) { andar(n, estradaConst(n)); });
+  ok(nFr >= 117 && nFr === nIt, 'a Estrada devia ter it em todos os textos que têm fr (' + nIt + ' de ' + nFr + ')');
+  const viz = estradaConst('ESTRADA_VIZINHOS');
+  ok(viz.every(function (v) { return /^(Dona|Signor) \S+$|^Tomás$/.test(v.nome.it); }), 'os nomes dos vizinhos em it: «Dona …», «Signor …» ou só o nome');
+  ok(!/Sr\.|\bM\.|Mme|Herr/.test(JSON.stringify(viz.map(function (v) { return v.nome.it; }))), 'os nomes dos vizinhos em it não usam Sr./M./Mme/Herr');
   // Com o italiano desligado o jogo continua a funcionar: a reserva é o português.
   ok(ev('(function () { setLanguage("it"); return cStr("ui").rotulo; })()') === 'Capítulo', 'com o italiano desligado os capítulos saem em português');
 })();
