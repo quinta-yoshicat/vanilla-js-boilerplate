@@ -3520,7 +3520,7 @@ const TRANSLATIONS = {
     'lingua.de': '🇩🇪 Deutsch',
     'lingua.it': '🇮🇹 Italiano'
   },
-  // Italiano: opcional e desligado (ver LINGUA_IT_ATIVA). Tem exatamente as chaves de de (tratamento por «tu»); onde falte uma, cai para pt.
+  // Italiano: opcional e já ligado (ver LINGUA_IT_ATIVA). Tem exatamente as chaves de de (tratamento por «tu»); onde falte uma, cai para pt.
   it: {
     'home.title': 'YoshiCat e la Quinta do Moscatel',
     'home.subtitle': 'Proteggi il vigneto. Fai il miglior Moscatel.',
@@ -3600,11 +3600,11 @@ const TRANSLATIONS = {
     'camara.fala': 'Note di miele, uve mature e tanta pazienza. Questa Quinta sa quello che fa!',
     'camara.relogio': 'L’orologio è indietro rispetto all’ultima degustazione: riprova più tardi.',
     'loja.title': 'Il Negozio della Quinta',
-    'loja.desc': 'Qui vendi la grappa che ti avanza: ognuna vale +{rep} di Reputazione. Fino a {n} al giorno. Non spendi uve.',
+    'loja.desc': 'Qui vendi l’acquavite di vinaccia che ti avanza: ognuna vale +{rep} di Reputazione. Fino a {n} al giorno. Non spendi uve.',
     'loja.estado': 'Grappe: {n} · Vendite oggi: {v}/{max}',
-    'loja.btn': 'Vendere 1 grappa (+{rep} Reputazione)',
-    'loja.ok': 'Hai venduto 1 grappa. +{rep} di Reputazione.',
-    'loja.semBagaceira': 'Non hai grappa da vendere. Ne puoi fare altra nell’Alambicco, in Cantina.',
+    'loja.btn': 'Vendere 1 acquavite di vinaccia (+{rep} Reputazione)',
+    'loja.ok': 'Hai venduto 1 acquavite di vinaccia. +{rep} di Reputazione.',
+    'loja.semBagaceira': 'Non hai acquavite di vinaccia da vendere. Ne puoi fare altra nell’Alambicco, in Cantina.',
     'loja.limite': 'Oggi hai già venduto {n}. Torna domani.',
     'loja.fala': 'Affare fatto! La Quinta ringrazia.',
     'loja.erro': 'Oggi non è andata. Riprova più tardi.',
@@ -3646,10 +3646,10 @@ const TRANSLATIONS = {
     'estrada.levouGarrafa': 'Hai portato una bottiglia di Moscatel',
     'estrada.pagouUvas': 'Hai pagato {n} uve',
     'estrada.pagouSal': 'Hai pagato 1 sale',
-    'estrada.btnBagaceira': 'Scambiare con 1 grappa',
-    'estrada.pedeBagaceiraTem': 'Oggi accetta 1 grappa (o {n} uve)',
-    'estrada.pedeBagaceiraNao': 'Oggi accetta grappa o {n} uve',
-    'estrada.pagouBagaceira': 'Hai pagato 1 grappa',
+    'estrada.btnBagaceira': 'Scambiare con 1 acquavite di vinaccia',
+    'estrada.pedeBagaceiraTem': 'Oggi accetta 1 acquavite di vinaccia (o {n} uve)',
+    'estrada.pedeBagaceiraNao': 'Oggi accetta acquavite di vinaccia o {n} uve',
+    'estrada.pagouBagaceira': 'Hai pagato 1 acquavite di vinaccia',
     'estrada.garrafasLevar': 'Bottiglie da portare: {n}',
     'estrada.erro': 'Oggi non è andata. Riprova più tardi.',
     'oferta.btn': 'Offrire {bem}',
@@ -3724,10 +3724,10 @@ const TRANSLATIONS = {
     'oferta.a.valentim': 'al signor Valentim',
     'oferta.a.marisa': 'a Marisa',
     'oferta.a.henrique': 'al Dr. Henrique',
-    'bagaceira.btn': 'Offrire un bicchierino di grappa',
-    'bagaceira.sem': 'Niente grappa. Si fa nell’Alambicco (Distillare le vinacce).',
-    'bagaceira.jaHoje': 'Hai già offerto un bicchierino di grappa oggi',
-    'bagaceira.ofereceste': 'Hai offerto un bicchierino di grappa {nome}',
+    'bagaceira.btn': 'Offrire un bicchierino di acquavite di vinaccia',
+    'bagaceira.sem': 'Niente acquavite di vinaccia. Si fa nell’Alambicco (Distillare le vinacce).',
+    'bagaceira.jaHoje': 'Hai già offerto un bicchierino di acquavite di vinaccia oggi',
+    'bagaceira.ofereceste': 'Hai offerto un bicchierino di acquavite di vinaccia {nome}',
     'encomenda.pedido': '{nome} vorrebbe una bottiglia «{cor}» o più scura entro {dia}.',
     'encomenda.aceitar': 'Accetta',
     'encomenda.agoraNao': 'Non ora',
@@ -3958,7 +3958,7 @@ const TRANSLATIONS = {
     'explorar.btnVerEnciclopedia': 'Vedi l’Enciclopedia',
     'explorar.btnIr': 'Entra',
     'explorar.sitio.estrada': 'Conosci i vicini',
-    'explorar.sitio.loja': 'Vendi la grappa per Reputazione',
+    'explorar.sitio.loja': 'Vendi l’acquavite di vinaccia per Reputazione',
     'explorar.sitio.lagar': 'Pigia le uve',
     'explorar.sitio.camara': 'Assaggia con il Dr. Henrique',
     'explorar.sitio.rima': 'Rime alla Casa Bocage',
@@ -3977,7 +3977,7 @@ const TRANSLATIONS = {
     'garrafa.passo4': 'Alla fine il vino viene imbottigliato, pronto a continuare a evolvere e a rivelare tutto il suo carattere.',
     'adega.recursoBagaco': 'Vinaccia',
     'adega.recursoAguardente': 'Acquavite di vino',
-    'adega.recursoBagaceira': 'Grappa',
+    'adega.recursoBagaceira': 'Acquavite di vinaccia',
     'adega.btnPrensar': 'Spremere',
     'adega.btnDestilarVinho': 'Distillare vino',
     'adega.btnDestilarBagaco': 'Distillare vinaccia',
@@ -3992,7 +3992,7 @@ const TRANSLATIONS = {
     'adega.rodarJaNaoPrecisa': 'non serve più',
     'adega.rodarTeste': 'Modalità di prova: ruotare non salva e non dà Gocce.',
     'adega.flavorDestilarVinho': 'Il vino va nell’alambicco e ne esce acquavite di vino, l’anima del Moscatel.',
-    'adega.flavorDestilarBagaco': 'La vinaccia va nell’alambicco e ne esce grappa.',
+    'adega.flavorDestilarBagaco': 'La vinaccia va nell’alambicco e ne esce acquavite di vinaccia.',
     'adega.caveTitulo': 'Riposare nella Cella',
     'adega.caveDescansado': 'Ha già riposato: {tempo}',
     'adega.caveReputacaoPrevista': 'Reputazione se imbottigli adesso: +{valor}',
@@ -4015,7 +4015,7 @@ const TRANSLATIONS = {
     'adega.colecaoSaoMartinho': 'Edizione San Martino: {n}',
     'adega.resultadoPrensar': '+{gotas} Gocce di Moscatel, +{bagaco} Vinaccia',
     'adega.resultadoDestilarVinho': '+1 Acquavite di vino',
-    'adega.resultadoDestilarBagaco': '+1 Grappa',
+    'adega.resultadoDestilarBagaco': '+1 acquavite di vinaccia',
     'adega.resultadoFortificar': 'Il lotto ha cominciato a riposare nella Cella.',
     'adega.resultadoEngarrafar': '+1 Bottiglia, +{rep} Reputazione',
     'adega.garrafaJovem': 'Giovane',
@@ -4206,10 +4206,10 @@ const LINGUA_PTBR_ATIVA = true;
 // A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.de só traz chaves que existam também em pt.
 const LINGUA_DE_ATIVA = true;
 
-// Italiano (it): língua OPCIONAL, DESLIGADA por esta constante (o botão fica escondido e o jogo não aceita 'it', nem por parâmetro
-// de endereço; um save com state.lang = 'it' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a
-// chave, nunca o inglês. TRANSLATIONS.it só traz chaves que existam também em pt.
-const LINGUA_IT_ATIVA = false;
+// Italiano (it): língua OPCIONAL, já ligada (à espera de revisão por quem fale italiano). Com esta constante a false o botão «Italiano» fica
+// escondido e o jogo não aceita 'it', nem por parâmetro de endereço (um save com state.lang = 'it' lê-se como português, sem ser reposto).
+// A reserva é sempre o português (pt), chave a chave, nunca o inglês. TRANSLATIONS.it só traz chaves que existam também em pt.
+const LINGUA_IT_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR' };

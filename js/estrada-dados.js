@@ -1009,7 +1009,7 @@ const ESTRADA_PEDIDO_FALAS = {
     texto: {
       pt: 'Tens aí uma bagaceira, vizinho? Com ela, a troca fica combinada.',
       en: 'Got a pomace spirit there, neighbour? With that, we have a deal.',
-      es: '¿Tienes por ahí un aguardiente de orujo, vecino? Con eso, trato hecho.', fr: 'Tu as une bagaceira ? Avec elle, l’échange est conclu.', de: 'Hast Du da einen Tresterbrand, Nachbar? Damit ist der Tausch abgemacht.', it: 'Hai una grappa? Con quella lo scambio è fatto.'
+      es: '¿Tienes por ahí un aguardiente de orujo, vecino? Con eso, trato hecho.', fr: 'Tu as une bagaceira ? Avec elle, l’échange est conclu.', de: 'Hast Du da einen Tresterbrand, Nachbar? Damit ist der Tausch abgemacht.', it: 'Hai un’acquavite di vinaccia? Con quella lo scambio è fatto.'
     }
   }
 };
