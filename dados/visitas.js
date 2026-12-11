@@ -11,7 +11,7 @@ dadosAcrescentar('visitas', {
     pt: 'Depois da vindima, a vinha parece uma sala depois da festa: folhas por todo o lado e ninguém com vontade de arrumar. Eu arrumo.',
     en: 'After the harvest, the vineyard looks like a room after a party: leaves everywhere and nobody feeling like tidying up. I tidy up.',
     es: 'Después de la vendimia, la viña parece una sala después de la fiesta: hojas por todas partes y nadie con ganas de recoger. Yo recojo.',
-    fr: 'Après les vendanges, le vignoble ressemble à une salle après la fête : des feuilles partout et personne n’a envie de ranger. Moi, je range.', de: 'Nach der Weinlese sieht der Weinberg aus wie ein Saal nach dem Fest: überall Blätter, und niemand hat Lust aufzuräumen. Ich räume auf.', it: 'Dopo la vendemmia, la vigna sembra una sala dopo la festa: foglie dappertutto e nessuno con voglia di mettere in ordine. Io metto in ordine.'
+    fr: 'Après les vendanges, le vignoble ressemble à une salle après la fête : des feuilles partout et personne n’a envie de ranger. Moi, je range.', de: 'Nach der Weinlese sieht der Weinberg aus wie ein Saal nach dem Fest: überall Blätter, und niemand hat Lust aufzuräumen. Ich räume auf.', it: 'Dopo la vendemmia, la vigna sembra una sala dopo la festa: foglie dappertutto e nessuno con voglia di mettere in ordine. Io metto in ordine.', uk: 'Після збору винограду виноградник схожий на залу після свята: листя всюди, і ніхто не хоче прибирати. Прибираю я.'
   }
 });
 
@@ -25,7 +25,7 @@ dadosAcrescentar('visitas', {
     pt: 'Sabias que um Moscatel só pode dizer «10 anos» no rótulo se tiver mesmo, no mínimo, 10 anos? Era bom que tudo na vida fosse assim honesto.',
     en: 'Did you know a Moscatel can only say "10 years" on its label if it is really at least 10 years old? It would be nice if everything in life were that honest.',
     es: '¿Sabías que un Moscatel solo puede decir «10 años» en la etiqueta si tiene de verdad, como mínimo, 10 años? Ojalá todo en la vida fuera así de honesto.',
-    fr: 'Tu savais qu’un Moscatel ne peut afficher « 10 ans » sur l’étiquette que s’il a vraiment au moins 10 ans ? Ce serait bien que tout, dans la vie, soit aussi honnête.', de: 'Wusstest Du, dass ein Moscatel nur «10 Jahre» auf dem Etikett stehen haben darf, wenn er wirklich mindestens 10 Jahre alt ist? Es wäre schön, wenn alles im Leben so ehrlich wäre.', it: 'Lo sapevi che un Moscatel può scrivere «10 anni» sull’etichetta solo se ha davvero almeno 10 anni? Sarebbe bello se tutto nella vita fosse così onesto.'
+    fr: 'Tu savais qu’un Moscatel ne peut afficher « 10 ans » sur l’étiquette que s’il a vraiment au moins 10 ans ? Ce serait bien que tout, dans la vie, soit aussi honnête.', de: 'Wusstest Du, dass ein Moscatel nur «10 Jahre» auf dem Etikett stehen haben darf, wenn er wirklich mindestens 10 Jahre alt ist? Es wäre schön, wenn alles im Leben so ehrlich wäre.', it: 'Lo sapevi che un Moscatel può scrivere «10 anni» sull’etichetta solo se ha davvero almeno 10 anni? Sarebbe bello se tutto nella vita fosse così onesto.', uk: 'Чи знаєш ти, що на етикетці Moscatel може стояти «10 років», лише якщо йому справді щонайменше 10 років? От якби все в житті було таким чесним.'
   }
 });
 
@@ -39,7 +39,7 @@ dadosAcrescentar('visitas', {
     pt: 'A tirada da cortiça vai de maio a agosto, e cada sobreiro só a dá de nove em nove anos. Depois essa casca vem fechar-me as garrafas: tanta paciência para uma rolha.',
     en: 'The cork stripping runs from May to August, and each cork oak only gives its bark every nine years. Then that bark comes to seal my bottles: so much patience for one stopper.',
     es: 'La saca del corcho va de mayo a agosto, y cada alcornoque solo lo da cada nueve años. Luego esa corteza viene a cerrarme las botellas: tanta paciencia para un tapón.',
-    fr: 'La levée du liège va de mai à août, et chaque chêne-liège ne la donne que tous les neuf ans. Ensuite, cette écorce vient fermer mes bouteilles : tant de patience pour un bouchon.', de: 'Das Korkschälen dauert von Mai bis August, und jede Korkeiche gibt ihre Rinde nur alle neun Jahre. Dann kommt diese Rinde und verschließt mir die Flaschen: so viel Geduld für einen Korken.', it: 'La decortica del sughero va da maggio ad agosto, e ogni quercia da sughero dà la sua corteccia solo ogni nove anni. Poi quella corteccia viene a chiudermi le bottiglie: tanta pazienza per un tappo.'
+    fr: 'La levée du liège va de mai à août, et chaque chêne-liège ne la donne que tous les neuf ans. Ensuite, cette écorce vient fermer mes bouteilles : tant de patience pour un bouchon.', de: 'Das Korkschälen dauert von Mai bis August, und jede Korkeiche gibt ihre Rinde nur alle neun Jahre. Dann kommt diese Rinde und verschließt mir die Flaschen: so viel Geduld für einen Korken.', it: 'La decortica del sughero va da maggio ad agosto, e ogni quercia da sughero dà la sua corteccia solo ogni nove anni. Poi quella corteccia viene a chiudermi le bottiglie: tanta pazienza per un tappo.', uk: 'Корок знімають з травня по серпень, і кожен корковий дуб віддає його лише раз на дев’ять років. А потім ця кора закорковує мої пляшки: стільки терпіння заради одного корка.'
   }
 });
 
@@ -53,7 +53,7 @@ dadosAcrescentar('visitas', {
     pt: 'Antigamente pagava-se ao lagar com azeite: era a maquia. A minha é em copos, e não aceito vales.',
     en: 'In the old days you paid the oil mill in olive oil: that was the maquia. Mine is in glasses, and I don\'t accept vouchers.',
     es: 'Antiguamente se pagaba a la almazara con aceite: era la maquia. La mía es en copas, y no acepto vales.',
-    fr: 'Autrefois, on payait le Lagar en huile d’olive : c’était la maquia. La mienne se paie en verres, et je n’accepte pas les bons.', de: 'Früher bezahlte man die Ölmühle mit Olivenöl: Das war die Maquia. Meine wird in Gläsern bezahlt, und Gutscheine nehme ich nicht an.', it: 'Un tempo il Lagar si pagava con l’olio d’oliva: era la maquia. La mia si paga in bicchieri, e i buoni non li accetto.'
+    fr: 'Autrefois, on payait le Lagar en huile d’olive : c’était la maquia. La mienne se paie en verres, et je n’accepte pas les bons.', de: 'Früher bezahlte man die Ölmühle mit Olivenöl: Das war die Maquia. Meine wird in Gläsern bezahlt, und Gutscheine nehme ich nicht an.', it: 'Un tempo il Lagar si pagava con l’olio d’oliva: era la maquia. La mia si paga in bicchieri, e i buoni non li accetto.', uk: 'Колись олійні платили оливковою олією: це була maquia. Моя maquia — у келихах, і розписок я не приймаю.'
   }
 });
 
@@ -66,6 +66,6 @@ dadosAcrescentar('visitas', {
     pt: 'No inverno a videira dorme e eu aproveito para limpar os barris. Quem tem paciência tem sempre trabalho à espera.',
     en: 'In winter the vine sleeps and I use the time to clean the barrels. Anyone with patience always has work waiting.',
     es: 'En invierno la viña duerme y yo aprovecho para limpiar las barricas. Quien tiene paciencia siempre tiene trabajo esperando.',
-    fr: 'En hiver, la vigne dort et j’en profite pour nettoyer les barriques. Qui a de la patience trouve toujours du travail qui l’attend.', de: 'Im Winter schläft der Weinstock, und ich nutze die Zeit, um die Fässer zu reinigen. Wer Geduld hat, hat immer Arbeit, die auf ihn wartet.', it: 'In inverno la vite dorme e io approfitto per pulire le botti. Chi ha pazienza trova sempre lavoro ad aspettarlo.'
+    fr: 'En hiver, la vigne dort et j’en profite pour nettoyer les barriques. Qui a de la patience trouve toujours du travail qui l’attend.', de: 'Im Winter schläft der Weinstock, und ich nutze die Zeit, um die Fässer zu reinigen. Wer Geduld hat, hat immer Arbeit, die auf ihn wartet.', it: 'In inverno la vite dorme e io approfitto per pulire le botti. Chi ha pazienza trova sempre lavoro ad aspettarlo.', uk: 'Узимку лоза спить, а я тим часом чищу бочки. Хто має терпіння, на того завжди чекає робота.'
   }
 });

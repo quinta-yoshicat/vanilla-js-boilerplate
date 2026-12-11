@@ -12,8 +12,12 @@
 // vizinhos «Пан …»/«Пані …», falas, bens, trocas e agradecimentos), o Caderno (js/caderno.js) e as frases neutras (nada que
 // dependa do género de quem joga: sem passado com «ти», sem «сусіде»/«друже» a chamar o jogador). Os nomes portugueses das
 // festas (Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé) ficam.
-// No fim conta onde há fr sem uk: nas partes 1 e 2 tem de ser zero; o resto (dados/, Enciclopédia, histórias, rimas)
-// fica para as partes 3 e 4 e só se mostra com UK_COMPLETO_VERBOSO=1.
+// Parte 3: dados/ (níveis, objetivos, capítulos, visitas, palavras, Enciclopédia, histórias, provas) com uk onde há fr, a
+// grafia, os números iguais aos de pt, as palavras que ficam em português (marnoto, redura, desbóia, entrecasco, maquia,
+// alvará régio, pousada, Assobiador…), o vocabulário fixo (Припливний млин, олійня, каракатиця, риба-шабля) e as provas às
+// cegas em uk (sem números, tempo nem Fygmo; descrições sem nome de cor; só a linha que ensina diz a sua).
+// No fim conta onde há fr sem uk: nas partes 1 a 3 tem de ser zero; o resto (a lista da Enciclopédia no código e as rimas)
+// fica para a parte 4 e só se mostra com UK_COMPLETO_VERBOSO=1.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-uk.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -218,8 +222,9 @@ function constDe(ficheiro, nome) {
   ok(fnProva !== null, 'js/prova-jogo.js devia ter provaNomeHenrique()');
   if (fnProva) ok(vm.runInNewContext(fnProva[0] + '; provaNomeHenrique()', { t: function (k) { return uk[k]; } }) === 'доктор Енріке', 'na prova o nome do Dr. Henrique em uk é «доктор Енріке»');
 
-  // Onde há fr e falta uk. As partes 1 e 2 cobrem i18n, Proteger, capítulos, visitas, encomendas, festas, Estrada e Caderno:
-  // aí não pode faltar nada. O resto (dados/, Enciclopédia, histórias, rimas) chega nas partes 3 e 4.
+  // Onde há fr e falta uk. As partes 1 a 3 cobrem i18n, Proteger, capítulos, visitas, encomendas, festas, Estrada, Caderno
+  // e dados/ (níveis, objetivos, palavras, histórias, provas): aí não pode faltar nada. Só a lista da Enciclopédia no código
+  // (ENCYCLOPEDIA_ENTRIES.uk) e as rimas chegam na parte 4.
   const chavesFr = ev('Object.keys(TRANSLATIONS.fr)'), chavesUk = new Set(ev('Object.keys(TRANSLATIONS.uk)'));
   const semUk = chavesFr.filter(function (k) { return !chavesUk.has(k); });
   ok(semUk.length === 0, 'chaves de i18n com fr e sem uk: ' + semUk.slice(0, 8).join(', ') + (semUk.length > 8 ? ' … (' + semUk.length + ')' : ''));
@@ -235,8 +240,11 @@ function constDe(ficheiro, nome) {
     return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
   });
   ok(faltasParte1.length === 0, 'textos da parte 1 com fr e sem uk: ' + faltasParte1.slice(0, 8).join('; '));
+  const PARTE4 = /^(ENCYCLOPEDIA_ENTRIES|RIMAS)[. ]/;
+  const faltasAte3 = completo.faltas.filter(function (f) { return !PARTE4.test(f); });
+  ok(faltasAte3.length === 0, 'textos das partes 1 a 3 com fr e sem uk: ' + faltasAte3.slice(0, 8).join('; ') + (faltasAte3.length > 8 ? ' … (' + faltasAte3.length + ')' : ''));
   if (process.env.UK_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', uk: ' + chavesUk.size + '; sem uk (partes 3 e 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', uk: ' + chavesUk.size + '; sem uk (parte 4): ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
@@ -320,6 +328,93 @@ function constDe(ficheiro, nome) {
   ok(viz.every(function (v) { return /^[а-яіїєґ]/.test(v.papel.uk); }), 'os papéis dos vizinhos em uk começam com minúscula (como em pt)');
   // A Marisa fala no feminino; nunca «ти врятувала/врятував»: a ação de quem joga diz-se no presente.
   ok(/^Сир! Ти рятуєш/.test(estradaConst('ESTRADA_OFERTA_FALAS').marisa.queijo_azeitao.texto.uk), 'a Marisa agradece o queijo no presente («Ти рятуєш мені обід»), sem passado com «ти»');
+})();
+
+// Parte 3: dados/ (níveis, objetivos, capítulos, visitas, palavras, Enciclopédia, histórias e provas) em ucraniano.
+(function () {
+  const lerDados = function (tipo) {
+    const lista = [];
+    vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', tipo + '.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === tipo) lista.push(e); } });
+    return lista;
+  };
+  const TIPOS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras', 'enciclopedia', 'historias', 'provas'];
+  const DADOS = {};
+  TIPOS.forEach(function (t) { DADOS[t] = lerDados(t); });
+  ok(DADOS.niveis.length >= 13 && DADOS.capitulos.length >= 13 && DADOS.palavras.length >= 54 && DADOS.visitas.length >= 5 && DADOS.objetivos.length >= 2 && DADOS.enciclopedia.length >= 60 && DADOS.historias.length >= 13 && DADOS.provas.length >= 24, 'os ficheiros de dados/ deviam estar lidos');
+  ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("uk") !== -1'), 'uk devia ser língua opcional dos dados');
+  // Todos os textos {pt, …} de dados/: onde há fr há uk, e cada uk passa a grafia e as regras do glossário.
+  const MANTER_PT = ['marnoto', 'redura', 'desb[óo]ia', 'entrecasco', 'maquia', 'alvará régio', 'pousada', 'Assobiador', 'Consoada', 'Bolo-Rei', 'Folar', 'Manjerico', 'Sardinhada', 'Arraial', 'Janeiras', 'Jeropiga', 'rabanadas', 'filhós', 'água-pé'];
+  const VOCATIVO = palavraUk('сусіде|сусідко|друже|подруго|любий|люба');
+  const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  const semAcento = function (x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, '\''); };
+  const textos = [];
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.pt === 'string') textos.push([rotulo, no]);
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  TIPOS.forEach(function (t) { DADOS[t].forEach(function (e) { andar(t + ' ' + e.id, e); }); });
+  let nFr = 0, nUk = 0;
+  textos.forEach(function (x) {
+    const r = x[0], o = x[1];
+    if (o.fr !== undefined) { nFr++; ok(typeof o.uk === 'string', r + ' devia ter uk (tem fr)'); }
+    if (typeof o.uk !== 'string') return;
+    nUk++;
+    grafia(r, o.uk);
+    ok(!VOCATIVO.test(o.uk), r + ' em uk chama o jogador com uma palavra de género (сусіде, друже…): ' + o.uk);
+    ok(numeros(o.uk) === numeros(o.pt), r + ' em uk: os números têm de ser os de pt (' + numeros(o.uk) + ' ≠ ' + numeros(o.pt) + ')');
+    MANTER_PT.forEach(function (w) { const re = new RegExp(w, 'i'); if (re.test(o.pt)) ok(re.test(o.uk), r + ' em uk: «' + w + '» fica em português, como em pt'); });
+    // E ao contrário: uma palavra em latino no uk (termo português, topónimo) só onde o pt também a tem; fora disso só os
+    // nomes fixos (YoshiCat, Fygmo, Chizo, Quinta, Moscatel). O ecrã já mostra a palavra à frente da explicação: não se repete.
+    (o.uk.match(/[A-Za-zÀ-ÿ]+(?:’[A-Za-zÀ-ÿ]+)*/g) || []).forEach(function (w) {
+      if (NOMES_LATIM.indexOf(w) !== -1 || w === 'II') return;
+      ok(semAcento(o.pt).indexOf(semAcento(w)) !== -1, r + ' em uk: «' + w + '» está em latino mas o pt não o tem (só ficam termos portugueses onde o pt os usa)');
+    });
+    ok(!/Українською/.test(o.uk), r + ' em uk: sem «Українською: …» (a explicação não traduz a palavra à parte)');
+    ['YoshiCat', 'Fygmo II'].forEach(function (w) { if (o.pt.indexOf(w) !== -1) ok(o.uk.indexOf(w) !== -1, r + ' em uk devia dizer «' + w + '»'); });
+  });
+  ok(nFr >= 300 && nFr === nUk, 'dados/ devia ter uk em todos os textos que têm fr (' + nUk + ' de ' + nFr + ')');
+  TIPOS.forEach(function (n) {
+    const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
+    const a = (src.match(/\bfr: /g) || []).length, b = (src.match(/\buk: /g) || []).length;
+    ok(a > 0 && a === b, 'dados/' + n + '.js devia ter uk onde tem fr (' + b + ' de ' + a + ')');
+  });
+  // Regras próprias de cada tipo.
+  ok(DADOS.niveis.every(function (n) { return !n.nome || /^Moscatel /.test(n.nome.uk); }), 'os nomes dos níveis em uk começam por «Moscatel»');
+  DADOS.objetivos.forEach(function (o) {
+    const nums = (o.texto.uk || '').match(/\d+/g) || [];
+    ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em uk devia trazer só o número do alvo (' + o.alvo + ') em algarismos');
+  });
+  const tudo = JSON.stringify(textos.map(function (x) { return x[1].uk; }));
+  ok(/Припливн/.test(tudo) && !/Приливн/.test(tudo), 'o moinho de maré é «Припливний млин»');
+  ok(/олійн/.test(tudo), 'o lagar de azeite em uk é «олійня» (o «Лагар» é o do vinho)');
+  ok(/каракатиц/.test(tudo), 'o choco em uk é «каракатиця»');
+  ok(/риба-шабля/.test(tudo), 'o peixe-espada preto em uk é «риба-шабля»');
+  // Provas às cegas: sem números, tempo nem Fygmo; descrições sem nome de cor; a linha que ensina diz só a sua cor.
+  const PROIBIDO_UK = new RegExp('\\d|fygmo|' + palavraUk('день|дні|днів|дня|годин[аиуі]?|рік|роки|років|року|місяць|місяці|місяців|місяця|тиждень|тижні|тижнів|тижня|хвилин[аиу]?').source, 'i');
+  const COR_UK = { 1: /молод/i, 2: /золот/i, 3: /бурштин/i, 4: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i };
+  const PRV = DADOS.provas, ensino = {};
+  PRV.forEach(function (p) {
+    const x = p.texto.uk;
+    if (typeof x !== 'string') return;
+    ok(x.trim().length >= 20, 'prova ' + p.id + ' em uk: texto curto de mais');
+    ok(!PROIBIDO_UK.test(x), 'prova ' + p.id + ' em uk: tem números, palavras de tempo ou «Fygmo»: ' + x);
+    const nomes = [1, 2, 3, 4].filter(function (c) { return COR_UK[c].test(x); });
+    if (p.ensino === true) { ensino[p.cor] = x; ok(nomes.length === 1 && nomes[0] === p.cor, 'prova ' + p.id + ' em uk: a linha que ensina diz só o nome da sua cor: ' + x); }
+    else ok(nomes.length === 0, 'prova ' + p.id + ' em uk: a descrição diz o nome de uma cor: ' + x);
+  });
+  ok(Object.keys(ensino).length === 4, 'em uk há uma linha que ensina por cor');
+  ok(new Set(PRV.map(function (p) { return p.texto.uk; })).size === PRV.length, 'as provas em uk são todas diferentes');
+  [[3, /зацукрован\S* апельсин/i], [4, /інжир/i], [4, /горіх/i], [3, /сухофрукт/i]].forEach(function (c) {
+    const fora = PRV.filter(function (p) { return p.cor !== c[0] && c[1].test(p.texto.uk); }).map(function (p) { return p.id; });
+    ok(fora.length === 0, 'em uk ' + c[1] + ' só na cor ' + c[0] + ' (está em ' + fora.join(', ') + ')');
+    ok(PRV.some(function (p) { return p.cor === c[0] && c[1].test(p.texto.uk); }), 'em uk ' + c[1] + ' aparece na cor ' + c[0]);
+  });
+  // O validador do jogo recusa as mesmas coisas em uk.
+  const provaTeste = function (id, cor, uk) { return ev('dadosAcrescentar("provas", ' + JSON.stringify({ id: id, cor: cor, texto: { pt: 'Nariz fresco.', en: 'Fresh nose.', es: 'Nariz fresca.', uk: uk } }) + ')'); };
+  ok(provaTeste('teste_uk_d1', 2, 'Аромат весняних квітів і меду.') === true, 'uma descrição da prova em uk sem cor nem tempo devia entrar');
+  ok(provaTeste('teste_uk_d2', 2, 'Кілька тижнів у бочці.') === false, 'uma descrição da prova em uk com «тижнів» devia ser recusada');
+  ok(provaTeste('teste_uk_d3', 4, 'Відблиски міді, пахне інжиром.') === false, 'uma descrição da prova em uk com «міді» devia ser recusada');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }

@@ -11,13 +11,13 @@
 dadosAcrescentar('enciclopedia', {
   id: 'cave_idade_rotulo',
   nivelMinimo: 5,
-  titulo: { pt: 'Quantos anos tem o Moscatel?', en: 'How old is the Moscatel?', es: '¿Cuántos años tiene el Moscatel?', fr: 'Quel âge a le Moscatel ?', de: 'Wie alt ist der Moscatel?', it: 'Quanti anni ha il Moscatel?' },
+  titulo: { pt: 'Quantos anos tem o Moscatel?', en: 'How old is the Moscatel?', es: '¿Cuántos años tiene el Moscatel?', fr: 'Quel âge a le Moscatel ?', de: 'Wie alt ist der Moscatel?', it: 'Quanti anni ha il Moscatel?', uk: 'Скільки років Moscatel?' },
   texto: {
     pt: 'Num Moscatel de Setúbal, o rótulo pode dizer «5 anos», «10 anos», «20 anos», de 5 em 5 anos até «40 anos». Só se pode escrever esse número se os vinhos da garrafa tiverem, no mínimo, essa idade.',
     en: 'On a Moscatel de Setúbal, the label may say "5 years", "10 years", "20 years", in steps of 5 up to "40 years". The number can only be written if the wines in the bottle are at least that old.',
     es: 'En un Moscatel de Setúbal, la etiqueta puede decir «5 años», «10 años», «20 años», de 5 en 5 hasta «40 años». Solo se puede escribir ese número si los vinos de la botella tienen, como mínimo, esa edad.',
     fr: 'Sur un Moscatel de Setúbal, l’étiquette peut indiquer « 5 ans », « 10 ans », « 20 ans », de 5 en 5 ans jusqu’à « 40 ans ». On ne peut écrire ce nombre que si les vins de la bouteille ont, au minimum, cet âge.',
-    de: 'Auf einem Moscatel de Setúbal kann auf dem Etikett «5 Jahre», «10 Jahre», «20 Jahre» stehen, in Fünferschritten bis «40 Jahre». Diese Zahl darf nur draufstehen, wenn die Weine in der Flasche mindestens so alt sind.', it: 'In un Moscatel di Setúbal l’etichetta può riportare «5 anni», «10 anni», «20 anni», di 5 in 5 anni fino a «40 anni». Quel numero si può scrivere solo se i vini della bottiglia hanno, come minimo, quell’età.'
+    de: 'Auf einem Moscatel de Setúbal kann auf dem Etikett «5 Jahre», «10 Jahre», «20 Jahre» stehen, in Fünferschritten bis «40 Jahre». Diese Zahl darf nur draufstehen, wenn die Weine in der Flasche mindestens so alt sind.', it: 'In un Moscatel di Setúbal l’etichetta può riportare «5 anni», «10 anni», «20 anni», di 5 in 5 anni fino a «40 anni». Quel numero si può scrivere solo se i vini della bottiglia hanno, come minimo, quell’età.', uk: 'На етикетці Moscatel de Setúbal може стояти «5 років», «10 років», «20 років» і так далі через кожні 5 років аж до «40 років». Писати це число можна, лише якщо винам у пляшці щонайменше стільки років.'
   }
 });
 
@@ -25,13 +25,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'cave_varias_colheitas',
   nivelMinimo: 5,
-  titulo: { pt: 'Muitas colheitas na mesma garrafa', en: 'Many harvests in the same bottle', es: 'Muchas cosechas en la misma botella', fr: 'Beaucoup de récoltes dans la même bouteille', de: 'Viele Ernten in einer Flasche', it: 'Molte vendemmie nella stessa bottiglia' },
+  titulo: { pt: 'Muitas colheitas na mesma garrafa', en: 'Many harvests in the same bottle', es: 'Muchas cosechas en la misma botella', fr: 'Beaucoup de récoltes dans la même bouteille', de: 'Viele Ernten in einer Flasche', it: 'Molte vendemmie nella stessa bottiglia', uk: 'Багато врожаїв в одній пляшці' },
   texto: {
     pt: 'Um Moscatel «de 20 anos» pode juntar vinhos de muitas colheitas. Um lote conhecido reúne 19, e a mais nova tem pelo menos 20 anos.',
     en: 'A "20-year-old" Moscatel can blend wines from many harvests. One well-known blend brings together 19, and the youngest is at least 20 years old.',
     es: 'Un Moscatel «de 20 años» puede juntar vinos de muchas cosechas. Un lote conocido reúne 19, y la más joven tiene al menos 20 años.',
     fr: 'Un Moscatel « de 20 ans » peut assembler des vins de nombreuses récoltes. Un lot connu en réunit 19, et la plus récente a au moins 20 ans.',
-    de: 'Ein Moscatel «mit 20 Jahren» kann Weine aus vielen Ernten mischen. Eine bekannte Charge vereint 19 davon, und die jüngste ist mindestens 20 Jahre alt.', it: 'Un Moscatel «di 20 anni» può unire vini di molte vendemmie. Un blend conosciuto ne riunisce 19, e la più giovane ha almeno 20 anni.'
+    de: 'Ein Moscatel «mit 20 Jahren» kann Weine aus vielen Ernten mischen. Eine bekannte Charge vereint 19 davon, und die jüngste ist mindestens 20 Jahre alt.', it: 'Un Moscatel «di 20 anni» può unire vini di molte vendemmie. Un blend conosciuto ne riunisce 19, e la più giovane ha almeno 20 anni.', uk: 'Moscatel «20 років» може поєднувати вина багатьох урожаїв. Одна відома партія об’єднує 19 урожаїв, і наймолодшому з них щонайменше 20 років.'
   }
 });
 
@@ -39,13 +39,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'cave_estufa',
   nivelMinimo: 5,
-  titulo: { pt: 'A «estufa» dos Moscatéis', en: 'The Moscatel "greenhouse"', es: 'La «estufa» de los Moscateles', fr: 'L’« étuve » des Moscatels', de: 'Das «Treibhaus» der Moscatels', it: 'La «stufa» dei Moscatel' },
+  titulo: { pt: 'A «estufa» dos Moscatéis', en: 'The Moscatel "greenhouse"', es: 'La «estufa» de los Moscateles', fr: 'L’« étuve » des Moscatels', de: 'Das «Treibhaus» der Moscatels', it: 'La «stufa» dei Moscatel', uk: '«Теплиця» для Moscatel' },
   texto: {
     pt: 'Alguns produtores guardam o Moscatel em armazéns a que chamam «estufas», onde a temperatura varia muito ao longo do ano. Um estudo concluiu que essas variações fazem o vinho envelhecer mais depressa.',
     en: 'Some producers keep the Moscatel in warehouses they call "greenhouses", where the temperature varies a lot through the year. A study concluded that these variations make the wine age faster.',
     es: 'Algunos productores guardan el Moscatel en almacenes a los que llaman «estufas», donde la temperatura varía mucho a lo largo del año. Un estudio concluyó que esas variaciones hacen que el vino envejezca más deprisa.',
     fr: 'Certains producteurs gardent le Moscatel dans des entrepôts qu’ils appellent « estufas » (étuves), où la température varie beaucoup au fil de l’année. Une étude a conclu que ces variations font vieillir le vin plus vite.',
-    de: 'Manche Winzer lagern den Moscatel in Lagerhäusern, die sie «Treibhäuser» nennen, wo die Temperatur im Lauf des Jahres stark schwankt. Eine Studie kam zu dem Ergebnis, dass der Wein durch diese Schwankungen schneller altert.', it: 'Alcuni produttori conservano il Moscatel in magazzini che chiamano «stufe», dove la temperatura varia molto nel corso dell’anno. Uno studio ha concluso che queste variazioni fanno invecchiare il vino più in fretta.'
+    de: 'Manche Winzer lagern den Moscatel in Lagerhäusern, die sie «Treibhäuser» nennen, wo die Temperatur im Lauf des Jahres stark schwankt. Eine Studie kam zu dem Ergebnis, dass der Wein durch diese Schwankungen schneller altert.', it: 'Alcuni produttori conservano il Moscatel in magazzini che chiamano «stufe», dove la temperatura varia molto nel corso dell’anno. Uno studio ha concluso che queste variazioni fanno invecchiare il vino più in fretta.', uk: 'Деякі виробники зберігають Moscatel на складах, які називають «теплицями»: там температура дуже змінюється впродовж року. Одне дослідження показало, що ці перепади змушують вино старіти швидше.'
   }
 });
 
@@ -54,13 +54,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'colecao_cores_do_tempo',
   nivelMinimo: 6,
-  titulo: { pt: 'As cores do tempo', en: 'The colours of time', es: 'Los colores del tiempo', fr: 'Les couleurs du temps', de: 'Die Farben der Zeit', it: 'I colori del tempo' },
+  titulo: { pt: 'As cores do tempo', en: 'The colours of time', es: 'Los colores del tiempo', fr: 'Les couleurs du temps', de: 'Die Farben der Zeit', it: 'I colori del tempo', uk: 'Кольори часу' },
   texto: {
     pt: 'Com os anos, o Moscatel muda de cor: um de 10 anos é dourado carregado ou cor de topázio, e um de 40 anos já é âmbar, com laivos avermelhados.',
     en: 'With the years, Moscatel changes colour: a 10-year-old is deep gold or topaz, and a 40-year-old is already amber, with reddish tinges.',
     es: 'Con los años, el Moscatel cambia de color: uno de 10 años es dorado intenso o color topacio, y uno de 40 años ya es ámbar, con matices rojizos.',
     fr: 'Avec les années, le Moscatel change de couleur : un de 10 ans est d’un doré soutenu ou couleur topaze, et un de 40 ans est déjà ambré, avec des nuances rougeâtres.',
-    de: 'Mit den Jahren verändert der Moscatel seine Farbe: Einer mit 10 Jahren ist dunkles Gold oder topasfarben, und einer mit 40 Jahren ist schon bernsteinfarben, mit rötlichen Schimmern.', it: 'Con gli anni il Moscatel cambia colore: uno di 10 anni è dorato intenso o color topazio, e uno di 40 anni è già ambra, con sfumature rossastre.'
+    de: 'Mit den Jahren verändert der Moscatel seine Farbe: Einer mit 10 Jahren ist dunkles Gold oder topasfarben, und einer mit 40 Jahren ist schon bernsteinfarben, mit rötlichen Schimmern.', it: 'Con gli anni il Moscatel cambia colore: uno di 10 anni è dorato intenso o color topazio, e uno di 40 anni è già ambra, con sfumature rossastre.', uk: 'З роками Moscatel змінює колір: вино 10 років має насичений золотистий або топазовий колір, а вино 40 років уже бурштинове, з червонуватими відблисками.'
   }
 });
 
@@ -68,13 +68,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'colecao_colheitas_antigas',
   nivelMinimo: 6,
-  titulo: { pt: 'A coleção de colheitas', en: 'The collection of vintages', es: 'La colección de cosechas', fr: 'La collection de millésimes', de: 'Die Sammlung der Jahrgänge', it: 'La collezione di vendemmie' },
+  titulo: { pt: 'A coleção de colheitas', en: 'The collection of vintages', es: 'La colección de cosechas', fr: 'La collection de millésimes', de: 'Die Sammlung der Jahrgänge', it: 'La collezione di vendemmie', uk: 'Колекція врожаїв' },
   texto: {
     pt: 'Uma casa de Azeitão guarda uma coleção de colheitas antigas de Moscatel de Setúbal, que envelhecem numa adega chamada «dos Teares Velhos».',
     en: 'A house in Azeitão keeps a collection of old Moscatel de Setúbal vintages, which age in a cellar called "dos Teares Velhos".',
     es: 'Una casa de Azeitão guarda una colección de cosechas antiguas de Moscatel de Setúbal, que envejecen en una bodega llamada «dos Teares Velhos».',
     fr: 'Une maison d’Azeitão garde une collection de vieux millésimes de Moscatel de Setúbal, qui vieillissent dans un chai appelé « dos Teares Velhos ».',
-    de: 'Ein Weinhaus in Azeitão bewahrt eine Sammlung alter Moscatel-de-Setúbal-Jahrgänge auf, die in einer Kellerei mit dem Namen «dos Teares Velhos» reifen.', it: 'Una casa di Azeitão conserva una collezione di vendemmie antiche di Moscatel di Setúbal, che invecchiano in una cantina chiamata «dos Teares Velhos».'
+    de: 'Ein Weinhaus in Azeitão bewahrt eine Sammlung alter Moscatel-de-Setúbal-Jahrgänge auf, die in einer Kellerei mit dem Namen «dos Teares Velhos» reifen.', it: 'Una casa di Azeitão conserva una collezione di vendemmie antiche di Moscatel di Setúbal, che invecchiano in una cantina chiamata «dos Teares Velhos».', uk: 'Один дім в Azeitão береже колекцію давніх урожаїв Moscatel de Setúbal, які старіють у винарні, що зветься «Старих ткацьких верстатів».'
   }
 });
 
@@ -82,13 +82,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'colecao_cem_anos',
   nivelMinimo: 6,
-  titulo: { pt: 'Garrafas com mais de cem anos', en: 'Bottles over a hundred years old', es: 'Botellas de más de cien años', fr: 'Des bouteilles de plus de cent ans', de: 'Flaschen, die über hundert Jahre alt sind', it: 'Bottiglie con più di cent’anni' },
+  titulo: { pt: 'Garrafas com mais de cem anos', en: 'Bottles over a hundred years old', es: 'Botellas de más de cien años', fr: 'Des bouteilles de plus de cent ans', de: 'Flaschen, die über hundert Jahre alt sind', it: 'Bottiglie con più di cent’anni', uk: 'Пляшки, яким понад сто років' },
   texto: {
     pt: 'Há Moscatéis de Setúbal de colheitas muito antigas, como as de 1911 e de 1924. Uma casa de Azeitão foi lançando estas edições especiais: a de 1911 em 2014 e a de 1924 em 2024.',
     en: 'There are Moscatel de Setúbal wines from very old vintages, such as 1911 and 1924. A house in Azeitão has been releasing these special editions: 1911 in 2014 and 1924 in 2024.',
     es: 'Hay Moscateles de Setúbal de cosechas muy antiguas, como las de 1911 y 1924. Una casa de Azeitão fue lanzando estas ediciones especiales: la de 1911 en 2014 y la de 1924 en 2024.',
     fr: 'Il existe des Moscatels de Setúbal de très anciens millésimes, comme ceux de 1911 et de 1924. Une maison d’Azeitão a lancé ces éditions spéciales : celle de 1911 en 2014 et celle de 1924 en 2024.',
-    de: 'Es gibt Moscatels de Setúbal aus sehr alten Jahrgängen, zum Beispiel aus den Jahren 1911 und 1924. Ein Weinhaus in Azeitão hat diese Sonderausgaben nach und nach herausgebracht: die von 1911 im Jahr 2014 und die von 1924 im Jahr 2024.', it: 'Ci sono Moscatel di Setúbal di vendemmie molto antiche, come quelle del 1911 e del 1924. Una casa di Azeitão ha lanciato via via queste edizioni speciali: quella del 1911 nel 2014 e quella del 1924 nel 2024.'
+    de: 'Es gibt Moscatels de Setúbal aus sehr alten Jahrgängen, zum Beispiel aus den Jahren 1911 und 1924. Ein Weinhaus in Azeitão hat diese Sonderausgaben nach und nach herausgebracht: die von 1911 im Jahr 2014 und die von 1924 im Jahr 2024.', it: 'Ci sono Moscatel di Setúbal di vendemmie molto antiche, come quelle del 1911 e del 1924. Una casa di Azeitão ha lanciato via via queste edizioni speciali: quella del 1911 nel 2014 e quella del 1924 nel 2024.', uk: 'Є Moscatel de Setúbal дуже давніх урожаїв, як-от 1911 і 1924 років. Один дім в Azeitão поступово випускав ці особливі видання: урожай 1911 року — у 2014-му, а 1924 року — у 2024-му.'
   }
 });
 
@@ -96,13 +96,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'azeite_do_olival_ao_lagar',
   imagem: 'assets/ecras/azeite_do_olival_ao_lagar.jpg',
   nivelMinimo: 8,
-  titulo: { pt: 'Do olival ao lagar', en: 'From the grove to the mill', es: 'Del olivar a la almazara', fr: 'De l’oliveraie au Lagar', de: 'Vom Olivenhain zum Lagar', it: 'Dall’oliveto al frantoio' },
+  titulo: { pt: 'Do olival ao lagar', en: 'From the grove to the mill', es: 'Del olivar a la almazara', fr: 'De l’oliveraie au Lagar', de: 'Vom Olivenhain zum Lagar', it: 'Dall’oliveto al frantoio', uk: 'Від оливкового гаю до олійні' },
   texto: {
     pt: 'A oliveira chegou à Península Ibérica com os fenícios e os gregos, e os romanos deram força ao azeite. No lagar, mós de pedra, a galga, esmagavam a azeitona. A pasta ia para as seiras e era prensada com varas; depois juntava-se água quente, prensava-se outra vez e deixava-se o azeite separar-se da água. Muitos lagares eram de família ou da aldeia, e o dono da azeitona pagava com parte do azeite: a maquia. Clima: uma onda de calor pode estragar a floração, a gordura do fruto ou a maturação, conforme a altura em que chega.',
     en: 'The olive tree reached the Iberian Peninsula with the Phoenicians and the Greeks, and the Romans gave olive oil a strong boost. In the mill, stone wheels, the galga, crushed the olives. The paste went into seiras and was pressed with a lever press; then hot water was added, it was pressed again, and the oil was left to separate from the water. Many mills belonged to a family or a village, and the owner of the olives paid with part of the oil: the maquia. Climate: a heat wave can harm flowering, the fat in the fruit or ripening, depending on when it arrives.',
     es: 'El olivo llegó a la Península Ibérica con los fenicios y los griegos, y los romanos dieron un gran impulso al aceite. En la almazara, ruedas de piedra, la galga, machacaban la aceituna. La pasta se ponía en seiras y se prensaba con varas; luego se añadía agua caliente, se prensaba otra vez y se dejaba que el aceite se separara del agua. Muchas almazaras eran de una familia o de una aldea, y el dueño de la aceituna pagaba con parte del aceite: la maquia. Clima: una ola de calor puede dañar la floración, la grasa del fruto o la maduración, según el momento en que llegue.',
     fr: 'L’olivier est arrivé dans la péninsule Ibérique avec les Phéniciens et les Grecs, et les Romains ont donné de l’élan à l’huile d’olive. Au Lagar, des meules de pierre, la galga, écrasaient l’olive. La pâte allait dans les seiras et était pressée avec des perches ; ensuite, on ajoutait de l’eau chaude, on pressait à nouveau et on laissait l’huile se séparer de l’eau. Beaucoup de Lagars appartenaient à une famille ou au village, et le propriétaire des olives payait avec une partie de l’huile : la maquia. Climat : une vague de chaleur peut abîmer la floraison, la matière grasse du fruit ou la maturation, selon le moment où elle arrive.',
-    de: 'Der Olivenbaum kam mit den Phöniziern und den Griechen auf die Iberische Halbinsel, und die Römer machten das Olivenöl groß. Im Lagar, der Ölmühle, zerquetschten Mühlsteine aus Stein, die «galga», die Oliven. Die Paste kam in die Presskörbe, die «seiras», und wurde mit Stangen gepresst; danach gab man heißes Wasser dazu, presste noch einmal und ließ das Öl sich vom Wasser trennen. Viele Lagares gehörten einer Familie oder dem Dorf, und wer die Oliven brachte, zahlte mit einem Teil des Öls: der «maquia». Klima: Eine Hitzewelle kann die Blüte, das Fett der Frucht oder die Reife verderben, je nachdem, wann sie kommt.', it: 'L’olivo arrivò nella Penisola Iberica con i fenici e i greci, e i romani diedero forza all’olio. Nel frantoio, macine di pietra, la galga, schiacciavano l’oliva. La pasta andava nelle seiras e veniva pressata con le aste; poi si aggiungeva acqua calda, si pressava ancora una volta e si lasciava che l’olio si separasse dall’acqua. Molti frantoi erano di famiglia o del villaggio, e il proprietario delle olive pagava con parte dell’olio: la maquia. Clima: un’ondata di caldo può rovinare la fioritura, la polpa del frutto o la maturazione, a seconda del momento in cui arriva.'
+    de: 'Der Olivenbaum kam mit den Phöniziern und den Griechen auf die Iberische Halbinsel, und die Römer machten das Olivenöl groß. Im Lagar, der Ölmühle, zerquetschten Mühlsteine aus Stein, die «galga», die Oliven. Die Paste kam in die Presskörbe, die «seiras», und wurde mit Stangen gepresst; danach gab man heißes Wasser dazu, presste noch einmal und ließ das Öl sich vom Wasser trennen. Viele Lagares gehörten einer Familie oder dem Dorf, und wer die Oliven brachte, zahlte mit einem Teil des Öls: der «maquia». Klima: Eine Hitzewelle kann die Blüte, das Fett der Frucht oder die Reife verderben, je nachdem, wann sie kommt.', it: 'L’olivo arrivò nella Penisola Iberica con i fenici e i greci, e i romani diedero forza all’olio. Nel frantoio, macine di pietra, la galga, schiacciavano l’oliva. La pasta andava nelle seiras e veniva pressata con le aste; poi si aggiungeva acqua calda, si pressava ancora una volta e si lasciava che l’olio si separasse dall’acqua. Molti frantoi erano di famiglia o del villaggio, e il proprietario delle olive pagava con parte dell’olio: la maquia. Clima: un’ondata di caldo può rovinare la fioritura, la polpa del frutto o la maturazione, a seconda del momento in cui arriva.', uk: 'Олива прийшла на Піренейський півострів разом із фінікійцями й греками, а римляни зробили оливкову олію важливою. В олійні кам’яні жорна, galga, розчавлювали оливки. Масу клали в seiras і пресували жердинами; потім додавали гарячу воду, пресували ще раз і чекали, поки олія відокремиться від води. Багато олійень належали родині чи селу, а власник оливок платив частиною олії: maquia. Клімат: хвиля спеки може зіпсувати цвітіння, жирність плодів або дозрівання, залежно від того, коли вона настає.'
   }
 });
 
@@ -110,13 +110,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'tirada_da_cortica',
   imagem: 'assets/ecras/tirada_da_cortica.jpg',
   nivelMinimo: 10,
-  titulo: { pt: 'A tirada da cortiça', en: 'Stripping the cork', es: 'El descorche', fr: 'La levée du liège', de: 'Das Schälen des Korks', it: 'La levata del sughero' },
+  titulo: { pt: 'A tirada da cortiça', en: 'Stripping the cork', es: 'El descorche', fr: 'La levée du liège', de: 'Das Schälen des Korks', it: 'La levata del sughero', uk: 'Знімання корку' },
   texto: {
     pt: 'De nove em nove anos, entre o fim de maio e agosto, os tiradores sobem ao sobreiro com o machado e tiram a cortiça, sem cortar a árvore. O machado só pode ir até ao ponto em que não fere o entrecasco; por baixo, a casca volta a crescer. O primeiro descortiçamento, chama-se desbóia. Depois a cortiça repousa nos estaleiros pelo menos seis meses. Clima: em anos de seca o anel de crescimento da cortiça fica mais fino, e em alguns anos a tirada só pode começar em junho, em vez de meados de maio.',
     en: 'Every nine years, between the end of May and August, the cork strippers climb the cork oak with an axe and take the bark without cutting down the tree. The axe may only go as deep as the point where it does not hurt the inner bark, so the cork can grow back. The first stripping, is called the desbóia. Then the cork rests in yards for at least six months. Climate: in drought years the growth ring of the cork is thinner, and in some years stripping can start only in June instead of mid-May.',
     es: 'Cada nueve años, entre finales de mayo y agosto, los sacadores de corcho suben al alcornoque con el hacha y le quitan la corteza sin talar el árbol. El hacha solo puede llegar hasta donde no daña la capa interna, y así el corcho vuelve a crecer. El primer descorche, se llama desbóia. Después el corcho reposa en patios al menos seis meses. Clima: en años de sequía el anillo de crecimiento del corcho es más fino, y en algunos años el descorche solo puede empezar en junio y no a mediados de mayo.',
     fr: 'Tous les neuf ans, entre la fin mai et août, les leveurs montent au chêne-liège avec la hache et retirent le liège, sans abattre l’arbre. La hache ne doit pas aller plus loin que le point où elle blesse la couche interne ; en dessous, l’écorce repousse. Le premier démasclage s’appelle la desbóia. Ensuite, le liège repose dans les chantiers au moins six mois. Climat : les années de sécheresse, le cerne de croissance du liège est plus fin, et certaines années la levée ne peut commencer qu’en juin, au lieu de la mi-mai.',
-    de: 'Alle neun Jahre, zwischen Ende Mai und August, steigen die Korkschäler mit der Axt auf die Korkeiche und schälen den Kork, ohne den Baum zu fällen. Die Axt darf nur so tief gehen, dass sie die Innenrinde nicht verletzt; darunter wächst die Rinde nach. Das erste Schälen heißt «desbóia». Danach ruht der Kork mindestens sechs Monate auf den Lagerplätzen. Klima: In Dürrejahren wird der Wachstumsring des Korks dünner, und in manchen Jahren kann das Schälen erst im Juni beginnen statt Mitte Mai.', it: 'Ogni nove anni, tra la fine di maggio e agosto, gli scortecciatori salgono sulla quercia da sughero con l’ascia e tolgono il sughero, senza tagliare l’albero. L’ascia può arrivare solo fino al punto in cui non ferisce l’entrecasco; sotto, la corteccia ricresce. La prima scortecciatura si chiama desbóia. Poi il sughero riposa nei piazzali per almeno sei mesi. Clima: negli anni di siccità l’anello di crescita del sughero si assottiglia, e in alcuni anni la levata può cominciare solo a giugno, invece che a metà maggio.'
+    de: 'Alle neun Jahre, zwischen Ende Mai und August, steigen die Korkschäler mit der Axt auf die Korkeiche und schälen den Kork, ohne den Baum zu fällen. Die Axt darf nur so tief gehen, dass sie die Innenrinde nicht verletzt; darunter wächst die Rinde nach. Das erste Schälen heißt «desbóia». Danach ruht der Kork mindestens sechs Monate auf den Lagerplätzen. Klima: In Dürrejahren wird der Wachstumsring des Korks dünner, und in manchen Jahren kann das Schälen erst im Juni beginnen statt Mitte Mai.', it: 'Ogni nove anni, tra la fine di maggio e agosto, gli scortecciatori salgono sulla quercia da sughero con l’ascia e tolgono il sughero, senza tagliare l’albero. L’ascia può arrivare solo fino al punto in cui non ferisce l’entrecasco; sotto, la corteccia ricresce. La prima scortecciatura si chiama desbóia. Poi il sughero riposa nei piazzali per almeno sei mesi. Clima: negli anni di siccità l’anello di crescita del sughero si assottiglia, e in alcuni anni la levata può cominciare solo a giugno, invece che a metà maggio.', uk: 'Раз на дев’ять років, з кінця травня до серпня, знімачі вилазять на корковий дуб із сокирою й знімають корок, не ранячи дерева. Сокира може заходити лише так глибоко, щоб не зачепити entrecasco; під ним кора знову відростає. Перше знімання корку називається desbóia. Потім корок щонайменше шість місяців лежить на складах. Клімат: у посушливі роки річне кільце корку тоншає, а деколи знімання може початися лише в червні, а не в середині травня.'
   }
 });
 
@@ -124,13 +124,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'salina_marnoto',
   imagem: 'assets/ecras/salina_marnoto.jpg',
   nivelMinimo: 7,
-  titulo: { pt: 'O marnoto e a salina', en: 'The marnoto and the salina', es: 'El marnoto y la salina', fr: 'Le marnoto et la saline', de: 'Der Marnoto und die Saline', it: 'Il marnoto e la salina' },
+  titulo: { pt: 'O marnoto e a salina', en: 'The marnoto and the salina', es: 'El marnoto y la salina', fr: 'Le marnoto et la saline', de: 'Der Marnoto und die Saline', it: 'Il marnoto e la salina', uk: 'Marnoto і солеварня' },
   texto: {
     pt: 'Numa salina, a água do mar corre por tanques rasos até ao cristalizador. O sol e o vento evaporam a água e o sal fica. Quem manda em tudo é o marnoto: regula a água, vigia a salinidade e escolhe o momento da colheita. À superfície aparece por vezes a flor de sal, uma película fina de cristais que se apanha e que é muito mais valorizada (e cara) do que o sal comum. Clima: o sal depende do sol e do vento; um projeto da Universidade do Algarve, em Castro Marim, mostrou que as salinas tradicionais também podem ajudar a combater as alterações climáticas.',
     en: 'In a salina, sea water flows through shallow ponds to the crystallizer. The sun and the wind evaporate the water and the salt is left behind. The marnoto runs it all: he controls the water, watches the salinity and picks the moment to harvest. Sometimes the flor de sal appears on the surface, a thin film of crystals that is skimmed off and is much more valued (and more expensive) than ordinary salt. Climate: salt depends on sun and wind; a University of the Algarve project in Castro Marim showed that traditional salinas can also help fight climate change.',
     es: 'En una salina, el agua del mar corre por estanques poco profundos hasta el cristalizador. El sol y el viento evaporan el agua y queda la sal. Quien lo gobierna todo es el marnoto: regula el agua, vigila la salinidad y elige el momento de la cosecha. En la superficie aparece a veces la flor de sal, una fina película de cristales que se recoge y que está mucho más valorada (y es más cara) que la sal común. Clima: la sal depende del sol y del viento; un proyecto de la Universidad del Algarve, en Castro Marim, mostró que las salinas tradicionales también pueden ayudar a combatir el cambio climático.',
     fr: 'Dans une saline, l’eau de mer coule par des bassins peu profonds jusqu’au cristallisoir. Le soleil et le vent font évaporer l’eau et le sel reste. Celui qui commande tout, c’est le marnoto : il règle l’eau, surveille la salinité et choisit le moment de la récolte. À la surface apparaît parfois la fleur de sel, une fine pellicule de cristaux qu’on ramasse et qui est bien plus valorisée (et chère) que le sel ordinaire. Climat : le sel dépend du soleil et du vent ; un projet de l’Université de l’Algarve, à Castro Marim, a montré que les salines traditionnelles peuvent aussi aider à lutter contre le changement climatique.',
-    de: 'In einer Saline fließt das Meerwasser durch flache Becken bis zum Kristallisierbecken. Sonne und Wind lassen das Wasser verdunsten, und das Salz bleibt zurück. Wer alles lenkt, ist der Marnoto: Er regelt das Wasser, achtet auf den Salzgehalt und wählt den Moment der Ernte. An der Oberfläche zeigt sich manchmal die Fleur de Sel, ein dünner Film aus Kristallen, den man abschöpft und der viel wertvoller (und teurer) ist als gewöhnliches Salz. Klima: Das Salz hängt von Sonne und Wind ab; ein Projekt der Universität der Algarve in Castro Marim hat gezeigt, dass traditionelle Salinen auch helfen können, den Klimawandel zu bekämpfen.', it: 'In una salina, l’acqua del mare scorre per vasche basse fino al cristallizzatore. Il sole e il vento fanno evaporare l’acqua e il sale resta. Chi comanda su tutto è il marnoto: regola l’acqua, sorveglia la salinità e sceglie il momento della raccolta. In superficie compare a volte il fior di sale, una sottile pellicola di cristalli che si raccoglie ed è molto più apprezzata (e cara) del sale comune. Clima: il sale dipende dal sole e dal vento; un progetto dell’Università dell’Algarve, a Castro Marim, ha mostrato che le saline tradizionali possono anche aiutare a combattere i cambiamenti climatici.'
+    de: 'In einer Saline fließt das Meerwasser durch flache Becken bis zum Kristallisierbecken. Sonne und Wind lassen das Wasser verdunsten, und das Salz bleibt zurück. Wer alles lenkt, ist der Marnoto: Er regelt das Wasser, achtet auf den Salzgehalt und wählt den Moment der Ernte. An der Oberfläche zeigt sich manchmal die Fleur de Sel, ein dünner Film aus Kristallen, den man abschöpft und der viel wertvoller (und teurer) ist als gewöhnliches Salz. Klima: Das Salz hängt von Sonne und Wind ab; ein Projekt der Universität der Algarve in Castro Marim hat gezeigt, dass traditionelle Salinen auch helfen können, den Klimawandel zu bekämpfen.', it: 'In una salina, l’acqua del mare scorre per vasche basse fino al cristallizzatore. Il sole e il vento fanno evaporare l’acqua e il sale resta. Chi comanda su tutto è il marnoto: regola l’acqua, sorveglia la salinità e sceglie il momento della raccolta. In superficie compare a volte il fior di sale, una sottile pellicola di cristalli che si raccoglie ed è molto più apprezzata (e cara) del sale comune. Clima: il sale dipende dal sole e dal vento; un progetto dell’Università dell’Algarve, a Castro Marim, ha mostrato che le saline tradizionali possono anche aiutare a combattere i cambiamenti climatici.', uk: 'У солеварні морська вода тече мілкими басейнами аж до кристалізатора. Сонце й вітер випаровують воду, і лишається сіль. Усім керує marnoto: регулює воду, стежить за солоністю й обирає час для збору. Іноді на поверхні з’являється сольовий цвіт, тонка плівка кристалів, яку збирають і яка цінується (і коштує) значно більше, ніж звичайна сіль. Клімат: сіль залежить від сонця й вітру; проєкт Університету Algarve у Castro Marim показав, що традиційні солеварні також можуть допомагати боротися зі змінами клімату.'
   }
 });
 
@@ -139,13 +139,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'mel_arrabida',
   imagem: 'assets/ecras/mel_arrabida.jpg',
   nivelMinimo: 7,
-  titulo: { pt: 'O mel da Arrábida', en: 'Arrábida honey', es: 'La miel de la Arrábida', fr: 'Le miel de l’Arrábida', de: 'Der Honig der Arrábida', it: 'Il miele dell’Arrábida' },
+  titulo: { pt: 'O mel da Arrábida', en: 'Arrábida honey', es: 'La miel de la Arrábida', fr: 'Le miel de l’Arrábida', de: 'Der Honig der Arrábida', it: 'Il miele dell’Arrábida', uk: 'Мед з Arrábida' },
   texto: {
     pt: 'Na serra da Arrábida há colmeias, até nos jardins do Convento da Arrábida. O apicultor cuida delas e as abelhas fazem mel com o néctar de flores como o alecrim e o rosmaninho. Mas, quando a primavera é seca, as flores secam cedo, há menos néctar e há menos mel. Em 2023, as estimativas apontavam para quebras de mais de 60% na produção de mel em Portugal.',
     en: 'In the Arrábida mountains there are beehives, even in the gardens of the Arrábida Convent. The beekeeper looks after them and the bees make honey from the nectar of flowers such as rosemary and rosmaninho (French lavender). But when spring is dry, the flowers wither early, there is less nectar and there is less honey. In 2023, estimates pointed to drops of more than 60% in honey production in Portugal.',
     es: 'En la sierra de la Arrábida hay colmenas, incluso en los jardines del Convento de la Arrábida. El apicultor las cuida y las abejas hacen miel con el néctar de flores como el romero y el rosmaninho (cantueso). Pero, cuando la primavera es seca, las flores se secan pronto, hay menos néctar y hay menos miel. En 2023, las estimaciones apuntaban a caídas de más de un 60 % en la producción de miel en Portugal.',
     fr: 'Dans la Serra da Arrábida, il y a des ruches, jusque dans les jardins du Couvent de l’Arrábida. L’apiculteur s’en occupe et les abeilles font du miel avec le nectar de fleurs comme le romarin et la lavande. Mais, quand le printemps est sec, les fleurs sèchent tôt, il y a moins de nectar et moins de miel. En 2023, les estimations indiquaient des baisses de plus de 60 % de la production de miel au Portugal.',
-    de: 'In der Serra da Arrábida gibt es Bienenstöcke, sogar in den Gärten des Klosters der Arrábida. Der Imker kümmert sich um sie, und die Bienen machen Honig aus dem Nektar von Blumen wie Rosmarin und Lavendel. Aber wenn der Frühling trocken ist, verdorren die Blumen früh, es gibt weniger Nektar und weniger Honig. Für 2023 rechneten Schätzungen mit Einbußen von über 60 % bei der Honigproduktion in Portugal.', it: 'Nella serra dell’Arrábida ci sono arnie, perfino nei giardini del Convento dell’Arrábida. L’apicoltore se ne prende cura e le api fanno il miele con il nettare di fiori come il rosmarino e il rosmaninho. Ma quando la primavera è secca, i fiori seccano presto, c’è meno nettare e c’è meno miele. Nel 2023, le stime indicavano cali di oltre il 60% nella produzione di miele in Portogallo.'
+    de: 'In der Serra da Arrábida gibt es Bienenstöcke, sogar in den Gärten des Klosters der Arrábida. Der Imker kümmert sich um sie, und die Bienen machen Honig aus dem Nektar von Blumen wie Rosmarin und Lavendel. Aber wenn der Frühling trocken ist, verdorren die Blumen früh, es gibt weniger Nektar und weniger Honig. Für 2023 rechneten Schätzungen mit Einbußen von über 60 % bei der Honigproduktion in Portugal.', it: 'Nella serra dell’Arrábida ci sono arnie, perfino nei giardini del Convento dell’Arrábida. L’apicoltore se ne prende cura e le api fanno il miele con il nettare di fiori come il rosmarino e il rosmaninho. Ma quando la primavera è secca, i fiori seccano presto, c’è meno nettare e c’è meno miele. Nel 2023, le stime indicavano cali di oltre il 60% nella produzione di miele in Portogallo.', uk: 'У горах Arrábida є вулики, навіть у садах монастиря Arrábida. Пасічник доглядає їх, а бджоли роблять мед із нектару таких квітів, як розмарин і лаванда. Але коли весна посушлива, квіти рано всихають, нектару менше, і меду теж менше. У 2023 році за оцінками виробництво меду в Португалії мало впасти більш ніж на 60%.'
   }
 });
 
@@ -153,14 +153,14 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'pesca_choco_sado',
   nivelMinimo: 9,
-  titulo: { pt: 'O choco do Sado', en: 'The Sado cuttlefish', es: 'El choco del Sado', fr: 'La seiche du Sado', ptbr: 'O choco do Sado', de: 'Der Tintenfisch des Sado', it: 'La seppia del Sado' },
+  titulo: { pt: 'O choco do Sado', en: 'The Sado cuttlefish', es: 'El choco del Sado', fr: 'La seiche du Sado', ptbr: 'O choco do Sado', de: 'Der Tintenfisch des Sado', it: 'La seppia del Sado', uk: 'Каракатиця з Sado' },
   texto: {
     pt: 'No estuário do Sado apanha-se choco com covos, que são armadilhas, e com redes. O choco também é uma das comidas preferidas dos golfinhos-roazes que vivem no estuário. Em 2023 nasceram seis crias, o maior número desde que esta comunidade começou a ser acompanhada, há cerca de 40 anos. Cientistas estudam como a água do estuário mudou nas últimas décadas, por causa do clima e de outros fatores.',
     en: 'In the Sado estuary, cuttlefish are caught with covos, which are traps, and with nets. Cuttlefish are also one of the favorite foods of the bottlenose dolphins that live in the estuary. In 2023, six calves were born, the highest number since this community began to be monitored about 40 years ago. Scientists are studying how the water of the estuary has changed over recent decades, because of climate and other factors.',
     es: 'En el estuario del Sado se pesca choco con covos, que son trampas, y con redes. El choco también es una de las comidas preferidas de los delfines mulares que viven en el estuario. En 2023 nacieron seis crías, el mayor número desde que se empezó a seguir a esta comunidad, hace unos 40 años. Los científicos estudian cómo ha cambiado el agua del estuario en las últimas décadas, por el clima y por otros factores.',
     fr: 'Dans l’estuaire du Sado, on pêche la seiche avec des casiers, qui sont des pièges, et avec des filets. La seiche est aussi l’un des plats préférés des grands dauphins qui vivent dans l’estuaire. En 2023, six petits sont nés, le plus grand nombre depuis que cette communauté est suivie, il y a environ 40 ans. Des scientifiques étudient comment l’eau de l’estuaire a changé ces dernières décennies, à cause du climat et d’autres facteurs.',
     ptbr: 'No estuário do Sado pesca-se choco com covos, que são armadilhas, e com redes. O choco também é uma das comidas preferidas dos golfinhos-roazes que vivem no estuário. Em 2023 nasceram seis crias, o maior número desde que esta comunidade começou a ser acompanhada, há cerca de 40 anos. Cientistas estudam como a água do estuário mudou nas últimas décadas, por causa do clima e de outros fatores.',
-    de: 'In der Sado-Mündung fängt man Tintenfisch mit Reusen, das sind Fallen, und mit Netzen. Der Tintenfisch ist auch eines der Lieblingsgerichte der Großen Tümmler, die in der Mündung leben. 2023 kamen sechs Jungtiere zur Welt, so viele wie noch nie, seit diese Gemeinschaft vor etwa 40 Jahren begann, begleitet zu werden. Forscher untersuchen, wie sich das Wasser der Mündung in den letzten Jahrzehnten verändert hat, wegen des Klimas und anderer Faktoren.', it: 'Nell’estuario del Sado si pesca la seppia con le nasse, che sono trappole, e con le reti. La seppia è anche uno dei cibi preferiti dei tursiopi che vivono nell’estuario. Nel 2023 sono nati sei cuccioli, il numero più alto da quando questa comunità viene seguita, cioè da circa 40 anni. Gli scienziati studiano come è cambiata l’acqua dell’estuario negli ultimi decenni, a causa del clima e di altri fattori.'
+    de: 'In der Sado-Mündung fängt man Tintenfisch mit Reusen, das sind Fallen, und mit Netzen. Der Tintenfisch ist auch eines der Lieblingsgerichte der Großen Tümmler, die in der Mündung leben. 2023 kamen sechs Jungtiere zur Welt, so viele wie noch nie, seit diese Gemeinschaft vor etwa 40 Jahren begann, begleitet zu werden. Forscher untersuchen, wie sich das Wasser der Mündung in den letzten Jahrzehnten verändert hat, wegen des Klimas und anderer Faktoren.', it: 'Nell’estuario del Sado si pesca la seppia con le nasse, che sono trappole, e con le reti. La seppia è anche uno dei cibi preferiti dei tursiopi che vivono nell’estuario. Nel 2023 sono nati sei cuccioli, il numero più alto da quando questa comunità viene seguita, cioè da circa 40 anni. Gli scienziati studiano come è cambiata l’acqua dell’estuario negli ultimi decenni, a causa del clima e di altri fattori.', uk: 'В естуарії Sado каракатицю ловлять пастками, що звуться covos, і сітками. Каракатиця — також одна з улюблених страв дельфінів-афалін, які живуть в естуарії. У 2023 році народилося шість дитинчат, найбільше відтоді, як цю спільноту почали спостерігати близько 40 років тому. Науковці вивчають, як змінилася вода естуарію за останні десятиліття через клімат та інші чинники.'
   }
 });
 
@@ -169,13 +169,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'arroz_agua',
   imagem: 'assets/ecras/yoshi_nos_arrozais.jpg',
   nivelMinimo: 9,
-  titulo: { pt: 'Sem água não há arroz', en: 'No water, no rice', es: 'Sin agua no hay arroz', fr: 'Sans eau, pas de riz', de: 'Ohne Wasser kein Reis', it: 'Senz’acqua non c’è riso' },
+  titulo: { pt: 'Sem água não há arroz', en: 'No water, no rice', es: 'Sin agua no hay arroz', fr: 'Sans eau, pas de riz', de: 'Ohne Wasser kein Reis', it: 'Senz’acqua non c’è riso', uk: 'Без води немає рису' },
   texto: {
     pt: 'O arroz precisa de muita água. No Vale do Sado, os campos são regados a partir de albufeiras. Em 2022, a seca fez os produtores estimar que cerca de 2500 hectares não se poderiam cultivar. Hoje há formas de poupar: a sementeira enterrada gasta cerca de 20% menos água de rega.',
     en: 'Rice needs a lot of water. In the Sado Valley, the fields are irrigated from reservoirs. In 2022, the drought led producers to estimate that about 2,500 hectares could not be cultivated. Today there are ways to save water: buried seeding uses about 20% less irrigation water.',
     es: 'El arroz necesita mucha agua. En el Valle del Sado, los campos se riegan a partir de embalses. En 2022, la sequía hizo que los productores estimaran que unas 2500 hectáreas no se podrían cultivar. Hoy hay formas de ahorrar: la siembra enterrada gasta cerca de un 20 % menos de agua de riego.',
     fr: 'Le riz a besoin de beaucoup d’eau. Dans la vallée du Sado, les champs sont irrigués à partir de retenues. En 2022, la sécheresse a conduit les producteurs à estimer qu’environ 2500 hectares ne pourraient pas être cultivés. Aujourd’hui, il existe des moyens d’économiser : le semis enterré consomme environ 20 % d’eau d’irrigation en moins.',
-    de: 'Reis braucht viel Wasser. Im Sado-Tal werden die Felder aus Stauseen bewässert. 2022 schätzten die Erzeuger wegen der Dürre, dass etwa 2500 Hektar nicht bestellt werden konnten. Heute gibt es Wege, Wasser zu sparen: Die vergrabene Aussaat braucht etwa 20 % weniger Bewässerungswasser.', it: 'Il riso ha bisogno di molta acqua. Nella Valle del Sado, i campi sono irrigati dai bacini. Nel 2022, la siccità ha portato i produttori a stimare che circa 2500 ettari non si sarebbero potuti coltivare. Oggi ci sono modi per risparmiare: la semina interrata consuma circa il 20% in meno di acqua d’irrigazione.'
+    de: 'Reis braucht viel Wasser. Im Sado-Tal werden die Felder aus Stauseen bewässert. 2022 schätzten die Erzeuger wegen der Dürre, dass etwa 2500 Hektar nicht bestellt werden konnten. Heute gibt es Wege, Wasser zu sparen: Die vergrabene Aussaat braucht etwa 20 % weniger Bewässerungswasser.', it: 'Il riso ha bisogno di molta acqua. Nella Valle del Sado, i campi sono irrigati dai bacini. Nel 2022, la siccità ha portato i produttori a stimare che circa 2500 ettari non si sarebbero potuti coltivare. Oggi ci sono modi per risparmiare: la semina interrata consuma circa il 20% in meno di acqua d’irrigazione.', uk: 'Рису потрібно багато води. У долині Sado поля зрошують із водосховищ. У 2022 році через посуху виробники підрахували, що близько 2500 гектарів не вдасться засіяти. Сьогодні є способи заощадити: заглиблений посів потребує приблизно на 20% менше поливної води.'
   }
 });
 
@@ -183,13 +183,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'arroz_aves',
   imagem: 'assets/ecras/aves_arrozais_sado.jpg',
   nivelMinimo: 9,
-  titulo: { pt: 'As aves dos arrozais', en: 'The birds of the rice paddies', es: 'Las aves de los arrozales', fr: 'Les oiseaux des rizières', de: 'Die Vögel der Reisfelder', it: 'Gli uccelli delle risaie' },
+  titulo: { pt: 'As aves dos arrozais', en: 'The birds of the rice paddies', es: 'Las aves de los arrozales', fr: 'Les oiseaux des rizières', de: 'Die Vögel der Reisfelder', it: 'Gli uccelli delle risaie', uk: 'Птахи рисових полів' },
   texto: {
     pt: 'Um arrozal é uma zona húmida feita pelo homem. Muitas aves aquáticas usam os arrozais como casa, porque as zonas húmidas naturais têm diminuído. Perto de Possanco, no estuário do Sado, veem-se no inverno bandos de centenas de aves, como íbis-pretas e colhereiros.',
     en: 'A rice paddy is a wetland made by people. Many waterbirds use rice paddies as a home, because natural wetlands have been shrinking. Near Possanco, in the Sado estuary, flocks of hundreds of birds can be seen in winter, such as glossy ibises and spoonbills.',
     es: 'Un arrozal es una zona húmeda creada por el ser humano. Muchas aves acuáticas usan los arrozales como casa, porque las zonas húmedas naturales han disminuido. Cerca de Possanco, en el estuario del Sado, se ven en invierno bandadas de cientos de aves, como moritos y espátulas.',
     fr: 'Une rizière est une zone humide créée par l’être humain. Beaucoup d’oiseaux aquatiques utilisent les rizières comme maison, parce que les zones humides naturelles ont diminué. Près de Possanco, dans l’estuaire du Sado, on voit en hiver des bandes de centaines d’oiseaux, comme des ibis falcinelles et des spatules.',
-    de: 'Ein Reisfeld ist ein von Menschen gemachtes Feuchtgebiet. Viele Wasservögel nutzen die Reisfelder als Zuhause, weil die natürlichen Feuchtgebiete weniger geworden sind. In der Nähe von Possanco, in der Sado-Mündung, sieht man im Winter Schwärme von Hunderten Vögeln, zum Beispiel Sichler und Löffler.', it: 'Una risaia è una zona umida fatta dall’uomo. Molti uccelli acquatici usano le risaie come casa, perché le zone umide naturali sono diminuite. Vicino a Possanco, nell’estuario del Sado, d’inverno si vedono stormi di centinaia di uccelli, come i mignattai e le spatole.'
+    de: 'Ein Reisfeld ist ein von Menschen gemachtes Feuchtgebiet. Viele Wasservögel nutzen die Reisfelder als Zuhause, weil die natürlichen Feuchtgebiete weniger geworden sind. In der Nähe von Possanco, in der Sado-Mündung, sieht man im Winter Schwärme von Hunderten Vögeln, zum Beispiel Sichler und Löffler.', it: 'Una risaia è una zona umida fatta dall’uomo. Molti uccelli acquatici usano le risaie come casa, perché le zone umide naturali sono diminuite. Vicino a Possanco, nell’estuario del Sado, d’inverno si vedono stormi di centinaia di uccelli, come i mignattai e le spatole.', uk: 'Рисове поле — це водно-болотне угіддя, створене людиною. Багато водоплавних птахів живуть на рисових полях, бо природних водно-болотних угідь стає менше. Біля Possanco, в естуарії Sado, узимку можна побачити зграї із сотень птахів, як-от коровайок і косаринів.'
   }
 });
 
@@ -198,14 +198,14 @@ dadosAcrescentar('enciclopedia', {
   id: 'azeitao_coalho',
   imagem: 'assets/ecras/estrada_amelia.jpg',
   nivelMinimo: 7,
-  titulo: { pt: 'Como se faz o queijo de Azeitão', en: 'How Azeitão cheese is made', es: 'Cómo se hace el queso de Azeitão', fr: 'Comment on fait le fromage d’Azeitão', ptbr: 'Como se faz o queijo de Azeitão', de: 'Wie der Käse von Azeitão gemacht wird', it: 'Come si fa il formaggio di Azeitão' },
+  titulo: { pt: 'Como se faz o queijo de Azeitão', en: 'How Azeitão cheese is made', es: 'Cómo se hace el queso de Azeitão', fr: 'Comment on fait le fromage d’Azeitão', ptbr: 'Como se faz o queijo de Azeitão', de: 'Wie der Käse von Azeitão gemacht wird', it: 'Come si fa il formaggio di Azeitão', uk: 'Як роблять сир з Azeitão' },
   texto: {
     pt: 'O queijo de Azeitão coalha com a flor de cardo, que nasce sozinha no monte. O leite é filtrado, juntam-se o cardo e o sal, e a massa é espremida para tirar o soro. Depois descansa cerca de 20 dias numa casa fresca. O cardo que coalha o queijo da Serra da Estrela vem do sul do país, onde cientistas dizem que a seca e o calor excessivo estão a aumentar.',
     en: 'Azeitão cheese is curdled with cardoon flower, which grows wild in the countryside. The milk is filtered, the cardoon and salt are added, and the curd is pressed to remove the whey. Then it rests for about 20 days in a cool room. The cardoon that curdles Serra da Estrela cheese comes from the south of the country, where scientists say that drought and excessive heat are increasing.',
     es: 'El queso de Azeitão cuaja con la flor de cardo, que nace sola en el monte. La leche se filtra, se añaden el cardo y la sal, y la masa se prensa para sacar el suero. Después reposa unos 20 días en un lugar fresco. El cardo que cuaja el queso de la Serra da Estrela viene del sur del país, donde los científicos dicen que la sequía y el calor excesivo están aumentando.',
     fr: 'Le fromage d’Azeitão caille avec la fleur de chardon, qui pousse toute seule sur la colline. Le lait est filtré, on ajoute le chardon et le sel, et la pâte est pressée pour en retirer le petit-lait. Ensuite, elle repose environ 20 jours dans une pièce fraîche. Le chardon qui fait cailler le fromage de la Serra da Estrela vient du sud du pays, où des scientifiques disent que la sécheresse et la chaleur excessive augmentent.',
     ptbr: 'O queijo de Azeitão coalha com a flor de cardo, que nasce sozinha no monte. O leite é filtrado, juntam-se o cardo e o sal, e a massa é espremida para tirar o soro. Depois descansa cerca de 20 dias numa casa fresca. O cardo que coalha o queijo da Serra da Estrela vem do sul do país, onde cientistas dizem que a seca e o calor excessivo estão aumentando.',
-    de: 'Der Käse von Azeitão gerinnt mit der Distelblüte, die von allein auf dem Hügel wächst. Die Milch wird gefiltert, Distel und Salz werden dazugegeben, und die Masse wird ausgepresst, um die Molke abzulassen. Danach ruht sie etwa 20 Tage in einem kühlen Raum. Die Distel, die den Käse der Serra da Estrela gerinnen lässt, kommt aus dem Süden des Landes, wo sie nach Aussage von Forschern wegen Dürre und übermäßiger Hitze immer seltener wird.', it: 'Il formaggio di Azeitão si fa cagliare con il fiore di cardo, che nasce da solo sul monte. Il latte viene filtrato, si aggiungono il cardo e il sale, e la massa viene spremuta per togliere il siero. Poi riposa circa 20 giorni in un locale fresco. Il cardo che fa cagliare il formaggio della Serra da Estrela viene dal sud del paese, dove gli scienziati dicono che la siccità e il caldo eccessivo stanno aumentando.'
+    de: 'Der Käse von Azeitão gerinnt mit der Distelblüte, die von allein auf dem Hügel wächst. Die Milch wird gefiltert, Distel und Salz werden dazugegeben, und die Masse wird ausgepresst, um die Molke abzulassen. Danach ruht sie etwa 20 Tage in einem kühlen Raum. Die Distel, die den Käse der Serra da Estrela gerinnen lässt, kommt aus dem Süden des Landes, wo sie nach Aussage von Forschern wegen Dürre und übermäßiger Hitze immer seltener wird.', it: 'Il formaggio di Azeitão si fa cagliare con il fiore di cardo, che nasce da solo sul monte. Il latte viene filtrato, si aggiungono il cardo e il sale, e la massa viene spremuta per togliere il siero. Poi riposa circa 20 giorni in un locale fresco. Il cardo che fa cagliare il formaggio della Serra da Estrela viene dal sud del paese, dove gli scienziati dicono che la siccità e il caldo eccessivo stanno aumentando.', uk: 'Сир з Azeitão згортається завдяки квітці будяка, що сама росте на пагорбах. Молоко проціджують, додають будяк і сіль, а масу віджимають, щоб вийшла сироватка. Потім сир близько 20 днів відпочиває в прохолодному приміщенні. Будяк, яким згортають сир із Serra da Estrela, привозять із півдня країни, де, за словами науковців, посухи й надмірної спеки стає дедалі більше.'
   }
 });
 
@@ -214,14 +214,14 @@ dadosAcrescentar('enciclopedia', {
   id: 'pinha_tres_anos',
   imagem: 'assets/ecras/estrada_sr_albano.jpg',
   nivelMinimo: 8,
-  titulo: { pt: 'A pinha que demora três anos', en: 'The cone that takes three years', es: 'La piña que tarda tres años', fr: 'La pomme de pin qui met trois ans', ptbr: 'A pinha que demora três anos', de: 'Der Zapfen, der drei Jahre braucht', it: 'La pigna che ci mette tre anni' },
+  titulo: { pt: 'A pinha que demora três anos', en: 'The cone that takes three years', es: 'La piña que tarda tres años', fr: 'La pomme de pin qui met trois ans', ptbr: 'A pinha que demora três anos', de: 'Der Zapfen, der drei Jahre braucht', it: 'La pigna che ci mette tre anni', uk: 'Шишка, що дозріває три роки' },
   texto: {
     pt: 'A pinha do pinheiro-manso demora cerca de três anos a ficar pronta e apanha-se no inverno, entre dezembro e março. Durante esse tempo pode ser atacada por pragas, como o sugador das pinhas, um inseto que surgiu em Portugal em 2010. Na campanha de 2022/23, as pinhas foram poucas, depois de vários anos quentes e secos.',
     en: 'The stone pine cone takes about three years to be ready and is harvested in winter, between December and March. During that time it can be attacked by pests, such as the western conifer seed bug, an insect that appeared in Portugal in 2010. In the 2022/23 season, there were few cones, after several hot and dry years.',
     es: 'La piña del pino piñonero tarda unos tres años en estar lista y se recoge en invierno, entre diciembre y marzo. Durante ese tiempo puede ser atacada por plagas, como la chinche de las piñas, un insecto que apareció en Portugal en 2010. En la campaña de 2022/23 hubo pocas piñas, tras varios años cálidos y secos.',
     fr: 'La pomme de pin du pin parasol met environ trois ans à être prête et se ramasse en hiver, entre décembre et mars. Pendant ce temps, elle peut être attaquée par des ravageurs, comme la punaise des pommes de pin, un insecte apparu au Portugal en 2010. Lors de la campagne 2022/23, les pommes de pin ont été peu nombreuses, après plusieurs années chaudes et sèches.',
     ptbr: 'A pinha do pinheiro-manso demora cerca de três anos para ficar pronta e se colhe no inverno, entre dezembro e março. Durante esse tempo pode ser atacada por pragas, como o sugador das pinhas, um inseto que surgiu em Portugal em 2010. Na campanha de 2022/23, as pinhas foram poucas, depois de vários anos quentes e secos.',
-    de: 'Der Zapfen der Pinie braucht etwa drei Jahre, bis er reif ist, und wird im Winter zwischen Dezember und März gesammelt. In dieser Zeit können ihn Schädlinge befallen, zum Beispiel die Amerikanische Kiefernwanze, ein Insekt, das 2010 in Portugal aufgetaucht ist. In der Saison 2022/23 gab es nur wenige Zapfen, nach mehreren heißen und trockenen Jahren.', it: 'La pigna del pino domestico ci mette circa tre anni a essere pronta e si raccoglie in inverno, tra dicembre e marzo. In quel periodo può essere attaccata da parassiti, come la cimice delle pigne, un insetto comparso in Portogallo nel 2010. Nella campagna 2022/23 le pigne sono state poche, dopo diversi anni caldi e secchi.'
+    de: 'Der Zapfen der Pinie braucht etwa drei Jahre, bis er reif ist, und wird im Winter zwischen Dezember und März gesammelt. In dieser Zeit können ihn Schädlinge befallen, zum Beispiel die Amerikanische Kiefernwanze, ein Insekt, das 2010 in Portugal aufgetaucht ist. In der Saison 2022/23 gab es nur wenige Zapfen, nach mehreren heißen und trockenen Jahren.', it: 'La pigna del pino domestico ci mette circa tre anni a essere pronta e si raccoglie in inverno, tra dicembre e marzo. In quel periodo può essere attaccata da parassiti, come la cimice delle pigne, un insetto comparso in Portogallo nel 2010. Nella campagna 2022/23 le pigne sono state poche, dopo diversi anni caldi e secchi.', uk: 'Шишка пінії дозріває близько трьох років, а збирають її взимку, з грудня по березень. За цей час на неї можуть напасти шкідники, як-от соснова клопиця, комаха, що з’явилася в Португалії 2010 року. У сезон 2022/23 шишок було мало після кількох спекотних і посушливих років.'
   }
 });
 
@@ -230,13 +230,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'souto',
   imagem: 'assets/ecras/souto_castanheiros.jpg',
   nivelMinimo: 8,
-  titulo: { pt: 'O souto', en: 'The souto', es: 'El souto', fr: 'Le souto', de: 'Der Souto', it: 'Il souto' },
+  titulo: { pt: 'O souto', en: 'The souto', es: 'El souto', fr: 'Le souto', de: 'Der Souto', it: 'Il souto', uk: 'Каштановий гай' },
   texto: {
     pt: 'Souto é um pomar de castanheiros, alguns com mais de cem anos. O castanheiro floresce em junho e julho; no outono, os ouriços (as cápsulas espinhosas onde crescem as castanhas) abrem-se e caem. A apanha vai de outubro a novembro, mesmo a tempo do São Martinho. Antes de a batata chegar, a castanha era a base da alimentação de muita gente, sobretudo no Norte. Hoje há quatro castanhas com Denominação de Origem Protegida: Terra Fria e Padrela, em Trás-os-Montes; Soutos da Lapa, entre Viseu e a Guarda; e Marvão-Portalegre, no Alto Alentejo. As variedades têm nomes bonitos: Longal, Martaínha, Judia, Colarinha. O YoshiCat jura que o Fygmo II não distingue uma Longal de uma Martaínha. Para ele, todas têm o mesmo destino: o assador.',
     en: "A souto is a chestnut orchard, with some trees more than a hundred years old. The chestnut tree flowers in June and July; in autumn, the burrs (the spiny husks where chestnuts grow) open and fall. The harvest runs from October to November, just in time for St. Martin's Day. Before the potato arrived, the chestnut was the staple food of many people, especially in the north. Today there are four chestnuts with Protected Designation of Origin: Terra Fria and Padrela, in Trás-os-Montes; Soutos da Lapa, between Viseu and Guarda; and Marvão-Portalegre, in the Alto Alentejo. The varieties have beautiful names: Longal, Martaínha, Judia, Colarinha. YoshiCat swears that Fygmo II cannot tell a Longal from a Martaínha. To him, they all have the same destiny: the roaster.",
     es: 'El souto es un castañar, un huerto de castaños, algunos con más de cien años. El castaño florece en junio y julio; en otoño, los erizos (las cápsulas espinosas donde crecen las castañas) se abren y caen. La recogida va de octubre a noviembre, justo a tiempo para San Martín. Antes de que llegara la patata, la castaña era la base de la alimentación de mucha gente, sobre todo en el norte. Hoy hay cuatro castañas con Denominación de Origen Protegida: Terra Fria y Padrela, en Trás-os-Montes; Soutos da Lapa, entre Viseu y Guarda; y Marvão-Portalegre, en el Alto Alentejo. Las variedades tienen nombres bonitos: Longal, Martaínha, Judia, Colarinha. El YoshiCat jura que el Fygmo II no distingue una Longal de una Martaínha. Para él, todas tienen el mismo destino: el asador.',
     fr: 'Un souto est un verger de châtaigniers, dont certains ont plus de cent ans. Le châtaignier fleurit en juin et juillet ; en automne, les bogues (les enveloppes épineuses où poussent les châtaignes) s’ouvrent et tombent. La cueillette va d’octobre à novembre, juste à temps pour la Saint-Martin. Avant l’arrivée de la pomme de terre, la châtaigne était la base de l’alimentation de beaucoup de gens, surtout dans le Nord. Aujourd’hui, il y a quatre châtaignes avec Appellation d’Origine Protégée : Terra Fria et Padrela, à Trás-os-Montes ; Soutos da Lapa, entre Viseu et Guarda ; et Marvão-Portalegre, dans le Haut-Alentejo. Les variétés ont de jolis noms : Longal, Martaínha, Judia, Colarinha. YoshiCat jure que Fygmo II ne distingue pas une Longal d’une Martaínha. Pour lui, toutes ont le même destin : le gril.',
-    de: 'Ein Souto ist ein Hain aus Kastanienbäumen, manche über hundert Jahre alt. Die Kastanie blüht im Juni und Juli; im Herbst öffnen sich die Igel (die stacheligen Hüllen, in denen die Kastanien wachsen) und fallen ab. Die Ernte dauert von Oktober bis November, genau rechtzeitig zum Martinstag. Bevor die Kartoffel kam, waren Kastanien die Grundnahrung vieler Menschen, vor allem im Norden. Heute gibt es vier Kastanien mit geschützter Ursprungsbezeichnung: Terra Fria und Padrela in Trás-os-Montes, Soutos da Lapa zwischen Viseu und Guarda und Marvão-Portalegre im Alto Alentejo. Die Sorten haben schöne Namen: Longal, Martaínha, Judia, Colarinha. YoshiCat schwört, dass Fygmo II eine Longal nicht von einer Martaínha unterscheiden kann. Für ihn haben alle dasselbe Schicksal: den Röster.', it: 'Il souto è un frutteto di castagni, alcuni con più di cent’anni. Il castagno fiorisce a giugno e luglio; in autunno i ricci (gli involucri spinosi dove crescono le castagne) si aprono e cadono. La raccolta va da ottobre a novembre, proprio in tempo per San Martino. Prima che arrivasse la patata, la castagna era la base dell’alimentazione di molta gente, soprattutto al Nord. Oggi ci sono quattro castagne con Denominazione di Origine Protetta: Terra Fria e Padrela, a Trás-os-Montes; Soutos da Lapa, tra Viseu e Guarda; e Marvão-Portalegre, nell’Alto Alentejo. Le varietà hanno nomi bellissimi: Longal, Martaínha, Judia, Colarinha. YoshiCat giura che Fygmo II non distingue una Longal da una Martaínha. Per lui, tutte hanno lo stesso destino: il fuoco delle caldarroste.'
+    de: 'Ein Souto ist ein Hain aus Kastanienbäumen, manche über hundert Jahre alt. Die Kastanie blüht im Juni und Juli; im Herbst öffnen sich die Igel (die stacheligen Hüllen, in denen die Kastanien wachsen) und fallen ab. Die Ernte dauert von Oktober bis November, genau rechtzeitig zum Martinstag. Bevor die Kartoffel kam, waren Kastanien die Grundnahrung vieler Menschen, vor allem im Norden. Heute gibt es vier Kastanien mit geschützter Ursprungsbezeichnung: Terra Fria und Padrela in Trás-os-Montes, Soutos da Lapa zwischen Viseu und Guarda und Marvão-Portalegre im Alto Alentejo. Die Sorten haben schöne Namen: Longal, Martaínha, Judia, Colarinha. YoshiCat schwört, dass Fygmo II eine Longal nicht von einer Martaínha unterscheiden kann. Für ihn haben alle dasselbe Schicksal: den Röster.', it: 'Il souto è un frutteto di castagni, alcuni con più di cent’anni. Il castagno fiorisce a giugno e luglio; in autunno i ricci (gli involucri spinosi dove crescono le castagne) si aprono e cadono. La raccolta va da ottobre a novembre, proprio in tempo per San Martino. Prima che arrivasse la patata, la castagna era la base dell’alimentazione di molta gente, soprattutto al Nord. Oggi ci sono quattro castagne con Denominazione di Origine Protetta: Terra Fria e Padrela, a Trás-os-Montes; Soutos da Lapa, tra Viseu e Guarda; e Marvão-Portalegre, nell’Alto Alentejo. Le varietà hanno nomi bellissimi: Longal, Martaínha, Judia, Colarinha. YoshiCat giura che Fygmo II non distingue una Longal da una Martaínha. Per lui, tutte hanno lo stesso destino: il fuoco delle caldarroste.', uk: 'Souto — це каштановий гай, де деяким деревам понад сто років. Каштан цвіте в червні й липні; восени колючі оболонки, у яких ростуть каштани, розкриваються й падають. Збір триває з жовтня до листопада, якраз до Дня святого Мартина. Доки не прийшла картопля, каштани були основою харчування багатьох людей, особливо на Півночі. Сьогодні є чотири каштани із Захищеним найменуванням за походженням: Terra Fria і Padrela в Trás-os-Montes; Soutos da Lapa, між Viseu і Guarda; і Marvão-Portalegre в Alto Alentejo. Сорти мають гарні назви: Longal, Martaínha, Judia, Colarinha. YoshiCat клянеться, що Fygmo II не відрізнить Longal від Martaínha. Для нього в усіх одна доля: жаровня.'
   }
 });
 
@@ -245,13 +245,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'feira_santiago',
   imagem: 'assets/ecras/santiago_festa.jpg',
   nivelMinimo: 7,
-  titulo: { pt: "A Feira de Sant'Iago", en: "The Sant'Iago Fair", es: "La Feria de Sant'Iago", fr: "La Foire de Sant’Iago", de: 'Der Jahrmarkt von Sant’Iago', it: 'La Fiera di Sant’Iago' },
+  titulo: { pt: "A Feira de Sant'Iago", en: "The Sant'Iago Fair", es: "La Feria de Sant'Iago", fr: "La Foire de Sant’Iago", de: 'Der Jahrmarkt von Sant’Iago', it: 'La Fiera di Sant’Iago', uk: 'Ярмарок Sant’Iago' },
   texto: {
     pt: "A Feira de Sant'Iago nasceu por alvará régio de 9 de julho de 1582, depois de os procuradores de Setúbal a pedirem às Cortes, reunidas em Tomar. Repete-se de verão em verão e hoje faz-se no Parque Sant'Iago, nas Manteigadas, com feirantes, artesanato, produtores da região, diversões e concertos. Em 2026 durou 11 dias, de 23 de julho a 2 de agosto, e as datas mudam de ano para ano. Tem mais de 400 anos e é uma das maiores feiras do Sul do país. O YoshiCat diz que o Fygmo II já a conhece de cor: sabe onde ficam todas as bancas de comida.",
     en: "The Sant'Iago Fair was created by a royal alvará of 9 July 1582, after the representatives of Setúbal asked the Cortes, meeting in Tomar, for it. It comes back every summer and today it is held in Parque Sant'Iago, in Manteigadas, with stallholders, crafts, local producers, rides and concerts. In 2026 it lasted 11 days, from 23 July to 2 August, and the dates change from year to year. It is more than 400 years old and is one of the biggest fairs in the south of the country. YoshiCat says that Fygmo II already knows it by heart: he knows where all the food stalls are.",
     es: "La Feria de Sant'Iago nació por un alvará real de 9 de julio de 1582, después de que los procuradores de Setúbal la pidieran a las Cortes, reunidas en Tomar. Se repite de verano en verano y hoy se celebra en el Parque Sant'Iago, en Manteigadas, con feriantes, artesanía, productores de la región, atracciones y conciertos. En 2026 duró 11 días, del 23 de julio al 2 de agosto, y las fechas cambian de un año a otro. Tiene más de 400 años y es una de las mayores ferias del sur del país. El YoshiCat dice que el Fygmo II ya la conoce de memoria: sabe dónde están todos los puestos de comida.",
     fr: "La Foire de Sant’Iago est née d’un alvará royal du 9 juillet 1582, après que les procureurs de Setúbal l’ont demandée aux Cortes, réunies à Tomar. Elle revient d’été en été et se tient aujourd’hui au Parc Sant’Iago, aux Manteigadas, avec des forains, de l’artisanat, des producteurs de la région, des attractions et des concerts. En 2026, elle a duré 11 jours, du 23 juillet au 2 août, et les dates changent d’une année à l’autre. Elle a plus de 400 ans et c’est l’une des plus grandes foires du Sud du pays. YoshiCat dit que Fygmo II la connaît déjà par cœur : il sait où se trouvent tous les stands de nourriture.",
-    de: 'Der Jahrmarkt von Sant’Iago entstand durch einen königlichen Erlass vom 9. Juli 1582, nachdem die Abgesandten von Setúbal ihn bei den Cortes erbeten hatten, die in Tomar tagten. Er kehrt jeden Sommer wieder und findet heute im Parque Sant’Iago in den Manteigadas statt, mit Schaustellern, Kunsthandwerk, Erzeugern aus der Region, Fahrgeschäften und Konzerten. 2026 dauerte er 11 Tage, vom 23. Juli bis zum 2. August, und die Termine ändern sich von Jahr zu Jahr. Er ist über 400 Jahre alt und einer der größten Jahrmärkte im Süden des Landes. YoshiCat sagt, Fygmo II kenne ihn schon auswendig: Er weiß, wo alle Essensstände sind.', it: 'La Fiera di Sant’Iago nacque per alvará regio del 9 luglio 1582, dopo che i procuratori di Setúbal la chiesero alle Cortes, riunite a Tomar. Si ripete di estate in estate e oggi si tiene nel Parco Sant’Iago, alle Manteigadas, con ambulanti, artigianato, produttori della regione, giostre e concerti. Nel 2026 è durata 11 giorni, dal 23 luglio al 2 agosto, e le date cambiano di anno in anno. Ha più di 400 anni ed è una delle più grandi fiere del Sud del paese. YoshiCat dice che Fygmo II la conosce già a memoria: sa dove sono tutti i banchi del cibo.'
+    de: 'Der Jahrmarkt von Sant’Iago entstand durch einen königlichen Erlass vom 9. Juli 1582, nachdem die Abgesandten von Setúbal ihn bei den Cortes erbeten hatten, die in Tomar tagten. Er kehrt jeden Sommer wieder und findet heute im Parque Sant’Iago in den Manteigadas statt, mit Schaustellern, Kunsthandwerk, Erzeugern aus der Region, Fahrgeschäften und Konzerten. 2026 dauerte er 11 Tage, vom 23. Juli bis zum 2. August, und die Termine ändern sich von Jahr zu Jahr. Er ist über 400 Jahre alt und einer der größten Jahrmärkte im Süden des Landes. YoshiCat sagt, Fygmo II kenne ihn schon auswendig: Er weiß, wo alle Essensstände sind.', it: 'La Fiera di Sant’Iago nacque per alvará regio del 9 luglio 1582, dopo che i procuratori di Setúbal la chiesero alle Cortes, riunite a Tomar. Si ripete di estate in estate e oggi si tiene nel Parco Sant’Iago, alle Manteigadas, con ambulanti, artigianato, produttori della regione, giostre e concerti. Nel 2026 è durata 11 giorni, dal 23 luglio al 2 agosto, e le date cambiano di anno in anno. Ha più di 400 anni ed è una delle più grandi fiere del Sud del paese. YoshiCat dice che Fygmo II la conosce già a memoria: sa dove sono tutti i banchi del cibo.', uk: 'Ярмарок Sant’Iago з’явився завдяки alvará régio від 9 липня 1582 року, після того як представники Setúbal попросили про нього Кортеси, що зібралися в Tomar. Він повторюється щоліта, а сьогодні відбувається в парку Sant’Iago, у районі Manteigadas, із торговцями, ремеслами, місцевими виробниками, розвагами й концертами. У 2026 році він тривав 11 днів, з 23 липня до 2 серпня, а дати щороку змінюються. Йому понад 400 років, і це один із найбільших ярмарків Півдня країни. YoshiCat каже, що Fygmo II знає його напам’ять: знає, де стоять усі ятки з їжею.'
   }
 });
 
@@ -259,13 +259,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'moinho_mare_mourisca',
   imagem: 'assets/ecras/moinho_mare_a.jpg',
   nivelMinimo: 10,
-  titulo: { pt: 'O Moinho de Maré da Mourisca', en: 'The Mourisca Tide Mill', es: 'El Molino de Mareas de la Mourisca', fr: 'Le Moulin à marée de la Mourisca', de: 'Die Gezeitenmühle von Mourisca', it: 'Il Mulino a Marea della Mourisca' },
+  titulo: { pt: 'O Moinho de Maré da Mourisca', en: 'The Mourisca Tide Mill', es: 'El Molino de Mareas de la Mourisca', fr: 'Le Moulin à marée de la Mourisca', de: 'Die Gezeitenmühle von Mourisca', it: 'Il Mulino a Marea della Mourisca', uk: 'Припливний млин Mourisca' },
   texto: {
     pt: 'O Moinho de Maré da Mourisca é um dos quatro moinhos de maré conhecidos no estuário do Sado, na Herdade da Mourisca, no concelho de Setúbal. Possivelmente data do século XVII e tem cerca de 280 m²: ali funcionavam ao mesmo tempo 8 mós, que moíam cereal para fazer farinha. Está ao lado de um grande tanque que enche com a maré. Com a maré cheia, fecha-se a comporta e, depois, solta-se a água represada, que move as mós. Trabalhou até aos anos 60, foi recuperado pelo ICNF em 1995 e hoje é gerido pela Câmara Municipal de Setúbal.',
     en: 'The Mourisca Tide Mill is one of the four tide mills known on the Sado estuary, at the Herdade da Mourisca, in the municipality of Setúbal. It possibly dates from the 17th century and has an area of about 280 m²: 8 millstones worked there at the same time, grinding grain to make flour. It stands beside a large tank that fills with the tide. At high tide the sluice gate is closed and, later, the water that was held back is released, and it turns the millstones. It worked until the 1960s, was restored by the ICNF in 1995 and is now run by the Setúbal Municipal Council.',
     es: 'El Molino de Mareas de la Mourisca es uno de los cuatro molinos de mareas conocidos en el estuario del Sado, en la Herdade da Mourisca, en el municipio de Setúbal. Posiblemente data del siglo XVII y tiene unos 280 m²: allí funcionaban a la vez 8 piedras de molino, que molían cereal para hacer harina. Está junto a un gran tanque que se llena con la marea. Con la marea alta se cierra la compuerta y, después, se suelta el agua represada, que mueve las piedras de molino. Trabajó hasta los años 60, fue recuperado por el ICNF en 1995 y hoy lo gestiona el Ayuntamiento de Setúbal.',
     fr: 'Le Moulin à marée de la Mourisca est l’un des quatre moulins à marée connus dans l’estuaire du Sado, dans la Herdade da Mourisca, dans la commune de Setúbal. Il date possiblement du XVIIe siècle et fait environ 280 m² : 8 meules y fonctionnaient en même temps, et moulaient des céréales pour faire de la farine. Il se trouve à côté d’un grand bassin que la marée remplit. À marée haute, on ferme la vanne puis on lâche l’eau retenue, qui fait tourner les meules. Il a fonctionné jusqu’aux années 60, a été restauré par l’ICNF en 1995 et est aujourd’hui géré par la mairie de Setúbal.',
-    de: 'Die Gezeitenmühle von Mourisca ist eine von vier bekannten Gezeitenmühlen in der Sado-Mündung, auf dem Landgut Herdade da Mourisca im Landkreis Setúbal. Sie stammt wahrscheinlich aus dem 17. Jahrhundert und hat etwa 280 m²: Dort arbeiteten gleichzeitig 8 Mühlsteine, die Getreide zu Mehl mahlten. Sie liegt neben einem großen Becken, das sich mit der Flut füllt. Bei Flut wird das Schleusentor geschlossen, und später lässt man das aufgestaute Wasser los, das die Mühlsteine antreibt. Sie war bis in die 1960er Jahre in Betrieb, wurde 1995 vom ICNF wiederhergestellt und wird heute von der Stadtverwaltung von Setúbal betrieben.', it: 'Il Mulino a Marea della Mourisca è uno dei quattro mulini a marea conosciuti nell’estuario del Sado, nella Herdade da Mourisca, nel comune di Setúbal. Risale forse al XVII secolo e misura circa 280 m²: lì lavoravano contemporaneamente 8 macine, che macinavano il cereale per fare la farina. Si trova accanto a un grande bacino che si riempie con la marea. Con la marea alta si chiude la chiusa e, dopo, si lascia andare l’acqua trattenuta, che muove le macine. Ha lavorato fino agli anni 60, è stato recuperato dall’ICNF nel 1995 e oggi è gestito dal Comune di Setúbal.'
+    de: 'Die Gezeitenmühle von Mourisca ist eine von vier bekannten Gezeitenmühlen in der Sado-Mündung, auf dem Landgut Herdade da Mourisca im Landkreis Setúbal. Sie stammt wahrscheinlich aus dem 17. Jahrhundert und hat etwa 280 m²: Dort arbeiteten gleichzeitig 8 Mühlsteine, die Getreide zu Mehl mahlten. Sie liegt neben einem großen Becken, das sich mit der Flut füllt. Bei Flut wird das Schleusentor geschlossen, und später lässt man das aufgestaute Wasser los, das die Mühlsteine antreibt. Sie war bis in die 1960er Jahre in Betrieb, wurde 1995 vom ICNF wiederhergestellt und wird heute von der Stadtverwaltung von Setúbal betrieben.', it: 'Il Mulino a Marea della Mourisca è uno dei quattro mulini a marea conosciuti nell’estuario del Sado, nella Herdade da Mourisca, nel comune di Setúbal. Risale forse al XVII secolo e misura circa 280 m²: lì lavoravano contemporaneamente 8 macine, che macinavano il cereale per fare la farina. Si trova accanto a un grande bacino che si riempie con la marea. Con la marea alta si chiude la chiusa e, dopo, si lascia andare l’acqua trattenuta, che muove le macine. Ha lavorato fino agli anni 60, è stato recuperato dall’ICNF nel 1995 e oggi è gestito dal Comune di Setúbal.', uk: 'Припливний млин Mourisca — один із чотирьох відомих припливних млинів в естуарії Sado, у маєтку Herdade da Mourisca, в окрузі Setúbal. Імовірно, він походить із XVII століття й має близько 280 м²: там одночасно працювали 8 жорен, що мололи зерно на борошно. Він стоїть поруч із великим ставком, який наповнюється під час припливу. Коли приплив найвищий, шлюз закривають, а потім випускають затриману воду, і вона крутить жорна. Млин працював до 60-х років, у 1995 році його відновив ICNF, а сьогодні ним опікується муніципалітет Setúbal.'
   }
 });
 
@@ -274,39 +274,39 @@ dadosAcrescentar('enciclopedia', {
   id: 'arrabida_biosfera',
   imagem: 'assets/ecras/arrabida_colina.jpg',
   nivelMinimo: 11,
-  titulo: { pt: 'A Arrábida, Reserva da Biosfera', en: 'The Arrábida, a Biosphere Reserve', es: 'La Arrábida, Reserva de la Biosfera', fr: 'L’Arrábida, Réserve de biosphère', de: 'Die Arrábida, Biosphärenreservat', it: 'L’Arrábida, Riserva della Biosfera' },
+  titulo: { pt: 'A Arrábida, Reserva da Biosfera', en: 'The Arrábida, a Biosphere Reserve', es: 'La Arrábida, Reserva de la Biosfera', fr: 'L’Arrábida, Réserve de biosphère', de: 'Die Arrábida, Biosphärenreservat', it: 'L’Arrábida, Riserva della Biosfera', uk: 'Arrábida, біосферний заповідник' },
   texto: {
     pt: 'A 27 de setembro de 2025, a UNESCO reconheceu a Arrábida como Reserva da Biosfera, a 13.ª de Portugal. O pedido foi feito pelos municípios de Setúbal, Palmela e Sesimbra, com o ICNF.',
     en: "On 27 September 2025, UNESCO recognised the Arrábida as a Biosphere Reserve, the 13th in Portugal. The application was made by the municipalities of Setúbal, Palmela and Sesimbra, together with the ICNF (Portugal's nature conservation institute).",
     es: 'El 27 de septiembre de 2025, la UNESCO reconoció la Arrábida como Reserva de la Biosfera, la 13.ª de Portugal. La candidatura la presentaron los municipios de Setúbal, Palmela y Sesimbra, junto con el ICNF (el instituto de conservación de la naturaleza de Portugal).',
     fr: 'Le 27 septembre 2025, l’UNESCO a reconnu l’Arrábida comme Réserve de biosphère, la 13e du Portugal. La demande a été faite par les communes de Setúbal, Palmela et Sesimbra, avec l’ICNF.',
-    de: 'Am 27. September 2025 hat die UNESCO die Arrábida als Biosphärenreservat anerkannt, das 13. in Portugal. Den Antrag stellten die Gemeinden Setúbal, Palmela und Sesimbra zusammen mit dem ICNF.', it: 'Il 27 settembre 2025, l’UNESCO ha riconosciuto l’Arrábida come Riserva della Biosfera, la 13.ª del Portogallo. La richiesta è stata fatta dai comuni di Setúbal, Palmela e Sesimbra, con l’ICNF.'
+    de: 'Am 27. September 2025 hat die UNESCO die Arrábida als Biosphärenreservat anerkannt, das 13. in Portugal. Den Antrag stellten die Gemeinden Setúbal, Palmela und Sesimbra zusammen mit dem ICNF.', it: 'Il 27 settembre 2025, l’UNESCO ha riconosciuto l’Arrábida come Riserva della Biosfera, la 13.ª del Portogallo. La richiesta è stata fatta dai comuni di Setúbal, Palmela e Sesimbra, con l’ICNF.', uk: '27 вересня 2025 року ЮНЕСКО визнало Arrábida біосферним заповідником, 13-м у Португалії. Заявку подали муніципалітети Setúbal, Palmela і Sesimbra разом з ICNF.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'arrabida_plantas',
   nivelMinimo: 11,
-  titulo: { pt: 'Um Jardim de 1400 Plantas', en: 'A Garden of 1,400 Plants', es: 'Un Jardín de 1400 Plantas', fr: 'Un Jardin de 1400 Plantes', de: 'Ein Garten mit 1400 Pflanzen', it: 'Un Giardino di 1400 Piante' },
+  titulo: { pt: 'Um Jardim de 1400 Plantas', en: 'A Garden of 1,400 Plants', es: 'Un Jardín de 1400 Plantas', fr: 'Un Jardin de 1400 Plantes', de: 'Ein Garten mit 1400 Pflanzen', it: 'Un Giardino di 1400 Piante', uk: 'Сад із 1400 Рослин' },
   texto: {
     pt: 'Na Arrábida vivem mais de 1400 espécies de plantas, cerca de 40% da flora de Portugal. Setenta delas são raras ou endémicas.',
     en: "Over 1,400 plant species live in the Arrábida, about 40% of Portugal's flora. Seventy of them are rare or endemic.",
     es: 'En la Arrábida viven más de 1400 especies de plantas, cerca del 40% de la flora de Portugal. Setenta de ellas son raras o endémicas.',
     fr: 'Dans l’Arrábida vivent plus de 1400 espèces de plantes, environ 40 % de la flore du Portugal. Soixante-dix d’entre elles sont rares ou endémiques.',
-    de: 'In der Arrábida leben über 1400 Pflanzenarten, etwa 40 % der Flora Portugals. Siebzig davon sind selten oder nur hier zu Hause.', it: 'Nell’Arrábida vivono più di 1400 specie di piante, circa il 40% della flora del Portogallo. Settanta di esse sono rare o endemiche.'
+    de: 'In der Arrábida leben über 1400 Pflanzenarten, etwa 40 % der Flora Portugals. Siebzig davon sind selten oder nur hier zu Hause.', it: 'Nell’Arrábida vivono più di 1400 specie di piante, circa il 40% della flora del Portogallo. Settanta di esse sono rare o endemiche.', uk: 'В Arrábida росте понад 1400 видів рослин, близько 40% флори Португалії. Сімдесят із них рідкісні або ендемічні.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'arrabida_mar',
   nivelMinimo: 11,
-  titulo: { pt: 'Da Serra ao Mar', en: 'From Sierra to Sea', es: 'De la Sierra al Mar', fr: 'De la Montagne à la Mer', de: 'Von den Bergen zum Meer', it: 'Dalla Serra al Mare' },
+  titulo: { pt: 'Da Serra ao Mar', en: 'From Sierra to Sea', es: 'De la Sierra al Mar', fr: 'De la Montagne à la Mer', de: 'Von den Bergen zum Meer', it: 'Dalla Serra al Mare', uk: 'Від Гір до Моря' },
   texto: {
     pt: 'A reserva junta a serra e o mar: cerca de 200 espécies de vertebrados e mais de 2000 espécies marinhas. A pesca artesanal, a oliveira e o Moscatel de Setúbal fazem parte desta paisagem.',
     en: 'The reserve joins sierra and sea: about 200 vertebrate species and over 2,000 marine species. Artisanal fishing, the olive tree and Moscatel de Setúbal are part of this landscape.',
     es: 'La reserva une sierra y mar: unas 200 especies de vertebrados y más de 2000 especies marinas. La pesca artesanal, el olivo y el Moscatel de Setúbal forman parte de este paisaje.',
     fr: 'La réserve réunit la montagne et la mer : environ 200 espèces de vertébrés et plus de 2000 espèces marines. La pêche artisanale, l’olivier et le Moscatel de Setúbal font partie de ce paysage.',
-    de: 'Das Reservat verbindet Gebirge und Meer: etwa 200 Wirbeltierarten und über 2000 Meeresarten. Die Fischerei von Hand, der Olivenbaum und der Moscatel de Setúbal gehören zu dieser Landschaft.', it: 'La riserva unisce la serra e il mare: circa 200 specie di vertebrati e più di 2000 specie marine. La pesca artigianale, l’olivo e il Moscatel di Setúbal fanno parte di questo paesaggio.'
+    de: 'Das Reservat verbindet Gebirge und Meer: etwa 200 Wirbeltierarten und über 2000 Meeresarten. Die Fischerei von Hand, der Olivenbaum und der Moscatel de Setúbal gehören zu dieser Landschaft.', it: 'La riserva unisce la serra e il mare: circa 200 specie di vertebrati e più di 2000 specie marine. La pesca artigianale, l’olivo e il Moscatel di Setúbal fanno parte di questo paesaggio.', uk: 'Заповідник поєднує гори й море: близько 200 видів хребетних і понад 2000 морських видів. Кустарне рибальство, оливкові дерева й Moscatel de Setúbal — частина цього краєвиду.'
   }
 });
 
@@ -315,13 +315,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'sado_reserva',
   imagem: 'assets/ecras/sado_estuario.jpg',
   nivelMinimo: 12,
-  titulo: { pt: 'Uma Reserva Entre o Rio e o Mar', en: 'A Reserve Between River and Sea', es: 'Una Reserva Entre el Río y el Mar', fr: 'Une Réserve entre le Fleuve et la Mer', de: 'Ein Reservat zwischen Fluss und Meer', it: 'Una Riserva tra il Fiume e il Mare' },
+  titulo: { pt: 'Uma Reserva Entre o Rio e o Mar', en: 'A Reserve Between River and Sea', es: 'Una Reserva Entre el Río y el Mar', fr: 'Une Réserve entre le Fleuve et la Mer', de: 'Ein Reservat zwischen Fluss und Meer', it: 'Una Riserva tra il Fiume e il Mare', uk: 'Заповідник між Річкою й Морем' },
   texto: {
     pt: 'A Reserva Natural do Estuário do Sado foi criada em 1980. A 8 de maio de 1996, foi reconhecida como zona húmida de importância internacional (Ramsar).',
     en: 'The Sado Estuary Nature Reserve was created in 1980. On 8 May 1996, it was recognised as a wetland of international importance (Ramsar).',
     es: 'La Reserva Natural del Estuario del Sado se creó en 1980. El 8 de mayo de 1996 fue reconocida como humedal de importancia internacional (Ramsar).',
     fr: 'La Réserve naturelle de l’estuaire du Sado a été créée en 1980. Le 8 mai 1996, elle a été reconnue comme zone humide d’importance internationale (Ramsar).',
-    de: 'Das Naturreservat der Sado-Mündung wurde 1980 geschaffen. Am 8. Mai 1996 wurde es als Feuchtgebiet von internationaler Bedeutung (Ramsar) anerkannt.', it: 'La Riserva Naturale dell’Estuario del Sado fu creata nel 1980. L’8 maggio 1996 è stata riconosciuta come zona umida di importanza internazionale (Ramsar).'
+    de: 'Das Naturreservat der Sado-Mündung wurde 1980 geschaffen. Am 8. Mai 1996 wurde es als Feuchtgebiet von internationaler Bedeutung (Ramsar) anerkannt.', it: 'La Riserva Naturale dell’Estuario del Sado fu creata nel 1980. L’8 maggio 1996 è stata riconosciuta come zona umida di importanza internazionale (Ramsar).', uk: 'Природний заповідник естуарію Sado створено 1980 року. 8 травня 1996 року його визнано водно-болотним угіддям міжнародного значення (Ramsar).'
   }
 });
 
@@ -329,26 +329,26 @@ dadosAcrescentar('enciclopedia', {
   id: 'sado_golfinhos',
   imagem: 'assets/ecras/golfinhos_sado.jpg',
   nivelMinimo: 12,
-  titulo: { pt: 'Os Golfinhos do Sado', en: 'The Dolphins of the Sado', es: 'Los Delfines del Sado', fr: 'Les Dauphins du Sado', de: 'Die Delfine des Sado', it: 'I Delfini del Sado' },
+  titulo: { pt: 'Os Golfinhos do Sado', en: 'The Dolphins of the Sado', es: 'Los Delfines del Sado', fr: 'Les Dauphins du Sado', de: 'Die Delfine des Sado', it: 'I Delfini del Sado', uk: 'Дельфіни Sado' },
   texto: {
     pt: 'No estuário vive uma comunidade residente de golfinhos-roazes, que ali fica todo o ano. É acompanhada por cientistas desde pelo menos 1981.',
     en: 'A resident community of bottlenose dolphins lives in the estuary all year round. Scientists have followed it since at least 1981.',
     es: 'En el estuario vive una comunidad residente de delfines mulares, que permanece allí todo el año. Los científicos la siguen desde al menos 1981.',
     fr: 'Dans l’estuaire vit une communauté résidente de grands dauphins, qui y reste toute l’année. Elle est suivie par des scientifiques depuis au moins 1981.',
-    de: 'In der Mündung lebt eine Gemeinschaft von Großen Tümmlern, die das ganze Jahr dort bleibt. Sie wird seit mindestens 1981 von Forschern begleitet.', it: 'Nell’estuario vive una comunità residente di tursiopi, che ci resta tutto l’anno. È seguita dagli scienziati da almeno il 1981.'
+    de: 'In der Mündung lebt eine Gemeinschaft von Großen Tümmlern, die das ganze Jahr dort bleibt. Sie wird seit mindestens 1981 von Forschern begleitet.', it: 'Nell’estuario vive una comunità residente di tursiopi, che ci resta tutto l’anno. È seguita dagli scienziati da almeno il 1981.', uk: 'В естуарії живе осіла спільнота дельфінів-афалін, що лишається там цілий рік. Науковці спостерігають за нею щонайменше з 1981 року.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'sado_troia',
   nivelMinimo: 12,
-  titulo: { pt: 'O Peixe Salgado de Tróia', en: 'The Salted Fish of Tróia', es: 'El Pescado Salado de Tróia', fr: 'Le Poisson Salé de Tróia', de: 'Der gesalzene Fisch von Tróia', it: 'Il Pesce Salato di Tróia' },
+  titulo: { pt: 'O Peixe Salgado de Tróia', en: 'The Salted Fish of Tróia', es: 'El Pescado Salado de Tróia', fr: 'Le Poisson Salé de Tróia', de: 'Der gesalzene Fisch von Tróia', it: 'Il Pesce Salato di Tróia', uk: 'Солона Риба з Tróia' },
   texto: {
     pt: 'Em Tróia, mesmo em frente a Setúbal, os romanos preparavam peixe salgado e garum, um molho de peixe. O local foi ocupado até ao século VI.',
     en: 'At Tróia, right across from Setúbal, the Romans prepared salted fish and garum, a fish sauce. The site was occupied until the 6th century.',
     es: 'En Tróia, justo frente a Setúbal, los romanos preparaban pescado salado y garum, una salsa de pescado. El lugar estuvo ocupado hasta el siglo VI.',
     fr: 'À Tróia, juste en face de Setúbal, les Romains préparaient du poisson salé et du garum, une sauce de poisson. Le site a été occupé jusqu’au VIe siècle.',
-    de: 'In Tróia, direkt gegenüber von Setúbal, stellten die Römer gesalzenen Fisch und Garum her, eine Fischsauce. Der Ort war bis ins 6. Jahrhundert besiedelt.', it: 'A Tróia, proprio di fronte a Setúbal, i romani preparavano pesce salato e garum, una salsa di pesce. Il luogo fu occupato fino al VI secolo.'
+    de: 'In Tróia, direkt gegenüber von Setúbal, stellten die Römer gesalzenen Fisch und Garum her, eine Fischsauce. Der Ort war bis ins 6. Jahrhundert besiedelt.', it: 'A Tróia, proprio di fronte a Setúbal, i romani preparavano pesce salato e garum, una salsa di pesce. Il luogo fu occupato fino al VI secolo.', uk: 'У Tróia, просто навпроти Setúbal, римляни готували солону рибу й garum, рибний соус. Люди жили там аж до VI століття.'
   }
 });
 
@@ -357,39 +357,39 @@ dadosAcrescentar('enciclopedia', {
   id: 'palmela_castelo',
   imagem: 'assets/ecras/palmela_castelo.jpg',
   nivelMinimo: 13,
-  titulo: { pt: 'O Castelo de Palmela', en: 'Palmela Castle', es: 'El Castillo de Palmela', fr: 'Le Château de Palmela', de: 'Die Burg von Palmela', it: 'Il Castello di Palmela' },
+  titulo: { pt: 'O Castelo de Palmela', en: 'Palmela Castle', es: 'El Castillo de Palmela', fr: 'Le Château de Palmela', de: 'Die Burg von Palmela', it: 'Il Castello di Palmela', uk: 'Замок Palmela' },
   texto: {
     pt: 'O castelo de Palmela foi tomado aos mouros no século XII e entregue depois à Ordem de Santiago. O antigo convento é hoje uma pousada.',
     en: 'Palmela castle was taken from the Moors in the 12th century and later given to the Order of Santiago. The old convent is now an inn.',
     es: 'El castillo de Palmela fue tomado a los moros en el siglo XII y entregado después a la Orden de Santiago. El antiguo convento es hoy una posada.',
     fr: 'Le château de Palmela a été pris aux Maures au XIIe siècle puis confié à l’ordre de Santiago. L’ancien couvent est aujourd’hui une pousada.',
-    de: 'Die Burg von Palmela wurde im 12. Jahrhundert den Mauren abgenommen und danach dem Santiago-Orden übergeben. Das alte Kloster ist heute eine Pousada.', it: 'Il castello di Palmela fu strappato ai mori nel XII secolo e affidato poi all’Ordine di Sant’Iago. L’antico convento è oggi una pousada.'
+    de: 'Die Burg von Palmela wurde im 12. Jahrhundert den Mauren abgenommen und danach dem Santiago-Orden übergeben. Das alte Kloster ist heute eine Pousada.', it: 'Il castello di Palmela fu strappato ai mori nel XII secolo e affidato poi all’Ordine di Sant’Iago. L’antico convento è oggi una pousada.', uk: 'Замок Palmela відвоювали в маврів у XII столітті, а потім передали Ордену Сантьяго. Колишній монастир сьогодні — pousada.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'palmela_capelo',
   nivelMinimo: 13,
-  titulo: { pt: 'Hermenegildo Capelo', en: 'Hermenegildo Capelo', es: 'Hermenegildo Capelo', fr: 'Hermenegildo Capelo', de: 'Hermenegildo Capelo', it: 'Hermenegildo Capelo' },
+  titulo: { pt: 'Hermenegildo Capelo', en: 'Hermenegildo Capelo', es: 'Hermenegildo Capelo', fr: 'Hermenegildo Capelo', de: 'Hermenegildo Capelo', it: 'Hermenegildo Capelo', uk: 'Hermenegildo Capelo' },
   texto: {
     pt: 'Hermenegildo Capelo nasceu em Palmela, em 1841. Foi explorador e, com Roberto Ivens, atravessou África de Angola a Moçambique.',
     en: 'Hermenegildo Capelo was born in Palmela in 1841. He was an explorer and, with Roberto Ivens, crossed Africa from Angola to Mozambique.',
     es: 'Hermenegildo Capelo nació en Palmela en 1841. Fue explorador y, con Roberto Ivens, atravesó África de Angola a Mozambique.',
     fr: 'Hermenegildo Capelo est né à Palmela, en 1841. Il fut explorateur et, avec Roberto Ivens, il a traversé l’Afrique de l’Angola au Mozambique.',
-    de: 'Hermenegildo Capelo wurde 1841 in Palmela geboren. Er war Entdecker und durchquerte mit Roberto Ivens Afrika von Angola bis Mosambik.', it: 'Hermenegildo Capelo nacque a Palmela, nel 1841. Fu esploratore e, con Roberto Ivens, attraversò l’Africa dall’Angola al Mozambico.'
+    de: 'Hermenegildo Capelo wurde 1841 in Palmela geboren. Er war Entdecker und durchquerte mit Roberto Ivens Afrika von Angola bis Mosambik.', it: 'Hermenegildo Capelo nacque a Palmela, nel 1841. Fu esploratore e, con Roberto Ivens, attraversò l’Africa dall’Angola al Mozambico.', uk: 'Hermenegildo Capelo народився в Palmela 1841 року. Він був мандрівником-дослідником і разом із Roberto Ivens перетнув Африку від Анголи до Мозамбіку.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'palmela_castelao',
   nivelMinimo: 13,
-  titulo: { pt: 'O Castelão de Palmela', en: 'The Castelão of Palmela', es: 'El Castelão de Palmela', fr: 'Le Castelão de Palmela', de: 'Der Castelão von Palmela', it: 'Il Castelão di Palmela' },
+  titulo: { pt: 'O Castelão de Palmela', en: 'The Castelão of Palmela', es: 'El Castelão de Palmela', fr: 'Le Castelão de Palmela', de: 'Der Castelão von Palmela', it: 'Il Castelão di Palmela', uk: 'Castelão з Palmela' },
   texto: {
     pt: 'Os vinhos tintos da DOC Palmela, reconhecida em 2009, levam pelo menos 67% de uva Castelão.',
     en: 'Red wines of the Palmela DOC, recognised in 2009, contain at least 67% Castelão grapes.',
     es: 'Los vinos tintos de la DOC Palmela, reconocida en 2009, llevan al menos un 67% de uva Castelão.',
     fr: 'Les vins rouges de l’AOC Palmela, reconnue en 2009, contiennent au moins 67 % de raisin Castelão.',
-    de: 'Die Rotweine der DOC Palmela, die 2009 anerkannt wurde, enthalten mindestens 67 % Castelão-Trauben.', it: 'I vini rossi della DOC Palmela, riconosciuta nel 2009, contengono almeno il 67% di uva Castelão.'
+    de: 'Die Rotweine der DOC Palmela, die 2009 anerkannt wurde, enthalten mindestens 67 % Castelão-Trauben.', it: 'I vini rossi della DOC Palmela, riconosciuta nel 2009, contengono almeno il 67% di uva Castelão.', uk: 'Червоні вина DOC Palmela, визнаної 2009 року, містять щонайменше 67% винограду Castelão.'
   }
 });
 
@@ -398,13 +398,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'festa_vindimas_palmela',
   imagem: 'assets/ecras/vindimas_palmela_festa.jpg',
   nivelMinimo: 13,
-  titulo: { pt: 'A Festa das Vindimas de Palmela', en: 'The Palmela Harvest Festival', es: 'La Fiesta de las Vendimias de Palmela', fr: 'La Fête des Vendanges de Palmela', de: 'Das Weinlesefest von Palmela', it: 'La Festa della Vendemmia di Palmela' },
+  titulo: { pt: 'A Festa das Vindimas de Palmela', en: 'The Palmela Harvest Festival', es: 'La Fiesta de las Vendimias de Palmela', fr: 'La Fête des Vendanges de Palmela', de: 'Das Weinlesefest von Palmela', it: 'La Festa della Vendemmia di Palmela', uk: 'Свято збору винограду в Palmela' },
   texto: {
     pt: 'A Festa das Vindimas de Palmela realiza-se no início de setembro e inclui cortejos, espetáculos e arraial. Fazem parte da tradição a bênção do primeiro mosto e a eleição da Rainha das Vindimas. A Dona Lurdes, vindimadora de Palmela, diz que o primeiro copo de mosto novo sabe sempre melhor.',
     en: 'The Palmela Harvest Festival takes place in early September and includes parades, shows and a street party. The blessing of the first must and the election of the Harvest Queen are part of the tradition. Dona Lurdes, a grape picker from Palmela, says the first glass of new must always tastes the best.',
     es: 'La Fiesta de las Vendimias de Palmela se celebra a principios de septiembre e incluye desfiles, espectáculos y arraial. Forman parte de la tradición la bendición del primer mosto y la elección de la Reina de las Vendimias. Dona Lurdes, vendimiadora de Palmela, dice que el primer vaso de mosto nuevo siempre sabe mejor.',
     fr: 'La Fête des Vendanges de Palmela a lieu début septembre et comprend des cortèges, des spectacles et un arraial. La bénédiction du premier moût et l’élection de la Reine des Vendanges font partie de la tradition. Mme Lurdes, vendangeuse de Palmela, dit que le premier verre de moût nouveau a toujours meilleur goût.',
-    de: 'Das Weinlesefest von Palmela findet Anfang September statt und umfasst Umzüge, Aufführungen und ein Dorffest. Zur Tradition gehören der Segen für den ersten Most und die Wahl der Weinkönigin. Dona Lurdes, eine Weinleserin aus Palmela, sagt, das erste Glas frischer Most schmecke immer am besten.', it: 'La Festa della Vendemmia di Palmela si tiene all’inizio di settembre e comprende cortei, spettacoli e arraial. Fanno parte della tradizione la benedizione del primo mosto e l’elezione della Regina della Vendemmia. Dona Lurdes, vendemmiatrice di Palmela, dice che il primo bicchiere di mosto nuovo ha sempre un sapore migliore.'
+    de: 'Das Weinlesefest von Palmela findet Anfang September statt und umfasst Umzüge, Aufführungen und ein Dorffest. Zur Tradition gehören der Segen für den ersten Most und die Wahl der Weinkönigin. Dona Lurdes, eine Weinleserin aus Palmela, sagt, das erste Glas frischer Most schmecke immer am besten.', it: 'La Festa della Vendemmia di Palmela si tiene all’inizio di settembre e comprende cortei, spettacoli e arraial. Fanno parte della tradizione la benedizione del primo mosto e l’elezione della Regina della Vendemmia. Dona Lurdes, vendemmiatrice di Palmela, dice che il primo bicchiere di mosto nuovo ha sempre un sapore migliore.', uk: 'Свято збору винограду в Palmela відбувається на початку вересня і включає ходи, вистави й Arraial. До традиції належать благословення першого сусла й обрання Королеви збору винограду. Пані Лурдеш, збирачка винограду з Palmela, каже, що перша склянка молодого сусла завжди найсмачніша.'
   }
 });
 
@@ -413,39 +413,39 @@ dadosAcrescentar('enciclopedia', {
   id: 'azeitao_queijo',
   imagem: 'assets/ecras/azeitao_vila.jpg',
   nivelMinimo: 14,
-  titulo: { pt: 'O Queijo de Azeitão', en: 'Azeitão Cheese', es: 'El Queso de Azeitão', fr: 'Le Fromage d’Azeitão', de: 'Der Käse von Azeitão', it: 'Il Formaggio di Azeitão' },
+  titulo: { pt: 'O Queijo de Azeitão', en: 'Azeitão Cheese', es: 'El Queso de Azeitão', fr: 'Le Fromage d’Azeitão', de: 'Der Käse von Azeitão', it: 'Il Formaggio di Azeitão', uk: 'Сир з Azeitão' },
   texto: {
     pt: 'O Queijo de Azeitão é feito com leite de ovelha em Palmela, Sesimbra e Setúbal. Tem pasta mole e amanteigada e é DOP, ou seja, tem nome protegido.',
     en: "Azeitão Cheese is made with sheep's milk in Palmela, Sesimbra and Setúbal. It has a soft, buttery paste and is a PDO, which means its name is protected.",
     es: 'El Queso de Azeitão se hace con leche de oveja en Palmela, Sesimbra y Setúbal. Tiene pasta blanda y mantecosa y es DOP, es decir, su nombre está protegido.',
     fr: 'Le Fromage d’Azeitão est fait avec du lait de brebis à Palmela, Sesimbra et Setúbal. Sa pâte est molle et onctueuse et il est AOP, c’est-à-dire que son nom est protégé.',
-    de: 'Der Käse von Azeitão wird aus Schafsmilch in Palmela, Sesimbra und Setúbal gemacht. Er hat einen weichen, butterigen Teig und ist DOP, das heißt, sein Name ist geschützt.', it: 'Il Formaggio di Azeitão si fa con latte di pecora a Palmela, Sesimbra e Setúbal. Ha la pasta molle e burrosa ed è DOP, cioè ha un nome protetto.'
+    de: 'Der Käse von Azeitão wird aus Schafsmilch in Palmela, Sesimbra und Setúbal gemacht. Er hat einen weichen, butterigen Teig und ist DOP, das heißt, sein Name ist geschützt.', it: 'Il Formaggio di Azeitão si fa con latte di pecora a Palmela, Sesimbra e Setúbal. Ha la pasta molle e burrosa ed è DOP, cioè ha un nome protetto.', uk: 'Сир з Azeitão роблять з овечого молока в Palmela, Sesimbra і Setúbal. У нього м’яка масляниста текстура, і він має статус DOP, тобто захищену назву.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'azeitao_adega',
   nivelMinimo: 14,
-  titulo: { pt: 'Uma Adega de 1834', en: 'A Cellar from 1834', es: 'Una Bodega de 1834', fr: 'Un Chai de 1834', de: 'Eine Kellerei von 1834', it: 'Una Cantina del 1834' },
+  titulo: { pt: 'Uma Adega de 1834', en: 'A Cellar from 1834', es: 'Una Bodega de 1834', fr: 'Un Chai de 1834', de: 'Eine Kellerei von 1834', it: 'Una Cantina del 1834', uk: 'Винарня 1834 року' },
   texto: {
     pt: 'Em Vila Nogueira de Azeitão, a casa José Maria da Fonseca foi fundada em 1834. Nas suas adegas ainda descansam moscatéis com mais de cem anos.',
     en: 'In Vila Nogueira de Azeitão, the house of José Maria da Fonseca was founded in 1834. In its cellars, Moscatel wines over a hundred years old still rest.',
     es: 'En Vila Nogueira de Azeitão, la casa José Maria da Fonseca se fundó en 1834. En sus bodegas todavía reposan moscateles de más de cien años.',
     fr: 'À Vila Nogueira de Azeitão, la maison José Maria da Fonseca a été fondée en 1834. Dans ses chais reposent encore des moscatels de plus de cent ans.',
-    de: 'In Vila Nogueira de Azeitão wurde das Haus José Maria da Fonseca 1834 gegründet. In seinen Kellereien ruhen noch immer Moscatels, die über hundert Jahre alt sind.', it: 'A Vila Nogueira de Azeitão, la casa José Maria da Fonseca fu fondata nel 1834. Nelle sue cantine riposano ancora moscatel con più di cent’anni.'
+    de: 'In Vila Nogueira de Azeitão wurde das Haus José Maria da Fonseca 1834 gegründet. In seinen Kellereien ruhen noch immer Moscatels, die über hundert Jahre alt sind.', it: 'A Vila Nogueira de Azeitão, la casa José Maria da Fonseca fu fondata nel 1834. Nelle sue cantine riposano ancora moscatel con più di cent’anni.', uk: 'У Vila Nogueira de Azeitão дім José Maria da Fonseca засновано 1834 року. У його винарнях досі відпочивають Moscatel, яким понад сто років.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'azeitao_palacio',
   nivelMinimo: 14,
-  titulo: { pt: 'O Palácio dos Duques de Aveiro', en: 'The Palace of the Dukes of Aveiro', es: 'El Palacio de los Duques de Aveiro', fr: 'Le Palais des Ducs d’Aveiro', de: 'Der Palast der Herzöge von Aveiro', it: 'Il Palazzo dei Duchi di Aveiro' },
+  titulo: { pt: 'O Palácio dos Duques de Aveiro', en: 'The Palace of the Dukes of Aveiro', es: 'El Palacio de los Duques de Aveiro', fr: 'Le Palais des Ducs d’Aveiro', de: 'Der Palast der Herzöge von Aveiro', it: 'Il Palazzo dei Duchi di Aveiro', uk: 'Палац герцогів Aveiro' },
   texto: {
     pt: 'Em Vila Nogueira de Azeitão fica o Palácio dos Duques de Aveiro. É um palácio renascentista, no chamado estilo chão português.',
     en: 'In Vila Nogueira de Azeitão stands the Palace of the Dukes of Aveiro. It is a Renaissance palace, in the so-called "plain Portuguese" style.',
     es: 'En Vila Nogueira de Azeitão se encuentra el Palacio de los Duques de Aveiro. Es un palacio renacentista, en el llamado estilo "chão" portugués.',
     fr: 'À Vila Nogueira de Azeitão se trouve le Palais des Ducs d’Aveiro. C’est un palais de la Renaissance, dans le style appelé chão português.',
-    de: 'In Vila Nogueira de Azeitão steht der Palast der Herzöge von Aveiro. Es ist ein Renaissancepalast im sogenannten «estilo chão», dem schlichten portugiesischen Stil.', it: 'A Vila Nogueira de Azeitão si trova il Palazzo dei Duchi di Aveiro. È un palazzo rinascimentale, nel cosiddetto stile chão português.'
+    de: 'In Vila Nogueira de Azeitão steht der Palast der Herzöge von Aveiro. Es ist ein Renaissancepalast im sogenannten «estilo chão», dem schlichten portugiesischen Stil.', it: 'A Vila Nogueira de Azeitão si trova il Palazzo dei Duchi di Aveiro. È un palazzo rinascimentale, nel cosiddetto stile chão português.', uk: 'У Vila Nogueira de Azeitão стоїть палац герцогів Aveiro. Це ренесансний палац у так званому простому португальському стилі.'
   }
 });
 
@@ -454,13 +454,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'torta_azeitao_doce',
   imagem: 'assets/ecras/mesa_azeitao.jpg',
   nivelMinimo: 14,
-  titulo: { pt: 'A Torta de Azeitão', en: 'The Azeitão Roll Cake', es: 'La Torta de Azeitão', fr: 'La Torta d’Azeitão', de: 'Die Torta de Azeitão', it: 'La Torta di Azeitão' },
+  titulo: { pt: 'A Torta de Azeitão', en: 'The Azeitão Roll Cake', es: 'La Torta de Azeitão', fr: 'La Torta d’Azeitão', de: 'Die Torta de Azeitão', it: 'La Torta di Azeitão', uk: 'Торт з Azeitão' },
   texto: {
     pt: 'A Torta de Azeitão é um bolo enrolado de massa fina de ovos, recheado com doce de ovos, e sabe a limão e a canela. A sua origem remonta ao fim do século XIX e deve-se a Manuel Rodrigues, o «Cego». A pastelaria O Cego, em Azeitão, vende as tortas originais desde 1901.',
     en: 'The Torta de Azeitão is a rolled cake made of thin egg batter, filled with doce de ovos (a sweet egg filling), and it tastes of lemon and cinnamon. Its origin goes back to the end of the 19th century, at the hands of Manuel Rodrigues, known as "O Cego". The pastry shop O Cego, in Azeitão, has sold the original tortas since 1901.',
     es: 'La Torta de Azeitão es un bizcocho enrollado de masa fina de huevos, relleno de dulce de huevos, y sabe a limón y a canela. Su origen se remonta a finales del siglo XIX y se debe a Manuel Rodrigues, el «Cego». La pastelería O Cego, en Azeitão, vende las tortas originales desde 1901.',
     fr: 'La Torta d’Azeitão est un gâteau roulé en fine pâte d’œufs, garni de doce de ovos (une crème sucrée aux œufs), et elle a un goût de citron et de cannelle. Son origine remonte à la fin du XIXe siècle et on la doit à Manuel Rodrigues, le « Cego ». La pâtisserie O Cego, à Azeitão, vend les tortas originales depuis 1901.',
-    de: 'Die Torta de Azeitão ist ein aufgerollter Kuchen aus dünnem Eierteig, mit süßer Eiercreme gefüllt, und schmeckt nach Zitrone und Zimt. Ihr Ursprung reicht bis ans Ende des 19. Jahrhunderts zurück und geht auf Manuel Rodrigues zurück, den «Blinden». Die Konditorei O Cego in Azeitão verkauft die Original-Tortas seit 1901.', it: 'La Torta di Azeitão è un rotolo di sottile pasta all’uovo, farcito con crema d’uovo, che sa di limone e di cannella. Le sue origini risalgono alla fine del XIX secolo e si devono a Manuel Rodrigues, detto «il Cieco». La pasticceria O Cego, ad Azeitão, vende le torte originali dal 1901.'
+    de: 'Die Torta de Azeitão ist ein aufgerollter Kuchen aus dünnem Eierteig, mit süßer Eiercreme gefüllt, und schmeckt nach Zitrone und Zimt. Ihr Ursprung reicht bis ans Ende des 19. Jahrhunderts zurück und geht auf Manuel Rodrigues zurück, den «Blinden». Die Konditorei O Cego in Azeitão verkauft die Original-Tortas seit 1901.', it: 'La Torta di Azeitão è un rotolo di sottile pasta all’uovo, farcito con crema d’uovo, che sa di limone e di cannella. Le sue origini risalgono alla fine del XIX secolo e si devono a Manuel Rodrigues, detto «il Cieco». La pasticceria O Cego, ad Azeitão, vende le torte originali dal 1901.', uk: 'Торт з Azeitão — це рулет із тонкого яєчного тіста з начинкою з яєчного крему, зі смаком лимона й кориці. Його походження сягає кінця XIX століття, і завдячує він Manuel Rodrigues, на прізвисько «Сліпий». Кондитерська O Cego в Azeitão продає оригінальні торти з 1901 року.'
   }
 });
 
@@ -468,13 +468,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'sesimbra_castelo',
   nivelMinimo: 15,
-  titulo: { pt: 'Castelo de Sesimbra', en: 'Sesimbra Castle', es: 'Castillo de Sesimbra', fr: 'Château de Sesimbra', de: 'Burg von Sesimbra', it: 'Castello di Sesimbra' },
+  titulo: { pt: 'Castelo de Sesimbra', en: 'Sesimbra Castle', es: 'Castillo de Sesimbra', fr: 'Château de Sesimbra', de: 'Burg von Sesimbra', it: 'Castello di Sesimbra', uk: 'Замок Sesimbra' },
   texto: {
     pt: 'Fortificação de origem islâmica, conquistada em 1165 por D. Afonso Henriques e entregue mais tarde à Ordem de Santiago.',
     en: 'A fortress of Islamic origin, taken in 1165 by Afonso Henriques and later handed over to the Order of Santiago.',
     es: 'Fortaleza de origen islámico, conquistada en 1165 por Afonso Henriques y entregada más tarde a la Orden de Santiago.',
     fr: 'Fortification d’origine islamique, conquise en 1165 par D. Afonso Henriques et confiée plus tard à l’ordre de Santiago.',
-    de: 'Eine Festung islamischen Ursprungs, 1165 von D. Afonso Henriques erobert und später dem Santiago-Orden übergeben.', it: 'Fortificazione di origine islamica, conquistata nel 1165 da re Afonso Henriques e affidata più tardi all’Ordine di Sant’Iago.'
+    de: 'Eine Festung islamischen Ursprungs, 1165 von D. Afonso Henriques erobert und später dem Santiago-Orden übergeben.', it: 'Fortificazione di origine islamica, conquistata nel 1165 da re Afonso Henriques e affidata più tardi all’Ordine di Sant’Iago.', uk: 'Фортеця ісламського походження, яку 1165 року завоював король Afonso Henriques і згодом передав Ордену Сантьяго.'
   }
 });
 
@@ -482,26 +482,26 @@ dadosAcrescentar('enciclopedia', {
   id: 'sesimbra_vila',
   imagem: 'assets/ecras/sesimbra_vila.jpg',
   nivelMinimo: 15,
-  titulo: { pt: 'A vila desce ao mar', en: 'The town comes down to the sea', es: 'La villa baja al mar', fr: 'La ville descend vers la mer', de: 'Der Ort zieht ans Meer', it: 'Il paese scende al mare' },
+  titulo: { pt: 'A vila desce ao mar', en: 'The town comes down to the sea', es: 'La villa baja al mar', fr: 'La ville descend vers la mer', de: 'Der Ort zieht ans Meer', it: 'Il paese scende al mare', uk: 'Містечко спускається до моря' },
   texto: {
     pt: 'A partir do século XV, a pesca e a construção naval levaram os habitantes do castelo para a baía, onde nasceu a vila de hoje.',
     en: "From the 15th century on, fishing and shipbuilding drew the people of the castle down to the bay, where today's town was born.",
     es: 'A partir del siglo XV, la pesca y la construcción naval llevaron a los habitantes del castillo hasta la bahía, donde nació la villa de hoy.',
     fr: 'À partir du XVe siècle, la pêche et la construction navale ont fait descendre les habitants du château vers la baie, où est née la ville d’aujourd’hui.',
-    de: 'Ab dem 15. Jahrhundert brachten Fischerei und Schiffbau die Bewohner von der Burg hinunter in die Bucht, wo der heutige Ort entstand.', it: 'Dal XV secolo, la pesca e la costruzione navale portarono gli abitanti dal castello alla baia, dove nacque il paese di oggi.'
+    de: 'Ab dem 15. Jahrhundert brachten Fischerei und Schiffbau die Bewohner von der Burg hinunter in die Bucht, wo der heutige Ort entstand.', it: 'Dal XV secolo, la pesca e la costruzione navale portarono gli abitanti dal castello alla baia, dove nacque il paese di oggi.', uk: 'Від XV століття рибальство й суднобудування повели мешканців замку до затоки, де й виникло нинішнє містечко.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'sesimbra_espichel',
   nivelMinimo: 15,
-  titulo: { pt: 'Cabo Espichel', en: 'Cape Espichel', es: 'Cabo Espichel', fr: 'Cabo Espichel', de: 'Kap Espichel', it: 'Capo Espichel' },
+  titulo: { pt: 'Cabo Espichel', en: 'Cape Espichel', es: 'Cabo Espichel', fr: 'Cabo Espichel', de: 'Kap Espichel', it: 'Capo Espichel', uk: 'Мис Espichel' },
   texto: {
     pt: 'O culto à Senhora do Cabo remonta a 1410. A igreja atual foi construída entre 1701 e 1707.',
     en: 'Worship of Our Lady of the Cape dates back to 1410. The present church was built between 1701 and 1707.',
     es: 'El culto a Nuestra Señora del Cabo se remonta a 1410. La iglesia actual se construyó entre 1701 y 1707.',
     fr: 'Le culte de Notre-Dame du Cap remonte à 1410. L’église actuelle a été construite entre 1701 et 1707.',
-    de: 'Die Verehrung der Senhora do Cabo reicht bis 1410 zurück. Die heutige Kirche wurde zwischen 1701 und 1707 gebaut.', it: 'Il culto della Senhora do Cabo risale al 1410. La chiesa attuale fu costruita tra il 1701 e il 1707.'
+    de: 'Die Verehrung der Senhora do Cabo reicht bis 1410 zurück. Die heutige Kirche wurde zwischen 1701 und 1707 gebaut.', it: 'Il culto della Senhora do Cabo risale al 1410. La chiesa attuale fu costruita tra il 1701 e il 1707.', uk: 'Культ Богородиці Мису сягає 1410 року. Нинішню церкву збудовано між 1701 і 1707 роками.'
   }
 });
 
@@ -510,13 +510,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'peixe_espada_preto',
   imagem: 'assets/ecras/mesa_sesimbra.jpg',
   nivelMinimo: 15,
-  titulo: { pt: 'O Peixe-espada Preto', en: 'The Black Scabbardfish', es: 'El Pez Sable Negro', fr: 'Le Sabre Noir', de: 'Der Schwarze Degenfisch', it: 'Il Pesce Sciabola Nero' },
+  titulo: { pt: 'O Peixe-espada Preto', en: 'The Black Scabbardfish', es: 'El Pez Sable Negro', fr: 'Le Sabre Noir', de: 'Der Schwarze Degenfisch', it: 'Il Pesce Sciabola Nero', uk: 'Чорна Риба-шабля' },
   texto: {
     pt: 'O peixe-espada preto é uma das espécies mais importantes da pesca local e uma referência da gastronomia de Sesimbra. O espinhel (palangre), a que os pescadores chamam «aparelho», é uma das artes de pesca mais tradicionais de Sesimbra. A Câmara Municipal de Sesimbra tem organizado semanas gastronómicas dedicadas ao peixe-espada preto, para dar a conhecer a espécie capturada pelos barcos sesimbrenses.',
     en: 'The black scabbardfish is one of the most important species in local fishing and a reference in Sesimbra\'s gastronomy. The longline (espinhel, or palangre), which the fishermen call the "aparelho", is one of the most traditional fishing methods in Sesimbra. The Sesimbra Municipal Council has organised gastronomic weeks dedicated to the black scabbardfish, to make known the species caught by the boats of Sesimbra.',
     es: 'El pez sable negro es una de las especies más importantes de la pesca local y una referencia de la gastronomía de Sesimbra. El palangre (espinhel), al que los pescadores llaman «aparelho», es una de las artes de pesca más tradicionales de Sesimbra. El Ayuntamiento de Sesimbra ha organizado semanas gastronómicas dedicadas al pez sable negro, para dar a conocer la especie capturada por los barcos de Sesimbra.',
     fr: 'Le sabre noir est l’une des espèces les plus importantes de la pêche locale et une référence de la gastronomie de Sesimbra. Le espinhel (palangre), que les pêcheurs appellent « aparelho », est l’une des techniques de pêche les plus traditionnelles de Sesimbra. La mairie de Sesimbra a organisé des semaines gastronomiques consacrées au sabre noir, pour faire connaître l’espèce capturée par les bateaux de Sesimbra.',
-    de: 'Der Schwarze Degenfisch ist eine der wichtigsten Arten der örtlichen Fischerei und ein Wahrzeichen der Küche von Sesimbra. Die Langleine, von den Fischern «aparelho» genannt, ist eine der traditionellsten Fangarten von Sesimbra. Die Stadtverwaltung von Sesimbra hat Gastronomiewochen zum Schwarzen Degenfisch veranstaltet, um die Art bekannt zu machen, die von den Booten aus Sesimbra gefangen wird.', it: 'Il pesce sciabola nero è una delle specie più importanti della pesca locale e un riferimento della gastronomia di Sesimbra. Il palangaro, che i pescatori chiamano «aparelho», è una delle arti di pesca più tradizionali di Sesimbra. Il Comune di Sesimbra ha organizzato settimane gastronomiche dedicate al pesce sciabola nero, per far conoscere la specie catturata dalle barche di Sesimbra.'
+    de: 'Der Schwarze Degenfisch ist eine der wichtigsten Arten der örtlichen Fischerei und ein Wahrzeichen der Küche von Sesimbra. Die Langleine, von den Fischern «aparelho» genannt, ist eine der traditionellsten Fangarten von Sesimbra. Die Stadtverwaltung von Sesimbra hat Gastronomiewochen zum Schwarzen Degenfisch veranstaltet, um die Art bekannt zu machen, die von den Booten aus Sesimbra gefangen wird.', it: 'Il pesce sciabola nero è una delle specie più importanti della pesca locale e un riferimento della gastronomia di Sesimbra. Il palangaro, che i pescatori chiamano «aparelho», è una delle arti di pesca più tradizionali di Sesimbra. Il Comune di Sesimbra ha organizzato settimane gastronomiche dedicate al pesce sciabola nero, per far conoscere la specie catturata dalle barche di Sesimbra.', uk: 'Чорна риба-шабля — один із найважливіших видів місцевого рибальства і символ кухні Sesimbra. Ярус (палангр), який рибалки звуть «снастю», — одне з найтрадиційніших знарядь лову в Sesimbra. Муніципалітет Sesimbra влаштовує гастрономічні тижні, присвячені чорній рибі-шаблі, щоб познайомити людей із видом, який ловлять човни з Sesimbra.'
   }
 });
 
@@ -524,13 +524,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'setubal_forte',
   nivelMinimo: 16,
-  titulo: { pt: 'Forte de São Filipe', en: 'São Filipe Fort', es: 'Fuerte de São Filipe', fr: 'Fort de São Filipe', de: 'Fort São Filipe', it: 'Forte di São Filipe' },
+  titulo: { pt: 'Forte de São Filipe', en: 'São Filipe Fort', es: 'Fuerte de São Filipe', fr: 'Fort de São Filipe', de: 'Fort São Filipe', it: 'Forte di São Filipe', uk: 'Форт São Filipe' },
   texto: {
     pt: 'Fortaleza do século XVI, construída no tempo de Filipe II de Espanha, que também foi rei de Portugal, para defender Setúbal dos piratas. Domina o estuário do Sado.',
     en: 'A 16th-century fortress, built in the time of Philip II of Spain, who was also king of Portugal, to defend Setúbal from pirates. It overlooks the Sado estuary.',
     es: 'Fortaleza del siglo XVI, construida en tiempos de Felipe II de España, que también fue rey de Portugal, para defender Setúbal de los piratas. Domina el estuario del Sado.',
     fr: 'Forteresse du XVIe siècle, construite au temps de Philippe II d’Espagne, qui fut aussi roi du Portugal, pour défendre Setúbal des pirates. Elle domine l’estuaire du Sado.',
-    de: 'Eine Festung aus dem 16. Jahrhundert, erbaut zur Zeit von Philipp II. von Spanien, der auch König von Portugal war, um Setúbal vor Piraten zu schützen. Sie überragt die Sado-Mündung.', it: 'Fortezza del XVI secolo, costruita ai tempi di Filippo II di Spagna, che fu anche re del Portogallo, per difendere Setúbal dai pirati. Domina l’estuario del Sado.'
+    de: 'Eine Festung aus dem 16. Jahrhundert, erbaut zur Zeit von Philipp II. von Spanien, der auch König von Portugal war, um Setúbal vor Piraten zu schützen. Sie überragt die Sado-Mündung.', it: 'Fortezza del XVI secolo, costruita ai tempi di Filippo II di Spagna, che fu anche re del Portogallo, per difendere Setúbal dai pirati. Domina l’estuario del Sado.', uk: 'Фортеця XVI століття, збудована за часів Філіпа II Іспанського, який був і королем Португалії, щоб захищати Setúbal від піратів. Вона панує над естуарієм Sado.'
   }
 });
 
@@ -538,26 +538,26 @@ dadosAcrescentar('enciclopedia', {
   id: 'setubal_roxo',
   imagem: 'assets/ecras/moscatel_roxo_com_uvas.jpg',
   nivelMinimo: 16,
-  titulo: { pt: 'A uva que quase se perdeu', en: 'The Grape That Was Almost Lost', es: 'La uva que casi se perdió', fr: 'Le raisin qui a failli se perdre', de: 'Die Traube, die fast verloren ging', it: 'L’uva che si è quasi persa' },
+  titulo: { pt: 'A uva que quase se perdeu', en: 'The Grape That Was Almost Lost', es: 'La uva que casi se perdió', fr: 'Le raisin qui a failli se perdre', de: 'Die Traube, die fast verloren ging', it: 'L’uva che si è quasi persa', uk: 'Виноград, що мало не зник' },
   texto: {
     pt: 'O Moscatel Roxo é uma casta rara, de uvas rosadas, usada há muito nos vinhos de Setúbal. Chegou a estar perto da extinção, mas foi replantada e volta a dar moscatéis premiados.',
     en: "Moscatel Roxo is a rare grape with pink berries, used for a long time in Setúbal's wines. It came close to extinction, but it was replanted and is again making award-winning moscatels.",
     es: 'La Moscatel Roxo es una variedad rara, de uvas rosadas, usada desde hace mucho en los vinos de Setúbal. Estuvo cerca de la extinción, pero se replantó y vuelve a dar moscateles premiados.',
     fr: 'Le Moscatel Roxo est un cépage rare, aux raisins rosés, utilisé depuis longtemps dans les vins de Setúbal. Il a frôlé l’extinction, mais il a été replanté et donne de nouveau des moscatels primés.',
-    de: 'Der Moscatel Roxo ist eine seltene Rebsorte mit rosafarbenen Trauben, die schon lange in den Weinen von Setúbal verwendet wird. Sie war einmal fast ausgestorben, wurde aber neu gepflanzt und bringt wieder preisgekrönte Moscatels hervor.', it: 'Il Moscatel Roxo è un’uva rara, dagli acini rosati, usata da tempo nei vini di Setúbal. Era arrivato a un passo dall’estinzione, ma è stato ripiantato e torna a dare moscatel premiati.'
+    de: 'Der Moscatel Roxo ist eine seltene Rebsorte mit rosafarbenen Trauben, die schon lange in den Weinen von Setúbal verwendet wird. Sie war einmal fast ausgestorben, wurde aber neu gepflanzt und bringt wieder preisgekrönte Moscatels hervor.', it: 'Il Moscatel Roxo è un’uva rara, dagli acini rosati, usata da tempo nei vini di Setúbal. Era arrivato a un passo dall’estinzione, ma è stato ripiantato e torna a dare moscatel premiati.', uk: 'Moscatel Roxo — рідкісний сорт із рожевими ягодами, який здавна використовують у винах Setúbal. Він був на межі зникнення, але його знову посадили, і тепер він знову дає відзначені нагородами вина Moscatel.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'setubal_familias',
   nivelMinimo: 16,
-  titulo: { pt: 'Famílias do Moscatel', en: 'Moscatel Families', es: 'Familias del Moscatel', fr: 'Familles du Moscatel', de: 'Familien des Moscatel', it: 'Famiglie del Moscatel' },
+  titulo: { pt: 'Famílias do Moscatel', en: 'Moscatel Families', es: 'Familias del Moscatel', fr: 'Familles du Moscatel', de: 'Familien des Moscatel', it: 'Famiglie del Moscatel', uk: 'Родини Moscatel' },
   texto: {
     pt: 'Na Península de Setúbal há produtores familiares que fazem moscatéis há mais de cem anos. A Venâncio da Costa Lima, por exemplo, produz-os desde 1914.',
     en: 'On the Setúbal Peninsula there are family producers who have been making moscatel for over a hundred years. Venâncio da Costa Lima, for example, has produced it since 1914.',
     es: 'En la Península de Setúbal hay productores familiares que elaboran moscatel desde hace más de cien años. Venâncio da Costa Lima, por ejemplo, lo produce desde 1914.',
     fr: 'Dans la péninsule de Setúbal, il y a des producteurs familiaux qui font des moscatels depuis plus de cent ans. Venâncio da Costa Lima, par exemple, les produit depuis 1914.',
-    de: 'Auf der Halbinsel Setúbal gibt es Familienbetriebe, die seit über hundert Jahren Moscatels machen. Venâncio da Costa Lima zum Beispiel stellt sie seit 1914 her.', it: 'Nella Penisola di Setúbal ci sono produttori familiari che fanno moscatel da più di cent’anni. La Venâncio da Costa Lima, per esempio, li produce dal 1914.'
+    de: 'Auf der Halbinsel Setúbal gibt es Familienbetriebe, die seit über hundert Jahren Moscatels machen. Venâncio da Costa Lima zum Beispiel stellt sie seit 1914 her.', it: 'Nella Penisola di Setúbal ci sono produttori familiari che fanno moscatel da più di cent’anni. La Venâncio da Costa Lima, per esempio, li produce dal 1914.', uk: 'На півострові Setúbal є родинні виробники, що роблять Moscatel понад сто років. Наприклад, Venâncio da Costa Lima виробляє його з 1914 року.'
   }
 });
 
@@ -566,13 +566,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'sal_alcacer',
   imagem: 'assets/ecras/sal_alcacer.jpg',
   nivelMinimo: 17,
-  titulo: { pt: 'Alcácer do Sal', en: 'Alcácer do Sal', es: 'Alcácer do Sal', fr: 'Alcácer do Sal', de: 'Alcácer do Sal', it: 'Alcácer do Sal' },
+  titulo: { pt: 'Alcácer do Sal', en: 'Alcácer do Sal', es: 'Alcácer do Sal', fr: 'Alcácer do Sal', de: 'Alcácer do Sal', it: 'Alcácer do Sal', uk: 'Alcácer do Sal' },
   texto: {
     pt: 'Os romanos chamavam-lhe Salacia. Com os árabes passou a Alcácer e, mais tarde, a Alcácer do Sal, por ter sido um grande centro de produção de sal.',
     en: 'The Romans called it Salacia. Under the Arabs it became Alcácer and, later, Alcácer do Sal, because it was a great salt-producing centre.',
     es: 'Los romanos la llamaban Salacia. Con los árabes pasó a Alcácer y, más tarde, a Alcácer do Sal, por haber sido un gran centro de producción de sal.',
     fr: 'Les Romains l’appelaient Salacia. Avec les Arabes, elle est devenue Alcácer et, plus tard, Alcácer do Sal, pour avoir été un grand centre de production de sel.',
-    de: 'Die Römer nannten es Salacia. Mit den Arabern wurde daraus Alcácer und später Alcácer do Sal, weil es ein großes Zentrum der Salzgewinnung war.', it: 'I romani la chiamavano Salacia. Con gli arabi diventò Alcácer e, più tardi, Alcácer do Sal, per essere stata un grande centro di produzione del sale.'
+    de: 'Die Römer nannten es Salacia. Mit den Arabern wurde daraus Alcácer und später Alcácer do Sal, weil es ein großes Zentrum der Salzgewinnung war.', it: 'I romani la chiamavano Salacia. Con gli arabi diventò Alcácer e, più tardi, Alcácer do Sal, per essere stata un grande centro di produzione del sale.', uk: 'Римляни називали його Salacia. За арабів він став Alcácer, а згодом Alcácer do Sal, бо був великим центром виробництва солі.'
   }
 });
 
@@ -580,13 +580,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'sal_setubal',
   imagem: 'assets/ecras/sal_setubal.jpg',
   nivelMinimo: 17,
-  titulo: { pt: 'O sal de Setúbal', en: "Setúbal's Salt", es: 'La sal de Setúbal', fr: 'Le sel de Setúbal', de: 'Das Salz von Setúbal', it: 'Il sale di Setúbal' },
+  titulo: { pt: 'O sal de Setúbal', en: "Setúbal's Salt", es: 'La sal de Setúbal', fr: 'Le sel de Setúbal', de: 'Das Salz von Setúbal', it: 'Il sale di Setúbal', uk: 'Сіль із Setúbal' },
   texto: {
     pt: 'Nos séculos XVI e XVII, Setúbal foi o principal centro de produção e exportação de sal do país, sobretudo para o Norte da Europa. No fim do século XVII havia navios holandeses a carregar sal no seu porto.',
     en: 'In the 16th and 17th centuries, Setúbal was the country\'s main salt-producing and exporting centre, mainly to Northern Europe. At the end of the 17th century, Dutch ships were loading salt in its port.',
     es: 'En los siglos XVI y XVII, Setúbal fue el principal centro de producción y exportación de sal del país, sobre todo hacia el norte de Europa. A finales del siglo XVII había barcos holandeses cargando sal en su puerto.',
     fr: 'Aux XVIe et XVIIe siècles, Setúbal a été le principal centre de production et d’exportation de sel du pays, surtout vers le nord de l’Europe. À la fin du XVIIe siècle, des navires hollandais chargeaient du sel dans son port.',
-    de: 'Im 16. und 17. Jahrhundert war Setúbal das wichtigste Zentrum für Salzgewinnung und Salzausfuhr des Landes, vor allem nach Nordeuropa. Ende des 17. Jahrhunderts luden holländische Schiffe in seinem Hafen Salz.', it: 'Nel XVI e nel XVII secolo, Setúbal fu il principale centro di produzione ed esportazione di sale del paese, soprattutto verso il Nord Europa. Alla fine del XVII secolo c’erano navi olandesi che caricavano sale nel suo porto.'
+    de: 'Im 16. und 17. Jahrhundert war Setúbal das wichtigste Zentrum für Salzgewinnung und Salzausfuhr des Landes, vor allem nach Nordeuropa. Ende des 17. Jahrhunderts luden holländische Schiffe in seinem Hafen Salz.', it: 'Nel XVI e nel XVII secolo, Setúbal fu il principale centro di produzione ed esportazione di sale del paese, soprattutto verso il Nord Europa. Alla fine del XVII secolo c’erano navi olandesi che caricavano sale nel suo porto.', uk: 'У XVI і XVII століттях Setúbal був головним центром виробництва й вивезення солі в країні, передусім до Північної Європи. Наприкінці XVII століття в його порту сіль вантажили голландські кораблі.'
   }
 });
 
@@ -594,13 +594,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'sal_redura',
   imagem: 'assets/ecras/sal_redura.jpg',
   nivelMinimo: 17,
-  titulo: { pt: 'A redura', en: 'The Redura', es: 'La redura', fr: 'La redura', de: 'Die «redura»', it: 'La redura' },
+  titulo: { pt: 'A redura', en: 'The Redura', es: 'La redura', fr: 'La redura', de: 'Die «redura»', it: 'La redura', uk: 'Redura' },
   texto: {
     pt: 'A colheita do sal chama-se redura. No século XIX, as salinas do Sado foram perdendo para as do Tejo, mas ainda hoje se faz sal tradicional no estuário do Sado.',
     en: 'The salt harvest is called the redura. In the 19th century, the Sado salt pans lost ground to those of the Tagus, but traditional salt is still made in the Sado estuary today.',
     es: 'La cosecha de la sal se llama redura. En el siglo XIX, las salinas del Sado fueron perdiendo frente a las del Tajo, pero todavía hoy se hace sal tradicional en el estuario del Sado.',
     fr: 'La récolte du sel s’appelle la redura. Au XIXe siècle, les salines du Sado ont perdu du terrain face à celles du Tage, mais aujourd’hui encore on fait du sel traditionnel dans l’estuaire du Sado.',
-    de: 'Die Salzernte heißt «redura». Im 19. Jahrhundert verloren die Salinen des Sado gegen die des Tejo, aber noch heute wird in der Sado-Mündung traditionelles Salz gemacht.', it: 'La raccolta del sale si chiama redura. Nel XIX secolo, le saline del Sado persero terreno rispetto a quelle del Tago, ma ancora oggi nell’estuario del Sado si fa sale tradizionale.'
+    de: 'Die Salzernte heißt «redura». Im 19. Jahrhundert verloren die Salinen des Sado gegen die des Tejo, aber noch heute wird in der Sado-Mündung traditionelles Salz gemacht.', it: 'La raccolta del sale si chiama redura. Nel XIX secolo, le saline del Sado persero terreno rispetto a quelle del Tago, ma ancora oggi nell’estuario del Sado si fa sale tradizionale.', uk: 'Збір солі називається redura. У XIX столітті солеварні Sado поступово програвали солеварням Tejo, але й сьогодні в естуарії Sado роблять традиційну сіль.'
   }
 });
 
@@ -609,13 +609,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'arroz_arrozais',
   imagem: 'assets/ecras/arrozal_personagens.jpg',
   nivelMinimo: 18,
-  titulo: { pt: 'Os arrozais do Sado', en: "The Sado's Rice Paddies", es: 'Los arrozales del Sado', fr: 'Les rizières du Sado', de: 'Die Reisfelder des Sado', it: 'Le risaie del Sado' },
+  titulo: { pt: 'Os arrozais do Sado', en: "The Sado's Rice Paddies", es: 'Los arrozales del Sado', fr: 'Les rizières du Sado', de: 'Die Reisfelder des Sado', it: 'Le risaie del Sado', uk: 'Рисові поля Sado' },
   texto: {
     pt: 'O arroz cultiva-se em campos planos, regados por alagamento. Em Portugal há três grandes zonas: os estuários do Sado, do Tejo e do Mondego.',
     en: 'Rice grows on flat fields, watered by flooding. In Portugal there are three main areas: the Sado, Tagus and Mondego estuaries.',
     es: 'El arroz se cultiva en campos llanos, regados por inundación. En Portugal hay tres grandes zonas: los estuarios del Sado, del Tajo y del Mondego.',
     fr: 'Le riz se cultive dans des champs plats, irrigués par inondation. Au Portugal, il y a trois grandes zones : les estuaires du Sado, du Tage et du Mondego.',
-    de: 'Reis wird auf ebenen Feldern angebaut, die durch Überflutung bewässert werden. In Portugal gibt es drei große Gebiete: die Mündungen des Sado, des Tejo und des Mondego.', it: 'Il riso si coltiva in campi pianeggianti, irrigati per allagamento. In Portogallo ci sono tre grandi zone: gli estuari del Sado, del Tago e del Mondego.'
+    de: 'Reis wird auf ebenen Feldern angebaut, die durch Überflutung bewässert werden. In Portugal gibt es drei große Gebiete: die Mündungen des Sado, des Tejo und des Mondego.', it: 'Il riso si coltiva in campi pianeggianti, irrigati per allagamento. In Portogallo ci sono tre grandi zone: gli estuari del Sado, del Tago e del Mondego.', uk: 'Рис вирощують на рівних полях, які зрошують затопленням. У Португалії є три великі зони: естуарії Sado, Tejo і Mondego.'
   }
 });
 
@@ -623,26 +623,26 @@ dadosAcrescentar('enciclopedia', {
   id: 'arroz_carolino',
   imagem: 'assets/ecras/arrozal_2.jpg',
   nivelMinimo: 18,
-  titulo: { pt: 'O arroz carolino', en: 'Carolino Rice', es: 'El arroz carolino', fr: 'Le riz carolino', de: 'Der Carolino-Reis', it: 'Il riso carolino' },
+  titulo: { pt: 'O arroz carolino', en: 'Carolino Rice', es: 'El arroz carolino', fr: 'Le riz carolino', de: 'Der Carolino-Reis', it: 'Il riso carolino', uk: 'Рис carolino' },
   texto: {
     pt: 'O carolino é um arroz português de grão redondo, muito usado na cozinha tradicional porque absorve bem os sabores. Faz o arroz de marisco, o de tamboril e o malandro.',
     en: 'Carolino is a Portuguese round-grain rice, widely used in traditional cooking because it absorbs flavours well. It makes seafood rice, monkfish rice and arroz malandro.',
     es: 'El carolino es un arroz portugués de grano redondo, muy usado en la cocina tradicional porque absorbe bien los sabores. Con él se hacen el arroz de marisco, el de rape y el malandro.',
     fr: 'Le carolino est un riz portugais à grain rond, très utilisé dans la cuisine traditionnelle parce qu’il absorbe bien les saveurs. On en fait le riz aux fruits de mer, celui à la lotte et le malandro.',
-    de: 'Der Carolino ist ein portugiesischer Rundkornreis, der in der traditionellen Küche viel verwendet wird, weil er Geschmack gut aufnimmt. Aus ihm macht man den Meeresfrüchtereis, den Seeteufelreis und den «malandro».', it: 'Il carolino è un riso portoghese a chicco tondo, molto usato nella cucina tradizionale perché assorbe bene i sapori. Con esso si fanno il riso ai frutti di mare, quello di rana pescatrice e il malandro.'
+    de: 'Der Carolino ist ein portugiesischer Rundkornreis, der in der traditionellen Küche viel verwendet wird, weil er Geschmack gut aufnimmt. Aus ihm macht man den Meeresfrüchtereis, den Seeteufelreis und den «malandro».', it: 'Il carolino è un riso portoghese a chicco tondo, molto usato nella cucina tradizionale perché assorbe bene i sapori. Con esso si fanno il riso ai frutti di mare, quello di rana pescatrice e il malandro.', uk: 'Carolino — португальський круглозернистий рис, який часто використовують у традиційній кухні, бо він добре вбирає смаки. З нього роблять рис із морепродуктами, рис із вудильником і розсипчастий «malandro».'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'arroz_consumo',
   nivelMinimo: 18,
-  titulo: { pt: 'Maiores comedores de arroz', en: "Europe's Biggest Rice Eaters", es: 'Los mayores comedores de arroz de Europa', fr: 'Les plus grands mangeurs de riz', de: 'Die größten Reisesser', it: 'I più grandi mangiatori di riso' },
+  titulo: { pt: 'Maiores comedores de arroz', en: "Europe's Biggest Rice Eaters", es: 'Los mayores comedores de arroz de Europa', fr: 'Les plus grands mangeurs de riz', de: 'Die größten Reisesser', it: 'I più grandi mangiatori di riso', uk: 'Найбільші любителі рису' },
   texto: {
     pt: 'Portugal é o país europeu que mais arroz come por pessoa, muito acima de qualquer outro.',
     en: 'Portugal is the European country that eats the most rice per person, far more than any other.',
     es: 'Portugal es el país europeo que más arroz come por persona, muy por encima de cualquier otro.',
     fr: 'Le Portugal est le pays européen qui mange le plus de riz par personne, bien au-dessus de tout autre.',
-    de: 'Portugal ist das europäische Land, das pro Person am meisten Reis isst, weit mehr als jedes andere.', it: 'Il Portogallo è il paese europeo che mangia più riso a persona, molto al di sopra di qualsiasi altro.'
+    de: 'Portugal ist das europäische Land, das pro Person am meisten Reis isst, weit mehr als jedes andere.', it: 'Il Portogallo è il paese europeo che mangia più riso a persona, molto al di sopra di qualsiasi altro.', uk: 'Португалія — європейська країна, де їдять найбільше рису на людину, значно більше, ніж будь-де.'
   }
 });
 
@@ -650,13 +650,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'sobreiro_cortica',
   nivelMinimo: 19,
-  titulo: { pt: 'O sobreiro e a cortiça', en: 'The Cork Oak and Cork', es: 'El alcornoque y el corcho', fr: 'Le chêne-liège et le liège', de: 'Die Korkeiche und der Kork', it: 'La quercia da sughero e il sughero' },
+  titulo: { pt: 'O sobreiro e a cortiça', en: 'The Cork Oak and Cork', es: 'El alcornoque y el corcho', fr: 'Le chêne-liège et le liège', de: 'Die Korkeiche und der Kork', it: 'La quercia da sughero e il sughero', uk: 'Корковий дуб і корок' },
   texto: {
     pt: 'O sobreiro é a Árvore Nacional de Portugal desde 2011 e é protegido por lei. A cortiça só se tira pela primeira vez aos 25 anos e depois de nove em nove anos, sem matar a árvore.',
     en: "The cork oak has been Portugal's National Tree since 2011 and is protected by law. Cork can only be taken for the first time at 25 years old and then every nine years, without killing the tree.",
     es: 'El alcornoque es el Árbol Nacional de Portugal desde 2011 y está protegido por ley. El corcho solo se extrae por primera vez a los 25 años y después cada nueve años, sin matar al árbol.',
     fr: 'Le chêne-liège est l’Arbre national du Portugal depuis 2011 et il est protégé par la loi. Le liège ne se lève pour la première fois qu’à 25 ans, puis tous les neuf ans, sans tuer l’arbre.',
-    de: 'Die Korkeiche ist seit 2011 der Nationalbaum Portugals und gesetzlich geschützt. Der Kork wird zum ersten Mal mit 25 Jahren geschält und danach alle neun Jahre, ohne den Baum zu töten.', it: 'La quercia da sughero è l’Albero Nazionale del Portogallo dal 2011 ed è protetta dalla legge. Il sughero si toglie per la prima volta a 25 anni e poi ogni nove anni, senza uccidere l’albero.'
+    de: 'Die Korkeiche ist seit 2011 der Nationalbaum Portugals und gesetzlich geschützt. Der Kork wird zum ersten Mal mit 25 Jahren geschält und danach alle neun Jahre, ohne den Baum zu töten.', it: 'La quercia da sughero è l’Albero Nazionale del Portogallo dal 2011 ed è protetta dalla legge. Il sughero si toglie per la prima volta a 25 anni e poi ogni nove anni, senza uccidere l’albero.', uk: 'Корковий дуб — Національне дерево Португалії з 2011 року, і його охороняє закон. Корок уперше знімають, коли дереву 25 років, а потім раз на дев’ять років, не вбиваючи дерева.'
   }
 });
 
@@ -664,13 +664,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'sobreiro_assobiador',
   imagem: 'assets/ecras/sobreiro_assobiador.jpg',
   nivelMinimo: 19,
-  titulo: { pt: 'O Assobiador', en: 'The Assobiador', es: 'El Assobiador', fr: 'L’Assobiador', de: 'Der Pfeifer', it: 'L’Assobiador' },
+  titulo: { pt: 'O Assobiador', en: 'The Assobiador', es: 'El Assobiador', fr: 'L’Assobiador', de: 'Der Pfeifer', it: 'L’Assobiador', uk: 'Assobiador' },
   texto: {
     pt: 'Em Águas de Moura, em Palmela, vive o Assobiador, o sobreiro mais produtivo do mundo. Numa só colheita deu cortiça para 100 mil rolhas.',
     en: "In Águas de Moura, in Palmela, lives the Assobiador, the world's most productive cork oak. In a single harvest it gave enough cork for 100,000 stoppers.",
     es: 'En Águas de Moura, en Palmela, vive el Assobiador, el alcornoque más productivo del mundo. En una sola cosecha dio corcho para 100 000 tapones.',
     fr: 'À Águas de Moura, à Palmela, vit l’Assobiador, le chêne-liège le plus productif du monde. En une seule récolte, il a donné du liège pour 100 000 bouchons.',
-    de: 'In Águas de Moura, in Palmela, steht der «Assobiador», der Pfeifer, die ertragreichste Korkeiche der Welt. In einer einzigen Ernte gab sie Kork für 100 000 Korken.', it: 'Ad Águas de Moura, a Palmela, vive l’Assobiador, la quercia da sughero più produttiva del mondo. In un solo raccolto ha dato sughero per 100 mila tappi.'
+    de: 'In Águas de Moura, in Palmela, steht der «Assobiador», der Pfeifer, die ertragreichste Korkeiche der Welt. In einer einzigen Ernte gab sie Kork für 100 000 Korken.', it: 'Ad Águas de Moura, a Palmela, vive l’Assobiador, la quercia da sughero più produttiva del mondo. In un solo raccolto ha dato sughero per 100 mila tappi.', uk: 'В Águas de Moura, у Palmela, росте Assobiador, найврожайніший корковий дуб у світі. За одне знімання він дав корок на 100 тисяч корків для пляшок.'
   }
 });
 
@@ -678,13 +678,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'sobreiro_rolha',
   imagem: 'assets/ecras/cortica.jpg',
   nivelMinimo: 19,
-  titulo: { pt: 'A rolha', en: 'The Stopper', es: 'El tapón', fr: 'Le bouchon', de: 'Der Korken', it: 'Il tappo' },
+  titulo: { pt: 'A rolha', en: 'The Stopper', es: 'El tapón', fr: 'Le bouchon', de: 'Der Korken', it: 'Il tappo', uk: 'Корок для пляшок' },
   texto: {
     pt: 'A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são mais de 70% do que Portugal exporta em cortiça.',
     en: "Cork seals most of the world's wine bottles, and stoppers make up over 70% of what Portugal exports in cork.",
     es: 'El corcho cierra la mayoría de las botellas de vino del mundo, y los tapones son más del 70 % de lo que Portugal exporta en corcho.',
     fr: 'Le liège ferme la plupart des bouteilles de vin du monde, et les bouchons représentent plus de 70 % de ce que le Portugal exporte en liège.',
-    de: 'Kork verschließt die meisten Weinflaschen der Welt, und Korken machen über 70 % dessen aus, was Portugal an Kork ausführt.', it: 'Il sughero chiude la maggior parte delle bottiglie di vino del mondo, e i tappi sono più del 70% di ciò che il Portogallo esporta in sughero.'
+    de: 'Kork verschließt die meisten Weinflaschen der Welt, und Korken machen über 70 % dessen aus, was Portugal an Kork ausführt.', it: 'Il sughero chiude la maggior parte delle bottiglie di vino del mondo, e i tappi sono più del 70% di ciò che il Portogallo esporta in sughero.', uk: 'Корок закриває більшість пляшок вина у світі, а корки становлять понад 70% усього корку, який вивозить Португалія.'
   }
 });
 
@@ -692,13 +692,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'bocage_poeta',
   nivelMinimo: 20,
-  titulo: { pt: 'Bocage, o poeta de Setúbal', en: 'Bocage, the Poet of Setúbal', es: 'Bocage, el poeta de Setúbal', fr: 'Bocage, le poète de Setúbal', de: 'Bocage, der Dichter von Setúbal', it: 'Bocage, il poeta di Setúbal' },
+  titulo: { pt: 'Bocage, o poeta de Setúbal', en: 'Bocage, the Poet of Setúbal', es: 'Bocage, el poeta de Setúbal', fr: 'Bocage, le poète de Setúbal', de: 'Bocage, der Dichter von Setúbal', it: 'Bocage, il poeta di Setúbal', uk: 'Bocage, поет із Setúbal' },
   texto: {
     pt: 'Manuel Maria Barbosa du Bocage nasceu em Setúbal em 1765. Saiu de casa aos 16 anos para estudar em Lisboa e tornou-se um dos grandes sonetistas da língua portuguesa. Morreu em Lisboa em 1805.',
     en: 'Manuel Maria Barbosa du Bocage was born in Setúbal in 1765. He left home at 16 to study in Lisbon and became one of the great sonnet writers of the Portuguese language. He died in Lisbon in 1805.',
     es: 'Manuel Maria Barbosa du Bocage nació en Setúbal en 1765. Salió de casa a los 16 años para estudiar en Lisboa y se convirtió en uno de los grandes sonetistas de la lengua portuguesa. Murió en Lisboa en 1805.',
     fr: 'Manuel Maria Barbosa du Bocage est né à Setúbal en 1765. Il a quitté la maison à 16 ans pour étudier à Lisbonne et il est devenu l’un des grands sonnettistes de la langue portugaise. Il est mort à Lisbonne en 1805.',
-    de: 'Manuel Maria Barbosa du Bocage wurde 1765 in Setúbal geboren. Mit 16 Jahren verließ er sein Zuhause, um in Lissabon zu studieren, und wurde einer der großen Sonettdichter der portugiesischen Sprache. Er starb 1805 in Lissabon.', it: 'Manuel Maria Barbosa du Bocage nacque a Setúbal nel 1765. Lasciò la casa a 16 anni per studiare a Lisbona e divenne uno dei grandi sonettisti della lingua portoghese. Morì a Lisbona nel 1805.'
+    de: 'Manuel Maria Barbosa du Bocage wurde 1765 in Setúbal geboren. Mit 16 Jahren verließ er sein Zuhause, um in Lissabon zu studieren, und wurde einer der großen Sonettdichter der portugiesischen Sprache. Er starb 1805 in Lissabon.', it: 'Manuel Maria Barbosa du Bocage nacque a Setúbal nel 1765. Lasciò la casa a 16 anni per studiare a Lisbona e divenne uno dei grandi sonettisti della lingua portoghese. Morì a Lisbona nel 1805.', uk: 'Manuel Maria Barbosa du Bocage народився в Setúbal 1765 року. У 16 років поїхав із дому вчитися до Лісабона й став одним із найбільших майстрів сонета португальською мовою. Помер у Лісабоні 1805 року.'
   }
 });
 
@@ -706,26 +706,26 @@ dadosAcrescentar('enciclopedia', {
   id: 'bocage_casa',
   imagem: 'assets/ecras/casa_bocage.jpg',
   nivelMinimo: 20,
-  titulo: { pt: 'A Casa Bocage', en: 'Casa Bocage', es: 'La Casa Bocage', fr: 'La Casa Bocage', de: 'Das Casa Bocage', it: 'La Casa Bocage' },
+  titulo: { pt: 'A Casa Bocage', en: 'Casa Bocage', es: 'La Casa Bocage', fr: 'La Casa Bocage', de: 'Das Casa Bocage', it: 'La Casa Bocage', uk: 'Casa Bocage' },
   texto: {
     pt: 'Em Setúbal, a Casa Bocage é uma casa-museu com uma biblioteca sobre a vida e a obra do poeta e com o arquivo fotográfico da cidade.',
     en: "In Setúbal, Casa Bocage is a house-museum with a library on the poet's life and work and the city's photographic archive.",
     es: 'En Setúbal, la Casa Bocage es una casa-museo con una biblioteca sobre la vida y la obra del poeta y el archivo fotográfico de la ciudad.',
     fr: 'À Setúbal, la Casa Bocage est une maison-musée avec une bibliothèque sur la vie et l’œuvre du poète et avec les archives photographiques de la ville.',
-    de: 'In Setúbal ist das Casa Bocage ein Museumshaus mit einer Bibliothek über Leben und Werk des Dichters und mit dem Fotoarchiv der Stadt.', it: 'A Setúbal, la Casa Bocage è una casa-museo con una biblioteca sulla vita e sull’opera del poeta e con l’archivio fotografico della città.'
+    de: 'In Setúbal ist das Casa Bocage ein Museumshaus mit einer Bibliothek über Leben und Werk des Dichters und mit dem Fotoarchiv der Stadt.', it: 'A Setúbal, la Casa Bocage è una casa-museo con una biblioteca sulla vita e sull’opera del poeta e con l’archivio fotografico della città.', uk: 'У Setúbal Casa Bocage — це будинок-музей із бібліотекою про життя й творчість поета та з фотоархівом міста.'
   }
 });
 
 dadosAcrescentar('enciclopedia', {
   id: 'bocage_dia',
   nivelMinimo: 20,
-  titulo: { pt: '15 de setembro', en: '15 September', es: '15 de septiembre', fr: '15 septembre', de: 'Der 15. September', it: '15 settembre' },
+  titulo: { pt: '15 de setembro', en: '15 September', es: '15 de septiembre', fr: '15 septembre', de: 'Der 15. September', it: '15 settembre', uk: '15 вересня' },
   texto: {
     pt: '15 de setembro é o dia do nascimento de Bocage e feriado municipal em Setúbal.',
     en: '15 September is the day Bocage was born and a municipal holiday in Setúbal.',
     es: 'El 15 de septiembre es el día del nacimiento de Bocage y fiesta municipal en Setúbal.',
     fr: 'Le 15 septembre est le jour de naissance de Bocage et un jour férié municipal à Setúbal.',
-    de: 'Der 15. September ist Bocages Geburtstag und ein städtischer Feiertag in Setúbal.', it: 'Il 15 settembre è il giorno della nascita di Bocage ed è festa comunale a Setúbal.'
+    de: 'Der 15. September ist Bocages Geburtstag und ein städtischer Feiertag in Setúbal.', it: 'Il 15 settembre è il giorno della nascita di Bocage ed è festa comunale a Setúbal.', uk: '15 вересня — день народження Bocage і муніципальне свято в Setúbal.'
   }
 });
 
@@ -734,13 +734,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'favaios_moscatel',
   nivelMinimo: 21,
-  titulo: { pt: 'O Moscatel de Favaios', en: 'The Moscatel of Favaios', es: 'El Moscatel de Favaios', fr: 'Le Moscatel de Favaios', de: 'Der Moscatel von Favaios', it: 'Il Moscatel di Favaios' },
+  titulo: { pt: 'O Moscatel de Favaios', en: 'The Moscatel of Favaios', es: 'El Moscatel de Favaios', fr: 'Le Moscatel de Favaios', de: 'Der Moscatel von Favaios', it: 'Il Moscatel di Favaios', uk: 'Moscatel з Favaios' },
   texto: {
     pt: 'O Moscatel de Favaios é um Moscatel fortificado do Douro, feito com a casta Moscatel Galego Branco. O Moscatel de Setúbal usa outra casta, a Moscatel de Alexandria.',
     en: 'Moscatel de Favaios is a fortified Moscatel from the Douro, made with the Moscatel Galego Branco grape. Setúbal Moscatel uses another grape, Moscatel de Alexandria.',
     es: 'El Moscatel de Favaios es un Moscatel fortificado del Duero, hecho con la uva Moscatel Galego Branco. El Moscatel de Setúbal usa otra uva, la Moscatel de Alexandria.',
     fr: 'Le Moscatel de Favaios est un Moscatel fortifié du Douro, élaboré avec le cépage Moscatel Galego Branco. Le Moscatel de Setúbal utilise un autre cépage, le Moscatel de Alexandria.',
-    de: 'Der Moscatel de Favaios ist ein aufgespriteter Moscatel aus dem Douro, hergestellt aus der Rebsorte Moscatel Galego Branco. Der Moscatel de Setúbal verwendet eine andere Rebsorte, die Moscatel de Alexandria.', it: 'Il Moscatel di Favaios è un Moscatel fortificato del Douro, fatto con l’uva Moscatel Galego Branco. Il Moscatel di Setúbal usa un’altra uva, la Moscatel de Alexandria.'
+    de: 'Der Moscatel de Favaios ist ein aufgespriteter Moscatel aus dem Douro, hergestellt aus der Rebsorte Moscatel Galego Branco. Der Moscatel de Setúbal verwendet eine andere Rebsorte, die Moscatel de Alexandria.', it: 'Il Moscatel di Favaios è un Moscatel fortificato del Douro, fatto con l’uva Moscatel Galego Branco. Il Moscatel di Setúbal usa un’altra uva, la Moscatel de Alexandria.', uk: 'Moscatel з Favaios — укріплене вино Moscatel із Douro, зроблене із сорту Moscatel Galego Branco. Moscatel de Setúbal використовує інший сорт, Moscatel de Alexandria.'
   }
 });
 
@@ -750,13 +750,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'favaios_adega',
   imagem: 'assets/ecras/adega_de_favaios.jpg',
   nivelMinimo: 21,
-  titulo: { pt: 'A Adega de Favaios', en: 'The Adega de Favaios', es: 'La Adega de Favaios', fr: 'L’Adega de Favaios', de: 'Die Adega de Favaios', it: 'La Cantina di Favaios' },
+  titulo: { pt: 'A Adega de Favaios', en: 'The Adega de Favaios', es: 'La Adega de Favaios', fr: 'L’Adega de Favaios', de: 'Die Adega de Favaios', it: 'La Cantina di Favaios', uk: 'Винарня Favaios' },
   texto: {
     pt: 'A Adega de Favaios é uma cooperativa com cerca de 550 associados. Produz desde 1952 e faz cerca de dois milhões de garrafas por ano de Moscatel Clássico.',
     en: 'The Adega de Favaios is a cooperative with about 550 members. It has been producing since 1952 and makes about two million bottles a year of Moscatel Clássico.',
     es: 'La Adega de Favaios es una cooperativa con unos 550 socios. Produce desde 1952 y elabora unos dos millones de botellas al año de Moscatel Clássico.',
     fr: 'L’Adega de Favaios est une coopérative d’environ 550 associés. Elle produit depuis 1952 et fait environ deux millions de bouteilles par an de Moscatel Clássico.',
-    de: 'Die Adega de Favaios ist eine Genossenschaft mit etwa 550 Mitgliedern. Sie produziert seit 1952 und stellt etwa zwei Millionen Flaschen Moscatel Clássico pro Jahr her.', it: 'La Cantina di Favaios è una cooperativa con circa 550 soci. Produce dal 1952 e fa circa due milioni di bottiglie all’anno di Moscatel Clássico.'
+    de: 'Die Adega de Favaios ist eine Genossenschaft mit etwa 550 Mitgliedern. Sie produziert seit 1952 und stellt etwa zwei Millionen Flaschen Moscatel Clássico pro Jahr her.', it: 'La Cantina di Favaios è una cooperativa con circa 550 soci. Produce dal 1952 e fa circa due milioni di bottiglie all’anno di Moscatel Clássico.', uk: 'Винарня Favaios — кооператив, що має близько 550 членів. Вона працює з 1952 року й щороку випускає близько двох мільйонів пляшок Moscatel Clássico.'
   }
 });
 
@@ -765,13 +765,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'favaios_planalto',
   nivelMinimo: 21,
-  titulo: { pt: 'O planalto e os três anos', en: 'The Plateau and the Three Years', es: 'La meseta y los tres años', fr: 'Le plateau et les trois ans', de: 'Das Hochplateau und die drei Jahre', it: 'L’altopiano e i tre anni' },
+  titulo: { pt: 'O planalto e os três anos', en: 'The Plateau and the Three Years', es: 'La meseta y los tres años', fr: 'Le plateau et les trois ans', de: 'Das Hochplateau und die drei Jahre', it: 'L’altopiano e i tre anni', uk: 'Плато й три роки' },
   texto: {
     pt: 'O Moscatel Clássico tem um estágio mínimo de 3 anos. A casta cresce sobretudo à volta de Alijó e de Favaios, a grande altitude.',
     en: 'Moscatel Clássico has a minimum ageing period of 3 years. The grape grows mostly around Alijó and Favaios, at high altitude.',
     es: 'El Moscatel Clássico tiene un mínimo de 3 años de crianza. La uva crece sobre todo alrededor de Alijó y de Favaios, a gran altitud.',
     fr: 'Le Moscatel Clássico a un vieillissement minimum de 3 ans. Le cépage pousse surtout autour d’Alijó et de Favaios, à haute altitude.',
-    de: 'Der Moscatel Clássico hat eine Mindestreifezeit von 3 Jahren. Die Rebsorte wächst vor allem rund um Alijó und Favaios in großer Höhe.', it: 'Il Moscatel Clássico ha un affinamento minimo di 3 anni. L’uva cresce soprattutto intorno ad Alijó e a Favaios, ad alta quota.'
+    de: 'Der Moscatel Clássico hat eine Mindestreifezeit von 3 Jahren. Die Rebsorte wächst vor allem rund um Alijó und Favaios in großer Höhe.', it: 'Il Moscatel Clássico ha un affinamento minimo di 3 anni. L’uva cresce soprattutto intorno ad Alijó e a Favaios, ad alta quota.', uk: 'Moscatel Clássico витримують щонайменше 3 роки. Сорт росте переважно довкола Alijó і Favaios, високо над рівнем моря.'
   }
 });
 
@@ -782,13 +782,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'douro_1756',
   imagem: 'assets/ecras/marco_do_douro.jpg',
   nivelMinimo: 22,
-  titulo: { pt: 'A região mais antiga', en: 'The Oldest Region', es: 'La región más antigua', fr: 'La plus ancienne région', de: 'Die älteste Region', it: 'La regione più antica' },
+  titulo: { pt: 'A região mais antiga', en: 'The Oldest Region', es: 'La región más antigua', fr: 'La plus ancienne région', de: 'Die älteste Region', it: 'La regione più antica', uk: 'Найдавніший край' },
   texto: {
     pt: 'A 10 de setembro de 1756, uma Carta Régia criou a Companhia Geral da Agricultura das Vinhas do Alto Douro e marcou a região. É a mais antiga região vitícola demarcada e regulamentada.',
     en: 'On 10 September 1756, a Royal Charter created the General Company for the Agriculture of the Vineyards of the Alto Douro and demarcated the region. It is the oldest demarcated and regulated wine region.',
     es: 'El 10 de septiembre de 1756, una Carta Regia creó la Compañía General de la Agricultura de las Viñas del Alto Duero y delimitó la región. Es la región vitícola delimitada y regulada más antigua.',
     fr: 'Le 10 septembre 1756, une Charte royale a créé la Compagnie générale de l’agriculture des vignobles du Haut-Douro et a délimité la région. C’est la plus ancienne région viticole délimitée et réglementée.',
-    de: 'Am 10. September 1756 gründete ein königlicher Erlass die Allgemeine Gesellschaft für den Weinbau im Alto Douro und grenzte die Region ab. Sie ist die älteste abgegrenzte und geregelte Weinbauregion.', it: 'Il 10 settembre 1756, una Carta Régia creò la Compagnia Generale dell’Agricoltura delle Vigne dell’Alto Douro e delimitò la regione. È la più antica regione vitivinicola delimitata e regolamentata.'
+    de: 'Am 10. September 1756 gründete ein königlicher Erlass die Allgemeine Gesellschaft für den Weinbau im Alto Douro und grenzte die Region ab. Sie ist die älteste abgegrenzte und geregelte Weinbauregion.', it: 'Il 10 settembre 1756, una Carta Régia creò la Compagnia Generale dell’Agricoltura delle Vigne dell’Alto Douro e delimitò la regione. È la più antica regione vitivinicola delimitata e regolamentata.', uk: '10 вересня 1756 року королівська грамота створила Загальну компанію виноградарства Alto Douro й окреслила межі краю. Це найдавніший виноробний край із визначеними межами й правилами.'
   }
 });
 
@@ -797,13 +797,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'douro_unesco',
   nivelMinimo: 22,
-  titulo: { pt: 'Património Mundial', en: 'World Heritage', es: 'Patrimonio Mundial', fr: 'Patrimoine mondial', de: 'Welterbe', it: 'Patrimonio dell’Umanità' },
+  titulo: { pt: 'Património Mundial', en: 'World Heritage', es: 'Patrimonio Mundial', fr: 'Patrimoine mondial', de: 'Welterbe', it: 'Patrimonio dell’Umanità', uk: 'Світова спадщина' },
   texto: {
     pt: 'Em 2001, a UNESCO classificou 24 600 hectares do Alto Douro como Património Mundial. A classificação foi confirmada a 14 de dezembro de 2001.',
     en: 'In 2001, UNESCO listed 24,600 hectares of the Alto Douro as a World Heritage Site. The listing was confirmed on 14 December 2001.',
     es: 'En 2001, la UNESCO declaró 24 600 hectáreas del Alto Duero como Patrimonio Mundial. La declaración se confirmó el 14 de diciembre de 2001.',
     fr: 'En 2001, l’UNESCO a classé 24 600 hectares du Haut-Douro au patrimoine mondial. Le classement a été confirmé le 14 décembre 2001.',
-    de: '2001 hat die UNESCO 24 600 Hektar des Alto Douro zum Welterbe erklärt. Die Eintragung wurde am 14. Dezember 2001 bestätigt.', it: 'Nel 2001, l’UNESCO ha classificato 24 600 ettari dell’Alto Douro come Patrimonio dell’Umanità. La classificazione è stata confermata il 14 dicembre 2001.'
+    de: '2001 hat die UNESCO 24 600 Hektar des Alto Douro zum Welterbe erklärt. Die Eintragung wurde am 14. Dezember 2001 bestätigt.', it: 'Nel 2001, l’UNESCO ha classificato 24 600 ettari dell’Alto Douro come Patrimonio dell’Umanità. La classificazione è stata confermata il 14 dicembre 2001.', uk: 'У 2001 році ЮНЕСКО внесло 24 600 гектарів Alto Douro до Світової спадщини. Це рішення підтвердили 14 грудня 2001 року.'
   }
 });
 
@@ -813,13 +813,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'douro_vales',
   nivelMinimo: 22,
-  titulo: { pt: 'Vales fundos e três zonas', en: 'Deep Valleys and Three Zones', es: 'Valles profundos y tres zonas', fr: 'Vallées profondes et trois zones', de: 'Tiefe Täler und drei Zonen', it: 'Valli profonde e tre zone' },
+  titulo: { pt: 'Vales fundos e três zonas', en: 'Deep Valleys and Three Zones', es: 'Valles profundos y tres zonas', fr: 'Vallées profondes et trois zones', de: 'Tiefe Täler und drei Zonen', it: 'Valli profonde e tre zone', uk: 'Глибокі долини й три зони' },
   texto: {
     pt: 'A vinha do Douro cresce em vales fundos e encostas íngremes, ao longo do rio Douro e dos seus afluentes. A região tem três zonas: Baixo Corgo, Cima Corgo e Douro Superior. Favaios fica no Cima Corgo.',
     en: 'The Douro vineyards grow in deep valleys and steep slopes along the Douro River and its tributaries. The region has three zones: Baixo Corgo, Cima Corgo and Douro Superior. Favaios is in the Cima Corgo.',
     es: 'La viña del Duero crece en valles profundos y laderas empinadas, a lo largo del río Duero y de sus afluentes. La región tiene tres zonas: Baixo Corgo, Cima Corgo y Douro Superior. Favaios está en el Cima Corgo.',
     fr: 'La vigne du Douro pousse dans des vallées profondes et sur des pentes abruptes, le long du fleuve Douro et de ses affluents. La région compte trois zones : Baixo Corgo, Cima Corgo et Douro Superior. Favaios se trouve dans le Cima Corgo.',
-    de: 'Der Wein im Douro wächst in tiefen Tälern und an steilen Hängen, entlang des Flusses Douro und seiner Nebenflüsse. Die Region hat drei Zonen: Baixo Corgo, Cima Corgo und Douro Superior. Favaios liegt im Cima Corgo.', it: 'La vigna del Douro cresce in valli profonde e su pendii ripidi, lungo il fiume Douro e i suoi affluenti. La regione ha tre zone: Baixo Corgo, Cima Corgo e Douro Superior. Favaios si trova nel Cima Corgo.'
+    de: 'Der Wein im Douro wächst in tiefen Tälern und an steilen Hängen, entlang des Flusses Douro und seiner Nebenflüsse. Die Region hat drei Zonen: Baixo Corgo, Cima Corgo und Douro Superior. Favaios liegt im Cima Corgo.', it: 'La vigna del Douro cresce in valli profonde e su pendii ripidi, lungo il fiume Douro e i suoi affluenti. La regione ha tre zone: Baixo Corgo, Cima Corgo e Douro Superior. Favaios si trova nel Cima Corgo.', uk: 'Виноградники Douro ростуть у глибоких долинах і на крутих схилах уздовж річки Douro та її приток. Край має три зони: Baixo Corgo, Cima Corgo і Douro Superior. Favaios лежить у Cima Corgo.'
   }
 });
 
@@ -830,13 +830,13 @@ dadosAcrescentar('enciclopedia', {
   id: 'rabelo_barco',
   imagem: 'assets/ecras/barco_rabelo_pipas.jpg',
   nivelMinimo: 23,
-  titulo: { pt: 'O barco rabelo', en: 'The Rabelo Boat', es: 'El barco rabelo', fr: 'Le bateau rabelo', de: 'Das Rabelo-Boot', it: 'La barca rabelo' },
+  titulo: { pt: 'O barco rabelo', en: 'The Rabelo Boat', es: 'El barco rabelo', fr: 'Le bateau rabelo', de: 'Das Rabelo-Boot', it: 'La barca rabelo', uk: 'Човен rabelo' },
   texto: {
     pt: 'O rabelo é um barco típico do Douro, de fundo chato e vela quadrada. Levava as pipas de vinho rio abaixo e governava-se com um remo muito comprido, na popa.',
     en: 'The rabelo is a typical Douro boat, with a flat bottom and a square sail. It carried the wine barrels down the river and was steered with a very long oar at the stern.',
     es: 'El rabelo es un barco típico del Duero, de fondo plano y vela cuadrada. Llevaba las pipas de vino río abajo y se gobernaba con un remo muy largo, en la popa.',
     fr: 'Le rabelo est un bateau typique du Douro, à fond plat et à voile carrée. Il transportait les pipes de vin en descendant le fleuve et se manœuvrait avec une très longue rame, à la poupe.',
-    de: 'Das Rabelo ist ein typisches Boot des Douro, mit flachem Boden und viereckigem Segel. Es brachte die Weinfässer den Fluss hinunter und wurde mit einem sehr langen Ruder am Heck gesteuert.', it: 'Il rabelo è una barca tipica del Douro, a fondo piatto e vela quadra. Portava le botti di vino lungo il fiume e si governava con un remo molto lungo, a poppa.'
+    de: 'Das Rabelo ist ein typisches Boot des Douro, mit flachem Boden und viereckigem Segel. Es brachte die Weinfässer den Fluss hinunter und wurde mit einem sehr langen Ruder am Heck gesteuert.', it: 'Il rabelo è una barca tipica del Douro, a fondo piatto e vela quadra. Portava le botti di vino lungo il fiume e si governava con un remo molto lungo, a poppa.', uk: 'Rabelo — типовий човен Douro з пласким дном і прямим вітрилом. Він возив бочки вина вниз по річці, а керували ним дуже довгим веслом на кормі.'
   }
 });
 
@@ -845,13 +845,13 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'rabelo_gaia',
   nivelMinimo: 23,
-  titulo: { pt: 'Do Douro às caves de Gaia', en: 'From the Douro to the Gaia Cellars', es: 'Del Duero a las bodegas de Gaia', fr: 'Du Douro aux caves de Gaia', de: 'Vom Douro zu den Kellern von Gaia', it: 'Dal Douro alle cantine di Gaia' },
+  titulo: { pt: 'Do Douro às caves de Gaia', en: 'From the Douro to the Gaia Cellars', es: 'Del Duero a las bodegas de Gaia', fr: 'Du Douro aux caves de Gaia', de: 'Vom Douro zu den Kellern von Gaia', it: 'Dal Douro alle cantine di Gaia', uk: 'Від Douro до винних погребів Gaia' },
   texto: {
     pt: 'Os rabelos levavam as pipas de vinho das vinhas do Alto Douro até às caves de Vila Nova de Gaia, em frente ao Porto. É lá que o vinho do Porto envelhece, antes de seguir para o mundo.',
     en: 'The rabelos carried the wine barrels from the Alto Douro vineyards to the cellars of Vila Nova de Gaia, across from Porto. That is where Port wine ages, before travelling on to the world.',
     es: 'Los rabelos llevaban las pipas de vino desde las viñas del Alto Duero hasta las bodegas de Vila Nova de Gaia, frente a Oporto. Allí envejece el vino de Oporto, antes de seguir hacia el mundo.',
     fr: 'Les rabelos transportaient les pipes de vin des vignes du Haut-Douro jusqu’aux caves de Vila Nova de Gaia, en face de Porto. C’est là que le vin de Porto vieillit, avant de partir vers le monde.',
-    de: 'Die Rabelos brachten die Weinfässer von den Weinbergen des Alto Douro zu den Kellern von Vila Nova de Gaia, gegenüber von Porto. Dort reift der Portwein, bevor er in die Welt hinausfährt.', it: 'I rabelo portavano le botti di vino dalle vigne dell’Alto Douro fino alle cantine di Vila Nova de Gaia, di fronte a Porto. È lì che il vino di Porto invecchia, prima di partire per il mondo.'
+    de: 'Die Rabelos brachten die Weinfässer von den Weinbergen des Alto Douro zu den Kellern von Vila Nova de Gaia, gegenüber von Porto. Dort reift der Portwein, bevor er in die Welt hinausfährt.', it: 'I rabelo portavano le botti di vino dalle vigne dell’Alto Douro fino alle cantine di Vila Nova de Gaia, di fronte a Porto. È lì che il vino di Porto invecchia, prima di partire per il mondo.', uk: 'Човни rabelo возили бочки вина з виноградників Alto Douro до винних погребів Vila Nova de Gaia, навпроти Porto. Саме там старіє портвейн, перш ніж вирушити у світ.'
   }
 });
 
@@ -860,12 +860,12 @@ dadosAcrescentar('enciclopedia', {
 dadosAcrescentar('enciclopedia', {
   id: 'rabelo_regata',
   nivelMinimo: 23,
-  titulo: { pt: 'A regata dos rabelos', en: 'The Rabelo Regatta', es: 'La regata de los rabelos', fr: 'La régate des rabelos', de: 'Die Rabelo-Regatta', it: 'La regata dei rabelo' },
+  titulo: { pt: 'A regata dos rabelos', en: 'The Rabelo Regatta', es: 'La regata de los rabelos', fr: 'La régate des rabelos', de: 'Die Rabelo-Regatta', it: 'La regata dei rabelo', uk: 'Регата човнів rabelo' },
   texto: {
     pt: 'Todos os anos, a 24 de junho, os rabelos fazem uma regata nas festas de São João do Porto. Em 2024 foi a 40.ª, com as velas erguidas e o nome de cada marca de vinho.',
     en: 'Every year, on 24 June, the rabelos hold a regatta during the São João festivities in Porto. In 2024 it was the 40th, with sails raised and the name of each wine brand.',
     es: 'Todos los años, el 24 de junio, los rabelos hacen una regata en las fiestas de San Juan de Oporto. En 2024 fue la 40.ª, con las velas izadas y el nombre de cada marca de vino.',
     fr: 'Chaque année, le 24 juin, les rabelos font une régate pendant les fêtes de la Saint-Jean à Porto. En 2024, c’était la 40ᵉ, avec les voiles hissées et le nom de chaque marque de vin.',
-    de: 'Jedes Jahr am 24. Juni veranstalten die Rabelos eine Regatta beim Johannisfest in Porto. 2024 war es die 40., mit gesetzten Segeln und dem Namen jeder Weinmarke.', it: 'Ogni anno, il 24 giugno, i rabelo fanno una regata durante le feste di San Giovanni di Porto. Nel 2024 è stata la 40.ª, con le vele spiegate e il nome di ogni marchio di vino.'
+    de: 'Jedes Jahr am 24. Juni veranstalten die Rabelos eine Regatta beim Johannisfest in Porto. 2024 war es die 40., mit gesetzten Segeln und dem Namen jeder Weinmarke.', it: 'Ogni anno, il 24 giugno, i rabelo fanno una regata durante le feste di San Giovanni di Porto. Nel 2024 è stata la 40.ª, con le vele spiegate e il nome di ogni marchio di vino.', uk: 'Щороку 24 червня човни rabelo влаштовують регату на святі São João у Porto. У 2024 році вона була 40-ю, з піднятими вітрилами й назвою кожної винної марки.'
   }
 });
