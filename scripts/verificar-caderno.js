@@ -44,10 +44,11 @@ const dia = function (n) { return '2026-' + String(1 + Math.floor(n / 28) % 12).
       const t = p[l];
       ok(t && typeof t.titulo === 'string' && t.titulo.trim() !== '' && typeof t.corpo === 'string' && t.corpo.trim() !== '', p.id + ' (' + l + '): titulo/corpo em falta ou vazios');
     });
-    // fr e de são opcionais (línguas escondidas até estar completa): se existir, tem de trazer titulo e corpo não vazios.
+    // fr, de e it são opcionais (línguas escondidas até estar completa): se existir, tem de trazer titulo e corpo não vazios.
     if (p.fr !== undefined) ok(p.fr && typeof p.fr.titulo === 'string' && p.fr.titulo.trim() !== '' && typeof p.fr.corpo === 'string' && p.fr.corpo.trim() !== '', p.id + ' (fr): titulo/corpo vazios');
     if (p.de !== undefined) ok(p.de && typeof p.de.titulo === 'string' && p.de.titulo.trim() !== '' && typeof p.de.corpo === 'string' && p.de.corpo.trim() !== '', p.id + ' (de): titulo/corpo vazios');
-    ok(Object.keys(p).filter(function (k) { return k !== 'fr' && k !== 'de'; }).sort().join() === ['alvo', 'autor', 'en', 'es', 'id', 'pt', 'raridade'].sort().join(), p.id + ': campos inesperados: ' + Object.keys(p));
+    if (p.it !== undefined) ok(p.it && typeof p.it.titulo === 'string' && p.it.titulo.trim() !== '' && typeof p.it.corpo === 'string' && p.it.corpo.trim() !== '', p.id + ' (it): titulo/corpo vazios');
+    ok(Object.keys(p).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it'; }).sort().join() === ['alvo', 'autor', 'en', 'es', 'id', 'pt', 'raridade'].sort().join(), p.id + ': campos inesperados: ' + Object.keys(p));
   });
   // Os alvos do Caderno são os mesmos da pista dos porcos.
   const assaltos = vm.createContext({ URLSearchParams: URLSearchParams, location: { search: '' } });

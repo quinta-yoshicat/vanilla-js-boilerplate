@@ -228,8 +228,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'dona_amelia',
     nivelMinimo: 7,
-    nome: { pt: 'Dona Amélia', en: 'Dona Amélia', es: 'Dona Amélia', fr: 'Mme Amélia', de: 'Dona Amélia' },
-    papel: { pt: 'queijeira de Azeitão', en: 'Azeitão cheesemaker', es: 'quesera de Azeitão', fr: 'fromagère d’Azeitão', de: 'Käserin aus Azeitão' },
+    nome: { pt: 'Dona Amélia', en: 'Dona Amélia', es: 'Dona Amélia', fr: 'Mme Amélia', de: 'Dona Amélia', it: 'Dona Amélia' },
+    papel: { pt: 'queijeira de Azeitão', en: 'Azeitão cheesemaker', es: 'quesera de Azeitão', fr: 'fromagère d’Azeitão', de: 'Käserin aus Azeitão', it: 'casara di Azeitão' },
     cara: 'assets/personagens/vizinha_amelia.jpg',
     caraPendente: false,
     bem: 'queijo_azeitao',
@@ -239,7 +239,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Leite de ovelha e flor de cardo, que nasce sozinha no monte. O resto é paciência.',
           en: 'Sheep\'s milk and thistle flower, which grows wild on the hillside. The rest is patience.',
-          es: 'Leche de oveja y flor de cardo, que nace sola en el monte. Lo demás es paciencia.', fr: 'Du lait de brebis et de la fleur de chardon, qui pousse toute seule sur la colline. Le reste, c’est de la patience.', de: 'Schafsmilch und Distelblüte, die von allein auf dem Hügel wächst. Der Rest ist Geduld.'
+          es: 'Leche de oveja y flor de cardo, que nace sola en el monte. Lo demás es paciencia.', fr: 'Du lait de brebis et de la fleur de chardon, qui pousse toute seule sur la colline. Le reste, c’est de la patience.', de: 'Schafsmilch und Distelblüte, die von allein auf dem Hügel wächst. Der Rest ist Geduld.', it: 'Latte di pecora e fiore di cardo, che nasce da solo sul monte. Il resto è pazienza.'
         },
         fonte: ['agroportal_dop', 'agroportal_988711']
       },
@@ -248,7 +248,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Dizem que foi um senhor da Beira que trouxe as ovelhas, com saudades da sua terra.',
           en: 'They say a gentleman from the Beira brought the sheep, homesick for his homeland.',
-          es: 'Dicen que fue un señor de la Beira quien trajo las ovejas, con morriña de su tierra.', fr: 'On dit que c’est un monsieur de la Beira qui a amené les brebis, le mal du pays au cœur.', de: 'Man sagt, ein Herr aus der Beira habe die Schafe mitgebracht, mit Heimweh nach seiner Heimat.'
+          es: 'Dicen que fue un señor de la Beira quien trajo las ovejas, con morriña de su tierra.', fr: 'On dit que c’est un monsieur de la Beira qui a amené les brebis, le mal du pays au cœur.', de: 'Man sagt, ein Herr aus der Beira habe die Schafe mitgebracht, mit Heimweh nach seiner Heimat.', it: 'Dicono che sia stato un signore della Beira a portare le pecore, con la nostalgia della sua terra.'
         },
         fonte: ['agroportal_988711', 'agroportal_dop']
       },
@@ -257,7 +257,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Pasta amanteigada e um picante no fim. Quem prova, volta.',
           en: 'A buttery paste with a little kick at the end. Whoever tastes it comes back.',
-          es: 'Pasta mantecosa y un picante al final. Quien lo prueba, vuelve.', fr: 'Une pâte beurrée et un petit piquant en finale. Qui y goûte revient.', de: 'Eine butterweiche Paste und ein kleines Prickeln zum Schluss. Wer sie probiert, kommt wieder.'
+          es: 'Pasta mantecosa y un picante al final. Quien lo prueba, vuelve.', fr: 'Une pâte beurrée et un petit piquant en finale. Qui y goûte revient.', de: 'Eine butterweiche Paste und ein kleines Prickeln zum Schluss. Wer sie probiert, kommt wieder.', it: 'Pasta burrosa e un piccolo piccante alla fine. Chi lo assaggia, ritorna.'
         },
         fonte: ['kiwa_queijos_dop', 'agroportal_dop']
       }
@@ -266,7 +266,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Queijo por uvas da Quinta? Combinado.',
         en: 'Cheese for Quinta grapes? Deal.',
-        es: '¿Queso por uvas de la Quinta? Trato hecho.', fr: 'Du fromage contre des raisins de la Quinta ? Marché conclu.', de: 'Käse für Trauben von der Quinta? Abgemacht.'
+        es: '¿Queso por uvas de la Quinta? Trato hecho.', fr: 'Du fromage contre des raisins de la Quinta ? Marché conclu.', de: 'Käse für Trauben von der Quinta? Abgemacht.', it: 'Formaggio in cambio di uve della Quinta? Affare fatto.'
       },
       semFacto: true
     }
@@ -274,8 +274,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'sr_joaquim',
     nivelMinimo: 7,
-    nome: { pt: 'Sr. Joaquim', en: 'Mr. Joaquim', es: 'Sr. Joaquim', fr: 'M. Joaquim', de: 'Herr Joaquim' },
-    papel: { pt: 'salineiro do Sado', en: 'Sado salt worker', es: 'salinero del Sado', fr: 'saunier du Sado', de: 'Salzbauer vom Sado' },
+    nome: { pt: 'Sr. Joaquim', en: 'Mr. Joaquim', es: 'Sr. Joaquim', fr: 'M. Joaquim', de: 'Herr Joaquim', it: 'Signor Joaquim' },
+    papel: { pt: 'salineiro do Sado', en: 'Sado salt worker', es: 'salinero del Sado', fr: 'saunier du Sado', de: 'Salzbauer vom Sado', it: 'salinaro del Sado' },
     cara: 'assets/personagens/vizinho_joaquim.jpg',
     caraPendente: false,
     bem: 'sal_sado',
@@ -285,7 +285,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O sal de Setúbal sempre teve fama de ser dos melhores. Dizem que é por lhe faltarem os sais magnesianos.',
           en: 'Setúbal salt has always had a reputation as one of the best. They say it is because it lacks magnesium salts.',
-          es: 'La sal de Setúbal siempre ha tenido fama de ser de las mejores. Dicen que es porque le faltan las sales magnésicas.', fr: 'Le sel de Setúbal a toujours eu la réputation d’être l’un des meilleurs. On dit que c’est parce qu’il n’a pas de sels magnésiens.', de: 'Das Salz von Setúbal hatte schon immer den Ruf, eines der besten zu sein. Man sagt, das liege daran, dass ihm die Magnesiumsalze fehlen.'
+          es: 'La sal de Setúbal siempre ha tenido fama de ser de las mejores. Dicen que es porque le faltan las sales magnésicas.', fr: 'Le sel de Setúbal a toujours eu la réputation d’être l’un des meilleurs. On dit que c’est parce qu’il n’a pas de sels magnésiens.', de: 'Das Salz von Setúbal hatte schon immer den Ruf, eines der besten zu sein. Man sagt, das liege daran, dass ihm die Magnesiumsalze fehlen.', it: 'Il sale di Setúbal ha sempre avuto fama di essere tra i migliori. Dicono che sia perché gli mancano i sali magnesiaci.'
         },
         fonte: ['infopedia_estuario_sado']
       },
@@ -294,7 +294,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'As salinas ainda ocupam as margens do Sado, da Mitrena ao Pontal. Trabalho de sol e paciência.',
           en: 'The salt pans still line the banks of the Sado, from Mitrena to Pontal. Work of sun and patience.',
-          es: 'Las salinas todavía ocupan las orillas del Sado, de Mitrena a Pontal. Trabajo de sol y paciencia.', fr: 'Les salines occupent encore les rives du Sado, de la Mitrena au Pontal. Un travail de soleil et de patience.', de: 'Die Salinen säumen noch immer die Ufer des Sado, von Mitrena bis Pontal. Arbeit aus Sonne und Geduld.'
+          es: 'Las salinas todavía ocupan las orillas del Sado, de Mitrena a Pontal. Trabajo de sol y paciencia.', fr: 'Les salines occupent encore les rives du Sado, de la Mitrena au Pontal. Un travail de soleil et de patience.', de: 'Die Salinen säumen noch immer die Ufer des Sado, von Mitrena bis Pontal. Arbeit aus Sonne und Geduld.', it: 'Le saline occupano ancora le rive del Sado, da Mitrena al Pontal. Un lavoro di sole e di pazienza.'
         },
         fonte: ['infopedia_estuario_sado']
       },
@@ -303,7 +303,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Alcácer do Sal tem o sal no nome. Foi outrora um grande centro produtor.',
           en: 'Alcácer do Sal has salt in its name. It was once a major production centre.',
-          es: 'Alcácer do Sal lleva la sal en el nombre. Fue en otro tiempo un gran centro productor.', fr: 'Alcácer do Sal porte le sel dans son nom. Ce fut jadis un grand centre de production.', de: 'Alcácer do Sal trägt das Salz im Namen. Es war einst ein großes Erzeugerzentrum.'
+          es: 'Alcácer do Sal lleva la sal en el nombre. Fue en otro tiempo un gran centro productor.', fr: 'Alcácer do Sal porte le sel dans son nom. Ce fut jadis un grand centre de production.', de: 'Alcácer do Sal trägt das Salz im Namen. Es war einst ein großes Erzeugerzentrum.', it: 'Alcácer do Sal ha il sale nel nome. Un tempo fu un grande centro di produzione.'
         },
         fonte: ['infopedia_alcacer_do_sal']
       }
@@ -312,7 +312,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Sal por uvas? Há troca.',
         en: 'Salt for grapes? It\'s a trade.',
-        es: '¿Sal por uvas? Hay trato.', fr: 'Du sel contre des raisins ? Ça se fait.', de: 'Salz gegen Trauben? Das lässt sich machen.'
+        es: '¿Sal por uvas? Hay trato.', fr: 'Du sel contre des raisins ? Ça se fait.', de: 'Salz gegen Trauben? Das lässt sich machen.', it: 'Sale in cambio di uve? Si può fare.'
       },
       semFacto: true
     }
@@ -320,8 +320,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'tomas',
     nivelMinimo: 7,
-    nome: { pt: 'Tomás', en: 'Tomás', es: 'Tomás', fr: 'Tomás', de: 'Tomás' },
-    papel: { pt: 'apicultor de Sesimbra', en: 'Sesimbra beekeeper', es: 'apicultor de Sesimbra', fr: 'apiculteur de Sesimbra', de: 'Imker aus Sesimbra' },
+    nome: { pt: 'Tomás', en: 'Tomás', es: 'Tomás', fr: 'Tomás', de: 'Tomás', it: 'Tomás' },
+    papel: { pt: 'apicultor de Sesimbra', en: 'Sesimbra beekeeper', es: 'apicultor de Sesimbra', fr: 'apiculteur de Sesimbra', de: 'Imker aus Sesimbra', it: 'apicoltore di Sesimbra' },
     cara: 'assets/personagens/vizinho_tomas.jpg',
     caraPendente: false,
     bem: 'mel_sesimbra',
@@ -332,7 +332,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O mel daqui sabe ao que as abelhas encontram: alecrim, tomilho, orégãos, murta, esteva e rosmaninho.',
           en: 'The honey here tastes of whatever the bees find: rosemary, thyme, oregano, myrtle, rockrose and lavender.',
-          es: 'La miel de aquí sabe a lo que encuentran las abejas: romero, tomillo, orégano, mirto, jara y cantueso.', fr: 'Le miel d’ici a le goût de ce que les abeilles trouvent : romarin, thym, origan, myrte, ciste et lavande papillon.', de: 'Der Honig von hier schmeckt nach dem, was die Bienen finden: Rosmarin, Thymian, Oregano, Myrte, Zistrose und Schopflavendel.'
+          es: 'La miel de aquí sabe a lo que encuentran las abejas: romero, tomillo, orégano, mirto, jara y cantueso.', fr: 'Le miel d’ici a le goût de ce que les abeilles trouvent : romarin, thym, origan, myrte, ciste et lavande papillon.', de: 'Der Honig von hier schmeckt nach dem, was die Bienen finden: Rosmarin, Thymian, Oregano, Myrte, Zistrose und Schopflavendel.', it: 'Il miele di qui sa di ciò che le api trovano: rosmarino, timo, origano, mirto, cisto e lavanda selvatica.'
         },
         fonte: ['zimbramel']
       },
@@ -341,7 +341,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Em Sesimbra há uma feira do mel desde 1999, a Zimbramel. Há cera, favos e doçaria.',
           en: 'In Sesimbra there has been a honey fair since 1999, the Zimbramel. There is wax, honeycomb and sweets.',
-          es: 'En Sesimbra hay una feria de la miel desde 1999, la Zimbramel. Hay cera, panales y dulces.', fr: 'À Sesimbra, il y a une foire du miel depuis 1999, la Zimbramel. On y trouve de la cire, des rayons et des douceurs.', de: 'In Sesimbra gibt es seit 1999 eine Honigmesse, die Zimbramel. Es gibt Wachs, Waben und Süßes.'
+          es: 'En Sesimbra hay una feria de la miel desde 1999, la Zimbramel. Hay cera, panales y dulces.', fr: 'À Sesimbra, il y a une foire du miel depuis 1999, la Zimbramel. On y trouve de la cire, des rayons et des douceurs.', de: 'In Sesimbra gibt es seit 1999 eine Honigmesse, die Zimbramel. Es gibt Wachs, Waben und Süßes.', it: 'A Sesimbra c’è una fiera del miele dal 1999, la Zimbramel. Ci sono cera, favi e dolci.'
         },
         fonte: ['zimbramel']
       },
@@ -350,7 +350,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Abelhas e videiras entendem-se bem, cada qual na sua flor.',
           en: 'Bees and vines get along well, each on its own flower.',
-          es: 'Abejas y viñas se entienden bien, cada cual en su flor.', fr: 'Les abeilles et les vignes s’entendent bien, chacune sur sa fleur.', de: 'Bienen und Reben verstehen sich gut, jede auf ihrer Blüte.'
+          es: 'Abejas y viñas se entienden bien, cada cual en su flor.', fr: 'Les abeilles et les vignes s’entendent bien, chacune sur sa fleur.', de: 'Bienen und Reben verstehen sich gut, jede auf ihrer Blüte.', it: 'Le api e le viti vanno d’accordo, ciascuna sul suo fiore.'
         },
         semFacto: true
       }
@@ -359,7 +359,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Mel por uvas? Combinado. Mas não conte às abelhas.',
         en: 'Honey for grapes? Deal. But don\'t tell the bees.',
-        es: '¿Miel por uvas? Trato hecho. Pero no se lo cuente a las abejas.', fr: 'Du miel contre des raisins ? Marché conclu. Mais ne le dites pas aux abeilles.', de: 'Honig gegen Trauben? Abgemacht. Aber sag es nicht den Bienen weiter.'
+        es: '¿Miel por uvas? Trato hecho. Pero no se lo cuente a las abejas.', fr: 'Du miel contre des raisins ? Marché conclu. Mais ne le dites pas aux abeilles.', de: 'Honig gegen Trauben? Abgemacht. Aber sag es nicht den Bienen weiter.', it: 'Miele in cambio di uve? Affare fatto. Ma non dirlo alle api.'
       },
       semFacto: true
     }
@@ -367,8 +367,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'sr_armindo',
     nivelMinimo: 7,
-    nome: { pt: 'Sr. Armindo', en: 'Mr. Armindo', es: 'Sr. Armindo', fr: 'M. Armindo', de: 'Herr Armindo' },
-    papel: { pt: 'pescador do Sado', en: 'Sado fisherman', es: 'pescador del Sado', fr: 'pêcheur du Sado', de: 'Fischer vom Sado' },
+    nome: { pt: 'Sr. Armindo', en: 'Mr. Armindo', es: 'Sr. Armindo', fr: 'M. Armindo', de: 'Herr Armindo', it: 'Signor Armindo' },
+    papel: { pt: 'pescador do Sado', en: 'Sado fisherman', es: 'pescador del Sado', fr: 'pêcheur du Sado', de: 'Fischer vom Sado', it: 'pescatore del Sado' },
     cara: 'assets/personagens/vizinho_armindo.jpg',
     caraPendente: false,
     bem: 'choco_sado',
@@ -378,7 +378,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Bom dia, vizinho. Pesco no Sado desde miúdo, cá pelos lados do Possanco. Já somos poucos e de cabelo branco, mas o estuário ainda dá de comer a muita gente.',
           en: 'Good morning, neighbour. I\'ve fished the Sado since I was a boy, around Possanco. There are few of us left, and white-haired, but the estuary still feeds many people.',
-          es: 'Buenos días, vecino. Pesco en el Sado desde niño, por los lados de Possanco. Quedamos pocos y de pelo blanco, pero el estuario aún da de comer a mucha gente.', fr: 'Bonjour à toi. Je pêche dans le Sado depuis tout petit, du côté du Possanco. Nous ne sommes plus beaucoup et nous avons les cheveux blancs, mais l’estuaire nourrit encore bien du monde.', de: 'Guten Tag, Nachbar. Ich fische seit Kindertagen im Sado, hier bei Possanco. Wir sind nur noch wenige und haben weißes Haar, aber die Flussmündung ernährt noch viele Menschen.'
+          es: 'Buenos días, vecino. Pesco en el Sado desde niño, por los lados de Possanco. Quedamos pocos y de pelo blanco, pero el estuario aún da de comer a mucha gente.', fr: 'Bonjour à toi. Je pêche dans le Sado depuis tout petit, du côté du Possanco. Nous ne sommes plus beaucoup et nous avons les cheveux blancs, mais l’estuaire nourrit encore bien du monde.', de: 'Guten Tag, Nachbar. Ich fische seit Kindertagen im Sado, hier bei Possanco. Wir sind nur noch wenige und haben weißes Haar, aber die Flussmündung ernährt noch viele Menschen.', it: 'Buongiorno a te. Pesco nel Sado fin da bambino, qui dalle parti del Possanco. Siamo rimasti in pochi e con i capelli bianchi, ma l’estuario dà ancora da mangiare a molta gente.'
         },
         fonte: ['awards35_sado']
       },
@@ -387,7 +387,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O choco do Sado é pequeno e pede mais mastigação do que o que se vê por aí. Mas é daqui. Nos restaurantes, muitas vezes já vem congelado.',
           en: 'Sado cuttlefish is small and takes more chewing than the kind you see around. But it\'s ours. In restaurants, it often comes frozen.',
-          es: 'El choco del Sado es pequeño y pide más masticación que el que se ve por ahí. Pero es de aquí. En los restaurantes, muchas veces ya viene congelado.', fr: 'La seiche du Sado est petite et demande plus de mastication que celle qu’on voit ailleurs. Mais elle est d’ici. Dans les restaurants, elle arrive souvent déjà congelée.', de: 'Der Tintenfisch vom Sado ist klein und will mehr gekaut werden als der, den man anderswo sieht. Aber er ist von hier. In den Restaurants kommt er oft schon tiefgekühlt an.'
+          es: 'El choco del Sado es pequeño y pide más masticación que el que se ve por ahí. Pero es de aquí. En los restaurantes, muchas veces ya viene congelado.', fr: 'La seiche du Sado est petite et demande plus de mastication que celle qu’on voit ailleurs. Mais elle est d’ici. Dans les restaurants, elle arrive souvent déjà congelée.', de: 'Der Tintenfisch vom Sado ist klein und will mehr gekaut werden als der, den man anderswo sieht. Aber er ist von hier. In den Restaurants kommt er oft schon tiefgekühlt an.', it: 'La seppia del Sado è piccola e vuole più masticazione di quella che si vede in giro. Ma è di qui. Nei ristoranti spesso arriva già congelata.'
         },
         fonte: ['deco_choco_frito', 'turismo_lisboa_choco']
       },
@@ -396,7 +396,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Para guardar o peixe não há nada como o sal. Em Tróia, em frente a Setúbal, já os romanos salgavam peixe. Se me trouxeres sal do Sr. Joaquim, agradeço.',
           en: 'Nothing keeps fish like salt. At Tróia, across from Setúbal, the Romans were already salting fish. If you bring me salt from Mr. Joaquim, I\'d be grateful.',
-          es: 'Para conservar el pescado no hay nada como la sal. En Tróia, frente a Setúbal, ya los romanos salaban pescado. Si me traes sal del Sr. Joaquim, te lo agradezco.', fr: 'Pour conserver le poisson, rien ne vaut le sel. À Tróia, en face de Setúbal, les Romains salaient déjà le poisson. Si tu m’apportes du sel de M. Joaquim, merci.', de: 'Um Fisch zu konservieren, geht nichts über Salz. In Tróia, gegenüber von Setúbal, haben schon die Römer Fisch gesalzen. Wenn Du mir Salz von Herrn Joaquim bringst, bin ich Dir dankbar.'
+          es: 'Para conservar el pescado no hay nada como la sal. En Tróia, frente a Setúbal, ya los romanos salaban pescado. Si me traes sal del Sr. Joaquim, te lo agradezco.', fr: 'Pour conserver le poisson, rien ne vaut le sel. À Tróia, en face de Setúbal, les Romains salaient déjà le poisson. Si tu m’apportes du sel de M. Joaquim, merci.', de: 'Um Fisch zu konservieren, geht nichts über Salz. In Tróia, gegenüber von Setúbal, haben schon die Römer Fisch gesalzen. Wenn Du mir Salz von Herrn Joaquim bringst, bin ich Dir dankbar.', it: 'Per conservare il pesce non c’è niente come il sale. A Tróia, di fronte a Setúbal, già i Romani salavano il pesce. Se mi porti del sale dal signor Joaquim, te ne sono grato.'
         },
         fonte: ['ancient_history_troia']
       }
@@ -405,7 +405,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Um choco do Sado por umas uvas? Pequeno, mas é nosso.',
         en: 'A Sado cuttlefish for some grapes? Small, but ours.',
-        es: '¿Un choco del Sado por unas uvas? Pequeño, pero nuestro.', fr: 'Une seiche du Sado contre quelques raisins ? Petite, mais c’est la nôtre.', de: 'Ein Tintenfisch vom Sado für ein paar Trauben? Klein, aber er gehört uns.'
+        es: '¿Un choco del Sado por unas uvas? Pequeño, pero nuestro.', fr: 'Une seiche du Sado contre quelques raisins ? Petite, mais c’est la nôtre.', de: 'Ein Tintenfisch vom Sado für ein paar Trauben? Klein, aber er gehört uns.', it: 'Una seppia del Sado in cambio di qualche uva? Piccola, ma è nostra.'
       },
       semFacto: true
     }
@@ -413,8 +413,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'dona_natalia',
     nivelMinimo: 14,
-    nome: { pt: 'Dona Natália', en: 'Dona Natália', es: 'Dona Natália', fr: 'Mme Natália', de: 'Dona Natália' },
-    papel: { pt: 'pasteleira de Azeitão', en: 'Azeitão pastry cook', es: 'pastelera de Azeitão', fr: 'pâtissière d’Azeitão', de: 'Konditorin aus Azeitão' },
+    nome: { pt: 'Dona Natália', en: 'Dona Natália', es: 'Dona Natália', fr: 'Mme Natália', de: 'Dona Natália', it: 'Dona Natália' },
+    papel: { pt: 'pasteleira de Azeitão', en: 'Azeitão pastry cook', es: 'pastelera de Azeitão', fr: 'pâtissière d’Azeitão', de: 'Konditorin aus Azeitão', it: 'pasticcera di Azeitão' },
     cara: 'assets/personagens/vizinha_natalia.jpg',
     caraPendente: false,
     bem: 'torta_azeitao',
@@ -424,7 +424,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'A torta de Azeitão é um bolo fino, enrolado com doce de ovos e polvilhado com canela.',
           en: 'Torta de Azeitão is a thin sponge, rolled up with egg custard and dusted with cinnamon.',
-          es: 'La torta de Azeitão es un bizcocho fino, enrollado con dulce de huevo y espolvoreado con canela.', fr: 'La torta d’Azeitão est un gâteau fin, roulé avec de la confiture d’œufs et saupoudré de cannelle.', de: 'Die Torta de Azeitão ist ein dünner Kuchen, mit Eiercreme aufgerollt und mit Zimt bestäubt.'
+          es: 'La torta de Azeitão es un bizcocho fino, enrollado con dulce de huevo y espolvoreado con canela.', fr: 'La torta d’Azeitão est un gâteau fin, roulé avec de la confiture d’œufs et saupoudré de cannelle.', de: 'Die Torta de Azeitão ist ein dünner Kuchen, mit Eiercreme aufgerollt und mit Zimt bestäubt.', it: 'La torta di Azeitão è un dolce sottile, arrotolato con crema d’uovo e spolverato di cannella.'
         },
         fonte: ['e_konomista_torta', 'fodors_azeitao']
       },
@@ -433,7 +433,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Diz-se que nasceu aqui, em Azeitão, numa família de pasteleiros, no fim do século XIX.',
           en: 'They say it was born right here in Azeitão, in a family of pastry makers, at the end of the 19th century.',
-          es: 'Dicen que nació aquí, en Azeitão, en una familia de pasteleros, a finales del siglo XIX.', fr: 'On dit qu’elle est née ici, à Azeitão, dans une famille de pâtissiers, à la fin du XIXe siècle.', de: 'Man sagt, sie sei hier in Azeitão entstanden, in einer Konditorfamilie, Ende des 19. Jahrhunderts.'
+          es: 'Dicen que nació aquí, en Azeitão, en una familia de pasteleros, a finales del siglo XIX.', fr: 'On dit qu’elle est née ici, à Azeitão, dans une famille de pâtissiers, à la fin du XIXe siècle.', de: 'Man sagt, sie sei hier in Azeitão entstanden, in einer Konditorfamilie, Ende des 19. Jahrhunderts.', it: 'Si dice che sia nata qui, ad Azeitão, in una famiglia di pasticceri, alla fine dell’Ottocento.'
         },
         fonte: ['e_konomista_torta', 'destination_eat_drink_torta']
       },
@@ -442,7 +442,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Com um cálice de Moscatel ao lado, nem se fala!',
           en: "With a glass of Moscatel beside it, you can't beat it!",
-          es: '¡Con una copita de Moscatel al lado, no hay nada igual!', fr: 'Avec un petit verre de Moscatel à côté, ne m’en parle pas !', de: 'Mit einem Gläschen Moscatel dazu, da kannst Du Dir den Rest sparen!'
+          es: '¡Con una copita de Moscatel al lado, no hay nada igual!', fr: 'Avec un petit verre de Moscatel à côté, ne m’en parle pas !', de: 'Mit einem Gläschen Moscatel dazu, da kannst Du Dir den Rest sparen!', it: 'Con un calice di Moscatel accanto, non c’è niente di meglio!'
         },
         semFacto: true
       }
@@ -451,7 +451,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá uma torta, vizinho! Fresquinha, ainda a cheirar a canela.',
         en: 'Take a torta, neighbour! Fresh, still smelling of cinnamon.',
-        es: '¡Llévate una torta, vecino! Fresquita, todavía huele a canela.', fr: 'Tiens, prends une torta ! Toute fraîche, elle sent encore la cannelle.', de: 'Nimm eine Torta mit, Nachbar! Ganz frisch, sie duftet noch nach Zimt.'
+        es: '¡Llévate una torta, vecino! Fresquita, todavía huele a canela.', fr: 'Tiens, prends une torta ! Toute fraîche, elle sent encore la cannelle.', de: 'Nimm eine Torta mit, Nachbar! Ganz frisch, sie duftet noch nach Zimt.', it: 'Portati via una torta! Freschissima, profuma ancora di cannella.'
       },
       semFacto: true
     }
@@ -459,8 +459,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'sr_albano',
     nivelMinimo: 17,
-    nome: { pt: 'Sr. Albano', en: 'Mr. Albano', es: 'Sr. Albano', fr: 'M. Albano', de: 'Herr Albano' },
-    papel: { pt: 'apanhador de pinha de Alcácer', en: 'Alcácer pine cone picker', es: 'recolector de piñas de Alcácer', fr: 'ramasseur de pommes de pin d’Alcácer', de: 'Pinienzapfensammler aus Alcácer' },
+    nome: { pt: 'Sr. Albano', en: 'Mr. Albano', es: 'Sr. Albano', fr: 'M. Albano', de: 'Herr Albano', it: 'Signor Albano' },
+    papel: { pt: 'apanhador de pinha de Alcácer', en: 'Alcácer pine cone picker', es: 'recolector de piñas de Alcácer', fr: 'ramasseur de pommes de pin d’Alcácer', de: 'Pinienzapfensammler aus Alcácer', it: 'raccoglitore di pigne di Alcácer' },
     cara: 'assets/personagens/vizinho_albano.jpg',
     caraPendente: false,
     bem: 'pinhao_alcacer',
@@ -470,7 +470,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O pinhão é a semente do pinheiro-manso: cada pinha guarda-o lá dentro.',
           en: 'The pine nut is the seed of the stone pine: each cone keeps it inside.',
-          es: 'El piñón es la semilla del pino piñonero: cada piña lo guarda dentro.', fr: 'Le pignon est la graine du pin pignon : chaque pomme de pin le garde à l’intérieur.', de: 'Der Pinienkern ist der Samen der Schirmpinie: Jeder Zapfen birgt ihn in seinem Inneren.'
+          es: 'El piñón es la semilla del pino piñonero: cada piña lo guarda dentro.', fr: 'Le pignon est la graine du pin pignon : chaque pomme de pin le garde à l’intérieur.', de: 'Der Pinienkern ist der Samen der Schirmpinie: Jeder Zapfen birgt ihn in seinem Inneren.', it: 'Il pinolo è il seme del pino domestico: ogni pigna lo custodisce al suo interno.'
         },
         fonte: ['agroportal_pinhao', 'ipb_pinhao']
       },
@@ -479,7 +479,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Aqui em Alcácer dizem que esta terra é o «solar do pinhão».',
           en: "Here in Alcácer they say this land is the 'home of the pine nut'.",
-          es: "Aquí en Alcácer dicen que esta tierra es el 'solar del piñón'.", fr: 'Ici, à Alcácer, on dit que cette terre est le « fief du pignon ».', de: 'Hier in Alcácer sagt man, dieses Land sei das «Stammhaus des Pinienkerns».'
+          es: "Aquí en Alcácer dicen que esta tierra es el 'solar del piñón'.", fr: 'Ici, à Alcácer, on dit que cette terre est le « fief du pignon ».', de: 'Hier in Alcácer sagt man, dieses Land sei das «Stammhaus des Pinienkerns».', it: 'Qui ad Alcácer dicono che questa terra è la «culla del pinolo».'
         },
         fonte: ['agroportal_pinheiro_manso', 'agroportal_pinhao_alcacer']
       },
@@ -488,7 +488,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Ainda há quem apanhe a pinha à mão, subindo às árvores com ferramentas próprias.',
           en: 'There are still people who pick the cones by hand, climbing the trees with special tools.',
-          es: 'Todavía hay quien recoge las piñas a mano, subiendo a los árboles con herramientas propias.', fr: 'Il y a encore des gens qui ramassent les pommes de pin à la main, en grimpant aux arbres avec des outils spéciaux.', de: 'Es gibt noch Leute, die die Zapfen von Hand sammeln und mit eigenem Werkzeug auf die Bäume klettern.'
+          es: 'Todavía hay quien recoge las piñas a mano, subiendo a los árboles con herramientas propias.', fr: 'Il y a encore des gens qui ramassent les pommes de pin à la main, en grimpant aux arbres avec des outils spéciaux.', de: 'Es gibt noch Leute, die die Zapfen von Hand sammeln und mit eigenem Werkzeug auf die Bäume klettern.', it: 'C’è ancora chi raccoglie le pigne a mano, arrampicandosi sugli alberi con attrezzi appositi.'
         },
         fonte: ['oppla_pinha', 'agroportal_pinhao']
       }
@@ -497,7 +497,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá uns pinhões, vizinho! Fresquinhos, acabados de sair da pinha.',
         en: 'Take some pine nuts, neighbour! Fresh, straight out of the cone.',
-        es: '¡Llévate unos piñones, vecino! Frescos, recién salidos de la piña.', fr: 'Tiens, prends des pignons ! Tout frais, tout juste sortis de la pomme de pin.', de: 'Nimm ein paar Pinienkerne mit, Nachbar! Ganz frisch, gerade aus dem Zapfen.'
+        es: '¡Llévate unos piñones, vecino! Frescos, recién salidos de la piña.', fr: 'Tiens, prends des pignons ! Tout frais, tout juste sortis de la pomme de pin.', de: 'Nimm ein paar Pinienkerne mit, Nachbar! Ganz frisch, gerade aus dem Zapfen.', it: 'Portati via dei pinoli! Freschissimi, appena usciti dalla pigna.'
       },
       semFacto: true
     }
@@ -505,8 +505,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'dona_fernanda',
     nivelMinimo: 18,
-    nome: { pt: 'Dona Fernanda', en: 'Dona Fernanda', es: 'Dona Fernanda', fr: 'Mme Fernanda', de: 'Dona Fernanda' },
-    papel: { pt: 'arrozeira da Comporta', en: 'Comporta rice farmer', es: 'arrocera de la Comporta', fr: 'riziculteuse de la Comporta', de: 'Reisbäuerin aus Comporta' },
+    nome: { pt: 'Dona Fernanda', en: 'Dona Fernanda', es: 'Dona Fernanda', fr: 'Mme Fernanda', de: 'Dona Fernanda', it: 'Dona Fernanda' },
+    papel: { pt: 'arrozeira da Comporta', en: 'Comporta rice farmer', es: 'arrocera de la Comporta', fr: 'riziculteuse de la Comporta', de: 'Reisbäuerin aus Comporta', it: 'risaia della Comporta' },
     cara: 'assets/personagens/vizinha_fernanda.jpg',
     caraPendente: false,
     bem: 'arroz_sado',
@@ -516,7 +516,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O arroz cresce com os pés na água: os arrozais ficam alagados, junto ao estuário do Sado.',
           en: 'Rice grows with its feet in the water: the paddies are flooded, right by the Sado estuary.',
-          es: 'El arroz crece con los pies en el agua: los arrozales están inundados, junto al estuario del Sado.', fr: 'Le riz pousse les pieds dans l’eau : les rizières sont inondées, près de l’estuaire du Sado.', de: 'Der Reis wächst mit den Füßen im Wasser: Die Reisfelder stehen unter Wasser, an der Mündung des Sado.'
+          es: 'El arroz crece con los pies en el agua: los arrozales están inundados, junto al estuario del Sado.', fr: 'Le riz pousse les pieds dans l’eau : les rizières sont inondées, près de l’estuaire du Sado.', de: 'Der Reis wächst mit den Füßen im Wasser: Die Reisfelder stehen unter Wasser, an der Mündung des Sado.', it: 'Il riso cresce con i piedi nell’acqua: le risaie sono allagate, vicino all’estuario del Sado.'
         },
         fonte: ['agroportal_arroz_alcacer', 'uevora_arroz']
       },
@@ -525,7 +525,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Aqui na Comporta, a antiga fábrica de descasque é hoje o Museu do Arroz.',
           en: 'Here in Comporta, the old rice-hulling factory is now the Rice Museum.',
-          es: 'Aquí en la Comporta, la antigua fábrica de descascarillado es hoy el Museo del Arroz.', fr: 'Ici, à la Comporta, l’ancienne usine de décorticage est aujourd’hui le Musée du Riz.', de: 'Hier in Comporta ist die alte Schälfabrik heute das Reismuseum.'
+          es: 'Aquí en la Comporta, la antigua fábrica de descascarillado es hoy el Museo del Arroz.', fr: 'Ici, à la Comporta, l’ancienne usine de décorticage est aujourd’hui le Musée du Riz.', de: 'Hier in Comporta ist die alte Schälfabrik heute das Reismuseum.', it: 'Qui alla Comporta, la vecchia fabbrica di sbramatura è oggi il Museo del Riso.'
         },
         fonte: ['visitportugal_museu_arroz', 'catavino_arroz']
       },
@@ -534,7 +534,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Os portugueses são os maiores comedores de arroz da Europa!',
           en: 'The Portuguese eat more rice per person than anyone else in Europe!',
-          es: '¡Los portugueses son los que más arroz comen de toda Europa!', fr: 'Les Portugais sont les plus grands mangeurs de riz d’Europe !', de: 'Die Portugiesen sind die größten Reisesser Europas!'
+          es: '¡Los portugueses son los que más arroz comen de toda Europa!', fr: 'Les Portugais sont les plus grands mangeurs de riz d’Europe !', de: 'Die Portugiesen sind die größten Reisesser Europas!', it: 'I portoghesi sono i più grandi mangiatori di riso d’Europa!'
         },
         fonte: ['iniav_arroz', 'observador_arroz']
       }
@@ -543,7 +543,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá um pacote de arroz, vizinho! Do bom carolino do Sado.',
         en: 'Take a bag of rice, neighbour! Good Sado carolino.',
-        es: '¡Llévate un paquete de arroz, vecino! Del buen carolino del Sado.', fr: 'Tiens, prends un paquet de riz ! Du bon carolino du Sado.', de: 'Nimm eine Packung Reis mit, Nachbar! Guter Carolino-Reis vom Sado.'
+        es: '¡Llévate un paquete de arroz, vecino! Del buen carolino del Sado.', fr: 'Tiens, prends un paquet de riz ! Du bon carolino du Sado.', de: 'Nimm eine Packung Reis mit, Nachbar! Guter Carolino-Reis vom Sado.', it: 'Portati via un pacco di riso! Del buon carolino del Sado.'
       },
       semFacto: true
     }
@@ -551,8 +551,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'sr_anselmo',
     nivelMinimo: 19,
-    nome: { pt: 'Sr. Anselmo', en: 'Mr. Anselmo', es: 'Sr. Anselmo', fr: 'M. Anselmo', de: 'Herr Anselmo' },
-    papel: { pt: 'tirador de cortiça do montado', en: 'cork stripper of the montado', es: 'sacador de corcho del montado', fr: 'leveur de liège du montado', de: 'Korkschäler aus dem Montado' },
+    nome: { pt: 'Sr. Anselmo', en: 'Mr. Anselmo', es: 'Sr. Anselmo', fr: 'M. Anselmo', de: 'Herr Anselmo', it: 'Signor Anselmo' },
+    papel: { pt: 'tirador de cortiça do montado', en: 'cork stripper of the montado', es: 'sacador de corcho del montado', fr: 'leveur de liège du montado', de: 'Korkschäler aus dem Montado', it: 'decorticatore di sughero del montado' },
     cara: 'assets/personagens/vizinho_anselmo.jpg',
     caraPendente: false,
     bem: 'cortica_montado',
@@ -562,7 +562,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'A cortiça não se apanha, tira-se: com um machado, de nove em nove anos.',
           en: "Cork isn't picked, it's stripped: with an axe, every nine years.",
-          es: 'El corcho no se coge, se saca: con un hacha, cada nueve años.', fr: 'Le liège ne se ramasse pas, il se lève : à la hache, tous les neuf ans.', de: 'Kork pflückt man nicht, man schält ihn: mit einer Axt, alle neun Jahre.'
+          es: 'El corcho no se coge, se saca: con un hacha, cada nueve años.', fr: 'Le liège ne se ramasse pas, il se lève : à la hache, tous les neuf ans.', de: 'Kork pflückt man nicht, man schält ihn: mit einer Axt, alle neun Jahre.', it: 'Il sughero non si raccoglie, si stacca: con un’ascia, ogni nove anni.'
         },
         fonte: ['dn_tirar_cortica', 'amorim_tiradia']
       },
@@ -571,7 +571,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Quando acabamos, marcamos o tronco com o último algarismo do ano, para saber quando volta a vez.',
           en: "When we finish, we mark the trunk with the last digit of the year, so we know when it's time again.",
-          es: 'Cuando terminamos, marcamos el tronco con la última cifra del año, para saber cuándo vuelve a tocar.', fr: 'Quand on a fini, on marque le tronc avec le dernier chiffre de l’année, pour savoir quand revient le tour.', de: 'Wenn wir fertig sind, markieren wir den Stamm mit der letzten Ziffer des Jahres, um zu wissen, wann er wieder dran ist.'
+          es: 'Cuando terminamos, marcamos el tronco con la última cifra del año, para saber cuándo vuelve a tocar.', fr: 'Quand on a fini, on marque le tronc avec le dernier chiffre de l’année, pour savoir quand revient le tour.', de: 'Wenn wir fertig sind, markieren wir den Stamm mit der letzten Ziffer des Jahres, um zu wissen, wann er wieder dran ist.', it: 'Quando abbiamo finito, segniamo il tronco con l’ultima cifra dell’anno, per sapere quando tocca di nuovo.'
         },
         fonte: ['agroportal_sobreiro', 'dn_tirar_cortica']
       },
@@ -580,7 +580,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Só a partir da terceira tirada é que a cortiça serve para rolhas.',
           en: 'Only from the third stripping on is the cork good enough for stoppers.',
-          es: 'Solo a partir de la tercera saca sirve el corcho para tapones.', fr: 'Ce n’est qu’à partir de la troisième levée que le liège sert à faire des bouchons.', de: 'Erst ab der dritten Schälung taugt der Kork für Flaschenkorken.'
+          es: 'Solo a partir de la tercera saca sirve el corcho para tapones.', fr: 'Ce n’est qu’à partir de la troisième levée que le liège sert à faire des bouchons.', de: 'Erst ab der dritten Schälung taugt der Kork für Flaschenkorken.', it: 'Solo dalla terza decorticazione il sughero serve per i tappi.'
         },
         fonte: ['sapo24_cortica', 'amorim_manual_rolhas']
       }
@@ -589,7 +589,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá um bocado de cortiça, vizinho! Ainda cheira a mato.',
         en: 'Take a piece of cork, neighbour! It still smells of the woods.',
-        es: '¡Llévate un trozo de corcho, vecino! Todavía huele a monte.', fr: 'Tiens, prends un morceau de liège ! Il sent encore la brousse.', de: 'Nimm ein Stück Kork mit, Nachbar! Er riecht noch nach Wald.'
+        es: '¡Llévate un trozo de corcho, vecino! Todavía huele a monte.', fr: 'Tiens, prends un morceau de liège ! Il sent encore la brousse.', de: 'Nimm ein Stück Kork mit, Nachbar! Er riecht noch nach Wald.', it: 'Portati via un pezzo di sughero! Sa ancora di bosco.'
       },
       semFacto: true
     }
@@ -597,8 +597,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'dona_rosa',
     nivelMinimo: 11,
-    nome: { pt: 'Dona Rosa', en: 'Dona Rosa', es: 'Dona Rosa', fr: 'Mme Rosa', de: 'Dona Rosa' },
-    papel: { pt: 'apanhadora de ervas da Arrábida', en: 'Arrábida herb gatherer', es: 'recolectora de hierbas de la Arrábida', fr: 'cueilleuse d’herbes de l’Arrábida', de: 'Kräutersammlerin aus der Arrábida' },
+    nome: { pt: 'Dona Rosa', en: 'Dona Rosa', es: 'Dona Rosa', fr: 'Mme Rosa', de: 'Dona Rosa', it: 'Dona Rosa' },
+    papel: { pt: 'apanhadora de ervas da Arrábida', en: 'Arrábida herb gatherer', es: 'recolectora de hierbas de la Arrábida', fr: 'cueilleuse d’herbes de l’Arrábida', de: 'Kräutersammlerin aus der Arrábida', it: 'raccoglitrice di erbe dell’Arrábida' },
     cara: 'assets/personagens/vizinha_rosa.jpg',
     caraPendente: false,
     bem: 'ervas_arrabida',
@@ -608,7 +608,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Na Arrábida crescem o alecrim, o tomilho e a lavanda, entre muitas outras plantas do Mediterrâneo.',
           en: 'In the Arrábida grow rosemary, thyme and lavender, among many other Mediterranean plants.',
-          es: 'En la Arrábida crecen el romero, el tomillo y la lavanda, entre muchas otras plantas del Mediterráneo.', fr: 'Dans l’Arrábida poussent le romarin, le thym et la lavande, parmi bien d’autres plantes de la Méditerranée.', de: 'In der Arrábida wachsen Rosmarin, Thymian und Lavendel, neben vielen anderen Mittelmeerpflanzen.'
+          es: 'En la Arrábida crecen el romero, el tomillo y la lavanda, entre muchas otras plantas del Mediterráneo.', fr: 'Dans l’Arrábida poussent le romarin, le thym et la lavande, parmi bien d’autres plantes de la Méditerranée.', de: 'In der Arrábida wachsen Rosmarin, Thymian und Lavendel, neben vielen anderen Mittelmeerpflanzen.', it: 'Sull’Arrábida crescono il rosmarino, il timo e la lavanda, insieme a molte altre piante del Mediterraneo.'
         },
         fonte: ['lifecooler_arrabida', 'lonelyplanet_arrabida']
       },
@@ -617,7 +617,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O Parque Natural da Arrábida estende-se entre Setúbal e Sesimbra.',
           en: 'The Arrábida Natural Park stretches between Setúbal and Sesimbra.',
-          es: 'El Parque Natural de la Arrábida se extiende entre Setúbal y Sesimbra.', fr: 'Le Parc Naturel de l’Arrábida s’étend entre Setúbal et Sesimbra.', de: 'Der Naturpark der Arrábida erstreckt sich zwischen Setúbal und Sesimbra.'
+          es: 'El Parque Natural de la Arrábida se extiende entre Setúbal y Sesimbra.', fr: 'Le Parc Naturel de l’Arrábida s’étend entre Setúbal et Sesimbra.', de: 'Der Naturpark der Arrábida erstreckt sich zwischen Setúbal und Sesimbra.', it: 'Il Parco Naturale dell’Arrábida si estende tra Setúbal e Sesimbra.'
         },
         fonte: ['visitportugal_arrabida', 'lifecooler_arrabida']
       },
@@ -626,7 +626,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O Convento da Arrábida é do século XVI, e os frades franciscanos viveram lá até ao século XIX.',
           en: 'The Arrábida Convent dates from the 16th century, and Franciscan friars lived there until the 19th century.',
-          es: 'El Convento de la Arrábida es del siglo XVI, y los frailes franciscanos vivieron allí hasta el siglo XIX.', fr: 'Le Couvent de l’Arrábida date du XVIe siècle, et les frères franciscains y ont vécu jusqu’au XIXe siècle.', de: 'Das Kloster der Arrábida stammt aus dem 16. Jahrhundert, und die Franziskanermönche lebten dort bis ins 19. Jahrhundert.'
+          es: 'El Convento de la Arrábida es del siglo XVI, y los frailes franciscanos vivieron allí hasta el siglo XIX.', fr: 'Le Couvent de l’Arrábida date du XVIe siècle, et les frères franciscains y ont vécu jusqu’au XIXe siècle.', de: 'Das Kloster der Arrábida stammt aus dem 16. Jahrhundert, und die Franziskanermönche lebten dort bis ins 19. Jahrhundert.', it: 'Il Convento dell’Arrábida è del Cinquecento, e i frati francescani vi vissero fino all’Ottocento.'
         },
         fonte: ['visitportugal_arrabida', 'lifecooler_arrabida']
       }
@@ -635,7 +635,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá um molhinho de ervas, vizinho! Ainda cheira à serra.',
         en: 'Take a little bunch of herbs, neighbour! It still smells of the hills.',
-        es: '¡Llévate un manojito de hierbas, vecino! Todavía huele a sierra.', fr: 'Tiens, prends une petite botte d’herbes ! Elle sent encore la montagne.', de: 'Nimm ein Sträußchen Kräuter mit, Nachbar! Es riecht noch nach dem Gebirge.'
+        es: '¡Llévate un manojito de hierbas, vecino! Todavía huele a sierra.', fr: 'Tiens, prends une petite botte d’herbes ! Elle sent encore la montagne.', de: 'Nimm ein Sträußchen Kräuter mit, Nachbar! Es riecht noch nach dem Gebirge.', it: 'Portati via un mazzetto di erbe! Sa ancora di montagna.'
       },
       semFacto: true
     }
@@ -643,8 +643,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'sr_alvaro',
     nivelMinimo: 12,
-    nome: { pt: 'Sr. Álvaro', en: 'Mr. Álvaro', es: 'Sr. Álvaro', fr: 'M. Álvaro', de: 'Herr Álvaro' },
-    papel: { pt: 'criador de ostras do Sado', en: 'Sado oyster farmer', es: 'criador de ostras del Sado', fr: 'ostréiculteur du Sado', de: 'Austernzüchter vom Sado' },
+    nome: { pt: 'Sr. Álvaro', en: 'Mr. Álvaro', es: 'Sr. Álvaro', fr: 'M. Álvaro', de: 'Herr Álvaro', it: 'Signor Álvaro' },
+    papel: { pt: 'criador de ostras do Sado', en: 'Sado oyster farmer', es: 'criador de ostras del Sado', fr: 'ostréiculteur du Sado', de: 'Austernzüchter vom Sado', it: 'allevatore di ostriche del Sado' },
     cara: 'assets/personagens/vizinho_alvaro.jpg',
     caraPendente: false,
     bem: 'ostras_sado',
@@ -654,7 +654,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'A ostra portuguesa cria-se nas águas calmas do estuário do Sado.',
           en: 'The Portuguese oyster is raised in the calm waters of the Sado estuary.',
-          es: 'La ostra portuguesa se cría en las aguas tranquilas del estuario del Sado.', fr: 'L’huître portugaise s’élève dans les eaux calmes de l’estuaire du Sado.', de: 'Die Portugiesische Auster wächst im ruhigen Wasser der Sado-Mündung.'
+          es: 'La ostra portuguesa se cría en las aguas tranquilas del estuario del Sado.', fr: 'L’huître portugaise s’élève dans les eaux calmes de l’estuaire du Sado.', de: 'Die Portugiesische Auster wächst im ruhigen Wasser der Sado-Mündung.', it: 'L’ostrica portoghese si alleva nelle acque calme dell’estuario del Sado.'
         },
         fonte: ['postal_ostras', 'idealista_ostras']
       },
@@ -663,7 +663,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'No século XX, o Sado e o Tejo foram referências na produção de ostras em Portugal.',
           en: 'In the 20th century, the Sado and the Tagus were leading oyster producers in Portugal.',
-          es: 'En el siglo XX, el Sado y el Tajo fueron referencias en la producción de ostras en Portugal.', fr: 'Au XXe siècle, le Sado et le Tage ont été des références dans la production d’huîtres au Portugal.', de: 'Im 20. Jahrhundert waren der Sado und der Tejo in Portugal Vorbilder in der Austernzucht.'
+          es: 'En el siglo XX, el Sado y el Tajo fueron referencias en la producción de ostras en Portugal.', fr: 'Au XXe siècle, le Sado et le Tage ont été des références dans la production d’huîtres au Portugal.', de: 'Im 20. Jahrhundert waren der Sado und der Tejo in Portugal Vorbilder in der Austernzucht.', it: 'Nel Novecento, il Sado e il Tago sono stati un riferimento nella produzione di ostriche in Portogallo.'
         },
         fonte: ['postal_ostras', 'uc_ostras_setubal']
       },
@@ -672,7 +672,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'As ostras são uma das iguarias de Setúbal e comem-se sobretudo ao natural, com um toque de limão.',
           en: "Oysters are one of Setúbal's delicacies and are mostly eaten raw, with a squeeze of lemon.",
-          es: 'Las ostras son una de las delicias de Setúbal y se comen sobre todo al natural, con un toque de limón.', fr: 'Les huîtres sont l’un des mets fins de Setúbal et se mangent surtout nature, avec un filet de citron.', de: 'Austern gehören zu den Köstlichkeiten von Setúbal und werden vor allem pur gegessen, mit einem Spritzer Zitrone.'
+          es: 'Las ostras son una de las delicias de Setúbal y se comen sobre todo al natural, con un toque de limón.', fr: 'Les huîtres sont l’un des mets fins de Setúbal et se mangent surtout nature, avec un filet de citron.', de: 'Austern gehören zu den Köstlichkeiten von Setúbal und werden vor allem pur gegessen, mit einem Spritzer Zitrone.', it: 'Le ostriche sono una delle prelibatezze di Setúbal e si mangiano soprattutto al naturale, con una spruzzata di limone.'
         },
         fonte: ['idealista_ostras', 'dn_setubal']
       }
@@ -681,7 +681,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá umas ostras, vizinho! Fresquinhas do Sado.',
         en: 'Take some oysters, neighbour! Fresh from the Sado.',
-        es: '¡Llévate unas ostras, vecino! Frescas del Sado.', fr: 'Tiens, prends des huîtres ! Toutes fraîches du Sado.', de: 'Nimm ein paar Austern mit, Nachbar! Ganz frisch vom Sado.'
+        es: '¡Llévate unas ostras, vecino! Frescas del Sado.', fr: 'Tiens, prends des huîtres ! Toutes fraîches du Sado.', de: 'Nimm ein paar Austern mit, Nachbar! Ganz frisch vom Sado.', it: 'Portati via delle ostriche! Freschissime del Sado.'
       },
       semFacto: true
     }
@@ -689,8 +689,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'dona_lurdes',
     nivelMinimo: 13,
-    nome: { pt: 'Dona Lurdes', en: 'Dona Lurdes', es: 'Dona Lurdes', fr: 'Mme Lurdes', de: 'Dona Lurdes' },
-    papel: { pt: 'vindimadora de Palmela', en: 'Palmela grape picker', es: 'vendimiadora de Palmela', fr: 'vendangeuse de Palmela', de: 'Weinleserin aus Palmela' },
+    nome: { pt: 'Dona Lurdes', en: 'Dona Lurdes', es: 'Dona Lurdes', fr: 'Mme Lurdes', de: 'Dona Lurdes', it: 'Dona Lurdes' },
+    papel: { pt: 'vindimadora de Palmela', en: 'Palmela grape picker', es: 'vendimiadora de Palmela', fr: 'vendangeuse de Palmela', de: 'Weinleserin aus Palmela', it: 'vendemmiatrice di Palmela' },
     cara: 'assets/personagens/vizinha_lurdes.jpg',
     caraPendente: false,
     bem: 'castelao_palmela',
@@ -700,7 +700,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'A casta tinta tradicional de Palmela é o Castelão.',
           en: 'The traditional red grape of Palmela is Castelão.',
-          es: 'La casta tinta tradicional de Palmela es el Castelão.', fr: 'Le cépage rouge traditionnel de Palmela est le Castelão.', de: 'Die traditionelle rote Rebsorte von Palmela ist die Castelão.'
+          es: 'La casta tinta tradicional de Palmela es el Castelão.', fr: 'Le cépage rouge traditionnel de Palmela est le Castelão.', de: 'Die traditionelle rote Rebsorte von Palmela ist die Castelão.', it: 'Il vitigno rosso tradizionale di Palmela è il Castelão.'
         },
         fonte: ['turismolisboa_palmela', 'diario_republica_palmela']
       },
@@ -709,7 +709,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Para um tinto ser de Palmela, o Castelão tem de ser pelo menos dois terços do mosto (o sumo das uvas, antes de virar vinho).',
           en: 'For a red wine to be from Palmela, Castelão must be at least two thirds of the must (the grape juice, before it becomes wine).',
-          es: 'Para que un tinto sea de Palmela, el Castelão tiene que ser al menos dos tercios del mosto (el zumo de las uvas, antes de ser vino).', fr: 'Pour qu’un rouge soit de Palmela, le Castelão doit représenter au moins deux tiers du moût (le jus des raisins, avant qu’il devienne du vin).', de: 'Damit ein Rotwein aus Palmela kommt, muss die Castelão mindestens zwei Drittel des Mosts ausmachen (des Traubensafts, bevor er zu Wein wird).'
+          es: 'Para que un tinto sea de Palmela, el Castelão tiene que ser al menos dos tercios del mosto (el zumo de las uvas, antes de ser vino).', fr: 'Pour qu’un rouge soit de Palmela, le Castelão doit représenter au moins deux tiers du moût (le jus des raisins, avant qu’il devienne du vin).', de: 'Damit ein Rotwein aus Palmela kommt, muss die Castelão mindestens zwei Drittel des Mosts ausmachen (des Traubensafts, bevor er zu Wein wird).', it: 'Perché un rosso sia di Palmela, il Castelão deve essere almeno due terzi del mosto (il succo dell’uva, prima che diventi vino).'
         },
         fonte: ['diario_republica_palmela', 'wipo_palmela']
       },
@@ -718,7 +718,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Um copo de Castelão ao fim de um dia de vindima sabe sempre bem.',
           en: 'A glass of Castelão at the end of a harvest day always tastes good.',
-          es: 'Una copa de Castelão al final de un día de vendimia siempre sabe bien.', fr: 'Un verre de Castelão à la fin d’une journée de vendanges fait toujours du bien.', de: 'Ein Glas Castelão am Ende eines Weinlesetages schmeckt immer gut.'
+          es: 'Una copa de Castelão al final de un día de vendimia siempre sabe bien.', fr: 'Un verre de Castelão à la fin d’une journée de vendanges fait toujours du bien.', de: 'Ein Glas Castelão am Ende eines Weinlesetages schmeckt immer gut.', it: 'Un bicchiere di Castelão alla fine di una giornata di vendemmia fa sempre bene.'
         },
         semFacto: true
       }
@@ -727,7 +727,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá uma garrafa, vizinho! É da nossa adega.',
         en: 'Take a bottle, neighbour! It is from our winery.',
-        es: '¡Llévate una botella, vecino! Es de nuestra bodega.', fr: 'Tiens, prends une bouteille ! Elle vient de notre chai.', de: 'Nimm eine Flasche mit, Nachbar! Sie ist aus unserem Keller.'
+        es: '¡Llévate una botella, vecino! Es de nuestra bodega.', fr: 'Tiens, prends une bouteille ! Elle vient de notre chai.', de: 'Nimm eine Flasche mit, Nachbar! Sie ist aus unserem Keller.', it: 'Portati via una bottiglia! Viene dalla nostra cantina.'
       },
       semFacto: true
     }
@@ -735,8 +735,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'sr_zeferino',
     nivelMinimo: 15,
-    nome: { pt: 'Sr. Zeferino', en: 'Mr. Zeferino', es: 'Sr. Zeferino', fr: 'M. Zeferino', de: 'Herr Zeferino' },
-    papel: { pt: 'pescador de Sesimbra', en: 'Sesimbra fisherman', es: 'pescador de Sesimbra', fr: 'pêcheur de Sesimbra', de: 'Fischer aus Sesimbra' },
+    nome: { pt: 'Sr. Zeferino', en: 'Mr. Zeferino', es: 'Sr. Zeferino', fr: 'M. Zeferino', de: 'Herr Zeferino', it: 'Signor Zeferino' },
+    papel: { pt: 'pescador de Sesimbra', en: 'Sesimbra fisherman', es: 'pescador de Sesimbra', fr: 'pêcheur de Sesimbra', de: 'Fischer aus Sesimbra', it: 'pescatore di Sesimbra' },
     cara: 'assets/personagens/vizinho_zeferino.jpg',
     caraPendente: false,
     bem: 'peixe_espada_sesimbra',
@@ -746,7 +746,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'A história de Sesimbra está ligada à pesca, e hoje continua a ser um dos portos de pesca mais importantes do país.',
           en: 'The history of Sesimbra is tied to fishing, and today it is still one of the most important fishing ports in the country.',
-          es: 'La historia de Sesimbra está ligada a la pesca, y hoy sigue siendo uno de los puertos pesqueros más importantes del país.', fr: 'L’histoire de Sesimbra est liée à la pêche, et aujourd’hui encore c’est l’un des ports de pêche les plus importants du pays.', de: 'Die Geschichte von Sesimbra ist mit dem Fischfang verbunden, und heute ist es noch immer einer der wichtigsten Fischereihäfen des Landes.'
+          es: 'La historia de Sesimbra está ligada a la pesca, y hoy sigue siendo uno de los puertos pesqueros más importantes del país.', fr: 'L’histoire de Sesimbra est liée à la pêche, et aujourd’hui encore c’est l’un des ports de pêche les plus importants du pays.', de: 'Die Geschichte von Sesimbra ist mit dem Fischfang verbunden, und heute ist es noch immer einer der wichtigsten Fischereihäfen des Landes.', it: 'La storia di Sesimbra è legata alla pesca, e ancora oggi è uno dei porti di pesca più importanti del paese.'
         },
         fonte: ['sesimbra_artes_pesca', 'sesimbra_vidas_de_mar']
       },
@@ -755,7 +755,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O peixe-espada preto pesca-se ao anzol, em águas muito fundas.',
           en: 'Black scabbardfish is caught on a hook, in very deep waters.',
-          es: 'El pez sable negro se pesca con anzuelo, en aguas muy profundas.', fr: 'Le sabre noir se pêche à l’hameçon, dans des eaux très profondes.', de: 'Der Schwarze Degenfisch wird mit der Angel gefangen, in sehr tiefem Wasser.'
+          es: 'El pez sable negro se pesca con anzuelo, en aguas muy profundas.', fr: 'Le sabre noir se pêche à l’hameçon, dans des eaux très profondes.', de: 'Der Schwarze Degenfisch wird mit der Angel gefangen, in sehr tiefem Wasser.', it: 'Il pesce sciabola nero si pesca all’amo, in acque molto profonde.'
         },
         fonte: ['sesimbra_artes_pesca', 'ipma_artes_pesca']
       },
@@ -764,7 +764,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Em Sesimbra pescam-se o carapau, a cavala, o polvo e o peixe-espada.',
           en: 'In Sesimbra they catch horse mackerel, mackerel, octopus and scabbardfish.',
-          es: 'En Sesimbra se pescan el jurel, la caballa, el pulpo y el pez sable.', fr: 'À Sesimbra, on pêche le chinchard, le maquereau, le poulpe et le sabre.', de: 'In Sesimbra fängt man Holzmakrele, Makrele, Oktopus und Degenfisch.'
+          es: 'En Sesimbra se pescan el jurel, la caballa, el pulpo y el pez sable.', fr: 'À Sesimbra, on pêche le chinchard, le maquereau, le poulpe et le sabre.', de: 'In Sesimbra fängt man Holzmakrele, Makrele, Oktopus und Degenfisch.', it: 'A Sesimbra si pescano il sugarello, lo sgombro, il polpo e il pesce sciabola.'
         },
         fonte: ['etnografica_sesimbra', 'rr_sesimbra']
       }
@@ -773,7 +773,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá um peixe-espada, vizinho! Saiu esta manhã.',
         en: 'Take a scabbardfish, neighbour! It came out this morning.',
-        es: '¡Llévate un pez sable, vecino! Salió esta mañana.', fr: 'Tiens, prends un sabre ! Il est sorti ce matin.', de: 'Nimm einen Degenfisch mit, Nachbar! Er kam heute Morgen herein.'
+        es: '¡Llévate un pez sable, vecino! Salió esta mañana.', fr: 'Tiens, prends un sabre ! Il est sorti ce matin.', de: 'Nimm einen Degenfisch mit, Nachbar! Er kam heute Morgen herein.', it: 'Portati via un pesce sciabola! È uscito stamattina.'
       },
       semFacto: true
     }
@@ -781,8 +781,8 @@ const ESTRADA_VIZINHOS = [
   {
     id: 'dona_maria',
     nivelMinimo: 16,
-    nome: { pt: 'Dona Maria', en: 'Dona Maria', es: 'Dona Maria', fr: 'Mme Maria', de: 'Dona Maria' },
-    papel: { pt: 'peixeira do Mercado do Livramento', en: 'fishmonger at the Livramento Market', es: 'pescadera del Mercado do Livramento', fr: 'poissonnière du Marché du Livramento', de: 'Fischhändlerin vom Mercado do Livramento' },
+    nome: { pt: 'Dona Maria', en: 'Dona Maria', es: 'Dona Maria', fr: 'Mme Maria', de: 'Dona Maria', it: 'Dona Maria' },
+    papel: { pt: 'peixeira do Mercado do Livramento', en: 'fishmonger at the Livramento Market', es: 'pescadera del Mercado do Livramento', fr: 'poissonnière du Marché du Livramento', de: 'Fischhändlerin vom Mercado do Livramento', it: 'pescivendola del Mercado do Livramento' },
     cara: 'assets/personagens/vizinha_maria.jpg',
     caraPendente: false,
     bem: 'peixe_livramento',
@@ -792,7 +792,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O Mercado do Livramento nasceu em 1876, e o edifício de hoje é de 1930.',
           en: "The Livramento Market was born in 1876, and today's building dates from 1930.",
-          es: 'El Mercado do Livramento nació en 1876, y el edificio de hoy es de 1930.', fr: 'Le Marché du Livramento est né en 1876, et l’édifice actuel date de 1930.', de: 'Der Mercado do Livramento entstand 1876, und das heutige Gebäude stammt von 1930.'
+          es: 'El Mercado do Livramento nació en 1876, y el edificio de hoy es de 1930.', fr: 'Le Marché du Livramento est né en 1876, et l’édifice actuel date de 1930.', de: 'Der Mercado do Livramento entstand 1876, und das heutige Gebäude stammt von 1930.', it: 'Il Mercado do Livramento è nato nel 1876, e l’edificio di oggi è del 1930.'
         },
         fonte: ['cp_setubal', 'livramento_comum']
       },
@@ -801,7 +801,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'As paredes do mercado estão cobertas de azulejos com cenas de pesca e da vida do Sado.',
           en: 'The walls of the market are covered in tiles with scenes of fishing and life on the Sado.',
-          es: 'Las paredes del mercado están cubiertas de azulejos con escenas de pesca y de la vida del Sado.', fr: 'Les murs du marché sont couverts d’azulejos avec des scènes de pêche et de la vie du Sado.', de: 'Die Wände des Marktes sind mit Azulejos bedeckt, die Szenen vom Fischfang und aus dem Leben am Sado zeigen.'
+          es: 'Las paredes del mercado están cubiertas de azulejos con escenas de pesca y de la vida del Sado.', fr: 'Les murs du marché sont couverts d’azulejos avec des scènes de pêche et de la vie du Sado.', de: 'Die Wände des Marktes sind mit Azulejos bedeckt, die Szenen vom Fischfang und aus dem Leben am Sado zeigen.', it: 'Le pareti del mercato sono coperte di azulejos con scene di pesca e della vita sul Sado.'
         },
         fonte: ['cp_setubal', 'dicadeportugal_setubal']
       },
@@ -810,7 +810,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O peixe fresco do Sado é a grande estrela do mercado.',
           en: 'The fresh fish from the Sado is the star of the market.',
-          es: 'El pescado fresco del Sado es la gran estrella del mercado.', fr: 'Le poisson frais du Sado est la grande vedette du marché.', de: 'Der frische Fisch vom Sado ist der große Star des Marktes.'
+          es: 'El pescado fresco del Sado es la gran estrella del mercado.', fr: 'Le poisson frais du Sado est la grande vedette du marché.', de: 'Der frische Fisch vom Sado ist der große Star des Marktes.', it: 'Il pesce fresco del Sado è la grande stella del mercato.'
         },
         fonte: ['cp_setubal', 'dicadeportugal_setubal']
       }
@@ -819,7 +819,7 @@ const ESTRADA_VIZINHOS = [
       texto: {
         pt: 'Leva lá um peixe fresco, vizinho! Saiu hoje do Sado.',
         en: 'Take a fresh fish, neighbour! It came out of the Sado today.',
-        es: '¡Llévate un pescado fresco, vecino! Salió hoy del Sado.', fr: 'Tiens, prends du poisson frais ! Il est sorti du Sado aujourd’hui.', de: 'Nimm einen frischen Fisch mit, Nachbar! Er kam heute aus dem Sado.'
+        es: '¡Llévate un pescado fresco, vecino! Salió hoy del Sado.', fr: 'Tiens, prends du poisson frais ! Il est sorti du Sado aujourd’hui.', de: 'Nimm einen frischen Fisch mit, Nachbar! Er kam heute aus dem Sado.', it: 'Portati via del pesce fresco! È uscito oggi dal Sado.'
       },
       semFacto: true
     }
@@ -829,131 +829,131 @@ const ESTRADA_VIZINHOS = [
 const ESTRADA_BENS = [
   {
     id: 'queijo_azeitao',
-    nome: { pt: 'Queijo de Azeitão', en: 'Azeitão cheese', es: 'Queso de Azeitão', fr: 'Fromage d’Azeitão', de: 'Käse aus Azeitão' },
+    nome: { pt: 'Queijo de Azeitão', en: 'Azeitão cheese', es: 'Queso de Azeitão', fr: 'Fromage d’Azeitão', de: 'Käse aus Azeitão', it: 'Formaggio di Azeitão' },
     descricao: {
       pt: 'Queijo de ovelha de pasta amanteigada, feito com flor de cardo na região de Palmela, Sesimbra e Setúbal.',
       en: 'A sheep\'s milk cheese with a buttery paste, made with thistle flower in the Palmela, Sesimbra and Setúbal area.',
-      es: 'Queso de oveja de pasta mantecosa, hecho con flor de cardo en la zona de Palmela, Sesimbra y Setúbal.', fr: 'Fromage de brebis à pâte beurrée, fait avec de la fleur de chardon dans la région de Palmela, Sesimbra et Setúbal.', de: 'Schafskäse mit butterweicher Paste, mit Distelblüte in der Gegend von Palmela, Sesimbra und Setúbal hergestellt.'
+      es: 'Queso de oveja de pasta mantecosa, hecho con flor de cardo en la zona de Palmela, Sesimbra y Setúbal.', fr: 'Fromage de brebis à pâte beurrée, fait avec de la fleur de chardon dans la région de Palmela, Sesimbra et Setúbal.', de: 'Schafskäse mit butterweicher Paste, mit Distelblüte in der Gegend von Palmela, Sesimbra und Setúbal hergestellt.', it: 'Formaggio di pecora a pasta burrosa, fatto con fiore di cardo nella regione di Palmela, Sesimbra e Setúbal.'
     },
     fonte: ['agroportal_dop', 'agroportal_988711', 'kiwa_queijos_dop']
   },
   {
     id: 'sal_sado',
-    nome: { pt: 'Sal do Sado', en: 'Sado salt', es: 'Sal del Sado', fr: 'Sel du Sado', de: 'Salz vom Sado' },
+    nome: { pt: 'Sal do Sado', en: 'Sado salt', es: 'Sal del Sado', fr: 'Sel du Sado', de: 'Salz vom Sado', it: 'Sale del Sado' },
     descricao: {
       pt: 'Sal das salinas do estuário do Sado, entre a Mitrena e o Pontal.',
       en: 'Salt from the salt pans of the Sado estuary, between Mitrena and Pontal.',
-      es: 'Sal de las salinas del estuario del Sado, entre Mitrena y Pontal.', fr: 'Sel des salines de l’estuaire du Sado, entre la Mitrena et le Pontal.', de: 'Salz aus den Salinen der Sado-Mündung, zwischen Mitrena und Pontal.'
+      es: 'Sal de las salinas del estuario del Sado, entre Mitrena y Pontal.', fr: 'Sel des salines de l’estuaire du Sado, entre la Mitrena et le Pontal.', de: 'Salz aus den Salinen der Sado-Mündung, zwischen Mitrena und Pontal.', it: 'Sale delle saline dell’estuario del Sado, tra Mitrena e Pontal.'
     },
     fonte: ['infopedia_estuario_sado']
   },
   {
     id: 'mel_sesimbra',
-    nome: { pt: 'Mel de Sesimbra', en: 'Sesimbra honey', es: 'Miel de Sesimbra', fr: 'Miel de Sesimbra', de: 'Honig aus Sesimbra' },
+    nome: { pt: 'Mel de Sesimbra', en: 'Sesimbra honey', es: 'Miel de Sesimbra', fr: 'Miel de Sesimbra', de: 'Honig aus Sesimbra', it: 'Miele di Sesimbra' },
     descricao: {
       pt: 'Mel da Península de Setúbal, que tem feira própria em Sesimbra, a Zimbramel.',
       en: 'Honey from the Setúbal Peninsula, which has its own fair in Sesimbra, the Zimbramel.',
-      es: 'Miel de la Península de Setúbal, que tiene feria propia en Sesimbra, la Zimbramel.', fr: 'Miel de la Péninsule de Setúbal, qui a sa propre foire à Sesimbra, la Zimbramel.', de: 'Honig von der Halbinsel Setúbal, die in Sesimbra eine eigene Messe hat, die Zimbramel.'
+      es: 'Miel de la Península de Setúbal, que tiene feria propia en Sesimbra, la Zimbramel.', fr: 'Miel de la Péninsule de Setúbal, qui a sa propre foire à Sesimbra, la Zimbramel.', de: 'Honig von der Halbinsel Setúbal, die in Sesimbra eine eigene Messe hat, die Zimbramel.', it: 'Miele della Penisola di Setúbal, che ha una fiera tutta sua a Sesimbra, la Zimbramel.'
     },
     fonte: ['zimbramel']
   },
   {
     id: 'choco_sado',
-    nome: { pt: 'Choco do Sado', en: 'Sado cuttlefish', es: 'Choco del Sado', fr: 'Seiche du Sado', de: 'Tintenfisch vom Sado' },
+    nome: { pt: 'Choco do Sado', en: 'Sado cuttlefish', es: 'Choco del Sado', fr: 'Seiche du Sado', de: 'Tintenfisch vom Sado', it: 'Seppia del Sado' },
     descricao: {
       pt: 'Choco pescado no estuário do Sado, ligado ao prato mais famoso de Setúbal: o choco frito.',
       en: 'Cuttlefish fished in the Sado estuary, tied to Setúbal\'s most famous dish: choco frito.',
-      es: 'Choco pescado en el estuario del Sado, ligado al plato más famoso de Setúbal: el choco frito.', fr: 'Seiche pêchée dans l’estuaire du Sado, liée au plat le plus célèbre de Setúbal : la seiche frite.', de: 'In der Sado-Mündung gefangener Tintenfisch, verbunden mit dem berühmtesten Gericht von Setúbal: dem gebratenen Tintenfisch.'
+      es: 'Choco pescado en el estuario del Sado, ligado al plato más famoso de Setúbal: el choco frito.', fr: 'Seiche pêchée dans l’estuaire du Sado, liée au plat le plus célèbre de Setúbal : la seiche frite.', de: 'In der Sado-Mündung gefangener Tintenfisch, verbunden mit dem berühmtesten Gericht von Setúbal: dem gebratenen Tintenfisch.', it: 'Seppia pescata nell’estuario del Sado, legata al piatto più famoso di Setúbal: la seppia fritta.'
     },
     fonte: ['turismo_lisboa_choco']
   },
   {
     id: 'torta_azeitao',
-    nome: { pt: 'Torta de Azeitão', en: 'Azeitão roll cake', es: 'Torta de Azeitão', fr: 'Torta d’Azeitão', de: 'Torta de Azeitão' },
+    nome: { pt: 'Torta de Azeitão', en: 'Azeitão roll cake', es: 'Torta de Azeitão', fr: 'Torta d’Azeitão', de: 'Torta de Azeitão', it: 'Torta di Azeitão' },
     descricao: {
       pt: 'Bolo fino enrolado, com doce de ovos e canela.',
       en: 'A thin sponge roll with egg custard and cinnamon.',
-      es: 'Bizcocho fino enrollado con dulce de huevo y canela.', fr: 'Gâteau fin roulé, avec de la confiture d’œufs et de la cannelle.', de: 'Dünner aufgerollter Kuchen mit Eiercreme und Zimt.'
+      es: 'Bizcocho fino enrollado con dulce de huevo y canela.', fr: 'Gâteau fin roulé, avec de la confiture d’œufs et de la cannelle.', de: 'Dünner aufgerollter Kuchen mit Eiercreme und Zimt.', it: 'Dolce sottile arrotolato, con crema d’uovo e cannella.'
     },
     fonte: ['e_konomista_torta', 'fodors_azeitao']
   },
   {
     id: 'pinhao_alcacer',
-    nome: { pt: 'Pinhão de Alcácer', en: 'Alcácer pine nuts', es: 'Piñones de Alcácer', fr: 'Pignons d’Alcácer', de: 'Pinienkerne aus Alcácer' },
+    nome: { pt: 'Pinhão de Alcácer', en: 'Alcácer pine nuts', es: 'Piñones de Alcácer', fr: 'Pignons d’Alcácer', de: 'Pinienkerne aus Alcácer', it: 'Pinoli di Alcácer' },
     descricao: {
       pt: 'A semente do pinheiro-manso, tirada da pinha.',
       en: 'The seed of the stone pine, taken from the cone.',
-      es: 'La semilla del pino piñonero, sacada de la piña.', fr: 'La graine du pin pignon, extraite de la pomme de pin.', de: 'Der Samen der Schirmpinie, aus dem Zapfen gelöst.'
+      es: 'La semilla del pino piñonero, sacada de la piña.', fr: 'La graine du pin pignon, extraite de la pomme de pin.', de: 'Der Samen der Schirmpinie, aus dem Zapfen gelöst.', it: 'Il seme del pino domestico, estratto dalla pigna.'
     },
     fonte: ['agroportal_pinhao', 'ipb_pinhao']
   },
   {
     id: 'arroz_sado',
-    nome: { pt: 'Arroz Carolino do Sado', en: 'Sado carolino rice', es: 'Arroz carolino del Sado', fr: 'Riz Carolino du Sado', de: 'Carolino-Reis vom Sado' },
+    nome: { pt: 'Arroz Carolino do Sado', en: 'Sado carolino rice', es: 'Arroz carolino del Sado', fr: 'Riz Carolino du Sado', de: 'Carolino-Reis vom Sado', it: 'Riso Carolino del Sado' },
     descricao: {
       pt: 'Arroz carolino, cultivado em arrozais alagados junto ao estuário do Sado.',
       en: 'Carolino rice, grown in flooded paddies beside the Sado estuary.',
-      es: 'Arroz carolino, cultivado en arrozales inundados junto al estuario del Sado.', fr: 'Riz carolino, cultivé dans des rizières inondées près de l’estuaire du Sado.', de: 'Carolino-Reis, angebaut in überfluteten Reisfeldern an der Sado-Mündung.'
+      es: 'Arroz carolino, cultivado en arrozales inundados junto al estuario del Sado.', fr: 'Riz carolino, cultivé dans des rizières inondées près de l’estuaire du Sado.', de: 'Carolino-Reis, angebaut in überfluteten Reisfeldern an der Sado-Mündung.', it: 'Riso carolino, coltivato in risaie allagate vicino all’estuario del Sado.'
     },
     fonte: ['uevora_arroz', 'agroportal_arroz_alcacer']
   },
   {
     id: 'cortica_montado',
-    nome: { pt: 'Cortiça do Montado', en: 'Montado cork', es: 'Corcho del Montado', fr: 'Liège du Montado', de: 'Kork aus dem Montado' },
+    nome: { pt: 'Cortiça do Montado', en: 'Montado cork', es: 'Corcho del Montado', fr: 'Liège du Montado', de: 'Kork aus dem Montado', it: 'Sughero del Montado' },
     descricao: {
       pt: 'A casca do sobreiro, que se tira de nove em nove anos sem matar a árvore.',
       en: 'The bark of the cork oak, taken every nine years without killing the tree.',
-      es: 'La corteza del alcornoque, que se saca cada nueve años sin matar al árbol.', fr: 'L’écorce du chêne-liège, qu’on lève tous les neuf ans sans tuer l’arbre.', de: 'Die Rinde der Korkeiche, die alle neun Jahre abgeschält wird, ohne den Baum zu töten.'
+      es: 'La corteza del alcornoque, que se saca cada nueve años sin matar al árbol.', fr: 'L’écorce du chêne-liège, qu’on lève tous les neuf ans sans tuer l’arbre.', de: 'Die Rinde der Korkeiche, die alle neun Jahre abgeschält wird, ohne den Baum zu töten.', it: 'La corteccia della quercia da sughero, che si stacca ogni nove anni senza uccidere l’albero.'
     },
     fonte: ['amorim_tiradia', 'fsc_cortica']
   },
   {
     id: 'ervas_arrabida',
-    nome: { pt: 'Ervas da Arrábida', en: 'Arrábida herbs', es: 'Hierbas de la Arrábida', fr: 'Herbes de l’Arrábida', de: 'Kräuter aus der Arrábida' },
+    nome: { pt: 'Ervas da Arrábida', en: 'Arrábida herbs', es: 'Hierbas de la Arrábida', fr: 'Herbes de l’Arrábida', de: 'Kräuter aus der Arrábida', it: 'Erbe dell’Arrábida' },
     descricao: {
       pt: 'Alecrim, tomilho e lavanda apanhados na serra.',
       en: 'Rosemary, thyme and lavender picked in the hills.',
-      es: 'Romero, tomillo y lavanda recogidos en la sierra.', fr: 'Romarin, thym et lavande cueillis dans la montagne.', de: 'Rosmarin, Thymian und Lavendel, im Gebirge gesammelt.'
+      es: 'Romero, tomillo y lavanda recogidos en la sierra.', fr: 'Romarin, thym et lavande cueillis dans la montagne.', de: 'Rosmarin, Thymian und Lavendel, im Gebirge gesammelt.', it: 'Rosmarino, timo e lavanda raccolti in montagna.'
     },
     fonte: ['lifecooler_arrabida', 'lonelyplanet_arrabida']
   },
   {
     id: 'ostras_sado',
-    nome: { pt: 'Ostras do Sado', en: 'Sado oysters', es: 'Ostras del Sado', fr: 'Huîtres du Sado', de: 'Austern vom Sado' },
+    nome: { pt: 'Ostras do Sado', en: 'Sado oysters', es: 'Ostras del Sado', fr: 'Huîtres du Sado', de: 'Austern vom Sado', it: 'Ostriche del Sado' },
     descricao: {
       pt: 'Ostras criadas nas águas calmas do estuário do Sado.',
       en: 'Oysters raised in the calm waters of the Sado estuary.',
-      es: 'Ostras criadas en las aguas tranquilas del estuario del Sado.', fr: 'Huîtres élevées dans les eaux calmes de l’estuaire du Sado.', de: 'Austern, die im ruhigen Wasser der Sado-Mündung gezüchtet wurden.'
+      es: 'Ostras criadas en las aguas tranquilas del estuario del Sado.', fr: 'Huîtres élevées dans les eaux calmes de l’estuaire du Sado.', de: 'Austern, die im ruhigen Wasser der Sado-Mündung gezüchtet wurden.', it: 'Ostriche allevate nelle acque calme dell’estuario del Sado.'
     },
     fonte: ['postal_ostras', 'idealista_ostras']
   },
   {
     id: 'castelao_palmela',
-    nome: { pt: 'Castelão de Palmela', en: 'Palmela Castelão', es: 'Castelão de Palmela', fr: 'Castelão de Palmela', de: 'Castelão aus Palmela' },
+    nome: { pt: 'Castelão de Palmela', en: 'Palmela Castelão', es: 'Castelão de Palmela', fr: 'Castelão de Palmela', de: 'Castelão aus Palmela', it: 'Castelão di Palmela' },
     descricao: {
       pt: 'Uma garrafa de tinto de Castelão, a casta de Palmela.',
       en: 'A bottle of Castelão red, the grape of Palmela.',
-      es: 'Una botella de tinto de Castelão, la casta de Palmela.', fr: 'Une bouteille de rouge de Castelão, le cépage de Palmela.', de: 'Eine Flasche Rotwein aus Castelão, der Rebsorte von Palmela.'
+      es: 'Una botella de tinto de Castelão, la casta de Palmela.', fr: 'Une bouteille de rouge de Castelão, le cépage de Palmela.', de: 'Eine Flasche Rotwein aus Castelão, der Rebsorte von Palmela.', it: 'Una bottiglia di rosso di Castelão, il vitigno di Palmela.'
     },
     fonte: ['turismolisboa_palmela', 'diario_republica_palmela']
   },
   {
     id: 'peixe_espada_sesimbra',
-    nome: { pt: 'Peixe-espada preto de Sesimbra', en: 'Sesimbra black scabbardfish', es: 'Pez sable negro de Sesimbra', fr: 'Sabre noir de Sesimbra', de: 'Schwarzer Degenfisch aus Sesimbra' },
+    nome: { pt: 'Peixe-espada preto de Sesimbra', en: 'Sesimbra black scabbardfish', es: 'Pez sable negro de Sesimbra', fr: 'Sabre noir de Sesimbra', de: 'Schwarzer Degenfisch aus Sesimbra', it: 'Pesce sciabola nero di Sesimbra' },
     descricao: {
       pt: 'Peixe-espada preto, pescado ao anzol em águas fundas.',
       en: 'Black scabbardfish, caught on a hook in deep waters.',
-      es: 'Pez sable negro, pescado con anzuelo en aguas profundas.', fr: 'Sabre noir, pêché à l’hameçon en eaux profondes.', de: 'Schwarzer Degenfisch, mit der Angel in tiefem Wasser gefangen.'
+      es: 'Pez sable negro, pescado con anzuelo en aguas profundas.', fr: 'Sabre noir, pêché à l’hameçon en eaux profondes.', de: 'Schwarzer Degenfisch, mit der Angel in tiefem Wasser gefangen.', it: 'Pesce sciabola nero, pescato all’amo in acque profonde.'
     },
     fonte: ['sesimbra_artes_pesca', 'ipma_artes_pesca']
   },
   {
     id: 'peixe_livramento',
-    nome: { pt: 'Peixe do Livramento', en: 'Livramento fish', es: 'Pescado del Livramento', fr: 'Poisson du Livramento', de: 'Fisch aus Livramento' },
+    nome: { pt: 'Peixe do Livramento', en: 'Livramento fish', es: 'Pescado del Livramento', fr: 'Poisson du Livramento', de: 'Fisch aus Livramento', it: 'Pesce del Livramento' },
     descricao: {
       pt: 'Peixe fresco do Sado, comprado no Mercado do Livramento.',
       en: 'Fresh fish from the Sado, from the Livramento Market.',
-      es: 'Pescado fresco del Sado, del Mercado do Livramento.', fr: 'Poisson frais du Sado, acheté au Marché du Livramento.', de: 'Frischer Fisch vom Sado, auf dem Mercado do Livramento gekauft.'
+      es: 'Pescado fresco del Sado, del Mercado do Livramento.', fr: 'Poisson frais du Sado, acheté au Marché du Livramento.', de: 'Frischer Fisch vom Sado, auf dem Mercado do Livramento gekauft.', it: 'Pesce fresco del Sado, comprato al Mercado do Livramento.'
     },
     fonte: ['cp_setubal', 'dicadeportugal_setubal']
   }
@@ -1009,7 +1009,7 @@ const ESTRADA_PEDIDO_FALAS = {
     texto: {
       pt: 'Tens aí uma bagaceira, vizinho? Com ela, a troca fica combinada.',
       en: 'Got a pomace spirit there, neighbour? With that, we have a deal.',
-      es: '¿Tienes por ahí un aguardiente de orujo, vecino? Con eso, trato hecho.', fr: 'Tu as une bagaceira ? Avec elle, l’échange est conclu.', de: 'Hast Du da einen Tresterbrand, Nachbar? Damit ist der Tausch abgemacht.'
+      es: '¿Tienes por ahí un aguardiente de orujo, vecino? Con eso, trato hecho.', fr: 'Tu as une bagaceira ? Avec elle, l’échange est conclu.', de: 'Hast Du da einen Tresterbrand, Nachbar? Damit ist der Tausch abgemacht.', it: 'Hai una grappa? Con quella lo scambio è fatto.'
     }
   }
 };
@@ -1144,54 +1144,54 @@ const ESTRADA_OFERTA_FALAS = {
     queijo_azeitao: { semFacto: true, texto: {
       pt: 'Queijo para um velho enólogo? Aceito e agradeço. Hoje o almoço vai ser bom.',
       en: 'Cheese for an old winemaker? I accept, and I thank you. Lunch will be good today.',
-      es: '¿Queso para un viejo enólogo? Lo acepto y te lo agradezco. Hoy el almuerzo será bueno.', fr: 'Du fromage pour un vieil œnologue ? J’accepte, et je te remercie. Le déjeuner sera bon aujourd’hui.', de: 'Käse für einen alten Önologen? Ich nehme ihn an und danke Dir. Heute wird das Mittagessen gut.' } },
+      es: '¿Queso para un viejo enólogo? Lo acepto y te lo agradezco. Hoy el almuerzo será bueno.', fr: 'Du fromage pour un vieil œnologue ? J’accepte, et je te remercie. Le déjeuner sera bon aujourd’hui.', de: 'Käse für einen alten Önologen? Ich nehme ihn an und danke Dir. Heute wird das Mittagessen gut.', it: 'Formaggio per un vecchio enologo? Accetto e ti ringrazio. Oggi il pranzo sarà buono.' } },
     sal_sado: { semFacto: true, texto: {
       pt: 'Sal! Até a conversa fica com mais sabor. Obrigado, há prendas que sabem bem só de as receber.',
       en: 'Salt! Even the conversation tastes better. Thank you, some gifts feel good just to receive.',
-      es: '¡Sal! Hasta la conversación tiene más sabor. Gracias, hay regalos que saben bien solo de recibirlos.', fr: 'Du sel ! Même la conversation a plus de saveur. Merci, certains cadeaux font plaisir rien qu’à les recevoir.', de: 'Salz! Sogar das Gespräch bekommt mehr Geschmack. Danke, manche Geschenke schmecken schon allein dadurch gut, dass man sie bekommt.' } },
+      es: '¡Sal! Hasta la conversación tiene más sabor. Gracias, hay regalos que saben bien solo de recibirlos.', fr: 'Du sel ! Même la conversation a plus de saveur. Merci, certains cadeaux font plaisir rien qu’à les recevoir.', de: 'Salz! Sogar das Gespräch bekommt mehr Geschmack. Danke, manche Geschenke schmecken schon allein dadurch gut, dass man sie bekommt.', it: 'Sale! Perfino la conversazione ha più sapore. Grazie, certi regali fanno piacere solo a riceverli.' } },
     mel_sesimbra: { semFacto: true, texto: {
       pt: 'Mel para mim? Vou guardá-lo para as manhãs frias. Obrigado, de coração.',
       en: 'Honey for me? I\'ll keep it for the cold mornings. Thank you, from the heart.',
-      es: '¿Miel para mí? La guardaré para las mañanas frías. Gracias, de corazón.', fr: 'Du miel pour moi ? Je le garderai pour les matins froids. Merci, de tout cœur.', de: 'Honig für mich? Den hebe ich für die kalten Morgen auf. Danke von Herzen.' } },
+      es: '¿Miel para mí? La guardaré para las mañanas frías. Gracias, de corazón.', fr: 'Du miel pour moi ? Je le garderai pour les matins froids. Merci, de tout cœur.', de: 'Honig für mich? Den hebe ich für die kalten Morgen auf. Danke von Herzen.', it: 'Miele per me? Lo terrò per le mattine fredde. Grazie, di cuore.' } },
     choco_sado: { semFacto: true, texto: {
       pt: 'Choco do Sado, pequeno, rijo e honesto. Como eu. Obrigado.',
       en: 'Sado cuttlefish, small, tough and honest. Like me. Thank you.',
-      es: 'Choco del Sado, pequeño, duro y honesto. Como yo. Gracias.', fr: 'Une seiche du Sado, petite, dure et honnête. Comme moi. Merci.', de: 'Tintenfisch vom Sado, klein, zäh und ehrlich. Wie ich. Danke.' } }
+      es: 'Choco del Sado, pequeño, duro y honesto. Como yo. Gracias.', fr: 'Une seiche du Sado, petite, dure et honnête. Comme moi. Merci.', de: 'Tintenfisch vom Sado, klein, zäh und ehrlich. Wie ich. Danke.', it: 'Seppia del Sado, piccola, dura e onesta. Come me. Grazie.' } }
   },
   marisa: {
     queijo_azeitao: { semFacto: true, texto: {
       pt: 'Queijo! Salvaste-me o almoço. E o Sr. Valentim não precisa de saber.',
       en: 'Cheese! You saved my lunch. And Mr. Valentim doesn\'t need to know.',
-      es: '¡Queso! Me has salvado el almuerzo. Y el Sr. Valentim no tiene por qué enterarse.', fr: 'Du fromage ! Tu m’as sauvé le déjeuner. Et M. Valentim n’a pas besoin de le savoir.', de: 'Käse! Du hast mir das Mittagessen gerettet. Und Herr Valentim muss es nicht erfahren.' } },
+      es: '¡Queso! Me has salvado el almuerzo. Y el Sr. Valentim no tiene por qué enterarse.', fr: 'Du fromage ! Tu m’as sauvé le déjeuner. Et M. Valentim n’a pas besoin de le savoir.', de: 'Käse! Du hast mir das Mittagessen gerettet. Und Herr Valentim muss es nicht erfahren.', it: 'Formaggio! Mi hai salvato il pranzo. E il signor Valentim non ha bisogno di saperlo.' } },
     sal_sado: { semFacto: true, texto: {
       pt: 'Sal! Pouco glamour, muita gratidão. A marmita de amanhã agradece.',
       en: 'Salt! Not much glamour, a lot of gratitude. Tomorrow\'s lunchbox says thanks.',
-      es: '¡Sal! Poco glamur, mucha gratitud. La fiambrera de mañana te lo agradece.', fr: 'Du sel ! Peu de glamour, beaucoup de gratitude. La gamelle de demain te remercie.', de: 'Salz! Wenig Glamour, viel Dankbarkeit. Die Brotzeit von morgen dankt es Dir.' } },
+      es: '¡Sal! Poco glamur, mucha gratitud. La fiambrera de mañana te lo agradece.', fr: 'Du sel ! Peu de glamour, beaucoup de gratitude. La gamelle de demain te remercie.', de: 'Salz! Wenig Glamour, viel Dankbarkeit. Die Brotzeit von morgen dankt es Dir.', it: 'Sale! Poco glamour, tanta gratitudine. Il pranzo al sacco di domani ti ringrazia.' } },
     mel_sesimbra: { semFacto: true, texto: {
       pt: 'Mel! Vou pô-lo no pão e fingir que é domingo. Obrigada, a sério.',
       en: 'Honey! I\'ll put it on my bread and pretend it\'s Sunday. Thank you, truly.',
-      es: '¡Miel! La pondré en el pan y fingiré que es domingo. Gracias, de verdad.', fr: 'Du miel ! Je vais le mettre sur mon pain et faire comme si c’était dimanche. Merci, vraiment.', de: 'Honig! Ich streiche ihn aufs Brot und tue so, als wäre Sonntag. Danke, wirklich.' } },
+      es: '¡Miel! La pondré en el pan y fingiré que es domingo. Gracias, de verdad.', fr: 'Du miel ! Je vais le mettre sur mon pain et faire comme si c’était dimanche. Merci, vraiment.', de: 'Honig! Ich streiche ihn aufs Brot und tue so, als wäre Sonntag. Danke, wirklich.', it: 'Miele! Lo metterò sul pane e farò finta che sia domenica. Grazie, davvero.' } },
     choco_sado: { semFacto: true, texto: {
       pt: 'Choco para o almoço? Até o Sr. Valentim vai calar-se. Obrigada.',
       en: 'Cuttlefish for lunch? Even Mr. Valentim will go quiet. Thank you.',
-      es: '¿Choco para el almuerzo? Hasta el Sr. Valentim se callará. Gracias.', fr: 'De la seiche pour le déjeuner ? Même M. Valentim va se taire. Merci.', de: 'Tintenfisch zum Mittagessen? Sogar Herr Valentim wird verstummen. Danke.' } }
+      es: '¿Choco para el almuerzo? Hasta el Sr. Valentim se callará. Gracias.', fr: 'De la seiche pour le déjeuner ? Même M. Valentim va se taire. Merci.', de: 'Tintenfisch zum Mittagessen? Sogar Herr Valentim wird verstummen. Danke.', it: 'Seppia per il pranzo? Perfino il signor Valentim si zittirà. Grazie.' } }
   },
   henrique: {
     queijo_azeitao: { semFacto: true, texto: {
       pt: 'Queijo oferecido sem eu pedir: a melhor maneira de me conquistar. Obrigado, com todo o rigor do meu paladar.',
       en: 'Cheese offered without my asking: the best way to win me over. Thank you, with all the rigour of my palate.',
-      es: 'Queso ofrecido sin pedirlo: la mejor manera de conquistarme. Gracias, con todo el rigor de mi paladar.', fr: 'Du fromage offert sans que je le demande : la meilleure façon de me conquérir. Merci, avec toute la rigueur de mon palais.', de: 'Käse, ungefragt geschenkt: der beste Weg, mich zu gewinnen. Danke, mit der ganzen Strenge meines Gaumens.' } },
+      es: 'Queso ofrecido sin pedirlo: la mejor manera de conquistarme. Gracias, con todo el rigor de mi paladar.', fr: 'Du fromage offert sans que je le demande : la meilleure façon de me conquérir. Merci, avec toute la rigueur de mon palais.', de: 'Käse, ungefragt geschenkt: der beste Weg, mich zu gewinnen. Danke, mit der ganzen Strenge meines Gaumens.', it: 'Formaggio offerto senza che lo chiedessi: il modo migliore per conquistarmi. Grazie, con tutto il rigore del mio palato.' } },
     sal_sado: { semFacto: true, texto: {
       pt: 'Sal: o mais humilde dos presentes e o mais indispensável. Aceito com elegância.',
       en: 'Salt: the humblest of gifts and the most indispensable. I accept with elegance.',
-      es: 'Sal: el más humilde de los regalos y el más indispensable. Lo acepto con elegancia.', fr: 'Du sel : le plus humble des cadeaux et le plus indispensable. J’accepte avec élégance.', de: 'Salz: das bescheidenste aller Geschenke und das unentbehrlichste. Ich nehme es mit Eleganz an.' } },
+      es: 'Sal: el más humilde de los regalos y el más indispensable. Lo acepto con elegancia.', fr: 'Du sel : le plus humble des cadeaux et le plus indispensable. J’accepte avec élégance.', de: 'Salz: das bescheidenste aller Geschenke und das unentbehrlichste. Ich nehme es mit Eleganz an.', it: 'Sale: il più umile dei regali e il più indispensabile. Lo accetto con eleganza.' } },
     mel_sesimbra: { semFacto: true, texto: {
       pt: 'Mel! Vou prová-lo devagar e com a seriedade que merece. Obrigado, é um gesto muito amável.',
       en: 'Honey! I will taste it slowly and with the seriousness it deserves. Thank you, that is a very kind gesture.',
-      es: '¡Miel! La probaré despacio y con la seriedad que merece. Gracias, es un gesto muy amable.', fr: 'Du miel ! Je vais le déguster lentement et avec le sérieux qu’il mérite. Merci, c’est un geste très aimable.', de: 'Honig! Ich werde ihn langsam und mit dem Ernst probieren, den er verdient. Danke, das ist eine sehr liebenswürdige Geste.' } },
+      es: '¡Miel! La probaré despacio y con la seriedad que merece. Gracias, es un gesto muy amable.', fr: 'Du miel ! Je vais le déguster lentement et avec le sérieux qu’il mérite. Merci, c’est un geste très aimable.', de: 'Honig! Ich werde ihn langsam und mit dem Ernst probieren, den er verdient. Danke, das ist eine sehr liebenswürdige Geste.', it: 'Miele! Lo assaggerò lentamente e con la serietà che merita. Grazie, è un gesto molto gentile.' } },
     choco_sado: { semFacto: true, texto: {
       pt: 'Um choco do Sado! Que presente tão maritimamente elegante. Aceito, com gratidão.',
       en: 'A Sado cuttlefish! What an elegantly maritime gift. I accept, with gratitude.',
-      es: '¡Un choco del Sado! Qué regalo tan marítimamente elegante. Lo acepto, con gratitud.', fr: 'Une seiche du Sado ! Quel cadeau d’une élégance si maritime. J’accepte, avec gratitude.', de: 'Ein Tintenfisch vom Sado! Was für ein maritim elegantes Geschenk. Ich nehme ihn mit Dankbarkeit an.' } }
+      es: '¡Un choco del Sado! Qué regalo tan marítimamente elegante. Lo acepto, con gratitud.', fr: 'Une seiche du Sado ! Quel cadeau d’une élégance si maritime. J’accepte, avec gratitude.', de: 'Ein Tintenfisch vom Sado! Was für ein maritim elegantes Geschenk. Ich nehme ihn mit Dankbarkeit an.', it: 'Una seppia del Sado! Che regalo di un’eleganza così marinara. Accetto, con gratitudine.' } }
   }
 };
