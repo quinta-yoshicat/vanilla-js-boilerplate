@@ -102,8 +102,26 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 | castanhas / assador | каштани / жаровня |
 | fogueira | багаття |
 
+## Dados (Enciclopédia, palavras, histórias, provas)
+| Português | Ucraniano |
+|---|---|
+| lagar de azeite | олійня (o «Лагар» é só o do vinho) |
+| olival | оливковий гай |
+| salina | солеварня |
+| choco | каракатиця |
+| lula | кальмар |
+| peixe-espada preto | риба-шабля |
+| sobreiro / cortiça | корковий дуб / корок |
+| castanha | каштан |
+| barco rabelo | човен rabelo |
+| DOP | захищене найменування за походженням (DOP) |
+| frutos secos (prova, só Âmbar) | сухофрукти |
+| laranja cristalizada (prova, só Âmbar) | зацукрований апельсин |
+| figo, noz (prova, só Cobre) | інжир, волоський горіх |
+
 ## Ficam em português (escritos em latino, sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
+Nos dados (Enciclopédia, palavras, visitas): marnoto, redura, desbóia, entrecasco, maquia, alvará régio, pousada, Assobiador.
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também em latino as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino.
 
 ## Regras
@@ -114,4 +132,5 @@ Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em min�
 - Números com substantivos mudam de forma (1 пляшка, 2 пляшки, 5 пляшок). Com {n}, prefere «Пляшки: {n}» ou uma forma que sirva a qualquer número.
 - Nas chaves de js/i18n.js o símbolo «—» (e « » + % … × ·) só onde o português o tem (o teste compara os símbolos de cada chave com pt): em vez de «X — Y» escreve «X: Y» ou reescreve a frase.
 - Sem russismos: «припливний» (nunca «приливний»), «укріпити» o vinho (nunca «закріпити»), «наступний» (nunca «слідуючий»), «отримати» (nunca «получити»), «протягом» (nunca «на протязі»). O teste recusa os mais óbvios.
-- Provas às cegas: sem números nem «день/дні», «година», «рік/роки», «місяць», «тиждень», nem «Fygmo»; a descrição nunca diz o nome da cor (молод-, золот-, бурштин-, мідн-); só a linha que ensina diz a sua.
+- Provas às cegas: sem números nem «день/дні», «година», «рік/роки», «місяць», «тиждень», nem «Fygmo»; a descrição nunca diz o nome da cor (молод-, золот-, бурштин-, мідн-/мідь/міді); só a linha que ensina diz a sua.
+- Nos dados os números (datas, hectares, percentagens) são os do português; o teste compara-os.

@@ -312,7 +312,7 @@ const DADOS_PROVA_CORES = {
   1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i, it: /giovan/i, uk: /молод/i },
   2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i },
   3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i },
-  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|мідь|міддю/i }
+  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i }
 };
 
 function dadosMotivoProva(e) {

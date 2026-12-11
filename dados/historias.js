@@ -15,7 +15,7 @@ dadosAcrescentar('historias', {
         en: 'Nobody talks only about the Quinta anymore: people talk about the whole land. From the top of the hill, YoshiCat gazes at the Serra da Arrábida in the distance, with the sea on the other side.',
         es: 'Ya nadie habla solo de la Quinta: se habla de toda la tierra. Desde lo alto de la colina, YoshiCat mira la Sierra de la Arrábida a lo lejos, con el mar al otro lado.',
         fr: 'Plus personne ne parle seulement de la Quinta : on parle de toute la région. Du haut de la colline, YoshiCat regarde la Serra da Arrábida au loin, avec la mer de l’autre côté.',
-        de: 'Niemand spricht mehr nur von der Quinta: Man spricht vom ganzen Land. Oben auf dem Hügel schaut YoshiCat in der Ferne auf die Serra da Arrábida, auf der anderen Seite liegt das Meer.', it: 'Ormai nessuno parla solo della Quinta: si parla di tutta la terra. Dall’alto della collina, YoshiCat guarda in lontananza la Serra da Arrábida, con il mare dall’altra parte.'
+        de: 'Niemand spricht mehr nur von der Quinta: Man spricht vom ganzen Land. Oben auf dem Hügel schaut YoshiCat in der Ferne auf die Serra da Arrábida, auf der anderen Seite liegt das Meer.', it: 'Ormai nessuno parla solo della Quinta: si parla di tutta la terra. Dall’alto della collina, YoshiCat guarda in lontananza la Serra da Arrábida, con il mare dall’altra parte.', uk: 'Тепер уже говорять не лише про Quinta, а про весь край. З вершини пагорба YoshiCat дивиться на гори Arrábida вдалині, а по той бік — море.'
       }
     },
     {
@@ -24,7 +24,7 @@ dadosAcrescentar('historias', {
         en: "The sierra holds Mediterranean scrubland, pine forests, caves and a sea full of life. It has over 1,400 plant species: about 40% of all of Portugal's flora.",
         es: 'La sierra guarda matorral mediterráneo, pinares, cuevas y un mar lleno de vida. Tiene más de 1400 especies de plantas: cerca del 40% de toda la flora de Portugal.',
         fr: 'La montagne abrite du maquis méditerranéen, des pinèdes, des grottes et une mer pleine de vie. Elle compte plus de 1400 espèces de plantes : environ 40 % de toute la flore du Portugal.',
-        de: 'Das Gebirge birgt mediterranes Buschland, Pinienwälder, Grotten und ein Meer voller Leben. Es hat über 1400 Pflanzenarten: etwa 40 % der gesamten Flora Portugals.', it: 'La serra custodisce macchia mediterranea, pinete, grotte e un mare pieno di vita. Ha più di 1400 specie di piante: circa il 40% di tutta la flora del Portogallo.'
+        de: 'Das Gebirge birgt mediterranes Buschland, Pinienwälder, Grotten und ein Meer voller Leben. Es hat über 1400 Pflanzenarten: etwa 40 % der gesamten Flora Portugals.', it: 'La serra custodisce macchia mediterranea, pinete, grotte e un mare pieno di vita. Ha più di 1400 specie di piante: circa il 40% di tutta la flora del Portogallo.', uk: 'Гори бережуть середземноморські чагарники, соснові ліси, печери й море, повне життя. Тут понад 1400 видів рослин: близько 40% усієї флори Португалії.'
       }
     },
     {
@@ -33,7 +33,7 @@ dadosAcrescentar('historias', {
         en: 'In September 2025, UNESCO made the Arrábida a Biosphere Reserve. And it is here, between the sierra and the sea, that Moscatel de Setúbal is also born.',
         es: 'En septiembre de 2025, la UNESCO hizo de la Arrábida una Reserva de la Biosfera. Y es aquí, entre la sierra y el mar, donde también nace el Moscatel de Setúbal.',
         fr: 'En septembre 2025, l’UNESCO a fait de l’Arrábida une Réserve de biosphère. Et c’est ici, entre la montagne et la mer, que naît aussi le Moscatel de Setúbal.',
-        de: 'Im September 2025 hat die UNESCO die Arrábida zum Biosphärenreservat gemacht. Und genau hier, zwischen Gebirge und Meer, entsteht auch der Moscatel de Setúbal.', it: 'A settembre del 2025, l’UNESCO ha fatto dell’Arrábida una Riserva della Biosfera. Ed è qui, tra la serra e il mare, che nasce anche il Moscatel di Setúbal.'
+        de: 'Im September 2025 hat die UNESCO die Arrábida zum Biosphärenreservat gemacht. Und genau hier, zwischen Gebirge und Meer, entsteht auch der Moscatel de Setúbal.', it: 'A settembre del 2025, l’UNESCO ha fatto dell’Arrábida una Riserva della Biosfera. Ed è qui, tra la serra e il mare, che nasce anche il Moscatel di Setúbal.', uk: 'У вересні 2025 року ЮНЕСКО оголосило Arrábida біосферним заповідником. І саме тут, між горами й морем, народжується Moscatel de Setúbal.'
       }
     },
     {
@@ -42,7 +42,7 @@ dadosAcrescentar('historias', {
         en: 'Unlocked: new stories about the Arrábida in the Encyclopedia.',
         es: 'Se abrió: nuevas historias de la Arrábida en la Enciclopedia.',
         fr: 'Débloqué : de nouvelles histoires de l’Arrábida dans l’Encyclopédie.',
-        de: 'Freigeschaltet: neue Geschichten aus der Arrábida in der Enzyklopädie.', it: 'Sbloccate: nuove storie dell’Arrábida nell’Enciclopedia.'
+        de: 'Freigeschaltet: neue Geschichten aus der Arrábida in der Enzyklopädie.', it: 'Sbloccate: nuove storie dell’Arrábida nell’Enciclopedia.', uk: 'Відкрито: нові історії про Arrábida в Енциклопедії.'
       }
     }
   ]
@@ -60,7 +60,7 @@ dadosAcrescentar('historias', {
         en: 'From the top of the hill, you can see the Sado river opening out to the sea. The Quinta is already well known, but YoshiCat wants to go further: down to the water.',
         es: 'Desde lo alto de la colina se ve el río Sado abriéndose al mar. La Quinta ya es conocida, pero YoshiCat quiere ir más lejos: bajar hasta el agua.',
         fr: 'Du haut de la colline, on voit le fleuve Sado s’ouvrir sur la mer. La Quinta est déjà connue, mais YoshiCat veut aller plus loin : descendre jusqu’à l’eau.',
-        de: 'Oben vom Hügel sieht man, wie sich der Fluss Sado zum Meer hin öffnet. Die Quinta ist schon bekannt, aber YoshiCat will weiter hinaus: hinunter bis ans Wasser.', it: 'Dall’alto della collina si vede il fiume Sado aprirsi verso il mare. La Quinta è già conosciuta, ma YoshiCat vuole andare più lontano: scendere fino all’acqua.'
+        de: 'Oben vom Hügel sieht man, wie sich der Fluss Sado zum Meer hin öffnet. Die Quinta ist schon bekannt, aber YoshiCat will weiter hinaus: hinunter bis ans Wasser.', it: 'Dall’alto della collina si vede il fiume Sado aprirsi verso il mare. La Quinta è già conosciuta, ma YoshiCat vuole andare più lontano: scendere fino all’acqua.', uk: 'З вершини пагорба видно, як річка Sado розкривається до моря. Quinta вже відома, але YoshiCat хоче піти далі: спуститися до води.'
       }
     },
     {
@@ -69,7 +69,7 @@ dadosAcrescentar('historias', {
         en: 'The Sado estuary has been a Nature Reserve since 1980. In 1996 it became a Wetland of International Importance (Ramsar Convention), and it is visited by flamingos.',
         es: 'El estuario del Sado es Reserva Natural desde 1980. En 1996 pasó a ser Humedal de Importancia Internacional (Convenio de Ramsar), y recibe flamencos.',
         fr: 'L’estuaire du Sado est Réserve naturelle depuis 1980. En 1996, il est devenu Zone humide d’importance internationale (Convention de Ramsar), et il accueille des flamants roses.',
-        de: 'Die Mündung des Sado ist seit 1980 ein Naturreservat. 1996 wurde sie zum Feuchtgebiet von internationaler Bedeutung (Ramsar-Konvention), und es kommen Flamingos vorbei.', it: 'L’estuario del Sado è Riserva Naturale dal 1980. Nel 1996 è diventato Zona Umida di Importanza Internazionale (Convenzione di Ramsar), e ospita i fenicotteri.'
+        de: 'Die Mündung des Sado ist seit 1980 ein Naturreservat. 1996 wurde sie zum Feuchtgebiet von internationaler Bedeutung (Ramsar-Konvention), und es kommen Flamingos vorbei.', it: 'L’estuario del Sado è Riserva Naturale dal 1980. Nel 1996 è diventato Zona Umida di Importanza Internazionale (Convenzione di Ramsar), e ospita i fenicotteri.', uk: 'Естуарій Sado — природний заповідник із 1980 року. У 1996 році він став Водно-болотним угіддям міжнародного значення (Рамсарська конвенція), і сюди прилітають фламінго.'
       }
     },
     {
@@ -78,7 +78,7 @@ dadosAcrescentar('historias', {
         en: 'A small community of dolphins lives here, staying in the estuary all year round. Scientists have followed them for over 40 years.',
         es: 'Aquí vive una pequeña comunidad de delfines que permanece en el estuario todo el año. Los científicos los siguen desde hace más de 40 años.',
         fr: 'Ici vit une petite communauté de dauphins qui reste dans l’estuaire toute l’année. Les scientifiques les suivent depuis plus de 40 ans.',
-        de: 'Hier lebt eine kleine Gemeinschaft von Delfinen, die das ganze Jahr in der Mündung bleibt. Forscher begleiten sie seit über 40 Jahren.', it: 'Qui vive una piccola comunità di delfini che resta nell’estuario tutto l’anno. Gli scienziati li seguono da più di 40 anni.'
+        de: 'Hier lebt eine kleine Gemeinschaft von Delfinen, die das ganze Jahr in der Mündung bleibt. Forscher begleiten sie seit über 40 Jahren.', it: 'Qui vive una piccola comunità di delfini che resta nell’estuario tutto l’anno. Gli scienziati li seguono da più di 40 anni.', uk: 'Тут живе невелика спільнота дельфінів, які лишаються в естуарії цілий рік. Науковці спостерігають за ними понад 40 років.'
       }
     },
     {
@@ -87,7 +87,7 @@ dadosAcrescentar('historias', {
         en: 'Unlocked: new stories about the Sado in the Encyclopedia.',
         es: 'Se abrió: nuevas historias del Sado en la Enciclopedia.',
         fr: 'Débloqué : de nouvelles histoires du Sado dans l’Encyclopédie.',
-        de: 'Freigeschaltet: neue Geschichten vom Sado in der Enzyklopädie.', it: 'Sbloccate: nuove storie del Sado nell’Enciclopedia.'
+        de: 'Freigeschaltet: neue Geschichten vom Sado in der Enzyklopädie.', it: 'Sbloccate: nuove storie del Sado nell’Enciclopedia.', uk: 'Відкрито: нові історії про Sado в Енциклопедії.'
       }
     }
   ]
@@ -105,7 +105,7 @@ dadosAcrescentar('historias', {
         en: 'From the top of Palmela castle you can see the whole land: vineyards and sea. YoshiCat climbs the hill to see how far his Quinta reaches.',
         es: 'Desde lo alto del castillo de Palmela se ve toda la tierra: viñedos y mar. YoshiCat sube la colina para ver hasta dónde llega su Quinta.',
         fr: 'Du haut du château de Palmela, on voit toute la région : vignes et mer. YoshiCat monte sur la colline pour voir jusqu’où va sa Quinta.',
-        de: 'Von der Burg von Palmela sieht man das ganze Land: Weinberge und Meer. YoshiCat steigt den Hügel hinauf, um zu sehen, wie weit seine Quinta reicht.', it: 'Dall’alto del castello di Palmela si vede tutta la terra: vigne e mare. YoshiCat sale sulla collina per vedere fin dove arriva la sua Quinta.'
+        de: 'Von der Burg von Palmela sieht man das ganze Land: Weinberge und Meer. YoshiCat steigt den Hügel hinauf, um zu sehen, wie weit seine Quinta reicht.', it: 'Dall’alto del castello di Palmela si vede tutta la terra: vigne e mare. YoshiCat sale sulla collina per vedere fin dove arriva la sua Quinta.', uk: 'З вершини замку Palmela видно весь край: виноградники й море. YoshiCat піднімається на пагорб, щоб побачити, куди сягає його Quinta.'
       }
     },
     {
@@ -114,7 +114,7 @@ dadosAcrescentar('historias', {
         en: 'The castle was taken from the Moors in the 12th century. Later it was given to the Order of Santiago, in the time of King Sancho I. Today, the old convent is an inn.',
         es: 'El castillo fue tomado a los moros en el siglo XII. Más tarde fue entregado a la Orden de Santiago, en tiempos de Sancho I. Hoy, el antiguo convento es una posada.',
         fr: 'Le château a été pris aux Maures au XIIe siècle. Plus tard, il a été confié à l’ordre de Santiago, au temps de D. Sancho Ier. Aujourd’hui, l’ancien couvent est une pousada.',
-        de: 'Die Burg wurde im 12. Jahrhundert den Mauren abgenommen. Später wurde sie zur Zeit von D. Sancho I. dem Santiago-Orden übergeben. Heute ist das alte Kloster eine Pousada.', it: 'Il castello fu strappato ai mori nel XII secolo. Più tardi fu affidato all’Ordine di Sant’Iago, ai tempi di re Sancho I. Oggi l’antico convento è una pousada.'
+        de: 'Die Burg wurde im 12. Jahrhundert den Mauren abgenommen. Später wurde sie zur Zeit von D. Sancho I. dem Santiago-Orden übergeben. Heute ist das alte Kloster eine Pousada.', it: 'Il castello fu strappato ai mori nel XII secolo. Più tardi fu affidato all’Ordine di Sant’Iago, ai tempi di re Sancho I. Oggi l’antico convento è una pousada.', uk: 'Замок відвоювали в маврів у XII столітті. Згодом його передали Ордену Сантьяго, за часів короля Sancho I. Сьогодні колишній монастир — pousada.'
       }
     },
     {
@@ -123,7 +123,7 @@ dadosAcrescentar('historias', {
         en: 'Palmela is also a land of people who went far. Hermenegildo Capelo was born here in 1841 and crossed Africa, from Angola to Mozambique, with Roberto Ivens.',
         es: 'Palmela es también tierra de gente que llegó lejos. Hermenegildo Capelo nació aquí en 1841 y atravesó África, de Angola a Mozambique, con Roberto Ivens.',
         fr: 'Palmela est aussi une terre de gens qui sont allés loin. Hermenegildo Capelo est né ici en 1841 et a traversé l’Afrique, de l’Angola au Mozambique, avec Roberto Ivens.',
-        de: 'Palmela ist auch die Heimat von Menschen, die weit gekommen sind. Hermenegildo Capelo wurde hier 1841 geboren und durchquerte mit Roberto Ivens Afrika, von Angola bis Mosambik.', it: 'Palmela è anche terra di gente che è andata lontano. Hermenegildo Capelo nacque qui nel 1841 e attraversò l’Africa, dall’Angola al Mozambico, con Roberto Ivens.'
+        de: 'Palmela ist auch die Heimat von Menschen, die weit gekommen sind. Hermenegildo Capelo wurde hier 1841 geboren und durchquerte mit Roberto Ivens Afrika, von Angola bis Mosambik.', it: 'Palmela è anche terra di gente che è andata lontano. Hermenegildo Capelo nacque qui nel 1841 e attraversò l’Africa, dall’Angola al Mozambico, con Roberto Ivens.', uk: 'Palmela — ще й край людей, які заходили далеко. Hermenegildo Capelo народився тут 1841 року й перетнув Африку, від Анголи до Мозамбіку, разом із Roberto Ivens.'
       }
     },
     {
@@ -132,7 +132,7 @@ dadosAcrescentar('historias', {
         en: 'Unlocked: new stories about Palmela in the Encyclopedia.',
         es: 'Se abrió: nuevas historias de Palmela en la Enciclopedia.',
         fr: 'Débloqué : de nouvelles histoires de Palmela dans l’Encyclopédie.',
-        de: 'Freigeschaltet: neue Geschichten aus Palmela in der Enzyklopädie.', it: 'Sbloccate: nuove storie di Palmela nell’Enciclopedia.'
+        de: 'Freigeschaltet: neue Geschichten aus Palmela in der Enzyklopädie.', it: 'Sbloccate: nuove storie di Palmela nell’Enciclopedia.', uk: 'Відкрито: нові історії про Palmela в Енциклопедії.'
       }
     }
   ]
@@ -150,7 +150,7 @@ dadosAcrescentar('historias', {
         en: 'At the foot of the Serra da Arrábida lies Azeitão, a land of cheese, wine and palaces. YoshiCat comes to see how people live and work here.',
         es: 'Al pie de la Sierra de la Arrábida está Azeitão, tierra de queso, vino y palacios. YoshiCat viene a ver cómo se vive y se trabaja por aquí.',
         fr: 'Au pied de la Serra da Arrábida se trouve Azeitão, terre de fromage, de vin et de palais. YoshiCat vient voir comment on y vit et on y travaille.',
-        de: 'Am Fuß der Serra da Arrábida liegt Azeitão, das Land von Käse, Wein und Palästen. YoshiCat kommt, um zu sehen, wie man hier lebt und arbeitet.', it: 'Ai piedi della Serra da Arrábida si trova Azeitão, terra di formaggio, vino e palazzi. YoshiCat viene a vedere come si vive e si lavora da queste parti.'
+        de: 'Am Fuß der Serra da Arrábida liegt Azeitão, das Land von Käse, Wein und Palästen. YoshiCat kommt, um zu sehen, wie man hier lebt und arbeitet.', it: 'Ai piedi della Serra da Arrábida si trova Azeitão, terra di formaggio, vino e palazzi. YoshiCat viene a vedere come si vive e si lavora da queste parti.', uk: 'Біля підніжжя гір Arrábida лежить Azeitão, край сиру, вина й палаців. YoshiCat приходить подивитися, як тут живуть і працюють.'
       }
     },
     {
@@ -159,7 +159,7 @@ dadosAcrescentar('historias', {
         en: "Azeitão Cheese is made with sheep's milk on the Setúbal Peninsula. It has a soft, buttery paste, and its name is protected: it is a PDO.",
         es: 'El Queso de Azeitão se hace con leche de oveja, en la Península de Setúbal. Tiene pasta blanda y mantecosa, y su nombre está protegido: es DOP.',
         fr: 'Le Fromage d’Azeitão est fait avec du lait de brebis, dans la péninsule de Setúbal. Sa pâte est molle et onctueuse, et son nom est protégé : c’est une AOP.',
-        de: 'Der Käse von Azeitão wird aus Schafsmilch auf der Halbinsel Setúbal gemacht. Er hat einen weichen, butterigen Teig, und sein Name ist geschützt: Er ist DOP.', it: 'Il formaggio di Azeitão si fa con latte di pecora, nella Penisola di Setúbal. Ha la pasta molle e burrosa, e il nome è protetto: è DOP.'
+        de: 'Der Käse von Azeitão wird aus Schafsmilch auf der Halbinsel Setúbal gemacht. Er hat einen weichen, butterigen Teig, und sein Name ist geschützt: Er ist DOP.', it: 'Il formaggio di Azeitão si fa con latte di pecora, nella Penisola di Setúbal. Ha la pasta molle e burrosa, e il nome è protetto: è DOP.', uk: 'Сир з Azeitão роблять з овечого молока на півострові Setúbal. У нього м’яка масляниста текстура, а назва захищена: це DOP.'
       }
     },
     {
@@ -168,7 +168,7 @@ dadosAcrescentar('historias', {
         en: 'In Azeitão there is a wine house founded in 1834. In its cellars, Moscatel wines over a hundred years old still rest.',
         es: 'En Azeitão hay una casa de vinos fundada en 1834. En sus bodegas todavía reposan moscateles de más de cien años.',
         fr: 'À Azeitão, il y a une maison de vins fondée en 1834. Dans ses chais reposent encore des moscatels de plus de cent ans.',
-        de: 'In Azeitão gibt es ein Weinhaus, das 1834 gegründet wurde. In seinen Kellereien ruhen noch immer Moscatels, die über hundert Jahre alt sind.', it: 'Ad Azeitão c’è una casa vinicola fondata nel 1834. Nelle sue cantine riposano ancora moscatel con più di cent’anni.'
+        de: 'In Azeitão gibt es ein Weinhaus, das 1834 gegründet wurde. In seinen Kellereien ruhen noch immer Moscatels, die über hundert Jahre alt sind.', it: 'Ad Azeitão c’è una casa vinicola fondata nel 1834. Nelle sue cantine riposano ancora moscatel con più di cent’anni.', uk: 'В Azeitão є винний дім, заснований 1834 року. У його винарнях досі відпочивають Moscatel, яким понад сто років.'
       }
     },
     {
@@ -177,7 +177,7 @@ dadosAcrescentar('historias', {
         en: 'Unlocked: new stories about Azeitão in the Encyclopedia.',
         es: 'Se abrió: nuevas historias de Azeitão en la Enciclopedia.',
         fr: 'Débloqué : de nouvelles histoires d’Azeitão dans l’Encyclopédie.',
-        de: 'Freigeschaltet: neue Geschichten aus Azeitão in der Enzyklopädie.', it: 'Sbloccate: nuove storie di Azeitão nell’Enciclopedia.'
+        de: 'Freigeschaltet: neue Geschichten aus Azeitão in der Enzyklopädie.', it: 'Sbloccate: nuove storie di Azeitão nell’Enciclopedia.', uk: 'Відкрито: нові історії про Azeitão в Енциклопедії.'
       }
     }
   ]
@@ -195,7 +195,7 @@ dadosAcrescentar('historias', {
         en: "We've arrived in Sesimbra. Up there, the castle has watched over the sea since the Moors built it.",
         es: 'Hemos llegado a Sesimbra. Allá arriba, el castillo mira al mar desde que lo levantaron los moros.',
         fr: 'Nous voici à Sesimbra. Là-haut, le château regarde la mer depuis que les Maures l’ont élevé.',
-        de: 'Wir sind in Sesimbra angekommen. Dort oben schaut die Burg aufs Meer, seit die Mauren sie errichtet haben.', it: 'Siamo arrivati a Sesimbra. Lassù, il castello guarda il mare da quando i mori lo costruirono.'
+        de: 'Wir sind in Sesimbra angekommen. Dort oben schaut die Burg aufs Meer, seit die Mauren sie errichtet haben.', it: 'Siamo arrivati a Sesimbra. Lassù, il castello guarda il mare da quando i mori lo costruirono.', uk: 'Ми прибули до Sesimbra. Нагорі замок дивиться на море відтоді, як його звели маври.'
       }
     },
     {
@@ -204,7 +204,7 @@ dadosAcrescentar('historias', {
         en: 'Afonso Henriques took it in 1165. For centuries, the whole town lived up there, inside the walls.',
         es: 'Afonso Henriques lo tomó en 1165. Durante siglos, la villa vivió toda allí dentro, entre murallas.',
         fr: 'D. Afonso Henriques l’a pris en 1165. Pendant des siècles, toute la ville a vécu là-dedans, entre les remparts.',
-        de: 'D. Afonso Henriques hat sie 1165 erobert. Jahrhundertelang lebte der ganze Ort dort drinnen, zwischen den Mauern.', it: 'Re Afonso Henriques lo conquistò nel 1165. Per secoli, il paese visse tutto là dentro, tra le mura.'
+        de: 'D. Afonso Henriques hat sie 1165 erobert. Jahrhundertelang lebte der ganze Ort dort drinnen, zwischen den Mauern.', it: 'Re Afonso Henriques lo conquistò nel 1165. Per secoli, il paese visse tutto là dentro, tra le mura.', uk: 'Король Afonso Henriques здобув його 1165 року. Століттями містечко жило всередині, між мурами.'
       }
     },
     {
@@ -214,7 +214,7 @@ dadosAcrescentar('historias', {
         en: 'But the sea was calling. From the 15th century on, people came down to the bay to fish and build boats.',
         es: 'Pero el mar llamaba. A partir del siglo XV, la gente bajó hasta la bahía para pescar y construir barcos.',
         fr: 'Mais la mer appelait. À partir du XVe siècle, les gens sont descendus jusqu’à la baie pour pêcher et construire des bateaux.',
-        de: 'Aber das Meer rief. Ab dem 15. Jahrhundert zogen die Menschen hinunter in die Bucht, um zu fischen und Boote zu bauen.', it: 'Ma il mare chiamava. Dal XV secolo, la gente scese fino alla baia per pescare e costruire barche.'
+        de: 'Aber das Meer rief. Ab dem 15. Jahrhundert zogen die Menschen hinunter in die Bucht, um zu fischen und Boote zu bauen.', it: 'Ma il mare chiamava. Dal XV secolo, la gente scese fino alla baia per pescare e costruire barche.', uk: 'Але море кликало. Від XV століття люди спускалися до затоки, щоб рибалити й будувати човни.'
       }
     },
     {
@@ -223,7 +223,7 @@ dadosAcrescentar('historias', {
         en: 'And still today some set out before dawn. The town changed place, but it never left the sea.',
         es: 'Y aún hoy hay quien sale de madrugada. La villa cambió de sitio, pero nunca dejó el mar.',
         fr: 'Et aujourd’hui encore, certains partent à l’aube. La ville a changé de place, mais elle n’a jamais quitté la mer.',
-        de: 'Und noch heute fahren manche im Morgengrauen los. Der Ort hat seinen Platz gewechselt, aber das Meer nie verlassen.', it: 'E ancora oggi c’è chi parte all’alba. Il paese ha cambiato posto, ma non ha mai lasciato il mare.'
+        de: 'Und noch heute fahren manche im Morgengrauen los. Der Ort hat seinen Platz gewechselt, aber das Meer nie verlassen.', it: 'E ancora oggi c’è chi parte all’alba. Il paese ha cambiato posto, ma non ha mai lasciato il mare.', uk: 'І досі є ті, хто вирушає на світанку. Містечко змінило місце, але ніколи не покинуло моря.'
       }
     }
   ]
@@ -241,7 +241,7 @@ dadosAcrescentar('historias', {
         en: "We've arrived in Setúbal. From the top of the fort you can see the Sado river and, far off, the Tróia peninsula.",
         es: 'Hemos llegado a Setúbal. Desde lo alto del fuerte se ven el río Sado y, al fondo, la península de Tróia.',
         fr: 'Nous voici à Setúbal. Du haut du fort, on voit le fleuve Sado et, au fond, la péninsule de Tróia.',
-        de: 'Wir sind in Setúbal angekommen. Vom Fort oben sieht man den Fluss Sado und, ganz hinten, die Halbinsel Tróia.', it: 'Siamo arrivati a Setúbal. Dall’alto del forte si vede il fiume Sado e, in fondo, la penisola di Tróia.'
+        de: 'Wir sind in Setúbal angekommen. Vom Fort oben sieht man den Fluss Sado und, ganz hinten, die Halbinsel Tróia.', it: 'Siamo arrivati a Setúbal. Dall’alto del forte si vede il fiume Sado e, in fondo, la penisola di Tróia.', uk: 'Ми прибули до Setúbal. З вершини форту видно річку Sado, а вдалині — півострів Tróia.'
       }
     },
     {
@@ -250,7 +250,7 @@ dadosAcrescentar('historias', {
         en: 'São Filipe Fort was built in the 16th century, in the time of Philip II of Spain, to defend the city from pirates.',
         es: 'El Fuerte de São Filipe se construyó en el siglo XVI, en tiempos de Felipe II de España, para defender la ciudad de los piratas.',
         fr: 'Le Fort de São Filipe a été construit au XVIe siècle, au temps de Philippe II d’Espagne, pour défendre la ville des pirates.',
-        de: 'Das Fort São Filipe wurde im 16. Jahrhundert zur Zeit von Philipp II. von Spanien gebaut, um die Stadt vor Piraten zu schützen.', it: 'Il Forte di São Filipe fu costruito nel XVI secolo, ai tempi di Filippo II di Spagna, per difendere la città dai pirati.'
+        de: 'Das Fort São Filipe wurde im 16. Jahrhundert zur Zeit von Philipp II. von Spanien gebaut, um die Stadt vor Piraten zu schützen.', it: 'Il Forte di São Filipe fu costruito nel XVI secolo, ai tempi di Filippo II di Spagna, per difendere la città dai pirati.', uk: 'Форт São Filipe збудували в XVI столітті, за часів Філіпа II Іспанського, щоб захищати місто від піратів.'
       }
     },
     {
@@ -260,7 +260,7 @@ dadosAcrescentar('historias', {
         en: 'Down below, the growers of the peninsula helped save a rare grape that was almost lost: the Moscatel Roxo.',
         es: 'Allá abajo, los productores de la península ayudaron a salvar una uva rara que casi desapareció: la Moscatel Roxo.',
         fr: 'Ici en bas, les producteurs de la péninsule ont aidé à sauver un raisin rare qui a failli disparaître : le Moscatel Roxo.',
-        de: 'Hier unten haben die Winzer der Halbinsel geholfen, eine seltene Traube zu retten, die fast verschwunden wäre: den Moscatel Roxo.', it: 'Quaggiù, i produttori della penisola hanno aiutato a salvare un’uva rara che stava quasi per scomparire: il Moscatel Roxo.'
+        de: 'Hier unten haben die Winzer der Halbinsel geholfen, eine seltene Traube zu retten, die fast verschwunden wäre: den Moscatel Roxo.', it: 'Quaggiù, i produttori della penisola hanno aiutato a salvare un’uva rara che stava quasi per scomparire: il Moscatel Roxo.', uk: 'А внизу виробники півострова допомогли врятувати рідкісний виноград, що мало не зник: Moscatel Roxo.'
       }
     },
     {
@@ -269,7 +269,7 @@ dadosAcrescentar('historias', {
         en: 'Today it makes award-winning wines again. Some things almost get lost, but the land keeps them.',
         es: 'Hoy vuelve a dar vinos premiados. Hay cosas que casi se pierden, pero la tierra las guarda.',
         fr: 'Aujourd’hui, il donne de nouveau des vins primés. Certaines choses manquent de se perdre, mais la terre se souvient.',
-        de: 'Heute bringt sie wieder preisgekrönte Weine hervor. Manches geht fast verloren, aber die Erde bewahrt es auf.', it: 'Oggi torna a dare vini premiati. Ci sono cose che quasi si perdono, ma la terra le custodisce.'
+        de: 'Heute bringt sie wieder preisgekrönte Weine hervor. Manches geht fast verloren, aber die Erde bewahrt es auf.', it: 'Oggi torna a dare vini premiati. Ci sono cose che quasi si perdono, ma la terra le custodisce.', uk: 'Сьогодні він знову дає відзначені нагородами вина. Деякі речі майже губляться, але земля їх береже.'
       }
     }
   ]
@@ -287,7 +287,7 @@ dadosAcrescentar('historias', {
         en: "We're back on the Sado, now at the salt pans. Here the sun, the wind and the water make the salt.",
         es: 'Volvimos al Sado, ahora a las salinas. Aquí el sol, el viento y el agua hacen la sal.',
         fr: 'Nous voici de retour au Sado, cette fois aux salines. Ici, le soleil, le vent et l’eau font le sel.',
-        de: 'Wir sind zum Sado zurückgekehrt, diesmal zu den Salinen. Hier machen Sonne, Wind und Wasser das Salz.', it: 'Siamo tornati al Sado, ora alle saline. Qui il sole, il vento e l’acqua fanno il sale.'
+        de: 'Wir sind zum Sado zurückgekehrt, diesmal zu den Salinen. Hier machen Sonne, Wind und Wasser das Salz.', it: 'Siamo tornati al Sado, ora alle saline. Qui il sole, il vento e l’acqua fanno il sale.', uk: 'Ми знову на Sado, тепер на солеварнях. Тут сонце, вітер і вода роблять сіль.'
       }
     },
     {
@@ -296,7 +296,7 @@ dadosAcrescentar('historias', {
         en: "Salt made Setúbal famous. In the 16th and 17th centuries, it was the country's biggest salt centre.",
         es: 'Con la sal Setúbal ganó fama. En los siglos XVI y XVII, era el mayor centro de sal del país.',
         fr: 'C’est grâce au sel que Setúbal s’est fait connaître. Aux XVIe et XVIIe siècles, c’était le plus grand centre de sel du pays.',
-        de: 'Mit Salz wurde Setúbal berühmt. Im 16. und 17. Jahrhundert war es das größte Salzzentrum des Landes.', it: 'È con il sale che Setúbal è diventata famosa. Nel XVI e nel XVII secolo era il più grande centro del sale del paese.'
+        de: 'Mit Salz wurde Setúbal berühmt. Im 16. und 17. Jahrhundert war es das größte Salzzentrum des Landes.', it: 'È con il sale che Setúbal è diventata famosa. Nel XVI e nel XVII secolo era il più grande centro del sale del paese.', uk: 'Саме завдяки солі Setúbal здобув славу. У XVI і XVII століттях він був найбільшим центром солі в країні.'
       }
     },
     {
@@ -306,7 +306,7 @@ dadosAcrescentar('historias', {
         en: 'Ships from Northern Europe came to fetch it, and the salt workers gathered it at the redura.',
         es: 'Barcos del norte de Europa venían a buscarla, y los salineros la recogían en la redura.',
         fr: 'Des navires du nord de l’Europe venaient le chercher, et les sauniers le récoltaient dans la redura.',
-        de: 'Schiffe aus Nordeuropa kamen, um es zu holen, und die Salzgärtner ernteten es bei der «redura».', it: 'Le navi del Nord Europa venivano a prenderlo, e i salinari lo raccoglievano nella redura.'
+        de: 'Schiffe aus Nordeuropa kamen, um es zu holen, und die Salzgärtner ernteten es bei der «redura».', it: 'Le navi del Nord Europa venivano a prenderlo, e i salinari lo raccoglievano nella redura.', uk: 'Кораблі з Північної Європи припливали по неї, а солевари збирали її під час redura.'
       }
     },
     {
@@ -315,7 +315,7 @@ dadosAcrescentar('historias', {
         en: 'Today there are fewer salt pans, but salt is still made in the Sado estuary.',
         es: 'Hoy hay menos salinas, pero todavía se hace sal en el estuario del Sado.',
         fr: 'Aujourd’hui, il y a moins de salines, mais on fait encore du sel dans l’estuaire du Sado.',
-        de: 'Heute gibt es weniger Salinen, aber in der Mündung des Sado wird noch immer Salz gemacht.', it: 'Oggi ci sono meno saline, ma nell’estuario del Sado si fa ancora il sale.'
+        de: 'Heute gibt es weniger Salinen, aber in der Mündung des Sado wird noch immer Salz gemacht.', it: 'Oggi ci sono meno saline, ma nell’estuario del Sado si fa ancora il sale.', uk: 'Сьогодні солеварень менше, але сіль в естуарії Sado досі роблять.'
       }
     }
   ]
@@ -333,7 +333,7 @@ dadosAcrescentar('historias', {
         en: "We've arrived in Comporta, between the sea and the Sado. Here the water draws the rice fields.",
         es: 'Hemos llegado a la Comporta, entre el mar y el Sado. Aquí el agua dibuja los campos de arroz.',
         fr: 'Nous voici à la Comporta, entre la mer et le Sado. Ici, l’eau dessine les champs de riz.',
-        de: 'Wir sind in Comporta angekommen, zwischen Meer und Sado. Hier zeichnet das Wasser die Reisfelder.', it: 'Siamo arrivati alla Comporta, tra il mare e il Sado. Qui l’acqua disegna i campi di riso.'
+        de: 'Wir sind in Comporta angekommen, zwischen Meer und Sado. Hier zeichnet das Wasser die Reisfelder.', it: 'Siamo arrivati alla Comporta, tra il mare e il Sado. Qui l’acqua disegna i campi di riso.', uk: 'Ми прибули до Comporta, між морем і Sado. Тут вода малює рисові поля.'
       }
     },
     {
@@ -342,7 +342,7 @@ dadosAcrescentar('historias', {
         en: 'Rice grows on flat land, watered by flooding. In Portugal, mostly along the Sado, the Tagus and the Mondego.',
         es: 'El arroz se cultiva en terrenos llanos, regados por inundación. En Portugal, sobre todo en el Sado, el Tajo y el Mondego.',
         fr: 'Le riz se cultive sur des terrains plats, irrigués par inondation. Au Portugal, surtout dans le Sado, le Tage et le Mondego.',
-        de: 'Reis wird auf ebenem Land angebaut und durch Überflutung bewässert. In Portugal vor allem am Sado, am Tejo und am Mondego.', it: 'Il riso si coltiva in terreni pianeggianti, irrigati per allagamento. In Portogallo, soprattutto nel Sado, nel Tago e nel Mondego.'
+        de: 'Reis wird auf ebenem Land angebaut und durch Überflutung bewässert. In Portugal vor allem am Sado, am Tejo und am Mondego.', it: 'Il riso si coltiva in terreni pianeggianti, irrigati per allagamento. In Portogallo, soprattutto nel Sado, nel Tago e nel Mondego.', uk: 'Рис вирощують на рівних ділянках, які зрошують затопленням. У Португалії — переважно на Sado, Tejo і Mondego.'
       }
     },
     {
@@ -352,7 +352,7 @@ dadosAcrescentar('historias', {
         en: 'Looked after by the growers of the Sado valley, these fields give us the rice on our table. And we eat more rice than any other European country.',
         es: 'Cuidados por los productores del valle del Sado, estos campos dan el arroz de nuestra mesa. Y comemos más arroz que cualquier otro país europeo.',
         fr: 'Entretenus par les producteurs de la vallée du Sado, ces champs donnent le riz de notre table. Et nous mangeons plus de riz que n’importe quel autre pays européen.',
-        de: 'Diese Felder, von den Erzeugern im Sado-Tal gepflegt, liefern den Reis auf unserem Tisch. Und wir essen mehr Reis als jedes andere europäische Land.', it: 'Curati dai produttori della valle del Sado, questi campi danno il riso della nostra tavola. E noi mangiamo più riso di qualsiasi altro paese europeo.'
+        de: 'Diese Felder, von den Erzeugern im Sado-Tal gepflegt, liefern den Reis auf unserem Tisch. Und wir essen mehr Reis als jedes andere europäische Land.', it: 'Curati dai produttori della valle del Sado, questi campi danno il riso della nostra tavola. E noi mangiamo più riso di qualsiasi altro paese europeo.', uk: 'Ці поля, які доглядають виробники долини Sado, дають рис для нашого столу. А ми їмо більше рису, ніж будь-яка інша європейська країна.'
       }
     },
     {
@@ -362,7 +362,7 @@ dadosAcrescentar('historias', {
         es: 'Arroz de marisco, de rape o malandro: cada plato puede guardar un poquito del Sado.',
         fr: 'Riz aux fruits de mer, à la lotte ou « malandro » : chaque plat peut garder un petit bout du Sado.',
         ptbr: 'Arroz de marisco, de tamboril ou malandro: cada prato pode guardar um pedacinho do Sado.',
-        de: 'Meeresfrüchtereis, Seeteufelreis oder «malandro»: In jedem Gericht kann ein Stückchen vom Sado stecken.', it: 'Riso ai frutti di mare, di rana pescatrice o malandro: ogni piatto può custodire un pezzetto del Sado.'
+        de: 'Meeresfrüchtereis, Seeteufelreis oder «malandro»: In jedem Gericht kann ein Stückchen vom Sado stecken.', it: 'Riso ai frutti di mare, di rana pescatrice o malandro: ogni piatto può custodire un pezzetto del Sado.', uk: 'Рис із морепродуктами, з вудильником чи «malandro»: кожна страва може зберігати шматочок Sado.'
       }
     }
   ]
@@ -380,7 +380,7 @@ dadosAcrescentar('historias', {
         en: "We've entered the montado, the cork oak forest of the south. Portugal is the world's biggest cork producer.",
         es: 'Hemos entrado en el montado, el bosque de alcornoques del sur. Portugal es el mayor productor de corcho del mundo.',
         fr: 'Nous voici dans le montado, la forêt de chênes-lièges du sud. Le Portugal est le plus grand producteur de liège du monde.',
-        de: 'Wir sind in den «montado» gekommen, den Korkeichenwald des Südens. Portugal ist der größte Korkerzeuger der Welt.', it: 'Siamo entrati nel montado, la foresta di querce da sughero del sud. Il Portogallo è il più grande produttore di sughero del mondo.'
+        de: 'Wir sind in den «montado» gekommen, den Korkeichenwald des Südens. Portugal ist der größte Korkerzeuger der Welt.', it: 'Siamo entrati nel montado, la foresta di querce da sughero del sud. Il Portogallo è il più grande produttore di sughero del mondo.', uk: 'Ми ввійшли в Montado, ліс коркових дубів на півдні. Португалія — найбільший виробник корку у світі.'
       }
     },
     {
@@ -389,7 +389,7 @@ dadosAcrescentar('historias', {
         en: 'The cork oak is the national tree. Its bark is taken every nine years, and it keeps on growing.',
         es: 'El alcornoque es el árbol nacional. Se le quita la corteza cada nueve años, y sigue creciendo.',
         fr: 'Le chêne-liège est l’arbre national. On lui retire l’écorce tous les neuf ans, et il continue de grandir.',
-        de: 'Die Korkeiche ist der Nationalbaum. Alle neun Jahre wird ihr die Rinde abgenommen, und sie wächst weiter.', it: 'La quercia da sughero è l’albero nazionale. Le si toglie la corteccia ogni nove anni, e lei continua a crescere.'
+        de: 'Die Korkeiche ist der Nationalbaum. Alle neun Jahre wird ihr die Rinde abgenommen, und sie wächst weiter.', it: 'La quercia da sughero è l’albero nazionale. Le si toglie la corteccia ogni nove anni, e lei continua a crescere.', uk: 'Корковий дуб — національне дерево. Кору з нього знімають раз на дев’ять років, а він і далі росте.'
       }
     },
     {
@@ -399,7 +399,7 @@ dadosAcrescentar('historias', {
         en: 'In Águas de Moura lives the Assobiador, the world\'s most productive cork oak: in one harvest it gave enough cork for 100,000 stoppers.',
         es: 'En Águas de Moura vive el Assobiador, el alcornoque más productivo del mundo: en una cosecha dio corcho para 100 000 tapones.',
         fr: 'À Águas de Moura vit l’Assobiador, le chêne-liège le plus productif du monde : en une seule récolte, il a donné du liège pour 100 000 bouchons.',
-        de: 'In Águas de Moura lebt der «Assobiador», die ertragreichste Korkeiche der Welt: In einer Ernte gab sie Kork für 100 000 Korken.', it: 'Ad Águas de Moura vive l’Assobiador, la quercia da sughero più produttiva del mondo: in un solo raccolto ha dato sughero per 100 mila tappi.'
+        de: 'In Águas de Moura lebt der «Assobiador», die ertragreichste Korkeiche der Welt: In einer Ernte gab sie Kork für 100 000 Korken.', it: 'Ad Águas de Moura vive l’Assobiador, la quercia da sughero più produttiva del mondo: in un solo raccolto ha dato sughero per 100 mila tappi.', uk: 'В Águas de Moura росте Assobiador, найврожайніший корковий дуб у світі: за одне знімання він дав корок на 100 тисяч корків для пляшок.'
       }
     },
     {
@@ -408,7 +408,7 @@ dadosAcrescentar('historias', {
         en: "So many wine bottles depend on those stoppers. Even a Moscatel's stopper may have been born here.",
         es: 'De esos tapones dependen tantas botellas de vino. Hasta el tapón de un Moscatel puede haber nacido aquí.',
         fr: 'C’est de ces bouchons que vivent tant de bouteilles de vin. Même le bouchon d’un Moscatel peut être né ici.',
-        de: 'Von solchen Korken leben so viele Weinflaschen. Sogar der Korken eines Moscatel kann hier entstanden sein.', it: 'Quei tappi chiudono tante bottiglie di vino. Anche il tappo di un Moscatel può essere nato qui.'
+        de: 'Von solchen Korken leben so viele Weinflaschen. Sogar der Korken eines Moscatel kann hier entstanden sein.', it: 'Quei tappi chiudono tante bottiglie di vino. Anche il tappo di un Moscatel può essere nato qui.', uk: 'Саме цими корками живе стільки пляшок вина. Навіть корок від Moscatel міг народитися тут.'
       }
     }
   ]
@@ -426,7 +426,7 @@ dadosAcrescentar('historias', {
         en: 'Today Chizo brought me to the centre of Setúbal, to Casa Bocage. It has a library about just one poet.',
         es: 'Hoy Chizo me ha traído al centro de Setúbal, a la Casa Bocage. Tiene una biblioteca solo sobre un poeta.',
         fr: 'Aujourd’hui, Chizo m’a emmené au centre de Setúbal, à la Casa Bocage. Elle a une bibliothèque entièrement consacrée à un poète.',
-        de: 'Heute hat Chizo mich ins Zentrum von Setúbal gebracht, ins Casa Bocage. Es hat eine Bibliothek nur über einen einzigen Dichter.', it: 'Oggi Chizo mi ha portato nel centro di Setúbal, alla Casa Bocage. Ha una biblioteca dedicata a un solo poeta.'
+        de: 'Heute hat Chizo mich ins Zentrum von Setúbal gebracht, ins Casa Bocage. Es hat eine Bibliothek nur über einen einzigen Dichter.', it: 'Oggi Chizo mi ha portato nel centro di Setúbal, alla Casa Bocage. Ha una biblioteca dedicata a un solo poeta.', uk: 'Сьогодні Chizo привів мене в центр Setúbal, до Casa Bocage. Тут є бібліотека, присвячена одному-єдиному поетові.'
       }
     },
     {
@@ -435,7 +435,7 @@ dadosAcrescentar('historias', {
         en: 'His name was Manuel Maria Barbosa du Bocage and he was born in Setúbal on 15 September 1765. It is still a holiday in the city.',
         es: 'Se llamaba Manuel Maria Barbosa du Bocage y nació en Setúbal el 15 de septiembre de 1765. Todavía hoy es fiesta en la ciudad.',
         fr: 'Il s’appelait Manuel Maria Barbosa du Bocage et il est né à Setúbal le 15 septembre 1765. Aujourd’hui encore, c’est un jour férié dans la ville.',
-        de: 'Er hieß Manuel Maria Barbosa du Bocage und wurde am 15. September 1765 in Setúbal geboren. Noch heute ist dieser Tag in der Stadt ein Feiertag.', it: 'Si chiamava Manuel Maria Barbosa du Bocage ed è nato a Setúbal il 15 settembre 1765. Ancora oggi è festa in città.'
+        de: 'Er hieß Manuel Maria Barbosa du Bocage und wurde am 15. September 1765 in Setúbal geboren. Noch heute ist dieser Tag in der Stadt ein Feiertag.', it: 'Si chiamava Manuel Maria Barbosa du Bocage ed è nato a Setúbal il 15 settembre 1765. Ancora oggi è festa in città.', uk: 'Його звали Manuel Maria Barbosa du Bocage, і він народився в Setúbal 15 вересня 1765 року. Цей день і досі свято в місті.'
       }
     },
     {
@@ -445,7 +445,7 @@ dadosAcrescentar('historias', {
         en: 'At 16 he left here to study in Lisbon, and life took him as far as Macau.',
         es: 'A los 16 años salió de aquí para estudiar en Lisboa, y la vida lo llevó hasta Macao.',
         fr: 'À 16 ans, il est parti d’ici pour étudier à Lisbonne, et la vie l’a mené jusqu’à Macao.',
-        de: 'Mit 16 Jahren verließ er den Ort, um in Lissabon zu studieren, und das Leben führte ihn bis nach Macau.', it: 'A 16 anni partì di qui per studiare a Lisbona, e la vita lo portò fino a Macao.'
+        de: 'Mit 16 Jahren verließ er den Ort, um in Lissabon zu studieren, und das Leben führte ihn bis nach Macau.', it: 'A 16 anni partì di qui per studiare a Lisbona, e la vita lo portò fino a Macao.', uk: 'У 16 років він поїхав звідси вчитися до Лісабона, а життя завело його аж до Макао.'
       }
     },
     {
@@ -454,7 +454,7 @@ dadosAcrescentar('historias', {
         en: 'The Quinta stays here, Chizo, but the road leaves Setúbal. Shall we see how far it goes?',
         es: 'La Quinta se queda aquí, Chizo, pero el camino sale de Setúbal. ¿Vemos hasta dónde llega?',
         fr: 'La Quinta reste ici, Chizo, mais le chemin part de Setúbal. On va voir jusqu’où il mène ?',
-        de: 'Die Quinta bleibt hier, Chizo, aber der Weg führt aus Setúbal hinaus. Wollen wir sehen, wie weit er geht?', it: 'La Quinta resta qui, Chizo, ma il cammino esce da Setúbal. Andiamo a vedere fin dove arriva?'
+        de: 'Die Quinta bleibt hier, Chizo, aber der Weg führt aus Setúbal hinaus. Wollen wir sehen, wie weit er geht?', it: 'La Quinta resta qui, Chizo, ma il cammino esce da Setúbal. Andiamo a vedere fin dove arriva?', uk: 'Quinta лишається тут, Chizo, але дорога починається в Setúbal. Подивимося, куди вона веде?'
       }
     }
   ]
@@ -471,7 +471,7 @@ dadosAcrescentar('historias', {
         en: 'The poet left Setúbal and I stayed looking at the map. Far from here, in the Douro, there is another Moscatel. Today Chizo and I went to see the vineyards of Favaios.',
         es: 'El poeta salió de Setúbal y yo me quedé mirando el mapa. Muy lejos de aquí, en el Duero, hay otro Moscatel. Hoy fui con Chizo a ver los viñedos de Favaios.',
         fr: 'Le poète a quitté Setúbal et je suis resté à regarder la carte. Très loin d’ici, dans le Douro, il y a un autre Moscatel. Aujourd’hui, je suis allé avec Chizo voir les vignes de Favaios.',
-        de: 'Der Dichter hat Setúbal verlassen, und ich habe auf die Karte geschaut. Weit weg von hier, im Douro, gibt es einen anderen Moscatel. Heute bin ich mit Chizo losgezogen, um die Weinberge von Favaios zu sehen.', it: 'Il poeta è partito da Setúbal e io mi sono ritrovato a guardare la mappa. Molto lontano da qui, nel Douro, c’è un altro Moscatel. Oggi, insieme a Chizo, siamo andati a vedere le vigne di Favaios.'
+        de: 'Der Dichter hat Setúbal verlassen, und ich habe auf die Karte geschaut. Weit weg von hier, im Douro, gibt es einen anderen Moscatel. Heute bin ich mit Chizo losgezogen, um die Weinberge von Favaios zu sehen.', it: 'Il poeta è partito da Setúbal e io mi sono ritrovato a guardare la mappa. Molto lontano da qui, nel Douro, c’è un altro Moscatel. Oggi, insieme a Chizo, siamo andati a vedere le vigne di Favaios.', uk: 'Поет поїхав із Setúbal, а я задивився на мапу. Дуже далеко звідси, на Douro, є інший Moscatel. Сьогодні я ходив із Chizo подивитися на виноградники Favaios.'
       }
     },
     {
@@ -480,7 +480,7 @@ dadosAcrescentar('historias', {
         en: 'These vines are a different grape from ours. In Setúbal, our Moscatel is made with the Moscatel de Alexandria grape; here in the Douro they use the Moscatel Galego Branco grape.',
         es: 'Estas viñas son de una uva distinta de la nuestra. En Setúbal, nuestro Moscatel se hace con la uva Moscatel de Alexandria; aquí, en el Duero, usan la uva Moscatel Galego Branco.',
         fr: 'Ces vignes sont d’un cépage différent du nôtre. À Setúbal, notre Moscatel est fait avec le cépage Moscatel de Alexandria ; ici, dans le Douro, on utilise le cépage Moscatel Galego Branco.',
-        de: 'Diese Reben sind eine andere Rebsorte als unsere. In Setúbal wird unser Moscatel aus der Rebsorte Moscatel de Alexandria gemacht; hier im Douro nimmt man die Rebsorte Moscatel Galego Branco.', it: 'Queste vigne sono di un’altra uva rispetto alla nostra. A Setúbal il nostro Moscatel si fa con l’uva Moscatel de Alexandria; qui, nel Douro, usano l’uva Moscatel Galego Branco.'
+        de: 'Diese Reben sind eine andere Rebsorte als unsere. In Setúbal wird unser Moscatel aus der Rebsorte Moscatel de Alexandria gemacht; hier im Douro nimmt man die Rebsorte Moscatel Galego Branco.', it: 'Queste vigne sono di un’altra uva rispetto alla nostra. A Setúbal il nostro Moscatel si fa con l’uva Moscatel de Alexandria; qui, nel Douro, usano l’uva Moscatel Galego Branco.', uk: 'Ці виноградники іншого сорту, ніж наш. У Setúbal наш Moscatel роблять із сорту Moscatel de Alexandria; а тут, на Douro, використовують сорт Moscatel Galego Branco.'
       }
     },
     {
@@ -490,7 +490,7 @@ dadosAcrescentar('historias', {
         en: 'Then we went on to the Favaios winery. Chizo sniffed everything around, but this time he stayed calm.',
         es: 'Después seguimos hasta la bodega de Favaios. Chizo olfateó todo a su alrededor, pero esta vez se quedó tranquilo.',
         fr: 'Ensuite, nous avons continué jusqu’au chai de Favaios. Chizo a tout reniflé autour de lui, mais cette fois, il est resté tranquille.',
-        de: 'Danach gingen wir weiter zur Kellerei von Favaios. Chizo hat alles ringsum beschnuppert, aber diesmal blieb er ruhig.', it: 'Poi abbiamo proseguito verso la cantina di Favaios. Chizo ha annusato tutto intorno, ma stavolta è rimasto tranquillo.'
+        de: 'Danach gingen wir weiter zur Kellerei von Favaios. Chizo hat alles ringsum beschnuppert, aber diesmal blieb er ruhig.', it: 'Poi abbiamo proseguito verso la cantina di Favaios. Chizo ha annusato tutto intorno, ma stavolta è rimasto tranquillo.', uk: 'Потім ми пішли до винарні Favaios. Chizo обнюхав усе навколо, але цього разу поводився тихо.'
       }
     },
     {
@@ -499,7 +499,7 @@ dadosAcrescentar('historias', {
         en: 'It is another Moscatel, from another grape and another land, Chizo. Shall we find out more about it?',
         es: 'Es otro Moscatel, de otra uva y de otra tierra, Chizo. ¿Descubrimos más sobre él?',
         fr: 'C’est un autre Moscatel, d’un autre cépage et d’une autre terre, Chizo. On en découvre davantage ?',
-        de: 'Das ist ein anderer Moscatel, von einer anderen Rebsorte und aus einer anderen Gegend, Chizo. Wollen wir mehr darüber herausfinden?', it: 'È un altro Moscatel, di un’altra uva e di un’altra terra, Chizo. Scopriamo di più su di lui?'
+        de: 'Das ist ein anderer Moscatel, von einer anderen Rebsorte und aus einer anderen Gegend, Chizo. Wollen wir mehr darüber herausfinden?', it: 'È un altro Moscatel, di un’altra uva e di un’altra terra, Chizo. Scopriamo di più su di lui?', uk: 'Це інший Moscatel, з іншого сорту й з іншого краю, Chizo. Дізнаємося про нього більше?'
       }
     }
   ]
@@ -516,7 +516,7 @@ dadosAcrescentar('historias', {
         en: 'Chizo and I went on with our journey and reached a viewpoint. Down below was the valley, with the Douro River at the bottom.',
         es: 'Seguimos el viaje, Chizo y yo, y llegamos a un mirador. Allá abajo estaba el valle, con el río Duero en el fondo.',
         fr: 'Nous avons poursuivi notre route, Chizo et moi, et nous sommes arrivés à un belvédère. En bas, il y avait la vallée, avec le fleuve Douro au fond.',
-        de: 'Chizo und ich sind weitergereist und haben einen Aussichtspunkt erreicht. Unten lag das Tal, und ganz unten floss der Fluss Douro.', it: 'Abbiamo proseguito il viaggio, io e Chizo, e siamo arrivati a un belvedere. Laggiù c’era la valle, con il fiume Douro sul fondo.'
+        de: 'Chizo und ich sind weitergereist und haben einen Aussichtspunkt erreicht. Unten lag das Tal, und ganz unten floss der Fluss Douro.', it: 'Abbiamo proseguito il viaggio, io e Chizo, e siamo arrivati a un belvedere. Laggiù c’era la valle, con il fiume Douro sul fondo.', uk: 'Ми з Chizo вирушили далі й дісталися оглядового майданчика. Унизу була долина, а на дні — річка Douro.'
       }
     },
     {
@@ -525,7 +525,7 @@ dadosAcrescentar('historias', {
         en: 'The vines grow on these slopes, so steep, in a deep valley. I have never seen anything like it, Chizo.',
         es: 'Las viñas crecen en estas laderas, tan empinadas, en un valle profundo. Nunca vi nada igual, Chizo.',
         fr: 'Les vignes poussent sur ces pentes, si abruptes, dans une vallée profonde. Je n’ai jamais rien vu de pareil, Chizo.',
-        de: 'Die Reben wachsen an diesen Hängen, so steil, in einem tiefen Tal. So etwas habe ich noch nie gesehen, Chizo.', it: 'Le vigne crescono su questi pendii, così ripidi, in una valle profonda. Non ho mai visto niente di simile, Chizo.'
+        de: 'Die Reben wachsen an diesen Hängen, so steil, in einem tiefen Tal. So etwas habe ich noch nie gesehen, Chizo.', it: 'Le vigne crescono su questi pendii, così ripidi, in una valle profonda. Non ho mai visto niente di simile, Chizo.', uk: 'Виноградники ростуть на цих схилах, таких крутих, у глибокій долині. Я ніколи не бачив нічого подібного, Chizo.'
       }
     },
     {
@@ -535,7 +535,7 @@ dadosAcrescentar('historias', {
         en: 'In one of the vineyards we found a very old stone marker. Chizo sniffed it from top to bottom. I wondered: what does it mark?',
         es: 'En una de las viñas encontramos un mojón de piedra muy antiguo. Chizo lo olfateó de arriba abajo. Yo me quedé pensando: ¿qué señalará?',
         fr: 'Dans l’une des vignes, nous avons trouvé une très vieille borne de pierre. Chizo l’a reniflée de haut en bas. Je me suis demandé : qu’est-ce qu’elle marque ?',
-        de: 'In einem der Weinberge fanden wir einen sehr alten Markstein aus Stein. Chizo beschnupperte ihn von oben bis unten. Ich fragte mich: Was er wohl markiert?', it: 'In una delle vigne abbiamo trovato un cippo di pietra molto antico. Chizo l’ha annusato da cima a fondo. Io mi chiedevo: che cosa segnerà?'
+        de: 'In einem der Weinberge fanden wir einen sehr alten Markstein aus Stein. Chizo beschnupperte ihn von oben bis unten. Ich fragte mich: Was er wohl markiert?', it: 'In una delle vigne abbiamo trovato un cippo di pietra molto antico. Chizo l’ha annusato da cima a fondo. Io mi chiedevo: che cosa segnerà?', uk: 'На одному з виноградників ми знайшли дуже давній кам’яний межовий стовп. Chizo обнюхав його згори донизу. А я замислився: що ж він позначає?'
       }
     },
     {
@@ -544,7 +544,7 @@ dadosAcrescentar('historias', {
         en: 'Shall we find out more about this place in the Encyclopedia, Chizo?',
         es: '¿Descubrimos más sobre este lugar en la Enciclopedia, Chizo?',
         fr: 'On en découvre davantage sur cet endroit dans l’Encyclopédie, Chizo ?',
-        de: 'Wollen wir in der Enzyklopädie mehr über diesen Ort herausfinden, Chizo?', it: 'Scopriamo di più su questo luogo nell’Enciclopedia, Chizo?'
+        de: 'Wollen wir in der Enzyklopädie mehr über diesen Ort herausfinden, Chizo?', it: 'Scopriamo di più su questo luogo nell’Enciclopedia, Chizo?', uk: 'Дізнаємося більше про це місце в Енциклопедії, Chizo?'
       }
     }
   ]
@@ -561,7 +561,7 @@ dadosAcrescentar('historias', {
         en: 'Chizo and I left the viewpoint and went down to the river. On the bank of the Douro there were old boats with square sails, moored beside the water.',
         es: 'Dejamos el mirador y bajamos hasta el río, Chizo y yo. En la orilla del Duero había barcos antiguos, de vela cuadrada, amarrados junto al agua.',
         fr: 'Nous avons quitté le belvédère et sommes descendus jusqu’au fleuve, Chizo et moi. Sur la rive du Douro, il y avait de vieux bateaux à voile carrée, amarrés au bord de l’eau.',
-        de: 'Wir haben den Aussichtspunkt verlassen und sind zum Fluss hinuntergegangen, Chizo und ich. Am Ufer des Douro lagen alte Boote mit viereckigem Segel, die am Wasser festgemacht waren.', it: 'Abbiamo lasciato il belvedere e siamo scesi fino al fiume, io e Chizo. Sulla riva del Douro c’erano barche antiche, a vela quadra, ormeggiate vicino all’acqua.'
+        de: 'Wir haben den Aussichtspunkt verlassen und sind zum Fluss hinuntergegangen, Chizo und ich. Am Ufer des Douro lagen alte Boote mit viereckigem Segel, die am Wasser festgemacht waren.', it: 'Abbiamo lasciato il belvedere e siamo scesi fino al fiume, io e Chizo. Sulla riva del Douro c’erano barche antiche, a vela quadra, ormeggiate vicino all’acqua.', uk: 'Ми з Chizo покинули оглядовий майданчик і спустилися до річки. На березі Douro стояли старі човни з прямими вітрилами, прив’язані біля води.'
       }
     },
     {
@@ -570,7 +570,7 @@ dadosAcrescentar('historias', {
         en: 'These are rabelo boats, Chizo. They have a flat bottom and carried the wine barrels down the river, from the vineyards to Porto.',
         es: 'Son barcos rabelos, Chizo. Tienen el fondo plano y llevaban las pipas de vino por el río, desde las viñas hasta Oporto.',
         fr: 'Ce sont des bateaux rabelos, Chizo. Ils ont le fond plat et transportaient les pipes de vin sur le fleuve, des vignes jusqu’à Porto.',
-        de: 'Das sind Rabelo-Boote, Chizo. Sie haben einen flachen Boden und brachten die Weinfässer den Fluss hinunter, von den Weinbergen bis nach Porto.', it: 'Sono barche rabelo, Chizo. Hanno il fondo piatto e portavano le botti di vino lungo il fiume, dalle vigne fino a Porto.'
+        de: 'Das sind Rabelo-Boote, Chizo. Sie haben einen flachen Boden und brachten die Weinfässer den Fluss hinunter, von den Weinbergen bis nach Porto.', it: 'Sono barche rabelo, Chizo. Hanno il fondo piatto e portavano le botti di vino lungo il fiume, dalle vigne fino a Porto.', uk: 'Це човни rabelo, Chizo. У них пласке дно, і вони возили бочки вина річкою, від виноградників аж до Porto.'
       }
     },
     {
@@ -580,7 +580,7 @@ dadosAcrescentar('historias', {
         en: 'This rabelo has barrels on board and, at the back, a very long oar to steer it. Chizo wanted to jump straight in, but I held him back.',
         es: 'Este rabelo lleva pipas a bordo y, allá atrás, un remo muy largo para guiarlo. Chizo quiso saltar enseguida adentro, pero yo lo sujeté.',
         fr: 'Ce rabelo a des pipes à bord et, tout à l’arrière, une très longue rame pour le diriger. Chizo a voulu sauter dedans tout de suite, mais je l’ai retenu.',
-        de: 'Dieses Rabelo hat Fässer an Bord und, ganz hinten, ein sehr langes Ruder zum Steuern. Chizo wollte sofort hineinspringen, aber ich habe ihn festgehalten.', it: 'Questo rabelo ha le botti a bordo e, là dietro, un remo lunghissimo per guidarlo. Chizo voleva subito saltarci dentro, ma l’ho trattenuto.'
+        de: 'Dieses Rabelo hat Fässer an Bord und, ganz hinten, ein sehr langes Ruder zum Steuern. Chizo wollte sofort hineinspringen, aber ich habe ihn festgehalten.', it: 'Questo rabelo ha le botti a bordo e, là dietro, un remo lunghissimo per guidarlo. Chizo voleva subito saltarci dentro, ma l’ho trattenuto.', uk: 'Цей rabelo має бочки на борту, а позаду — дуже довге весло, щоб ним керувати. Chizo одразу хотів стрибнути досередини, але я його втримав.'
       }
     },
     {
@@ -589,7 +589,7 @@ dadosAcrescentar('historias', {
         en: 'I can picture the wine barrels floating down the river, Chizo. Shall we find out more about these boats in the Encyclopedia?',
         es: 'Imagino las pipas de vino bajando por el río, Chizo. ¿Descubrimos más sobre estos barcos en la Enciclopedia?',
         fr: 'J’imagine les pipes de vin qui descendent le fleuve, Chizo. On en découvre davantage sur ces bateaux dans l’Encyclopédie ?',
-        de: 'Ich stelle mir die Weinfässer vor, wie sie den Fluss hinunterfahren, Chizo. Wollen wir in der Enzyklopädie mehr über diese Boote herausfinden?', it: 'Immagino le botti di vino scendere lungo il fiume, Chizo. Scopriamo di più su queste barche nell’Enciclopedia?'
+        de: 'Ich stelle mir die Weinfässer vor, wie sie den Fluss hinunterfahren, Chizo. Wollen wir in der Enzyklopädie mehr über diese Boote herausfinden?', it: 'Immagino le botti di vino scendere lungo il fiume, Chizo. Scopriamo di più su queste barche nell’Enciclopedia?', uk: 'Уявляю, як бочки вина спускаються річкою, Chizo. Дізнаємося більше про ці човни в Енциклопедії?'
       }
     }
   ]
