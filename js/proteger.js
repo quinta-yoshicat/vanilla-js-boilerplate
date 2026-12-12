@@ -640,6 +640,94 @@ const PROTEGER_STRINGS = {
         'Одна блискавка, дві свині, жодного грона. Fygmo клянеться, що це був грім.'
       ]
     }
+  },
+  ind: {
+    titulo: 'Lindungi Quinta',
+    fechaduraSubtitulo: 'Kunci Simpanan Istimewa',
+    disfarcesSubtitulo: 'Di mana penyamaran buah anggur bersembunyi?',
+    disfarcesIntro: 'Salah satu tumpukan buah anggur di depan sana… kelihatannya ada yang aneh.',
+    monteLabel: 'Tumpukan',
+    chizoSubtitulo: 'Bangunkan Chizo tepat waktu',
+    chizoExplicacao: 'Para babi mendekat sendiri. Bangunkan Chizo di saat yang tepat: jangan terlalu cepat, jangan terlalu lambat! Ketuk saat kamu mendengar langkah di dekat pintu.',
+    chizoComecar: 'Mulai',
+    iscoSubtitulo: 'Umpan untuk para babi?',
+    iscoPergunta: 'Ampas anggur itu pakan ternak: aku taruh segenggam di jalan dan lihat siapa yang datang. Memakai 1 ampas anggur.',
+    iscoBotao: 'Pasang umpan (-1 ampas anggur)',
+    iscoSem: 'Lanjut tanpa umpan',
+    iscoFala: function (porco) { return porco ? 'Umpannya sudah memanggil ' + porco + '. Sebentar lagi datang.' : 'Bau ampas anggur sudah menyebar dari moncong ke moncong. Ada yang datang.'; },
+    escutarSubtitulo: 'Menguping di pintu',
+    escutarPergunta: 'Ada gerakan di dekat pintu Ruang Bawah Tanah. Tempelkan telinga?',
+    escutarEncostar: 'Tempelkan telinga',
+    escutarEntrar: 'Langsung masuk',
+    escutarFalas: [
+      'Guk. Ada seseorang di sana. Aku dengar monokel berembun dan moncong mendengus: pasti Fygmo II.',
+      'Ssst. Di balik pintu, Fygmo II pelan-pelan berlatih suara tamu: «selamat malam, cuma kebetulan lewat». Anjing pun tidak percaya.',
+      'Langkah kecil dari yang mengira tidak ada yang mendengar. Fygmo II seharusnya tahu aku mendengar semuanya, bahkan monokel yang dilap dengan lengan baju.'
+    ],
+    chizoBotao: 'Bangunkan Chizo!',
+    protegida: 'Quinta aman!',
+    naoCorreuBem: 'Kali ini kurang berhasil...',
+    jogarNovamente: 'Main Lagi',
+    tentarOutraVez: 'Coba Lagi',
+    fechadura: [
+      { situacao: 'Fygmo II melepas monokelnya dan mengukur kunci Simpanan Istimewa sampai ke milimeter, mencari titik lemahnya.', opcoes: ['Mengganti kunci dengan gembok yang lebih kuat', 'Membiarkan lampu menyala dan menunggu dia menyerah', 'Berteriak «siapa di sana?» dalam gelap'], correta: 0 },
+      { situacao: 'Bunyi logam bergema di ruang bawah tanah — Fygmo II sedang mencoba berbagai kunci palsu di lubang kunci.', opcoes: ['Pergi tidur, pasti cuma angin', 'Memasang palang tambahan di pintu', 'Membuka pintu untuk melihat siapa itu'], correta: 1 },
+      { situacao: 'Fygmo, bersembunyi di tangga ruang bawah tanah, mengarahkan teropongnya dan memberi isyarat kepada Fygmo II untuk maju.', opcoes: ['Tiba-tiba menyalakan lampu kilang anggur', 'Menunggu sampai dia membuka pintu supaya tertangkap basah', 'Turun pelan-pelan untuk mengejutkan mereka'], correta: 0 },
+      { situacao: 'Dengan monokel terpasang, Fygmo II menempelkan telinga ke kunci Simpanan Istimewa untuk mendengar roda giginya.', opcoes: ['Mengalihkan perhatiannya dengan ember yang jatuh berisik', 'Mengganjal pintu dengan kursi dari dalam', 'Biarkan saja: dengan palang sebanyak itu, dia tidak akan masuk'], correta: 0 }
+    ],
+    fechaduraSubtituloSemCave: 'Kunci Kilang Anggur',
+    fechaduraSituacoesSemCave: [
+      'Fygmo II melepas monokelnya dan mengukur kunci kilang anggur sampai ke milimeter, mencari titik lemahnya.',
+      'Bunyi logam bergema di kilang anggur — Fygmo II sedang mencoba berbagai kunci palsu di lubang kunci.',
+      'Fygmo, bersembunyi di balik tong-tong kilang anggur, mengarahkan teropongnya dan memberi isyarat kepada Fygmo II untuk maju.',
+      'Dengan monokel terpasang, Fygmo II menempelkan telinga ke kunci kilang anggur untuk mendengar roda giginya.'
+    ],
+    fechaduraVitoriaSemCave: 'Fygmo II menyimpan monokelnya dengan sisa martabat yang ada dan mundur lewat kebun anggur. Kilang anggur aman.',
+    fechaduraVitoria: 'Fygmo II menyimpan monokelnya dengan sisa martabat yang ada dan mundur lewat kebun anggur. Simpanan Istimewa aman.',
+    fechaduraDerrota: 'Terlambat… Fygmo II membuka kuncinya, tersandung tong, lalu kabur tanpa membawa apa-apa.',
+    fechaduraReservaFygmo: 'Hmpf… Simpanannya selamat. Tapi kami sudah mencium baunya!',
+    fechaduraReservaFygmo2: 'Ha! Nyaris saja… Simpanan Istimewa masih di sana. Kami akan kembali!',
+    fechaduraDerrotaGarrafa: 'Fygmo II kabur dengan tangan hampa. Simpanan {cor}-mu tetap aman di Ruang Bawah Tanah.',
+    fechaduraReservaFygmoCor: 'Hmpf… Simpanan {cor}-mu selamat. Tapi kami sudah mencium baunya!',
+    fechaduraReservaFygmo2Cor: 'Ha! Simpanan {cor} seperti ini sayang kalau disia-siakan. Lain kali jadi milik kami!',
+    fechaduraReservaFygmoCobre: 'Hmpf… Simpanan Tembaga selamat. Yang paling gelap di Ruang Bawah Tanah… nanti kami datang lagi!',
+    fechaduraReservaFygmo2Cobre: 'Ha! Simpanan Tembaga itu yang paling langka di Ruang Bawah Tanah. Lain kali jadi milik kami!',
+    disfarceVitoria: function (porco) { return 'Di bawah dedaunan ada ' + porco + ', tertangkap basah sedang mencoba kabur membawa hasil panen!'; },
+    disfarceDerrota: function (porco) { return 'Itu buah anggur sungguhan… ' + porco + ' kabur sambil tertawa, keranjangnya kosong tapi bangganya penuh.'; },
+    chizoTurnos: [
+      'Fygmo dan Fygmo II mendekati kilang anggur pelan-pelan, bersembunyi di antara bayang-bayang...',
+      'Fygmo memberi isyarat kepada Fygmo II untuk maju sedikit lagi...',
+      'Langkah mereka sudah terdengar di dekat pintu kilang anggur...',
+      'Fygmo sudah membuka pintu kilang anggur!'
+    ],
+    chizoVitoria: 'Chizo bangun tepat waktu dan menggonggong! Fygmo dan Fygmo II lari tunggang langgang dengan tangan kosong.',
+    chizoCedo: 'Alarm palsu: Chizo tidur lagi. Para babi tertawa, tapi tidak membawa apa-apa.',
+    chizoTarde: 'Terlambat… para babi sudah pergi. Yang tersisa cuma jejak kaki.',
+    cadernoPagina: 'Halaman baru di Buku Catatan (Profil).',
+    cadernoCompleto: 'Para babi sudah tidak punya kertas lagi untuk dijatuhkan.',
+    cadernoPremio: 'Buku Catatan lengkap! +{rep} Reputasi.',
+    derrotaPista: {
+      vinha: [
+        'Ternyata tumpukan buah anggur itu babinya. Dia kabur sambil tertawa, dan kebun anggur tetap utuh.',
+        'Penyamarannya terlalu bagus. Babinya tetap berpose, tapi tidak membawa satu tandan pun.'
+      ],
+      adega: [
+        'Kamu mengikuti tong yang salah: isinya cuma air. Para babi tertawa, dan brendinya tetap utuh.',
+        'Tong yang benar pindah tempat lagi. Para babi pura-pura memeriksa dan pergi dengan tangan kosong.'
+      ],
+      cave: [
+        'Kuncinya bertahan. Monokelnya berembun, dan Fygmo II mundur dengan penuh martabat.',
+        'Tiga palang, satu tusuk gigi patah, nol botol. Simpanan tidur nyenyak.'
+      ],
+      nevoeiro: [
+        'Dalam kabut, semua bayangan tampak seperti babi. Kali ini memang babi, tapi mereka pergi tanpa apa-apa.',
+        'Chizo bangun, kabutnya tidak. Para babi lewat, tersandung, lalu menyerah.'
+      ],
+      trovoada: [
+        'Badai petir membawa kekacauan, dan para babi membawa keranjang kosong. Mereka pergi basah kuyup.',
+        'Satu kilat, dua babi, nol tandan. Fygmo bersumpah itu gara-gara guntur.'
+      ]
+    }
   }
 };
 

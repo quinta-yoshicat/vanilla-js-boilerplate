@@ -51,9 +51,10 @@ const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedi
 // se a entrada o trouxer aceita-se (texto não vazio), mas nunca se exige; onde falte, cai para o português.
 const DADOS_LINGUAS = ['pt', 'en', 'es'];
 const DADOS_LINGUA_OPCIONAL = 'fr';
-// As línguas opcionais: fr (francês), ptbr (português do Brasil, só o que muda em relação ao de Portugal) de (alemão), it (italiano) e uk (ucraniano, ainda por traduzir). Se a entrada as trouxer
+// As línguas opcionais: fr (francês), ptbr (português do Brasil, só o que muda em relação ao de Portugal) de (alemão), it (italiano), uk (ucraniano)
+// e ind (indonésio, ainda por traduzir; o código é 'ind' e não 'id', que é o campo de identificação das entradas). Se a entrada as trouxer
 // aceitam-se (texto não vazio, sem < > &), mas nunca se exigem.
-const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it', 'uk'];
+const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it', 'uk', 'ind'];
 // pt, en e es, mais as opcionais que o objeto traga.
 function dadosLinguasDe(obj) {
   return DADOS_LINGUAS.concat(DADOS_LINGUAS_OPCIONAIS.filter(function (l) { return obj[l] !== undefined; }));
@@ -302,17 +303,23 @@ function dadosInserirPalavra(e) {
   if (e.explicacao.de !== undefined) p.explicacao.de = e.explicacao.de;
   if (e.explicacao.it !== undefined) p.explicacao.it = e.explicacao.it;
   if (e.explicacao.uk !== undefined) p.explicacao.uk = e.explicacao.uk;
+  if (e.explicacao.ind !== undefined) p.explicacao.ind = e.explicacao.ind;
   if (e.nivel !== undefined) p.nivel = e.nivel;
   PALAVRAS_DA_QUINTA.push(p);
 }
 
 // Prova às cegas: palavras proibidas nos textos (números, durações) e os nomes das cores em cada língua.
 const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?|tage?n?|stunden?|jahre?n?|monate?n?|wochen?|giorn[oi]|or[ae]|ann[oi]|mes[ei]|settiman[ae])\b|fygmo|(?:^|[^а-яіїєґ])(?:день|дні|днів|дня|годин[аиуі]?|рік|роки|років|року|місяць|місяці|місяців|місяця|тиждень|тижні|тижнів|тижня)(?![а-яіїєґ])/i;
+// Palavras de tempo proibidas só numa língua: em indonésio «jam» é «hora» (e «relógio»), mas em inglês é «compota»; «hari», «tahun», «bulan»
+// e «minggu» também valem com se-/ber- e -an (sehari, bertahun-tahun, bulanan).
+const DADOS_PROVA_PROIBIDO_POR_LINGUA = {
+  ind: /\b(?:se|ber)?(?:hari|jam|tahun|bulan|minggu|pekan)(?:an)?\b/i
+};
 const DADOS_PROVA_CORES = {
-  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i, it: /giovan/i, uk: /молод/i },
-  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i },
-  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i },
-  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i }
+  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i, it: /giovan/i, uk: /молод/i, ind: /\b(?:ter)?muda\b/i },
+  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i, ind: /\b(?:ke)?emas(?:an)?\b/i },
+  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i, ind: /\bambar\b/i },
+  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i, ind: /\btembaga\b/i }
 };
 
 function dadosMotivoProva(e) {
@@ -325,7 +332,7 @@ function dadosMotivoProva(e) {
   const linguas = dadosLinguasDe(e.texto);
   for (let i = 0; i < linguas.length; i++) {
     const l = linguas[i], txt = e.texto[l];
-    if (DADOS_PROVA_PROIBIDO.test(txt)) return 'o texto em ' + l + ' tem números, «dias», «horas», «anos» ou «Fygmo»';
+    if (DADOS_PROVA_PROIBIDO.test(txt) || (DADOS_PROVA_PROIBIDO_POR_LINGUA[l] && DADOS_PROVA_PROIBIDO_POR_LINGUA[l].test(txt))) return 'o texto em ' + l + ' tem números, «dias», «horas», «anos» ou «Fygmo»';
     for (let c = 1; c <= 4; c++) {
       const tem = DADOS_PROVA_CORES[c][l].test(txt);
       if (e.ensino === true && c === e.cor && !tem) return 'a linha que ensina devia dizer o nome da sua cor (em ' + l + ')';
@@ -343,6 +350,7 @@ function dadosInserirProva(e) {
   if (e.texto.de !== undefined) texto.de = e.texto.de;
   if (e.texto.it !== undefined) texto.it = e.texto.it;
   if (e.texto.uk !== undefined) texto.uk = e.texto.uk;
+  if (e.texto.ind !== undefined) texto.ind = e.texto.ind;
   if (e.ensino === true) PROVA_ENSINO[e.cor] = { id: e.id, texto: texto };
   else PROVA_DESCRICOES.push({ id: e.id, cor: e.cor, texto: texto });
 }
