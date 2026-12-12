@@ -129,6 +129,8 @@ function grafia(rotulo, x) {
   // (em indonésio «karena», «saja», «bisa/boleh-jadi»).
   ok(!/\bpokok(?:-pokok)?\s+anggur|\bpokok-pokok\b/i.test(x), rotulo + ' em ind: a planta é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur» (malaio): ' + x);
   ok(!/\b(kerana|sahaja|boleh)\b/i.test(x), rotulo + ' em ind: palavra malaia («kerana» → «karena», «sahaja» → «saja», «boleh» → «bisa»): ' + x);
+  ok(!/\balmon(?:nya)?\b/i.test(x), rotulo + ' em ind: as amêndoas são «almond» («almond bergula»), nunca «almon»: ' + x);
+  ok(!/\bbiji kacang/i.test(x), rotulo + ' em ind: a fava do Bolo-Rei é «kacang fava» («Kacang Fava» no botão e no título), nunca «biji kacang»: ' + x);
   ok(!/\bkereta hias\b|\bpasar raya\b/i.test(x), rotulo + ' em ind: o carro do cortejo é «mobil hias» e a feira é «pekan raya» («kereta hias» e «pasar raya» soam a malaio; «pasar raya» é supermercado): ' + x);
   ok(!/\b(awak|faham|tak|sangat)\b/i.test(x), rotulo + ' em ind: palavra a evitar por soar a malaio («awak» → «kamu», «faham» → «paham», «tak» → «tidak», «sangat» → «sekali»/«penuh»): ' + x);
 }
@@ -355,6 +357,8 @@ function constDe(ficheiro, nome) {
   ok(/Hari Santo Martinus/.test(fi('saomartinho', 'titulo')) && /Misa Tengah Malam/.test(festasInd) && /Rabu Abu/.test(fi('carnaval', 'quemEstaMascaradoVitoria')) && /Hari Raya Tiga Raja/.test(fi('reis', 'diaGrandeAviso')), 'festas em ind: Hari Santo Martinus, Misa Tengah Malam, Rabu Abu, Hari Raya Tiga Raja');
   ok(/Santo Antonius/.test(fi('santos', 'subtitulo')) && /Santo Yohanes/.test(fi('santos', 'subtitulo')) && /Santo Petrus/.test(fi('santos', 'subtitulo')), 'os Santos Populares em ind: Santo Antonius, Santo Yohanes, Santo Petrus');
   ok(/Pesta Panen Anggur/.test(fi('vindimas', 'titulo')) && /Bu Lurdes/.test(fi('vindimas', 'subtitulo')) && !/Dona/.test(festasInd), 'a Festa das Vindimas em ind é «Pesta Panen Anggur» e a Dona Lurdes é «Bu Lurdes»');
+  ok(fi('pascoa', 'btnAmendoas') === 'Almond' && fi('pascoa', 'amendoasTitulo') === 'Almond' && /^Almond bergula/.test(fi('pascoa', 'amendoasSucesso')), 'as amêndoas da Páscoa em ind são «Almond» («almond bergula»)');
+  ok(fi('reis', 'btnFava') === 'Kacang Fava' && fi('reis', 'favaTitulo') === 'Kacang Fava' && /kacang fava/.test(fi('natal', 'boloReiDerrota')), 'a fava em ind é «Kacang Fava» (botão e título dos Reis) e «kacang fava» nas frases do Bolo-Rei');
   ok(fi('santiago', 'titulo') === 'Pekan Raya Sant’Iago', 'a Feira de Sant’Iago em ind é «Pekan Raya Sant’Iago» (o nome fica, com ’)');
   // Caderno
   const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');

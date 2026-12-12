@@ -1224,13 +1224,13 @@ const FESTAS_STRINGS = {
         { situacao: 'Bolo-Rei sedang didinginkan di meja Consoada. Fygmo dan Fygmo II memandanginya dengan hormat, seperti yang sudah memilih potongannya.', opcoes: ['Meminta mereka menunggu sampai tengah malam, sesuai tradisi', 'Menutup kuenya dengan kain dan membiarkan Chizo berjaga', 'Langsung memberi masing-masing sepotong besar, supaya urusannya selesai'], correta: 1 },
         { situacao: 'Fygmo II naik ke kursi dan menjulurkan moncongnya ke arah Bolo-Rei, seolah cuma ingin melihat apakah kuenya matang.', opcoes: ['Menaruh kuenya di atas lemari, yang tidak terjangkau dari kursi', 'Menjelaskan bahwa Bolo-Rei baru dimakan sesudah Misa Tengah Malam', 'Menggeser kursinya pelan-pelan, dengan dia masih di atasnya'], correta: 0 },
         { situacao: 'Fygmo mengajak mengobrol soal harga ikan kod asin sementara Fygmo II mengitari meja, berjingkat-jingkat, menuju kue.', opcoes: ['Menjawab dengan sabar, karena ikan kod asin itu urusan serius', 'Menyembunyikan kue di balik jaket dan menyelinap pergi', 'Memanggil Chizo untuk menjaga kue dan seluruh meja'], correta: 2 },
-        { situacao: 'Fygmo II muncul dengan biji kacang di kakinya dan mengumumkan bahwa, karena itu, Bolo-Rei berikutnya miliknya seorang.', opcoes: ['Memberinya selamat dan seluruh Bolo-Rei, tentu saja', 'Mengingatkannya bahwa yang mendapat biji kacang membayar kue berikutnya', 'Menyembunyikan biji kacang itu di dalam potongan baru'], correta: 1 },
+        { situacao: 'Fygmo II muncul dengan kacang fava di kakinya dan mengumumkan bahwa, karena itu, Bolo-Rei berikutnya miliknya seorang.', opcoes: ['Memberinya selamat dan seluruh Bolo-Rei, tentu saja', 'Mengingatkannya bahwa yang mendapat kacang fava membayar kue berikutnya', 'Menyembunyikan kacang fava itu di dalam potongan baru'], correta: 1 },
         { situacao: 'Bolo-Rei baru keluar dari oven dan sedang didinginkan di ambang jendela. Di bawah, Fygmo sudah menyandarkan tangga ke dinding.', opcoes: ['Membawa kuenya masuk dan menutup jendela', 'Mengambil tangganya dan membiarkan kue di tempatnya', 'Meminta Fygmo memegangi tangganya kuat-kuat'], correta: 0 },
         { situacao: 'Fygmo mengusulkan memotong Bolo-Rei menjadi tiga: satu untuknya, satu untuk Fygmo II, dan satu untuk seluruh keluarga.', opcoes: ['Setuju, matematikanya memang orisinal', 'Memotong dua potong saja dan memberi masing-masing satu', 'Memotong sama besar untuk semua orang'], correta: 2 },
         { situacao: 'Bolo-Rei sampai di meja tanpa satu pun buah manisan. Moncong Fygmo dan Fygmo II berwarna hijau dan merah.', opcoes: ['Bertanya kepada Chizo apakah dia melihat sesuatu', 'Memuji warna-warna mereka dan menghidangkan kuenya begitu saja', 'Meminta buah-buahnya dikembalikan, satu per satu'], correta: 2 }
       ],
       boloReiVitoria: 'Bolo-Rei selamat. Fygmo dan Fygmo II memandangi remah-remah yang tidak ada, mendesah, dan berjanji berkelakuan baik sampai Hari Raya Tiga Raja.',
-      boloReiDerrota: 'Terlambat: Fygmo dan Fygmo II sudah dalam perjalanan ke hutan, masing-masing membawa sepotong. Siapa yang menemukan biji kacang membayar Bolo-Rei berikutnya. Tidak ada yang hilang.'
+      boloReiDerrota: 'Terlambat: Fygmo dan Fygmo II sudah dalam perjalanan ke hutan, masing-masing membawa sepotong. Siapa yang menemukan kacang fava membayar Bolo-Rei berikutnya. Tidak ada yang hilang.'
     }
   },
   carnaval: {
@@ -1708,7 +1708,7 @@ const FESTAS_STRINGS = {
       diaGrandeAviso: 'Hari ini Minggu Paskah! Hadiahnya dihitung dua kali lipat.',
       tarefaFeitaHoje: 'sudah dilakukan hari ini',
       btnFolar: 'Folar',
-      btnAmendoas: 'Almon',
+      btnAmendoas: 'Almond',
       btnOvos: 'Telur',
       btnVoltar: 'Kembali',
 
@@ -1716,10 +1716,10 @@ const FESTAS_STRINGS = {
       folarJaFeitaHoje: 'Hari ini sudah ada Folar. Yang berikutnya baru besok.',
       folarSucesso: 'Folar keluar dari oven, hangat dan harum. YoshiCat memotongnya untuk semua, bahkan Chizo menunggu bagiannya.',
 
-      amendoasTitulo: 'Almon',
-      amendoasJaFeitaHoje: 'Almon untuk hari ini sudah ada. Yang untuk besok, besok saja.',
-      amendoasFalta: 'Tetes untuk almonnya masih kurang. Kumpulkan lagi lalu kembali ke sini.',
-      amendoasSucesso: 'Almon bergula sudah siap, manis dan renyah, di kantong-kantong kecil berikat pita. YoshiCat mencicipi satu dan Fygmo II bersumpah tidak melihat apa-apa.',
+      amendoasTitulo: 'Almond',
+      amendoasJaFeitaHoje: 'Almond untuk hari ini sudah ada. Yang untuk besok, besok saja.',
+      amendoasFalta: 'Tetes untuk almondnya masih kurang. Kumpulkan lagi lalu kembali ke sini.',
+      amendoasSucesso: 'Almond bergula sudah siap, manis dan renyah, di kantong-kantong kecil berikat pita. YoshiCat mencicipi satu dan Fygmo II bersumpah tidak melihat apa-apa.',
 
       ovosTitulo: 'Telur',
       ovosSubtitulo: 'Di mana telurnya?',
@@ -2029,7 +2029,7 @@ const FESTAS_STRINGS = {
       tarefaFeitaHoje: 'sudah dilakukan hari ini',
       modoTesteAviso: '(Mode uji: tidak ada yang tersimpan.)',
       btnJaneiras: 'Menyanyikan Janeiras',
-      btnFava: 'Biji Kacang',
+      btnFava: 'Kacang Fava',
       btnBoloReis: 'Bolo-Rei Tiga Raja',
       btnVoltar: 'Kembali',
 
@@ -2045,17 +2045,17 @@ const FESTAS_STRINGS = {
       janeirasVitoria: 'Lagunya selesai dengan benar dan merdu. Para tetangga mengucapkan selamat tahun baru kepada rombongan, Chizo mengibaskan ekor di setiap pintu, dan Fygmo serta Fygmo II bersumpah mereka juga ikut bernyanyi.',
       janeirasDerrota: 'Kali ini lagunya sumbang dan ada satu pintu yang tidak dibuka. Tidak ada yang marah: besok masih ada pintu lain. Tidak ada yang hilang.',
 
-      favaTitulo: 'Biji Kacang',
-      favaSubtitulo: 'Siapa yang dapat biji kacangnya? Para Fygmo tahu',
-      favaJaFeitaHoje: 'Hari ini urusan biji kacang sudah beres. Besok ada potongan lain.',
+      favaTitulo: 'Kacang Fava',
+      favaSubtitulo: 'Siapa yang dapat kacang favanya? Para Fygmo tahu',
+      favaJaFeitaHoje: 'Hari ini urusan kacang fava sudah beres. Besok ada potongan lain.',
       favaCenas: [
-        { situacao: 'Bolo-Rei tiba di meja. Fygmo memotong bagiannya dengan hati-hati sekali di sekeliling biji kacang dan meninggalkannya di piring.', opcoes: ['Memujinya karena bidikannya tepat', 'Mengingatkannya bahwa biji kacang itu ada di potongannya', 'Mengambil biji kacangnya dan menyembunyikannya di serbet'], correta: 1 },
-        { situacao: 'Fygmo II menemukan biji kacangnya dan bersumpah Chizo yang menaruhnya di potongannya, dengan sengaja.', opcoes: ['Memercayainya, toh Chizo kelihatan bersalah', 'Meminta Chizo membayar bolu berikutnya', 'Mengingatkannya: yang dapat biji kacang membayar bolunya'], correta: 2 },
-        { situacao: 'Kedua babi itu mengusulkan mencari biji kacang dengan moncong sebelum bolunya dipotong, supaya hemat waktu.', opcoes: ['Memotong bolunya dan membiarkan nasib yang menentukan', 'Membiarkan mereka mencari, tapi cuma dengan satu kaki', 'Membelah bolunya jadi dua dan memberi mereka setengah'], correta: 0 },
-        { situacao: 'Bolo-Rei sudah habis dan tidak ada yang menemukan biji kacangnya. Fygmo bersiul pelan sambil menatap langit-langit.', opcoes: ['Menghitung semua remah di meja, satu per satu', 'Menyimpulkan bahwa bolu ini memang tanpa biji kacang', 'Bertanya kepada Fygmo dengan tenang soal biji kacangnya'], correta: 2 }
+        { situacao: 'Bolo-Rei tiba di meja. Fygmo memotong bagiannya dengan hati-hati sekali di sekeliling kacang fava dan meninggalkannya di piring.', opcoes: ['Memujinya karena bidikannya tepat', 'Mengingatkannya bahwa kacang fava itu ada di potongannya', 'Mengambil kacang favanya dan menyembunyikannya di serbet'], correta: 1 },
+        { situacao: 'Fygmo II menemukan kacang favanya dan bersumpah Chizo yang menaruhnya di potongannya, dengan sengaja.', opcoes: ['Memercayainya, toh Chizo kelihatan bersalah', 'Meminta Chizo membayar bolu berikutnya', 'Mengingatkannya: yang dapat kacang fava membayar bolunya'], correta: 2 },
+        { situacao: 'Kedua babi itu mengusulkan mencari kacang fava dengan moncong sebelum bolunya dipotong, supaya hemat waktu.', opcoes: ['Memotong bolunya dan membiarkan nasib yang menentukan', 'Membiarkan mereka mencari, tapi cuma dengan satu kaki', 'Membelah bolunya jadi dua dan memberi mereka setengah'], correta: 0 },
+        { situacao: 'Bolo-Rei sudah habis dan tidak ada yang menemukan kacang favanya. Fygmo bersiul pelan sambil menatap langit-langit.', opcoes: ['Menghitung semua remah di meja, satu per satu', 'Menyimpulkan bahwa bolu ini memang tanpa kacang fava', 'Bertanya kepada Fygmo dengan tenang soal kacang favanya'], correta: 2 }
       ],
-      favaVitoria: 'Biji kacangnya muncul dan aturannya ditepati: yang menemukannya membayar Bolo-Rei berikutnya. Fygmo dan Fygmo II mendesah dan berjanji mengurusnya.',
-      favaDerrota: 'Kali ini biji kacangnya tetap misteri dan para Fygmo pergi sambil bersiul. Tidak ada ruginya: besok ada potongan lain.',
+      favaVitoria: 'Kacang fava muncul dan aturannya ditepati: yang menemukannya membayar Bolo-Rei berikutnya. Fygmo dan Fygmo II mendesah dan berjanji mengurusnya.',
+      favaDerrota: 'Kali ini soal kacang fava tetap jadi misteri dan para Fygmo pergi sambil bersiul. Tidak ada ruginya: besok ada potongan lain.',
 
       boloReisTitulo: 'Bolo-Rei Tiga Raja',
       boloReisJaFeitaHoje: 'Hari ini kamu sudah membuat Bolo-Rei. Yang untuk besok, besok saja.',

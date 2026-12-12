@@ -118,7 +118,7 @@ Não se usa `id` porque `id` já é o nome do campo de identificação de muitas
 | São Martinho | Hari Santo Martinus |
 | Natal / Missa do Galo | Natal / Misa Tengah Malam |
 | Carnaval / Quarta-feira de Cinzas | Karnaval / Rabu Abu |
-| Páscoa / amêndoas | Paskah / almon (bergula) |
+| Páscoa / amêndoas | Paskah / almond (almond bergula; nunca «almon») |
 | Dia de Reis | Hari Raya Tiga Raja |
 | Santos Populares (Santo António, São João, São Pedro) | Santos Populares (Santo Antonius, Santo Yohanes, Santo Petrus) |
 | Festa das Vindimas | Pesta Panen Anggur |
@@ -130,7 +130,7 @@ Não se usa `id` porque `id` já é o nome do campo de identificação de muitas
 | cortejo / corso | arak-arakan / pawai |
 | carro enfeitado (alegórico) | mobil hias (nunca «kereta hias», que soa a malaio) |
 | fantasias / máscara / mascarado | kostum / topeng / yang bertopeng |
-| fava (no Bolo-Rei) | biji kacang |
+| fava (no Bolo-Rei) | kacang fava («Kacang Fava» no botão e no título; nunca «biji kacang») |
 | quadra (do Manjerico) | pantun |
 | bolota | biji ek |
 | mosto novo | sari anggur baru |
@@ -162,7 +162,7 @@ Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, r
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também como estão as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino («beras carolino»). Podem levar uma explicação curta à volta («kue Bolo-Rei», «minuman jeropiga») quando a frase o pedir.
 
 ## Regras
-- **Indonésio, não malaio.** A videira é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur»: «pokok» com o sentido de planta é malaio (em indonésio «pokok» é «principal»: «hal pokok»). Também são malaio e não se usam: «kerana» (→ «karena»), «sahaja» (→ «saja»), «boleh» no sentido de «poder» (→ «bisa»), «awak», «faham», «percuma», «kereta» (carro). Evita também «tak» (→ «tidak») e, pelo tom, «sangat» (→ «… sekali», «penuh …»). Nas festas, o carro do cortejo é «mobil hias» (não «kereta hias») e a feira é «pekan raya» («pasar raya» é supermercado). O teste recusa «pokok anggur», «pokok-pokok», «kerana», «sahaja», «boleh», «awak», «faham», «tak», «sangat», «kereta hias» e «pasar raya».
+- **Indonésio, não malaio.** A videira é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur»: «pokok» com o sentido de planta é malaio (em indonésio «pokok» é «principal»: «hal pokok»). Também são malaio e não se usam: «kerana» (→ «karena»), «sahaja» (→ «saja»), «boleh» no sentido de «poder» (→ «bisa»), «awak», «faham», «percuma», «kereta» (carro). Evita também «tak» (→ «tidak») e, pelo tom, «sangat» (→ «… sekali», «penuh …»). Nas festas, o carro do cortejo é «mobil hias» (não «kereta hias») e a feira é «pekan raya» («pasar raya» é supermercado). O teste recusa «pokok anggur», «pokok-pokok», «kerana», «sahaja», «boleh», «awak», «faham», «tak», «sangat», «kereta hias», «pasar raya», «almon» e «biji kacang».
 - **Sem género.** O indonésio não marca género nem no verbo nem no adjetivo: aproveita isso. Nunca chames o jogador por uma palavra com género ou idade («Mas», «Mbak», «Bang», «Kak», «Pak», «Bu», «sobat», «bro»). Os títulos e conquistas que falam do jogador dizem a qualidade, não a pessoa: «Rasa Ingin Tahu» (Curioso), «Kebijaksanaan» (Sábio), «Penjaga Sejarah Moscatel» (Guardião), «Pemasok tepercaya» (Fornecedor de confiança).
 - **Sem tempo verbal obrigatório.** «Kamu menginjak {n} buah anggur» serve para «pisaste» e «pisas»; «sudah» marca o que já está feito («Hari ini kamu sudah mencicipi»). Não é preciso inventar passado.
 - **Números sem plural.** O substantivo não muda com o número: «{n} botol», «{n} buah anggur», «+{n} Tetes», «{n} pesanan». Nunca dobres a palavra depois de um número («{n} botol-botol» está errado). Sem «sebuah/seekor» antes de {n}.
