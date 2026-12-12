@@ -157,12 +157,45 @@ Não se usa `id` porque `id` já é o nome do campo de identificação de muitas
 
 Os papéis dos vizinhos começam por minúscula, como em português («pembuat keju dari Azeitão»). Os vizinhos falam ao jogador por «kamu»; quando o chamam, é «tetangga», que não tem género. O Sr. Valentim, o Dr. Henrique e os vizinhos mais velhos dizem «saya»; a Marisa e os Fygmos (no Caderno) dizem «aku».
 
+## Dados (níveis, capítulos, palavras, Enciclopédia, histórias)
+| Português | Indonésio |
+|---|---|
+| Moscatel de X / do X (nomes dos níveis) | Moscatel dari X («Moscatel Sang Penyair», «Moscatel Rabelo») |
+| Enciclopédia / Descobre as 3 histórias de X na Enciclopédia. | Ensiklopedia / Temukan 3 kisah tentang X di Ensiklopedia. |
+| sobreiro / cortiça / tirada da cortiça | pohon ek gabus / gabus / pengupasan gabus |
+| lagar de azeite / azeitona / azeite | penggilingan zaitun / buah zaitun / minyak zaitun |
+| salina / salineiro | tambak garam / petani garam |
+| colmeia / apicultor | sarang lebah / peternak lebah |
+| golfinho-roaz | lumba-lumba hidung botol |
+| estuário | muara |
+| arrozal / arroz | sawah / padi (na planta), beras (o grão), nasi (cozinhado) |
+| pinha / pinhão / pinheiro-manso | buah pinus / kacang pinus / pinus payung |
+| castanheiro / ouriço | pohon kastanye / kulit berduri |
+| coalho / soro / flor de cardo | pengental susu / cairan yang keluar dari keju / bunga thistle |
+| feira / feirante | pekan raya / orang yang berjualan di pekan raya |
+| alvará régio, marnoto, redura, desbóia, entrecasco, maquia, pousada, Assobiador | ficam em português (onde o pt os usa) |
+| peixe-espada preto / espinhel | ikan layur hitam / rawai |
+| castelo / forte / convento | kastel / benteng / biara |
+| Ordem de Santiago / mouros | Ordo Santiago / bangsa Moor |
+| Reserva da Biosfera / Reserva Natural / zona húmida | Cagar Biosfer / Cagar Alam / lahan basah |
+| Património Mundial | Warisan Dunia |
+| barco rabelo / pipa (de vinho) / caves de Gaia | perahu rabelo / tong anggur / gudang anggur Gaia |
+| miradouro | tempat pandang |
+| casa (de vinhos) | rumah anggur |
+| século XVII | abad XVII (em romano, como em pt; nunca «abad ke-17») |
+| Provas: figo / noz / frutos secos / laranja cristalizada / passas | buah ara / kenari / buah kering / jeruk manisan / kismis |
+| Provas: linhas que ensinam | «Muda: …», «Keemasan: …», «Ambar: …», «Tembaga: …» |
+
+Nas provas às cegas nenhuma descrição diz o nome da cor: nem «muda» (cuidado com «kuning muda», «merah muda», «hijau muda»: diz «kuning pucat»), nem «emas»/«keemasan» (diz «kuning berkilau», «seperti logam mulia»), nem «ambar», nem «tembaga».
+
+Nas Palavras da Quinta a explicação não repete a palavra que o ecrã já mostra (só se o pt a disser), nem acrescenta «Dalam bahasa Indonesia: …» ou siglas entre parênteses que o pt não tem.
+
 ## Ficam em português (sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também como estão as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino («beras carolino»). Podem levar uma explicação curta à volta («kue Bolo-Rei», «minuman jeropiga») quando a frase o pedir.
 
 ## Regras
-- **Indonésio, não malaio.** A videira é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur»: «pokok» com o sentido de planta é malaio (em indonésio «pokok» é «principal»: «hal pokok»). Também são malaio e não se usam: «kerana» (→ «karena»), «sahaja» (→ «saja»), «boleh» no sentido de «poder» (→ «bisa»), «awak», «faham», «percuma», «kereta» (carro). Evita também «tak» (→ «tidak») e, pelo tom, «sangat» (→ «… sekali», «penuh …»). Nas festas, o carro do cortejo é «mobil hias» (não «kereta hias») e a feira é «pekan raya» («pasar raya» é supermercado). O teste recusa «pokok anggur», «pokok-pokok», «kerana», «sahaja», «boleh», «awak», «faham», «tak», «sangat», «kereta hias», «pasar raya», «almon» e «biji kacang».
+- **Indonésio, não malaio.** A videira é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur»: «pokok» com o sentido de planta é malaio (em indonésio «pokok» é «principal»: «hal pokok», «makanan pokok»; o teste só aceita «pokok» nesse sentido). Também são malaio e não se usam: «kerana» (→ «karena»), «sahaja» (→ «saja»), «boleh» no sentido de «poder» (→ «bisa»), «awak», «faham», «percuma», «kereta» (carro). Evita também «tak» (→ «tidak») e, pelo tom, «sangat» (→ «… sekali», «penuh …»). Nas festas, o carro do cortejo é «mobil hias» (não «kereta hias») e a feira é «pekan raya» («pasar raya» é supermercado). O teste recusa «pokok anggur», «pokok-pokok», «kerana», «sahaja», «boleh», «awak», «faham», «tak», «sangat», «kereta hias», «pasar raya», «almon» e «biji kacang».
 - **Sem género.** O indonésio não marca género nem no verbo nem no adjetivo: aproveita isso. Nunca chames o jogador por uma palavra com género ou idade («Mas», «Mbak», «Bang», «Kak», «Pak», «Bu», «sobat», «bro»). Os títulos e conquistas que falam do jogador dizem a qualidade, não a pessoa: «Rasa Ingin Tahu» (Curioso), «Kebijaksanaan» (Sábio), «Penjaga Sejarah Moscatel» (Guardião), «Pemasok tepercaya» (Fornecedor de confiança).
 - **Sem tempo verbal obrigatório.** «Kamu menginjak {n} buah anggur» serve para «pisaste» e «pisas»; «sudah» marca o que já está feito («Hari ini kamu sudah mencicipi»). Não é preciso inventar passado.
 - **Números sem plural.** O substantivo não muda com o número: «{n} botol», «{n} buah anggur», «+{n} Tetes», «{n} pesanan». Nunca dobres a palavra depois de um número («{n} botol-botol» está errado). Sem «sebuah/seekor» antes de {n}.
