@@ -237,19 +237,22 @@ function suite(fontes) {
     const D = g.json('PROVA_DESCRICOES'), E = g.json('PROVA_ENSINO');
     ok(D.length >= 20 && [1, 2, 3, 4].every(function (c) { return D.filter(function (d) { return d.cor === c; }).length >= 5; }), '(h) pelo menos 5 descrições por cor (o Mestre pode acrescentar mais)');
     ok([1, 2, 3, 4].every(function (c) { return E[c] && E[c].texto; }) && Object.keys(E).length === 4, '(h) uma linha que ensina por cor');
-    const NOMES = { 1: { pt: /jovem/i, en: /young/i, es: /joven/i, fr: /jeunes?(?![a-zà-ÿ])/i, de: /jung/i, it: /giovan/i, uk: /молод/i }, 2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i }, 3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i }, 4: { pt: /cobre/i, en: /copper/i, es: /cobr/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i } };
+    const NOMES = { 1: { pt: /jovem/i, en: /young/i, es: /joven/i, fr: /jeunes?(?![a-zà-ÿ])/i, de: /jung/i, it: /giovan/i, uk: /молод/i, ind: /\b(?:ter)?muda\b/i }, 2: { pt: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i, ind: /\b(?:ke)?emas(?:an)?\b/i }, 3: { pt: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i, ind: /\bambar\b/i }, 4: { pt: /cobre/i, en: /copper/i, es: /cobr/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i, ind: /\btembaga\b/i } };
     const PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|years?|a[ñn]os?|jours?|journ[ée]es?|heures?|ans?|ann[ée]es?|mois|semaines?|tage?n?|stunden?|jahre?n?|monate?n?|wochen?|giorn[oi]|or[ae]|ann[oi]|mes[ei]|settiman[ae])\b|fygmo|(?:^|[^а-яіїєґ])(?:день|дні|днів|дня|годин[аиуі]?|рік|роки|років|року|місяць|місяці|місяців|місяця|тиждень|тижні|тижнів|тижня)(?![а-яіїєґ])/i;
-    ['pt', 'en', 'es', 'fr', 'de', 'it', 'uk'].forEach(function (l) {
+    // Em indonésio as palavras de tempo (hari, jam, tahun, bulan, minggu, pekan, com se-/ber-/-an) só se recusam em ind: «jam» em inglês é compota.
+    const PROIBIDO_IND = /\d|fygmo|\b(?:se|ber)?(?:hari|jam|tahun|bulan|minggu|pekan)(?:an)?\b/i;
+    const proibido = function (l) { return l === 'ind' ? PROIBIDO_IND : PROIBIDO; };
+    ['pt', 'en', 'es', 'fr', 'de', 'it', 'uk', 'ind'].forEach(function (l) {
       D.forEach(function (d) {
         const x = d.texto[l];
-        if ((l === 'de' || l === 'it' || l === 'uk') && x === undefined) return; // o Mestre ainda só escreve pt, en, es e fr; verificar-lingua-de.js exige o de das provas que estão em dados/
+        if ((l === 'de' || l === 'it' || l === 'uk' || l === 'ind') && x === undefined) return; // o Mestre ainda só escreve pt, en, es e fr; verificar-lingua-de.js exige o de das provas que estão em dados/
         ok(typeof x === 'string' && x.trim().length >= 20, '(h) ' + d.id + ' em ' + l + ': texto curto de mais ou em falta');
-        ok(!PROIBIDO.test(x), '(h) ' + d.id + ' em ' + l + ': tem números, «dias», «horas», «anos» ou «Fygmo»');
+        ok(!proibido(l).test(x), '(h) ' + d.id + ' em ' + l + ': tem números, «dias», «horas», «anos» ou «Fygmo»');
         ok([1, 2, 3, 4].every(function (c) { return !NOMES[c][l].test(x); }), '(h) ' + d.id + ' em ' + l + ': diz o nome de uma cor');
       });
       [1, 2, 3, 4].forEach(function (c) {
         const x = E[c].texto[l];
-        ok(NOMES[c][l].test(x) && [1, 2, 3, 4].every(function (o) { return o === c || !NOMES[o][l].test(x); }) && !PROIBIDO.test(x), '(h) a linha que ensina a cor ' + c + ' em ' + l + ' diz o nome da sua cor e de mais nenhuma: ' + x);
+        ok(NOMES[c][l].test(x) && [1, 2, 3, 4].every(function (o) { return o === c || !NOMES[o][l].test(x); }) && !proibido(l).test(x), '(h) a linha que ensina a cor ' + c + ' em ' + l + ' diz o nome da sua cor e de mais nenhuma: ' + x);
       });
       ok(new Set(D.map(function (d) { return d.texto[l]; })).size === D.length, '(h) ' + l + ': as descrições são todas diferentes');
     });
@@ -312,7 +315,17 @@ function suite(fontes) {
       ['uk com «Fygmo»', bom({ id: 'p56', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', uk: 'Fygmo це любив.' } })],
       ['uk descrição com o nome de uma cor', bom({ id: 'p57', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', uk: 'Бурштинове вино з медом.' } })],
       ['uk ensino sem o nome da cor', bom({ id: 'p58', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', uk: 'Трохи спокою, колір сонця.' } })],
-      ['uk ensino com outra cor', bom({ id: 'p59', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', uk: 'Золотисте: між молодим і бурштиновим.' } })]
+      ['uk ensino com outra cor', bom({ id: 'p59', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', uk: 'Золотисте: між молодим і бурштиновим.' } })],
+      ['ind com números', bom({ id: 'p60', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Beristirahat 2 malam.' } })],
+      ['ind com «hari»', bom({ id: 'p61', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Beberapa hari tenang.' } })],
+      ['ind com «jam»', bom({ id: 'p62', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Hanya satu jam tenang.' } })],
+      ['ind com «bertahun-tahun»', bom({ id: 'p63', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Bertahun-tahun kesabaran.' } })],
+      ['ind com «bulan»', bom({ id: 'p64', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Beberapa bulan tenang.' } })],
+      ['ind com «minggu»', bom({ id: 'p65', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Beberapa minggu tenang.' } })],
+      ['ind com «Fygmo»', bom({ id: 'p66', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Fygmo menyukainya.' } })],
+      ['ind descrição com o nome de uma cor', bom({ id: 'p67', texto: { pt: 'Mel novo e laranja.', en: 'Honey and orange.', es: 'Miel nueva y naranja.', ind: 'Anggur berwarna ambar dengan madu.' } })],
+      ['ind ensino sem o nome da cor', bom({ id: 'p68', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', ind: 'Sedikit istirahat, warna matahari.' } })],
+      ['ind ensino com outra cor', bom({ id: 'p69', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.', ind: 'Keemasan: di antara muda dan ambar.' } })]
     ];
     mau.forEach(function (c) { const n = v.ev('PROVA_DESCRICOES.length'); ok(tenta(c[1]) === false && v.ev('PROVA_DESCRICOES.length') === n, '(h) o validador devia rejeitar: ' + c[0]); });
     ok(tenta(bom({ id: 'p15', ensino: true, texto: { pt: 'Dourado: algum descanso.', en: 'Golden: some rest.', es: 'Dorado: algo de reposo.' } })) === true && tenta(bom({ id: 'p16', ensino: true, texto: { pt: 'Dourado: outra vez.', en: 'Golden: again.', es: 'Dorado: otra vez.' } })) === false, '(h) só uma linha que ensina por cor');
