@@ -5,7 +5,8 @@
 // A sequência sai toda de uma SEMENTE (texto) que chega por argumento: nada aqui lê o relógio nem sorteia, e
 // o desenho nunca decide o resultado (vence quem toca na posição que barrilPosicaoFinal() calcula).
 //
-// Posições 0 a 2 (esquerda, meio, direita). Cada troca é [a, b] com a < b e a diferente de b: os barris que
+// Posições 0 a 2 (princípio, meio, fim da fila: esquerda, meio, direita; em RTL o 0 fica à direita, ver --barril-sentido
+// no index.html, e só o desenho muda). Cada troca é [a, b] com a < b e a diferente de b: os barris que
 // estão nessas duas posições trocam entre si.
 //
 //   barrilSequencia(semente, trocas?)  { marcado, trocas: [[a, b], ...], final }

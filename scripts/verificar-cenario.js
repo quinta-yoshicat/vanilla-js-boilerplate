@@ -154,7 +154,7 @@ function suite(fontes) {
     ok(/position: fixed/.test(b) && /width: 44px/.test(b) && /height: 44px/.test(b), '(e) o botão com 44 px de toque');
     const topoCartao = (/\.topcard \{[^}]*top: ([^;]+);/.exec(css) || [])[1];
     ok(topoCartao && b.indexOf('top: ' + topoCartao + ';') !== -1, '(e) na altura do cartão, por baixo da barra de cima: ' + topoCartao);
-    ok(/right: calc\(50% - min\(var\(--coluna\), 100vw - 20px\) \/ 2\)/.test(b) && !/left:/.test(b), '(e) no canto da direita (alinhado com a barra de cima); o cartão está à esquerda');
+    ok(/inset-inline-end: calc\(50% - min\(var\(--coluna\), 100vw - 20px\) \/ 2\)/.test(b) && !/left:|right:|inset-inline-start/.test(b), '(e) no canto do fim (à direita; à esquerda em RTL), alinhado com a barra de cima; o cartão está no do princípio');
     const zb = Number((/z-index: (\d+)/.exec(b) || [])[1]), zt = Number((/#app-topbar \{[^}]*z-index: (\d+)/.exec(css) || [])[1]);
     ok(zb > 18 && zb < zt, '(e) por cima do cartão (18) e por baixo da barra de cima (' + zt + '): ' + zb);
     ok(/\.cenario-btn\.ativo \.cenario-olho \{ display: none; \}/.test(css) && /\.cenario-btn\.ativo \.cenario-olho-riscado \{ display: block; \}/.test(css) && /\.cenario-btn \.cenario-olho-riscado \{ display: none; \}/.test(css), '(e) ativo mostra o olho riscado');
@@ -210,7 +210,7 @@ const MUTACOES = [
   ['a camada das falas recebe toques', 'index.html', '    body.quinta-ver-cenario .overlay { pointer-events: none; }\n', ''],
   ['esconde a barra de baixo', 'index.html', '    body.quinta-ver-cenario .overlay { pointer-events: none; }\n', '    body.quinta-ver-cenario .overlay { pointer-events: none; }\n    body.quinta-ver-cenario #app-bottomnav { visibility: hidden; }\n'],
   ['o botão pequeno', 'index.html', '      width: 44px;\n      height: 44px;\n      padding: 0;\n      border-radius: 50%;\n      background: var(--topo-fundo);\n      -webkit-backdrop-filter: blur(10px);\n      backdrop-filter: blur(10px);\n      border: 1.5px solid rgba(245, 215, 110, 0.6);', '      width: 32px;\n      height: 32px;\n      padding: 0;\n      border-radius: 50%;\n      background: var(--topo-fundo);\n      -webkit-backdrop-filter: blur(10px);\n      backdrop-filter: blur(10px);\n      border: 1.5px solid rgba(245, 215, 110, 0.6);'],
-  ['o botão à esquerda (por cima do cartão)', 'index.html', '      right: calc(50% - min(var(--coluna), 100vw - 20px) / 2); /* alinhado', '      left: 10px; /* alinhado'],
+  ['o botão à esquerda (por cima do cartão)', 'index.html', '      inset-inline-end: calc(50% - min(var(--coluna), 100vw - 20px) / 2); /* alinhado', '      inset-inline-start: 10px; /* alinhado'],
   ['o botão por cima da barra de cima', 'index.html', '      top: calc(var(--topo-offset) + 44px + 8px);\n      z-index: 19;\n      width: 44px;', '      top: calc(var(--topo-offset) + 44px + 8px);\n      z-index: 30;\n      width: 44px;'],
   ['ativo sem o olho riscado', 'index.html', '    .cenario-btn.ativo .cenario-olho-riscado { display: block; }\n', ''],
   ['o botão fora da Quinta', 'index.html', '    <!-- «Ver cenário» (js/cenario.js): esconde o cartão e o balão para ver a Quinta; tocar outra vez mostra tudo -->\n    <button type="button" id="quinta-cenario-btn"', '    <!-- «Ver cenário» (js/cenario.js): esconde o cartão e o balão para ver a Quinta; tocar outra vez mostra tudo -->\n  </div>\n  <div>\n    <button type="button" id="quinta-cenario-btn"'],

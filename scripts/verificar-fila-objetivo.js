@@ -394,7 +394,7 @@ const MUTACOES = [
   ['tempo_chuva aponta para o Cavar', 'objetivos.js', "tempo_chuva: ['regar']", "tempo_chuva: ['cavar']"],
   ['botões apagados contam como alvo', 'main.js', 'return !b.disabled && acao !== null', 'return acao !== null'],
   ['a posição do jogador não é reposta', 'main.js', 'filaPosicionarSemAnimar(fila, FILA_PASTILHAS_POSICAO[idContentor]);', ''],
-  ['a posição não é guardada ao deslizar à mão', 'main.js', 'FILA_PASTILHAS_POSICAO[idContentor] = fila.scrollLeft; // a posição que o jogador deixou', ''],
+  ['a posição não é guardada ao deslizar à mão', 'main.js', 'FILA_PASTILHAS_POSICAO[idContentor] = filaScrollLogico(fila); // a posição que o jogador deixou', ''],
   ['o redesenho volta a deslizar (o deslize nunca fica gasto)', 'main.js', '      FILAS_PARA_ABRIR.delete(idContentor);\n      filaDeslizarAoObjetivo(fila);', '      filaDeslizarAoObjetivo(fila);'],
   ['ao abrir não esquece as posições', 'main.js', "Object.keys(FILA_PASTILHAS_POSICAO).forEach(function (k) { delete FILA_PASTILHAS_POSICAO[k]; });", ''],
   ['ao abrir não marca a fila para deslizar', 'main.js', 'if (FILA_ECRA_POR_ID[id] === ecra) FILAS_PARA_ABRIR.add(id);', ''],

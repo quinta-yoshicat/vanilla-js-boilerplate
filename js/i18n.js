@@ -5647,9 +5647,21 @@ function escaparHtml(texto) {
   return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// Línguas que se escrevem da direita para a esquerda. Com uma delas o <html> leva dir="rtl" (o CSS usa propriedades lógicas:
+// margin-inline-*, inset-inline-*, text-align: start...); com as outras volta a dir="ltr". O árabe ainda não está ligado.
+const RTL_LINGUAS = ['ar'];
+
+function direcaoDaLingua(lang) {
+  return RTL_LINGUAS.indexOf(lang) !== -1 ? 'rtl' : 'ltr';
+}
+
 function applyTranslations() {
-  // O atributo lang de <html> acompanha a língua escolhida (leitores de ecrã, correção ortográfica, tradução do browser).
-  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = HTML_LANG_DO_IDIOMA[currentLang] || currentLang;
+  // O atributo lang de <html> acompanha a língua escolhida (leitores de ecrã, correção ortográfica, tradução do browser),
+  // e o dir também (rtl nas línguas de RTL_LINGUAS, ltr nas outras: trocar de língua repõe-no sempre).
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.lang = HTML_LANG_DO_IDIOMA[currentLang] || currentLang;
+    document.documentElement.dir = direcaoDaLingua(currentLang);
+  }
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     el.textContent = t(el.getAttribute('data-i18n'));
   });
