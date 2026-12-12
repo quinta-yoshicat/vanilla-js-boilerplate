@@ -62,7 +62,7 @@ if (ativa === true) {
   ok(ev('t("lingua.it")') === '🇮🇹 Italiano', 't() devia ter o nome da língua');
   ev('setLanguage("pt")');
   ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'pt' && ev('document.documentElement.lang') === 'pt', 'voltar ao português também se guarda e o <html lang> acompanha');
-  ok((html.match(/selecionarLingua\('/g) || []).length === 9, 'o ecrã Escolher Língua devia ter 9 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind)');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 10, 'o ecrã Escolher Língua devia ter 10 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind e o ar, escondido)');
   ev('setLanguage("it")');
 }
 

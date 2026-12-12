@@ -144,8 +144,9 @@ function suite(fontes) {
       ['top: 2px; right: 20%;', 'top: 2px; inset-inline-end: 20%;']
     ];
     const semComentarios = function (x) { return x.replace(/\/\*[\s\S]*?\*\//g, ''); };
-    const rtlMaster = function (x) { let r = normal(semComentarios(x)); RTL_TROCAS.forEach(function (t) { r = r.split(t[0]).join(t[1]); }); return r; };
+    // As regras só de RTL saem dos DOIS lados (o master também as tem desde a parte 0 do árabe).
     const semRegrasRtl = function (x) { return normal(semComentarios(x)).replace(/[^{}]*(\[dir="rtl"\]|:lang\(ar\))[^{}]*\{[^{}]*\}/g, ''); };
+    const rtlMaster = function (x) { let r = semRegrasRtl(x); RTL_TROCAS.forEach(function (t) { r = r.split(t[0]).join(t[1]); }); return r; };
     ok(semCenario(semProva(semFontes(rtlMaster(M.fora)))) === semCenario(semProva(semFontes(semRegrasRtl(fora)))), '(c) o CSS de fora do bloco é igual ao do master (origin/master), tirando o layout RTL (propriedades lógicas, regras [dir="rtl"] e :lang(ar)), os @font-face e as regras da Prova às cegas, da «Rima do dia», do «Ver cenário», da «Mesa do Sado», da «Mesa de Azeitão», da «Mesa de Sesimbra», da «Mesa de Palmela», da «Mesa de Alcácer», da «Mesa do Montado» e do «Moinho de Maré»');
     ok(semCenarioSo(fora) !== fora || !/cenario/.test(fora), '(c) (as regras do «Ver cenário» saem mesmo da comparação)');
     ok(semCenario(fora) !== semCenarioSo(fora) || !/mesa-sado/.test(fora), '(c) (as regras da «Mesa do Sado» saem mesmo da comparação)');

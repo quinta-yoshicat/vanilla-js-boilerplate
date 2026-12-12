@@ -5578,8 +5578,17 @@ const LINGUA_UK_ATIVA = true;
 // Nunito do subconjunto latin (sem subconjunto novo).
 const LINGUA_ID_ATIVA = true;
 
+// Árabe (ar): língua OPCIONAL e DESLIGADA (parte 1 de 4: só a base, ainda sem textos). Escreve-se da direita para a esquerda (está em
+// RTL_LINGUAS, abaixo: <html dir="rtl">). Com esta constante a false o botão «العربية» fica escondido e o jogo não aceita 'ar', nem
+// por parâmetro de endereço (um save com state.lang = 'ar' lê-se como português, sem ser reposto). Enquanto não houver TRANSLATIONS.ar
+// também não se aceita, mesmo com a constante a true. A reserva será sempre o português (pt), chave a chave, nunca o inglês.
+// Datas e números em 'ar-u-nu-latn' (algarismos ocidentais, calendário gregoriano; nunca ar-SA, que dá o calendário hijri).
+// Glossário: mestre/GLOSSARIO-AR.md. Fonte: Baloo Bhaijaan 2 (subconjunto árabe, @font-face no index.html), com a Noto Sans Arabic
+// do sistema como reserva. Os nomes latinos (YoshiCat, Fygmo II) isolam-se com isolarNomesLatinos() (abaixo).
+const LINGUA_AR_ATIVA = false;
+
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR, e ind (indonésio), que é id.
-const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR', ind: 'id' };
+const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR', ind: 'id', ar: 'ar' };
 
 function linguaDisponivel(lang) {
   if (typeof lang !== 'string' || !TRANSLATIONS[lang]) return false;
@@ -5589,6 +5598,7 @@ function linguaDisponivel(lang) {
   if (lang === 'it') return LINGUA_IT_ATIVA === true;
   if (lang === 'uk') return LINGUA_UK_ATIVA === true;
   if (lang === 'ind') return LINGUA_ID_ATIVA === true;
+  if (lang === 'ar') return LINGUA_AR_ATIVA === true;
   return true;
 }
 
@@ -5655,6 +5665,30 @@ function direcaoDaLingua(lang) {
   return RTL_LINGUAS.indexOf(lang) !== -1 ? 'rtl' : 'ltr';
 }
 
+// Nomes em letras latinas que ficam assim dentro de um texto RTL (árabe). Sem isolamento, o algoritmo bidi do browser pode
+// trocar a ordem do nome com a pontuação ou os números à volta («Fygmo II!», «YoshiCat: 3»). isolarBidi() rodeia um texto com
+// FSI (U+2068, «isola e escolhe a direção pelo conteúdo») e PDI (U+2069, «fim do isolamento»): funciona em textContent e em
+// innerHTML, e não se vê. isolarNomesLatinos() faz isso a cada nome de NOMES_LATINOS_ISOLAR que aparecer numa frase (o mais
+// comprido primeiro: «Fygmo II» antes de «Fygmo»), sem isolar duas vezes. Ainda NÃO se aplica a nenhum texto (parte 2).
+const BIDI_FSI = '\u2068';
+const BIDI_PDI = '\u2069';
+const NOMES_LATINOS_ISOLAR = ['YoshiCat', 'Fygmo II', 'Fygmos', 'Fygmo'];
+
+function isolarBidi(texto) {
+  const s = String(texto);
+  if (s === '' || (s.charAt(0) === BIDI_FSI && s.charAt(s.length - 1) === BIDI_PDI)) return s;
+  return BIDI_FSI + s + BIDI_PDI;
+}
+
+function isolarNomesLatinos(frase, nomes) {
+  const lista = (nomes || NOMES_LATINOS_ISOLAR).slice().sort(function (a, b) { return b.length - a.length; });
+  const escapar = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  // Um nome só conta inteiro (não dentro de outra palavra latina) e já isolado não se isola outra vez.
+  // (Sem lookbehind, que os WebViews antigos do iOS não conhecem: a letra de antes, se houver, apanha-se no grupo 1 e devolve-se.)
+  const re = new RegExp('(' + BIDI_FSI + '[^' + BIDI_PDI + ']*' + BIDI_PDI + ')|(^|[^A-Za-z])(' + lista.map(escapar).join('|') + ')(?![A-Za-z0-9])', 'g');
+  return String(frase).replace(re, function (m, jaIsolado, antes, nome) { return jaIsolado ? m : antes + isolarBidi(nome); });
+}
+
 function applyTranslations() {
   // O atributo lang de <html> acompanha a língua escolhida (leitores de ecrã, correção ortográfica, tradução do browser),
   // e o dir também (rtl nas línguas de RTL_LINGUAS, ltr nas outras: trocar de língua repõe-no sempre).
@@ -5673,7 +5707,8 @@ function applyTranslations() {
   });
 }
 
-const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', uk: 'uk-UA', ind: 'id-ID' };
+// O árabe com algarismos ocidentais (-u-nu-latn) e o calendário gregoriano (o de 'ar'; nunca ar-SA, que é o hijri).
+const LOCALE_DO_IDIOMA = { pt: 'pt-PT', ptbr: 'pt-BR', en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', uk: 'uk-UA', ind: 'id-ID', ar: 'ar-u-nu-latn' };
 
 function localeAtual() {
   return LOCALE_DO_IDIOMA[currentLang] || 'pt-PT';
@@ -5711,4 +5746,6 @@ function renderLinguaScreen() {
   if (botaoUk) botaoUk.hidden = !LINGUA_UK_ATIVA;
   const botaoInd = document.getElementById('btn-lingua-ind');
   if (botaoInd) botaoInd.hidden = !LINGUA_ID_ATIVA;
+  const botaoAr = document.getElementById('btn-lingua-ar');
+  if (botaoAr) botaoAr.hidden = !(LINGUA_AR_ATIVA && linguaDisponivel('ar'));
 }
