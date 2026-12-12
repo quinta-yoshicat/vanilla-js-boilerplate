@@ -503,7 +503,7 @@ function constDe(ficheiro, nome) {
   ok(/укріп/.test(tudo) && !/закріп|фортиф/.test(tudo), 'fortificar em uk é «укріпити»');
   ok(/Аламбік/.test(tudo), 'o alambique em uk é «Аламбік»');
   // Como no italiano, a Enciclopédia em uk junta-se com a de pt (o que faltar aparece em português).
-  ok(/lingua === 'uk'\) \? juntarListaComReserva/.test(fs.readFileSync(path.join(JS_DIR, 'explorar.js'), 'utf8')), 'js/explorar.js devia juntar ENCYCLOPEDIA_ENTRIES.uk com pt (juntarListaComReserva), como o it');
+  ok(/lingua === 'uk'(?: \|\| lingua === '[a-z]+')*\) \? juntarListaComReserva/.test(fs.readFileSync(path.join(JS_DIR, 'explorar.js'), 'utf8')), 'js/explorar.js devia juntar ENCYCLOPEDIA_ENTRIES.uk com pt (juntarListaComReserva), como o it');
   ok(ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES.uk.map(function (e) { return e.id; }).sort()) === JSON.stringify(ENCYCLOPEDIA_ENTRIES.pt.map(function (e) { return e.id; }).sort())'), 'com os dados carregados, ENCYCLOPEDIA_ENTRIES.uk tem as mesmas entradas que pt (código + dados/enciclopedia.js)');
   // A prova copia o uk das descrições.
   ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", uk: "у" }).uk') === 'у', 'js/prova.js (provaTextoDaDescricao) devia copiar o uk');

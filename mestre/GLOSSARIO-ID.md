@@ -204,3 +204,15 @@ Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em min�
 - **Horas e datas**: «pukul {hora}»; os nomes de dias e meses vêm do locale `id-ID`.
 - **Provas às cegas**: sem números nem «hari», «jam», «tahun», «bulan», «minggu», «pekan» (nem «sehari», «bertahun-tahun», «bulanan»…), nem «Fygmo»; a descrição nunca diz o nome da cor («muda», «emas/keemasan», «ambar», «tembaga»); só a linha que ensina diz a sua. «jam» é também «relógio»: evita-o nas provas.
 - Nos dados os números (datas, hectares, percentagens) são os do português.
+
+## Enciclopédia e rimas (parte 4)
+
+| pt | ind | notas |
+|---|---|---|
+| míldio / oídio | Embun Tepung Palsu / Embun Tepung | títulos da Enciclopédia |
+| eutipiose | Eutipiosis | |
+| origem do Moscatel | Asal-Usul Moscatel | |
+| aguardente (vínica) | brendi / Brendi Anggur | nunca «aguardente» |
+| Curtimenta, Pintor, Torna-Viagem, Magusto, marchas, aletria, Enterro do Bacalhau, careto | ficam em português | |
+
+As rimas em `ind` (dados/rimas.js) são escritas de raiz, a rimar de verdade (hilang/datang, sudut/lembut, dibuka/suka, memandang/riang, gerbang/ladang, wadah/indah, rintihan/menakutkan, trotoar/segar, daun/kebun, Lagar/terdengar, pelan/tandan, nasihat/hebat), com o sentido do português. Cada palavra é uma só (sem espaços), e a errada do Fygmo é absurda.

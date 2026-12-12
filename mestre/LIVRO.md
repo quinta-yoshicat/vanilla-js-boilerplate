@@ -79,6 +79,19 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Provas às cegas em uk: nada de números nem de «день/дні», «година», «рік/роки», «місяць», «тиждень», nem «Fygmo»; a descrição nunca diz o nome da cor (молод-, золот-, бурштин-, мідн-/мідь); só a linha que ensina diz a sua.
 - Rimas em uk: rimas a sério (não traduções à letra); a certa rima com o fim da linha1, a errada do Fygmo faz graça e a normal faz sentido mas não rima.
 
+5.5 INDONÉSIO (ind)
+- O indonésio já está ligado no jogo (o botão «🇮🇩 Bahasa Indonesia» aparece na escolha da língua), à espera de revisão por uma pessoa que fale indonésio. O Mestre ainda só escreve pt, en, es e fr: não escrevas `ind` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `ind` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-ID.md.
+- O código da língua é `ind`, nunca `id` (`id` é o campo de identificação das entradas). Só o `<html lang>` («id») e as datas («id-ID») usam `id`.
+- Indonésio simples e caloroso, com «kamu» (nunca «Anda»). Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português, e os séculos ficam em romano («abad XVII»).
+- Indonésio, não malaio: nunca «kerana», «sahaja», «boleh», «sangat», «tak», «awak», «faham», «percuma», «kereta» (carro alegórico: «mobil hias»), «bilik», «cuba», «pasar raya» (feira: «pekan raya»), «negeri ini» («negara ini»). «Pokok» só no sentido de «principal» («makanan pokok»); a videira é «pohon anggur», nunca «pokok anggur». «Almond» (nunca «almon») e «kacang fava» (nunca «biji kacang»).
+- Sem tratamentos com género dirigidos ao jogador; ninguém o chama «Mas», «Mbak», «Bang», «Kak», «Pak» ou «Bu»; quando os vizinhos o chamam, é «tetangga». As personagens: «Pak Valentim», «Marisa», «Dr. Henrique»; os vizinhos da Estrada, «Pak X» / «Bu X». Depois de um número não se dobra o plural («tiga tandan», nunca «tiga tandan-tandan»).
+- «YoshiCat», «Fygmo II», «Chizo», «Quinta», «Moscatel» e os topónimos portugueses (Setúbal, Arrábida, Azeitão, Sado, Douro…) ficam como estão.
+- Termos fixos: Kebun Anggur (Vinha), Kilang Anggur (Adega), Ruang Bawah Tanah (Cave), Ruang Simpanan (Cave de Reserva), Lagar (o do vinho, sempre com maiúscula), penggilingan zaitun (lagar de azeite), sumbat gabus (rolha), sotong (choco), brendi (aguardente).
+- Ficam em português: Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé, marnoto, redura, desbóia, entrecasco, maquia, alvará régio, pousada, Assobiador; só onde o texto português também os usa (nunca a repetir a palavra no fim de uma explicação).
+- Aspas «» só onde o português as tem; apóstrofo tipográfico (’) e nunca «'».
+- Provas às cegas em ind: nada de números nem de «hari», «jam», «tahun», «bulan», «minggu», «pekan» (também com se-/ber- e -an: «sehari», «bertahun-tahun», «bulanan»), nem «Fygmo»; a descrição nunca diz o nome da cor («muda», «emas»/«keemasan», «ambar», «tembaga»; cuidado com «kuning muda» e «merah muda»); só a linha que ensina diz a sua.
+- Rimas em ind: rimas a sério (não traduções à letra), com o mesmo sentido do português; a certa rima com o fim da linha1, a errada do Fygmo faz graça e a normal faz sentido mas não rima; as 3 palavras são uma só palavra cada.
+
 6. TEMPO E CLIMA
 - Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.
 - Os textos ficam para sempre. Nunca escrevas «hoje» nem datas: escreve algo que sirva em qualquer dia daquela época.

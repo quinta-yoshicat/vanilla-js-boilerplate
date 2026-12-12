@@ -4868,7 +4868,7 @@ const TRANSLATIONS = {
     'lingua.uk': '🇺🇦 Українська',
     'lingua.ind': '🇮🇩 Bahasa Indonesia'
   },
-  // Indonésio (bahasa Indonesia): opcional e DESLIGADO (ver LINGUA_ID_ATIVA). O código interno é 'ind' (ISO 639-3), não 'id': «id» já é o
+  // Indonésio (bahasa Indonesia): opcional e já ligado (ver LINGUA_ID_ATIVA). O código interno é 'ind' (ISO 639-3), não 'id': «id» já é o
   // nome do campo de identificação de muitas entradas (rimas, páginas do Caderno, visitas…), e entrada[currentLang] com currentLang 'id'
   // devolvia esse campo em vez do texto. Em <html lang> e nas datas usa-se o código BCP 47 'id' / 'id-ID'. Tem exatamente as chaves de it
   // (tratamento por «kamu»); onde falte uma, cai para pt. Glossário: mestre/GLOSSARIO-ID.md.
@@ -5570,12 +5570,13 @@ const LINGUA_IT_ATIVA = true;
 // Glossário: mestre/GLOSSARIO-UK.md. O cirílico usa a Nunito (subconjunto cyrillic em assets/fontes/).
 const LINGUA_UK_ATIVA = true;
 
-// Indonésio (bahasa Indonesia): língua OPCIONAL e DESLIGADA (à espera de revisão por quem fale indonésio). O código da língua no jogo é
+// Indonésio (bahasa Indonesia): língua OPCIONAL, já ligada (à espera de revisão por quem fale indonésio). O código da língua no jogo é
 // 'ind' (state.lang, TRANSLATIONS.ind, textos { pt, ..., ind }), nunca 'id', que colide com o campo id das entradas. Com esta constante
 // a false o botão «Bahasa Indonesia» fica escondido e o jogo não aceita 'ind', nem por parâmetro de endereço (um save com
 // state.lang = 'ind' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a chave, nunca o inglês.
-// TRANSLATIONS.ind só traz chaves que existam também em pt. Glossário: mestre/GLOSSARIO-ID.md.
-const LINGUA_ID_ATIVA = false;
+// TRANSLATIONS.ind só traz chaves que existam também em pt. Glossário: mestre/GLOSSARIO-ID.md. O alfabeto é o latino simples: serve a
+// Nunito do subconjunto latin (sem subconjunto novo).
+const LINGUA_ID_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR, e ind (indonésio), que é id.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR', ind: 'id' };

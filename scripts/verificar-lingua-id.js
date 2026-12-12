@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// O indonésio (bahasa Indonesia) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_ID_ATIVA = false, em js/i18n.js).
+// O indonésio (bahasa Indonesia) é uma língua OPCIONAL e está LIGADA (constante única LINGUA_ID_ATIVA = true, em js/i18n.js),
+// à espera de revisão por quem fale indonésio.
 // No jogo o código da língua é 'ind' (ISO 639-3), nunca 'id': «id» é o campo de identificação de muitas entradas (rimas, páginas
 // do Caderno, visitas, vizinhos), e entrada[currentLang] com currentLang = 'id' devolvia esse campo em vez do texto. Fora do jogo
 // escreve-se 'id': <html lang="id"> e datas em id-ID.
-// a) desligada: o botão «Bahasa Indonesia» está escondido, o jogo recusa 'ind' (setLanguage, selecionarLingua, um save com 'ind')
-//    e as outras línguas continuam a escolher-se; 'id' nunca é uma língua; numa cópia de js/ com a língua ligada, o jogo aceita
-//    'ind', põe <html lang="id"> e datas em id-ID, e as entradas com campo id (rimas, Caderno) caem para o português;
-// b) a reserva é o português, chave a chave, nunca o inglês; TRANSLATIONS.ind não tem chaves que não existam em pt;
-// c) js/dados.js: ind é opcional (aceite se vier, nunca exigido; vazio ou com < > & é recusado) e a prova às cegas tem regras em ind.
+// a) ligada: o botão «🇮🇩 Bahasa Indonesia» aparece no ecrã Escolher Língua, um save com 'ind' lê-se em indonésio, escolher a
+//    língua guarda-a, põe <html lang="id"> e datas em id-ID, e as outras línguas continuam a escolher-se; 'id' nunca é uma língua;
+//    a Nunito do subconjunto latin (a que já existe) cobre todas as letras do indonésio; numa cópia de js/ com a constante a false
+//    o botão volta a esconder-se e o jogo recusa 'ind';
 // Parte 1 (textos base): TRANSLATIONS.ind com todas as chaves de it (mesmos marcadores, tags e símbolos que pt), Proteger,
 // capítulos, visitas e encomendas em indonésio. A grafia é só latina; recusa «Anda» (o jogador é «kamu»), formas de tratamento com
 // género ou idade (Mas, Mbak, Kak…; «Pak»/«Bu» só antes de um nome), plurais dobrados depois de um número («{n} botol-botol»),
@@ -21,8 +21,10 @@
 // alvará régio, pousada, Assobiador…), o vocabulário fixo (tambak garam, sotong, pohon ek gabus, penggilingan zaitun, brendi),
 // as Palavras da Quinta sem repetir a palavra nem «Dalam bahasa Indonesia:», e as provas às cegas em ind (sem números, tempo
 // nem Fygmo; descrições sem nome de cor; só a linha que ensina diz a sua).
-// No fim conta onde há fr sem ind: nas partes 1 a 3 tem de ser zero; o resto (Enciclopédia no código, rimas) fica para a
-// parte 4 e só se mostra com ID_COMPLETO_VERBOSO=1.
+// Parte 4: ENCYCLOPEDIA_ENTRIES.ind (js/explorar.js) com as 34 entradas do código, mesmos ids, ordem, imagens, meses e números
+// que pt; js/prova.js copia o ind das descrições; as 12 rimas de dados/rimas.js em ind, escritas de raiz (a certa rima com o fim
+// da linha1, as erradas não; uma palavra cada, todas diferentes).
+// No fim conta onde há fr sem ind: tem de ser zero em tudo (ID_COMPLETO_VERBOSO=1 mostra os números).
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-id.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -41,7 +43,7 @@ const jogo = abrirJogo({ jsDir: JS_DIR, explorar: true, estadoGuardado: JSON.str
 const ev = jogo.ev;
 const ativa = ev('LINGUA_ID_ATIVA');
 ok(typeof ativa === 'boolean', 'LINGUA_ID_ATIVA devia ser uma constante true/false');
-ok(ativa === false, 'o indonésio tem de continuar DESLIGADO (LINGUA_ID_ATIVA = false): ligá-lo é um passo à parte');
+ok(ativa === true, 'o indonésio está LIGADO (LINGUA_ID_ATIVA = true)');
 const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.ind"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Bahasa Indonesia» (lingua.ind) no ecrã Escolher Língua');
@@ -55,55 +57,83 @@ ok(ev('TRANSLATIONS.id === undefined && linguaDisponivel("id") === false'), 'nã
 ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("id") === -1 && LOCALE_DO_IDIOMA.id === undefined'), '«id» não pode ser língua dos dados nem ter locale: o código é ind');
 ok(ev('HTML_LANG_DO_IDIOMA.ind') === 'id', 'em <html lang> o indonésio escreve-se id (HTML_LANG_DO_IDIOMA.ind)');
 ok(ev('LOCALE_DO_IDIOMA.ind') === 'id-ID', 'o locale das datas em indonésio devia ser id-ID');
-if (ativa === false) {
-  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'com LINGUA_ID_ATIVA a false o botão «Bahasa Indonesia» devia estar escondido (hidden)');
+if (ativa === true) {
+  // a) ligado: o botão aparece, o jogo aceita 'ind', o <html lang> acompanha e a escolha fica guardada.
+  ev('document.documentElement = { lang: "" }');
+  ev('document.getElementById("btn-lingua-ind").hidden = true');   // como está no index.html à partida
+  ok(botao && /\shidden[\s>=]/.test(botao[0]), 'no index.html o botão «Bahasa Indonesia» começa com hidden (o jogo é que o mostra)');
   ev('renderLinguaScreen()');
-  ok(ev('linguaDisponivel("ind")') === false, 'com LINGUA_ID_ATIVA a false o indonésio não devia estar disponível');
-  ok(ev('currentLang') === 'pt', 'um save com lang "ind" devia ler-se como português enquanto o indonésio está desligado');
-  ok(ev('state.lang') === 'ind', 'o save com "ind" não devia ser reposto (state.lang continua "ind")');
-  ok(ev('document.getElementById("btn-lingua-ind").hidden') === true, 'o botão «Bahasa Indonesia» devia continuar escondido depois de desenhar o ecrã');
-  ev('setLanguage("ind")');
-  ok(ev('currentLang') === 'pt' && ev('state.lang') === 'ind', 'setLanguage("ind") devia ser ignorado com o indonésio desligado');
-  ev('selecionarLingua("ind")');
-  ok(ev('currentLang') === 'pt', 'selecionarLingua("ind") (também por parâmetro de endereço) devia ser ignorado');
+  ok(ev('document.getElementById("btn-lingua-ind").hidden') === false, 'com LINGUA_ID_ATIVA a true o botão «Bahasa Indonesia» devia aparecer no ecrã Escolher Língua (sem hidden)');
+  ok(botao && />🇮🇩 Bahasa Indonesia</.test(html.slice(html.indexOf(botao[0]), html.indexOf('</button>', html.indexOf(botao[0])) + 1)), 'o botão diz «🇮🇩 Bahasa Indonesia»');
+  ok(ev('linguaDisponivel("ind")') === true, 'com LINGUA_ID_ATIVA a true o indonésio devia estar disponível');
+  ok(ev('currentLang') === 'ind' && ev('state.lang') === 'ind', 'um save com lang "ind" devia ler-se como indonésio com o indonésio ligado');
+  ok(ev('t("nav.adega")') === 'Kilang Anggur' && ev('t("home.title")') === ev('TRANSLATIONS.ind["home.title"]'), 'com o save em indonésio t() devia dar os textos em indonésio');
+  ok(ev('localeAtual()') === 'id-ID', 'o locale (datas, meses) em indonésio é id-ID');
+  ok(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(localeAtual(), { month: "long", timeZone: "UTC" })') === 'Januari', 'o locale id-ID dá os meses em indonésio («Januari»)');
+  // Quem não tem indonésio numa chave cai no português (nunca no inglês).
+  ok(ev('(function () { const k = "camara.fala", c = Object.assign({}, TRANSLATIONS.ind); delete TRANSLATIONS.ind[k]; const r = t(k); Object.keys(TRANSLATIONS.ind).forEach(function (x) { delete TRANSLATIONS.ind[x]; }); Object.assign(TRANSLATIONS.ind, c); return r === TRANSLATIONS.pt[k] && r !== TRANSLATIONS.en[k]; })()'), 'uma chave sem indonésio devia dar o português (pt) com o save em indonésio, nunca o inglês');
+  ok(ev('textoNaLingua({ pt: "P", en: "E", es: "S", fr: "F" })') === 'P', 'um texto de dados sem ind devia dar o português com o save em indonésio');
+  // As rimas têm { id, pt, en, ... }: uma rima sem verso indonésio cai para o verso pt, nunca para a string do id.
+  ok(ev('rimaTextoDaRima({ id: "rima_x", pt: RIMAS[0].pt, en: RIMAS[0].en, es: RIMAS[0].es }, "ind").linha1') === ev('RIMAS[0].pt.linha1'), 'uma rima sem ind devia dar o verso pt (e não o id da rima)');
+  ok(ev('rimaTextoDaRima(RIMAS[0], "ind").linha1') === ev('RIMAS[0].ind.linha1'), 'com o indonésio, a rima dá o verso ind');
+  ok(ev('typeof rimaTextoDaRima(RIMAS[0], "id")') === 'string', '(prova de que «id» colidia: rimaTextoDaRima(rima, "id") devolve o id, uma string)');
   ev('setLanguage("id")');
-  ok(ev('currentLang') === 'pt', 'setLanguage("id") devia ser ignorado (não há língua «id»)');
-  ok(ev('t("lingua.ind")') === '🇮🇩 Bahasa Indonesia', 't() devia ter o nome da língua');
-  ['en', 'fr', 'de', 'it'].forEach(function (l) {
+  ok(ev('currentLang') === 'ind', 'setLanguage("id") devia ser ignorado (não há língua «id»)');
+  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');   // o ecrã e o balão não existem aqui
+  ['en', 'fr', 'de', 'it', 'uk'].forEach(function (l) {
     ev('setLanguage("' + l + '")');
-    ok(ev('currentLang') === l, 'a língua ' + l + ' continua a escolher-se');
+    ok(ev('currentLang') === l && ev('document.documentElement.lang') === l, 'a língua ' + l + ' continua a escolher-se (e o <html lang> acompanha)');
   });
+  ev('selecionarLingua("ind")');
+  ok(ev('currentLang') === 'ind' && ev('state.lang') === 'ind', 'escolher «Bahasa Indonesia» devia mudar a língua para ind e guardá-la em state.lang');
+  ok(ev('document.documentElement.lang') === 'id', 'ao escolher indonésio o <html lang> devia passar a id (BCP 47), nunca ind');
+  ok(ev('__irPara') === 'home', 'escolher a língua devia voltar ao ecrã inicial');
+  ok(JSON.parse(jogo.guardado['yoshicat_quinta_state_v2']).lang === 'ind', 'a escolha do indonésio devia ficar guardada no save (lang = "ind")');
+  ok(ev('t("home.title")') === ev('TRANSLATIONS.ind["home.title"]'), 'depois de escolher, t() dá indonésio');
   ev('setLanguage("pt")');
 }
+// A fonte do botão (#screen-lingua .btn: Nunito): o indonésio usa só letras latinas simples, que o @font-face latin da Nunito
+// (ficheiro local) já cobre: não precisa de subconjunto novo.
+(function () {
+  ok(/#screen-lingua \.btn \{[^}]*font-family:\s*'Nunito'/.test(html), 'o botão de língua devia usar a Nunito (#screen-lingua .btn)');
+  const faces = (html.match(/@font-face \{[^}]*\}/g) || []).filter(function (f) { return /font-family: 'Nunito'/.test(f); });
+  const cobre = function (ch) {
+    const c = ch.codePointAt(0);
+    return faces.some(function (f) {
+      const m = /unicode-range: ([^;]+);/.exec(f), src = /url\('([^']+)'\)/.exec(f);
+      if (!m || !src || !fs.existsSync(path.join(path.dirname(INDEX_HTML), src[1]))) return false;
+      return m[1].split(',').some(function (r) { const q = r.trim().replace('U+', '').split('-'); const a = parseInt(q[0], 16), b = parseInt(q[1] || q[0], 16); return c >= a && c <= b; });
+    });
+  };
+  // Todas as letras que os textos ind usam de facto (sem os emojis, que vêm da fonte do sistema).
+  const textosInd = JSON.stringify(ev('TRANSLATIONS.ind')) + JSON.stringify(ev('ENCYCLOPEDIA_ENTRIES.ind')) + JSON.stringify(ev('RIMAS.map(function (r) { return r.ind; })'));
+  const letras = new Set(Array.from('Bahasa Indonesia' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz’«»…—' + textosInd.replace(/[^\p{L}’«»…—]/gu, '')));
+  const falta = Array.from(letras).filter(function (ch) { return !cobre(ch); });
+  ok(falta.length === 0, 'a Nunito do jogo devia cobrir as letras dos textos em indonésio (falta: ' + falta.join('') + ')');
+})();
 
-// a2) numa cópia de js/ com o indonésio LIGADO: o jogo aceita 'ind', <html lang="id">, datas id-ID, e as listas de entradas
-//     com campo id (rimas, páginas do Caderno) não devolvem o id no lugar do texto.
+// a2) numa cópia de js/ com o indonésio DESLIGADO: o botão esconde-se e o jogo recusa 'ind' (um save com 'ind' lê-se como
+//     português, sem ser reposto).
 (function () {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ind-js-'));
   try {
     fs.readdirSync(JS_DIR).forEach(function (f) {
       if (!/\.js$/.test(f)) return;
       let s = fs.readFileSync(path.join(JS_DIR, f), 'utf8');
-      if (f === 'i18n.js') s = s.replace(/const LINGUA_ID_ATIVA = (false|true);/, 'const LINGUA_ID_ATIVA = true;');
+      if (f === 'i18n.js') s = s.replace(/const LINGUA_ID_ATIVA = (false|true);/, 'const LINGUA_ID_ATIVA = false;');
       fs.writeFileSync(path.join(dir, f), s);
     });
     const g = abrirJogo({ jsDir: dir, explorar: true, estadoGuardado: JSON.stringify({ lang: 'ind' }) });
     g.ev('document.documentElement = { lang: "" }');
-    ok(g.ev('currentLang') === 'ind', 'ligado: um save com lang "ind" devia ler-se em indonésio');
     g.ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
     g.ev('renderLinguaScreen()');
-    ok(g.ev('document.getElementById("btn-lingua-ind").hidden') === false, 'ligado: o botão «Bahasa Indonesia» devia aparecer');
-    g.ev('setLanguage("pt"); selecionarLingua("ind")');
-    ok(g.ev('currentLang') === 'ind' && JSON.parse(g.guardado['yoshicat_quinta_state_v2']).lang === 'ind', 'ligado: escolher «Bahasa Indonesia» muda a língua para ind e guarda-a');
-    ok(g.ev('document.documentElement.lang') === 'id', 'ligado: o <html lang> devia ser id');
-    ok(g.ev('localeAtual()') === 'id-ID', 'ligado: o locale das datas devia ser id-ID');
-    ok(g.ev('t("nav.adega")') === 'Kilang Anggur', 'ligado: t() devia dar o texto indonésio');
-    ok(g.ev('textoNaLingua({ pt: "P", en: "E", es: "S" })') === 'P', 'ligado: um texto de dados sem ind devia dar o português');
-    // As rimas têm { id, pt, en, ... }: com a língua 'ind' (sem verso indonésio) cai para o verso pt, nunca para a string do id.
-    const rima = g.ev('typeof RIMAS !== "undefined" && RIMAS.length > 0 ? JSON.stringify(rimaTextoDaRima(RIMAS[0], "ind")) : null');
-    ok(rima !== null && typeof JSON.parse(rima) === 'object' && JSON.parse(rima).linha1 === g.ev('RIMAS[0].pt.linha1'), 'ligado: a rima sem ind devia dar o verso pt (e não o id da rima)');
-    ok(g.ev('typeof rimaTextoDaRima(RIMAS[0], "id")') === 'string', '(prova de que «id» colidia: rimaTextoDaRima(rima, "id") devolve o id, uma string)');
-    g.ev('setLanguage("pt")');
+    ok(g.ev('document.getElementById("btn-lingua-ind").hidden') === true, 'desligado: o botão «Bahasa Indonesia» devia esconder-se');
+    ok(g.ev('linguaDisponivel("ind")') === false, 'desligado: o indonésio não devia estar disponível');
+    ok(g.ev('currentLang') === 'pt' && g.ev('state.lang') === 'ind', 'desligado: um save com lang "ind" devia ler-se como português, sem ser reposto');
+    g.ev('selecionarLingua("ind")');
+    ok(g.ev('currentLang') === 'pt', 'desligado: selecionarLingua("ind") devia ser ignorado');
+    g.ev('setLanguage("uk")');
+    ok(g.ev('currentLang') === 'uk', 'desligado: as outras línguas continuam a escolher-se');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -280,8 +310,8 @@ function constDe(ficheiro, nome) {
   const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');
   ok(CADERNO.length > 0 && CADERNO.every(function (p) { return typeof p.id === 'string' && (p.ind === undefined || typeof p.ind === 'object'); }), 'as páginas do Caderno têm id (texto) e, se tiverem indonésio, é em ind');
 
-  // Onde há fr e falta ind. A parte 1 cobre i18n, Proteger, capítulos, visitas e encomendas: aí não pode faltar nada.
-  // O resto (dados/, Enciclopédia, rimas) chega nas partes 3 e 4.
+  // Onde há fr e falta ind: com as 4 partes feitas não pode faltar nada (i18n, Proteger, capítulos, visitas, encomendas,
+  // festas, Estrada, Caderno, dados/, Enciclopédia e rimas).
   const chavesFr = ev('Object.keys(TRANSLATIONS.fr)'), chavesInd = new Set(ev('Object.keys(TRANSLATIONS.ind)'));
   const semInd = chavesFr.filter(function (k) { return !chavesInd.has(k); });
   ok(semInd.length === 0, 'chaves de i18n com fr e sem ind: ' + semInd.slice(0, 8).join(', ') + (semInd.length > 8 ? ' … (' + semInd.length + ')' : ''));
@@ -305,13 +335,15 @@ function constDe(ficheiro, nome) {
     return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
   });
   ok(faltasParte1.length === 0, 'textos das partes 1 a 3 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
+  ok(completo.faltas.length === 0 && faltasLidas.length === 0, 'textos com fr e sem ind (nada pode faltar): ' + completo.faltas.concat(faltasLidas).slice(0, 8).join('; '));
+  ok(chavesInd.size === 666 && chavesFr.length === 666, 'TRANSLATIONS.ind devia ter as 666 chaves de fr (tem ' + chavesInd.size + ' de ' + chavesFr.length + ')');
   if (process.env.ID_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ind: ' + chavesInd.size + '; sem ind (partes 2 a 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ind: ' + chavesInd.size + '; sem ind: ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
   }
-  ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr', 'it', 'uk'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
+  ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr', 'it', 'uk', 'ind'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
 })();
 
 // Parte 2: festas, Estrada, Caderno e frases neutras.
@@ -531,5 +563,74 @@ function constDe(ficheiro, nome) {
   ok(provaTeste('teste_ind_d3', 1, 'Kuning muda, harum bunga.') === false, 'uma descrição da prova em ind com «muda» («kuning muda») devia ser recusada');
 })();
 
+
+// Parte 4: a Enciclopédia do código (js/explorar.js), a prova (js/prova.js) e as rimas (dados/rimas.js) em indonésio.
+(function () {
+  const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  const MANTER_PT = ['Consoada', 'Bolo-Rei', 'Folar', 'Janeiras', 'Magusto', 'Curtimenta', 'Torna-Viagem', 'Enterro do Bacalhau', 'aletria', 'careto', 'marchas'];
+  // As 34 entradas de js/explorar.js (sem as de dados/): ids, ordem, imagem e meses iguais aos de pt; números iguais.
+  const src = fs.readFileSync(path.join(JS_DIR, 'explorar.js'), 'utf8');
+  const ENC = vm.runInNewContext(/const ENCYCLOPEDIA_ENTRIES = \{[\s\S]*?\n\};/.exec(src)[0].replace('const ENCYCLOPEDIA_ENTRIES =', '(') .replace(/;$/, ')'), {});
+  ok(Array.isArray(ENC.ind), 'js/explorar.js devia ter ENCYCLOPEDIA_ENTRIES.ind');
+  const encInd = ENC.ind || [];
+  ok(encInd.length === 34 && encInd.length === ENC.pt.length && encInd.length === ENC.fr.length, 'ENCYCLOPEDIA_ENTRIES.ind devia ter as 34 entradas de pt e fr (tem ' + encInd.length + ')');
+  ok(encInd.map(function (e) { return e.id; }).join() === ENC.pt.map(function (e) { return e.id; }).join(), 'ENCYCLOPEDIA_ENTRIES.ind devia ter os mesmos ids de pt, pela mesma ordem');
+  encInd.forEach(function (e, i) {
+    const q = ENC.pt[i] || {};
+    const r = 'Enciclopédia ' + e.id;
+    ok(Object.keys(e).sort().join() === Object.keys(q).sort().join(), r + ' em ind devia ter os mesmos campos que pt');
+    Object.keys(q).forEach(function (k) { if (k !== 'titulo' && k !== 'texto') ok(JSON.stringify(e[k]) === JSON.stringify(q[k]), r + ' em ind: ' + k + ' devia ser igual ao de pt'); });
+    grafia(r + ' (título)', e.titulo);
+    grafia(r + ' (texto)', e.texto);
+    ok(e.texto.length > 40 && e.titulo.length > 2, r + ' em ind tem um texto curto');
+    ok(e.texto !== q.texto && e.texto !== (ENC.fr[i] || {}).texto, r + ' em ind devia estar traduzido (não é o pt nem o fr)');
+    ok(numeros(e.titulo + ' ' + e.texto) === numeros(q.titulo + ' ' + q.texto), r + ' em ind: os números têm de ser os de pt (' + numeros(e.texto) + ' ≠ ' + numeros(q.texto) + ')');
+    ok(!/abad ke-\d/.test(e.texto), r + ' em ind: os séculos ficam em romano («abad XIX»)');
+    MANTER_PT.forEach(function (w) { const re = new RegExp(w, 'i'); if (re.test(q.texto)) ok(re.test(e.texto), r + ' em ind: «' + w + '» fica em português, como em pt'); });
+    ['YoshiCat', 'Fygmo II', 'Moscatel'].forEach(function (w) { if (q.texto.indexOf(w) !== -1) ok(e.texto.indexOf(w) !== -1, r + ' em ind devia dizer «' + w + '»'); });
+  });
+  const tudoEnc = JSON.stringify(encInd.map(function (e) { return e.titulo + ' ' + e.texto; }));
+  ok(/Embun Tepung Palsu/.test(tudoEnc) && /pohon anggur/.test(tudoEnc) && /\bbrendi\b/i.test(tudoEnc) && !/aguardente/i.test(tudoEnc), 'a Enciclopédia em ind usa o glossário (Embun Tepung Palsu, pohon anggur, brendi)');
+  ok(/kacang fava/.test(tudoEnc) && /\balmond\b/i.test(tudoEnc), 'a Enciclopédia em ind diz «kacang fava» (Bolo-Rei) e «almond»');
+  // No jogo: a Enciclopédia em ind junta as entradas de dados/ e cai para pt entrada a entrada.
+  ok(ev('encyclopediaEntriesDe("ind").length') === ev('encyclopediaEntriesDe("pt").length'), 'a Enciclopédia em ind devia ter tantas entradas como a de pt (código + dados/)');
+  ok(ev('encyclopediaEntriesDe("ind").every(function (e, i) { const q = encyclopediaEntriesDe("pt")[i]; return e.id === q.id && e.texto !== q.texto; })'), 'a Enciclopédia em ind devia estar toda em indonésio, pela ordem de pt');
+  ok(ev('(function () { const g = ENCYCLOPEDIA_ENTRIES.ind, c = g.slice(); g.splice(0, 1); const r = encyclopediaEntriesDe("ind")[0].texto === ENCYCLOPEDIA_ENTRIES.pt[0].texto; g.length = 0; c.forEach(function (x) { g.push(x); }); return r; })()'), 'uma entrada sem ind devia aparecer em português na Enciclopédia em indonésio');
+
+  // js/prova.js: as descrições levam o ind.
+  ok(ev('provaTextoDaDescricao({ pt: "P", en: "E", es: "S", uk: "U", ind: "I" }).ind') === 'I', 'provaTextoDaDescricao devia copiar o ind');
+  ok(ev('provaTextoDaDescricao({ pt: "P", en: "E", es: "S", ind: "" }).ind') === undefined, 'provaTextoDaDescricao não copia um ind vazio');
+  ok(ev('PROVA_DESCRICOES.length > 0 && PROVA_DESCRICOES.every(function (d) { return typeof d.texto.ind === "string" && d.texto.ind !== ""; })'), 'todas as descrições da prova no jogo deviam ter ind');
+
+  // Rimas: as 12 em ind, escritas de raiz (a certa rima com o fim da linha1, as erradas não).
+  const RIM = [];
+  vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', 'rimas.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === 'rimas') RIM.push(e); } });
+  ok(RIM.length === 12 && RIM.every(function (r) { return r.ind && r.fr; }), 'as 12 rimas deviam ter ind (e fr)');
+  ok(ev('RIMAS.length === 12 && RIMAS.every(function (r) { return r.ind && r.ind.linha1; })'), 'as 12 rimas no jogo deviam ter o verso ind');
+  // A rima indonésia: a última vogal e o que se lhe segue («datang/hilang» → «ang», «kebun/daun» → «un», «segar/trotoar» → «ar»).
+  const rimaDe = function (w) { const m = /[aiueo][^aiueo]*$/.exec(String(w).toLowerCase().replace(/[^a-z]/g, '')); return m ? m[0] : ''; };
+  const usadas = new Set();
+  RIM.forEach(function (e) {
+    const r = e.ind;
+    if (!r) return;
+    const rot = 'rima ' + e.id;
+    ok(ev('dadosMotivoRimaLingua(' + JSON.stringify(r) + ', "ind")') === null, rot + ' em ind: o validador do jogo recusa-a');
+    grafia(rot + ' (linha1)', r.linha1);
+    grafia(rot + ' (linha2)', r.linha2.replace('___', 'X'));
+    [r.certa].concat(r.erradas).forEach(function (w) { grafia(rot + ' (palavra)', w); });
+    const fim = r.linha1.replace(/[^\p{L}\s-]/gu, '').trim().split(/\s+/).pop();
+    ok(rimaDe(r.certa) !== '' && rimaDe(r.certa) === rimaDe(fim), rot + ' em ind: a certa («' + r.certa + '») devia rimar com o fim da linha1 («' + fim + '»)');
+    r.erradas.forEach(function (w) { ok(rimaDe(w) !== rimaDe(r.certa), rot + ' em ind: a errada «' + w + '» não pode rimar com a certa'); });
+    ok(r.certa.toLowerCase() !== fim.toLowerCase(), rot + ' em ind: a certa não pode ser a mesma palavra do fim da linha1');
+    ok(r.linha1 !== e.pt.linha1 && r.linha2 !== e.pt.linha2, rot + ' em ind devia estar em indonésio');
+    ['YoshiCat', 'Fygmo II', 'Chizo', 'Marisa', 'Valentim', 'Setúbal', 'Sado', 'Moscatel', 'Quinta'].forEach(function (w) { if ((e.pt.linha1 + e.pt.linha2).indexOf(w) !== -1) ok((r.linha1 + r.linha2).indexOf(w) !== -1, rot + ' em ind devia falar de «' + w + '», como o pt'); });
+    usadas.add(r.certa.toLowerCase());
+  });
+  ok(usadas.size === 12, 'as 12 rimas em ind têm palavras certas diferentes');
+  // O validador do jogo também recusa rimas ind mal formadas.
+  const rimaTeste = function (x) { return ev('dadosMotivoRimaLingua(' + JSON.stringify(x) + ', "ind")'); };
+  ok(rimaTeste({ linha1: 'A,', linha2: 'B ___', certa: 'dua kata', erradas: ['x', 'y'] }) !== null, 'o validador recusa uma palavra com espaço em ind');
+  ok(rimaTeste({ linha1: 'A,', linha2: 'B', certa: 'a', erradas: ['x', 'y'] }) !== null, 'o validador recusa uma linha2 sem «___» em ind');
+})();
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
 console.log('OK: o indonésio (ind) é opcional e está ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_ID_ATIVA = ' + ativa + ').');
