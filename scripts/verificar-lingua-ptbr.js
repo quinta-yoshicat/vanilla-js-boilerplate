@@ -165,7 +165,7 @@ function suite(trocasMutacao) {
     ok(aceita('palavras', pal(5, { pt: 'a', en: 'b', es: 'c', ptbr: 'a<b' })) === false, '(d) um ptbr com < devia ser ignorado');
     ok(aceita('palavras', pal(6, { pt: 'a', en: 'b', es: 'c', ptbr: 'a&b' })) === false, '(d) um ptbr com & devia ser ignorado');
     ok(aceita('palavras', pal(7, { en: 'b', es: 'c', ptbr: 'd' })) === false, '(d) sem pt continua a ser ignorada (ptbr não substitui o pt)');
-    ok(JSON.stringify(ev('DADOS_LINGUAS')) === '["pt","en","es"]' && ev('JSON.stringify(DADOS_LINGUAS_OPCIONAIS)') === '["fr","ptbr","de","it","uk"]', '(d) as obrigatórias continuam pt, en, es; as opcionais são fr, ptbr, de, it e uk');
+    ok(JSON.stringify(ev('DADOS_LINGUAS')) === '["pt","en","es"]' && ev('JSON.stringify(DADOS_LINGUAS_OPCIONAIS)') === '["fr","ptbr","de","it","uk","ind"]', '(d) as obrigatórias continuam pt, en, es; as opcionais são fr, ptbr, de, it, uk e ind');
     // enciclopédia: título e texto vêm juntos
     const enc = function (n, tit, tex) { return { id: 'teste_br_enc' + n, nivelMinimo: 1, titulo: tit, texto: tex }; };
     const n0 = ev('Array.isArray(ENCYCLOPEDIA_ENTRIES.ptbr) ? ENCYCLOPEDIA_ENTRIES.ptbr.length : 0');
@@ -250,7 +250,7 @@ const MUTACOES = [
   ['linguaDisponivel ignora o interruptor', { 'i18n.js': [["if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;", "if (lang === 'ptbr') return true;"]] }],
   ['o ptbr não se conhece nunca', { 'i18n.js': [["if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;", "if (lang === 'ptbr') return false;"]] }],
   ['o botão não se esconde', { 'i18n.js': [['if (botaoPtbr) botaoPtbr.hidden = !LINGUA_PTBR_ATIVA;', 'if (botaoPtbr) botaoPtbr.hidden = false;']] }],
-  ['o html lang escreve ptbr', { 'i18n.js': [["ptbr: 'pt-BR' };\n", "ptbr: 'ptbr' };\n"]] }],
+  ['o html lang escreve ptbr', { 'i18n.js': [["ptbr: 'pt-BR', ind: 'id' };\n", "ptbr: 'ptbr', ind: 'id' };\n"]] }],
   ['o html lang não tem mapa', { 'i18n.js': [['HTML_LANG_DO_IDIOMA[currentLang] || currentLang', 'currentLang']] }],
   ['as datas em ptbr são pt-PT', { 'i18n.js': [["ptbr: 'pt-BR', en:", "ptbr: 'pt-PT', en:"]] }],
   ['a reserva do ptbr é o inglês', { 'i18n.js': [["if (!proprio || typeof proprio !== 'object') return base;", "if (!proprio || typeof proprio !== 'object') return dicionarios.en;"]] }],
@@ -263,7 +263,7 @@ const MUTACOES = [
   ['os capítulos não juntam', { 'capitulos.js': [['juntarComReserva(CAPITULOS_STRINGS, currentLang)', '(CAPITULOS_STRINGS[currentLang] || CAPITULOS_STRINGS.pt)']] }],
   ['o Proteger não junta', { 'proteger.js': [['juntarComReserva(PROTEGER_STRINGS, currentLang)', '(PROTEGER_STRINGS[currentLang] || PROTEGER_STRINGS.pt)']] }],
   ['a Enciclopédia não junta', { 'explorar.js': [["(lingua === 'ptbr' || lingua === 'de' || lingua === 'it' || lingua === 'uk') ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES[lingua], ENCYCLOPEDIA_ENTRIES.pt) : ", '']] }],
-  ['o ptbr não é opcional nos dados', { 'dados.js': [["const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it', 'uk'];", "const DADOS_LINGUAS_OPCIONAIS = ['fr', 'de', 'it', 'uk'];"]] }],
+  ['o ptbr não é opcional nos dados', { 'dados.js': [["const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it', 'uk', 'ind'];", "const DADOS_LINGUAS_OPCIONAIS = ['fr', 'de', 'it', 'uk', 'ind'];"]] }],
   ['um ptbr vazio passa', { 'dados.js': [["if (!dadosTemTexto(opc)) return rotulo", "if (false) return rotulo"]] }],
   ['um ptbr com < passa', { 'dados.js': [["if (/[<>&]/.test(opc)) return rotulo", "if (false) return rotulo"]] }],
   ['a palavra perde o ptbr', { 'dados.js': [["  if (e.explicacao.ptbr !== undefined) p.explicacao.ptbr = e.explicacao.ptbr;\n", '']] }],

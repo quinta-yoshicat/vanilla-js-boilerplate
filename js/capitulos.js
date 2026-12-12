@@ -268,6 +268,19 @@ const CAPITULOS_STRINGS = {
     cap8: { titulo: 'Виноград у Лагар', objetivo: 'Потопчи виноград у Лагарі в 3 різні дні.' },
     cap9: { titulo: 'Вина на дегустації', objetivo: 'Скуштуй вина з доктором Енріке в 3 різні дні.' },
     cap10: { titulo: 'Тост за Quinta', objetivo: 'Підніми келих із Moscatel Roxo в 3 різні дні.' }
+  },
+  ind: {
+    ui: { rotulo: 'Bab', proximo: 'Bab berikutnya di Level {n}', todos: 'Semua bab yang ada sudah selesai. Bab baru akan segera datang!' },
+    cap1: { titulo: 'Menghidupkan Kembali Kebun Anggur', objetivo: 'Lakukan 4 pekerjaan berbeda di Kebun Anggur.' },
+    cap2: { titulo: 'Para Penjaga Panen', objetivo: 'Lakukan panen pertamamu.' },
+    cap3: { titulo: 'Moscatel Pertama', objetivo: 'Buat botol pertamamu.' },
+    cap4: { titulo: 'Undangan dari Kota Kecil', objetivo: 'Temukan 6 entri Ensiklopedia.' },
+    cap5: { titulo: 'Yang Paling Lama Beristirahat', objetivo: 'Biarkan satu botol beristirahat di Ruang Bawah Tanah sampai menjadi Ambar.' },
+    cap6: { titulo: 'Koleksi', objetivo: 'Tambahkan ke Koleksimu satu botol dari setiap warna: muda, keemasan, ambar, dan tembaga.' },
+    cap7: { titulo: 'Tetangga di Depan Pintu', objetivo: 'Tukar buah anggur dengan para tetangga dan simpan keju, garam, dan madu di Pantri.' },
+    cap8: { titulo: 'Buah Anggur ke Lagar', objetivo: 'Injak buah anggur di Lagar pada 3 hari yang berbeda.' },
+    cap9: { titulo: 'Anggur untuk Dicicipi', objetivo: 'Cicipi anggur bersama Dr. Henrique pada 3 hari yang berbeda.' },
+    cap10: { titulo: 'Bersulang untuk Quinta', objetivo: 'Bersulang dengan Moscatel Roxo pada 3 hari yang berbeda.' }
   }
 };
 
