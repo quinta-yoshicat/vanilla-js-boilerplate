@@ -121,6 +121,10 @@ function grafia(rotulo, x) {
   ok(!/(?:\}|\d)\s+([a-z]+)-\1\b/i.test(x), rotulo + ' em ind: depois de um número o substantivo não se dobra («{n} botol», nunca «{n} botol-botol»): ' + x);
   ok(!/\b(Sr\.|Sra\.|Dona|Mr\.|Signor|Herr|não|você|também|está|estão|obrigad[oa]|então|uma|the|and|you|il|della|und|der|nicht)\b/.test(semMarc), rotulo + ' em ind tem uma palavra de outra língua (pt/en/it/de) ou «Sr.»: ' + x);
   ok(!/\blagar\b/.test(x), rotulo + ' em ind: «Lagar» escreve-se com maiúscula');
+  // Malaísmos: a planta é «pohon anggur» («pokok» em indonésio só é «principal»); «kerana», «sahaja» e «boleh» são malaio
+  // (em indonésio «karena», «saja», «bisa/boleh-jadi»).
+  ok(!/\bpokok(?:-pokok)?\s+anggur|\bpokok-pokok\b/i.test(x), rotulo + ' em ind: a planta é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur» (malaio): ' + x);
+  ok(!/\b(kerana|sahaja|boleh)\b/i.test(x), rotulo + ' em ind: palavra malaia («kerana» → «karena», «sahaja» → «saja», «boleh» → «bisa»): ' + x);
 }
 ok(ind !== undefined, 'devia existir TRANSLATIONS.ind');
 if (ind) {
@@ -150,6 +154,7 @@ if (ind) {
   ok(ind['nav.adega'] === 'Kilang Anggur' && ind['nav.vinha'] === 'Kebun Anggur', 'a Adega em ind é «Kilang Anggur» e a Vinha «Kebun Anggur»');
   ok(ind['adega.caveTitulo'] === 'Beristirahat di Ruang Bawah Tanah' && ind['adega.reservaTitulo'] === 'Ruang Simpanan' && ind['conquista.reserva_especial.nome'] === 'Simpanan Istimewa', 'a Cave é «Ruang Bawah Tanah», a Cave de Reserva «Ruang Simpanan» e a Reserva Especial «Simpanan Istimewa»');
   ok(ind['adega.recursoBagaceira'] === 'Brendi Ampas' && ind['adega.recursoBagaco'] === 'Ampas Anggur' && ind['adega.recursoAguardente'] === 'Brendi Anggur', 'bagaceira = «brendi ampas», bagaço = «ampas anggur», aguardente vínica = «brendi anggur»');
+  ok(ind['roxo.title'] === 'Pohon Anggur Ungu', 'a Cepa Roxa em ind é «Pohon Anggur Ungu» (pohon, não pokok)');
   ok(ind['stat.gotas'] === 'Tetes' && ind['stat.uvas'] === 'Buah Anggur', 'as Gotas em ind são «Tetes» e as Uvas «Buah Anggur»');
   ok(['adega.garrafaJovem', 'adega.garrafaDourado', 'adega.garrafaAmbar', 'adega.garrafaCobre'].map(function (k) { return ind[k]; }).join() === 'Muda,Keemasan,Ambar,Tembaga', 'as cores das garrafas em ind: Muda, Keemasan, Ambar, Tembaga');
   ok(ind['visita.nome.valentim'] === 'Pak Valentim' && ind['visita.nome.henrique'] === 'Dr. Henrique' && ind['visita.nome.marisa'] === 'Marisa', 'os nomes das visitas em ind: «Pak Valentim», «Marisa», «Dr. Henrique»');

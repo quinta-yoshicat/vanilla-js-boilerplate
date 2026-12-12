@@ -36,7 +36,7 @@ Não se usa `id` porque `id` já é o nome do campo de identificação de muitas
 | Câmara de Provadores (nível 9) | Ruang Para Pencicip |
 | Loja da Quinta | Toko Quinta |
 | Estrada | Jalan Desa |
-| Cepa Roxa | Pokok Anggur Ungu |
+| Cepa Roxa | Pohon Anggur Ungu |
 | Gotas | Tetes («Tetes Moscatel») |
 | Uvas (o recurso) | Buah Anggur («{n} buah anggur») |
 | Reputação | Reputasi |
@@ -73,7 +73,7 @@ Não se usa `id` porque `id` já é o nome do campo de identificação de muitas
 |---|---|
 | uva (a fruta) | buah anggur (nunca só «anggur», que também quer dizer vinho) |
 | vinho | anggur («anggur merah» = tinto) |
-| videira / cepa | pokok anggur |
+| videira / cepa | pohon anggur |
 | bacelo | bibit (anggur) |
 | cacho | tandan |
 | bago | butir anggur |
@@ -131,6 +131,7 @@ Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, r
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também como estão as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino («beras carolino»). Podem levar uma explicação curta à volta («kue Bolo-Rei», «minuman jeropiga») quando a frase o pedir.
 
 ## Regras
+- **Indonésio, não malaio.** A videira é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur»: «pokok» com o sentido de planta é malaio (em indonésio «pokok» é «principal»: «hal pokok»). Também são malaio e não se usam: «kerana» (→ «karena»), «sahaja» (→ «saja»), «boleh» no sentido de «poder» (→ «bisa»), «awak», «faham», «percuma», «kereta» (carro). O teste recusa «pokok anggur», «pokok-pokok», «kerana», «sahaja» e «boleh».
 - **Sem género.** O indonésio não marca género nem no verbo nem no adjetivo: aproveita isso. Nunca chames o jogador por uma palavra com género ou idade («Mas», «Mbak», «Bang», «Kak», «Pak», «Bu», «sobat», «bro»). Os títulos e conquistas que falam do jogador dizem a qualidade, não a pessoa: «Rasa Ingin Tahu» (Curioso), «Kebijaksanaan» (Sábio), «Penjaga Sejarah Moscatel» (Guardião), «Pemasok tepercaya» (Fornecedor de confiança).
 - **Sem tempo verbal obrigatório.** «Kamu menginjak {n} buah anggur» serve para «pisaste» e «pisas»; «sudah» marca o que já está feito («Hari ini kamu sudah mencicipi»). Não é preciso inventar passado.
 - **Números sem plural.** O substantivo não muda com o número: «{n} botol», «{n} buah anggur», «+{n} Tetes», «{n} pesanan». Nunca dobres a palavra depois de um número («{n} botol-botol» está errado). Sem «sebuah/seekor» antes de {n}.
