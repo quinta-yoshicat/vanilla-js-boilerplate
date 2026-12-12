@@ -819,6 +819,40 @@ const FESTAS_STRINGS = {
       provaJaFeitaHoje: 'Сьогодні вино вже скуштовано. Повертайся завтра, щоб скуштувати ще.',
       provaSemVinho: 'У Льоху ще не відпочиває жодне вино. Укріпи партію у Винарні, щоб наступного Дня святого Мартина було що куштувати.',
       provaComVinho: 'Коли YoshiCat заходить у Льох, Fygmo і Fygmo II вже там, із келихами в руках, і без дозволу куштують молоде вино!'
+    },
+    ind: {
+      faixa: 'Hari Santo Martinus di Quinta!',
+      titulo: 'Hari Santo Martinus di Quinta',
+      subtitulo: 'Dari 8 sampai 14 November, dengan hari besarnya tanggal 11.',
+      diaGrandeAviso: 'Hari ini Hari Santo Martinus! Hadiahnya dihitung dua kali lipat.',
+      veraoAviso: 'Sedang musim panas Santo Martinus! ☀️',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      btnCastanhas: 'Panggang Kastanye',
+      btnJeropiga: 'Buat Jeropiga',
+      btnProva: 'Cicipi Anggur Baru',
+      btnVoltar: 'Kembali',
+
+      castanhasTitulo: 'Panggangan Kastanye',
+      castanhasSubtitulo: 'Chizo membantumu menjaga panggangan',
+      castanhasCenas: [
+        { situacao: 'Panggangan sudah membara dan selusin kastanye pertama sudah merekah. Di balik tembok, Fygmo pura-pura cuma datang untuk menghangatkan tangan, tapi matanya tidak lepas dari loyang.', opcoes: ['Menutup panggangan sebelum dia sampai', 'Menawarinya segelas água-pé dan mengajaknya mengobrol', 'Pura-pura tidak melihatnya dan terus mengupas'], correta: 0 },
+        { situacao: 'Fygmo II merayap di bawah bangku, matanya tertuju pada kastanye yang paling keemasan, seolah cuma mencari koin yang jatuh.', opcoes: ['Mengambil kayu bakar, apinya mulai mengecil', 'Memanggil Chizo dengan siulan pendek dan tegas', 'Menaruh loyang di atas tembok, jauh dari jangkauan'], correta: 1 },
+        { situacao: 'Kedua babi berbisik-bisik di pojok: satu mengalihkan perhatian, satu lagi mencuri. Kelihatan sudah latihan.', opcoes: ['Berbalik sebentar untuk mengambil kastanye', 'Menaruh Chizo tepat di samping panggangan untuk berjaga', 'Mengawasi yang mengalihkan perhatian saja; yang satu lagi biar menyerah sendiri'], correta: 1 },
+        { situacao: 'Bau kastanye menarik sekawanan burung gereja, dan para babi memanfaatkan keributan itu.', opcoes: ['Mengusir burung gerejanya saja, karena paling berisik', 'Memasang jaring besar di sekeliling panggangan', 'Bersiul keras untuk membangunkan Chizo dari tidur siangnya'], correta: 2 }
+      ],
+      castanhasVitoria: 'Chizo menggonggong sekali dan Fygmo serta Fygmo II mundur dengan tangan kosong: semua kastanye tetap di loyang.',
+      castanhasDerrota: 'Terlambat: Fygmo dan Fygmo II kabur membawa sebungkus kastanye yang masih mengepul, sambil meniup jari. Ada kastanye yang sepadan dengan luka bakarnya.',
+      castanhasBonusVerao: ' Dengan matahari Santo Martinus ini, panggangan menghasilkan kastanye lebih banyak lagi!',
+
+      jeropigaTitulo: 'Jeropiga Santo Martinus',
+      jeropigaFalta: 'Sari anggur atau brendi untuk jeropiga masih kurang. Peras lebih banyak Buah Anggur dan suling lebih banyak di Alat Suling.',
+      jeropigaJaFeitaHoje: 'Hari ini kamu sudah membuat jeropiga. Kembali lagi besok untuk membuat lagi.',
+      jeropigaSucesso: 'Sari anggur bertemu brendi dan lahirlah jeropiga — manis, kuat, berwarna madu. Satu botol Edisi Santo Martinus siap.',
+
+      provaTitulo: 'Mencicipi Anggur Baru',
+      provaJaFeitaHoje: 'Hari ini kamu sudah mencicipi anggurnya. Kembali lagi besok untuk mencicipi lagi.',
+      provaSemVinho: 'Belum ada anggur yang beristirahat di Ruang Bawah Tanah. Perkuat satu batch di Kilang Anggur supaya ada yang bisa dicicipi pada Hari Santo Martinus berikutnya.',
+      provaComVinho: 'Saat YoshiCat tiba di Ruang Bawah Tanah, para Fygmo sudah ada di sana, gelas di tangan, mencicipi anggur baru tanpa minta izin!'
     }
   },
   natal: {
@@ -1150,6 +1184,53 @@ const FESTAS_STRINGS = {
       ],
       boloReiVitoria: 'Bolo-Rei у безпеці. Fygmo і Fygmo II дивляться на крихти, яких немає, зітхають і обіцяють поводитися чемно до Дня Трьох Царів.',
       boloReiDerrota: 'Запізно: Fygmo і Fygmo II вже прямують до лісу, кожен зі шматком. Хто знайде біб, той купує наступний Bolo-Rei. Нічого не втрачено.'
+    },
+    ind: {
+      faixa: 'Natal di Quinta!',
+      titulo: 'Natal di Quinta',
+      subtitulo: 'Seminggu penuh suasana Natal, dengan hari besarnya pada hari Natal.',
+      diaGrandeAviso: 'Hari ini hari Natal! Hadiahnya dihitung dua kali lipat.',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      modoTesteAviso: '(Mode uji: tidak ada yang disimpan.)',
+      btnConsoada: 'Consoada',
+      btnDoces: 'Kue Manis Quinta',
+      btnBoloRei: 'Bolo-Rei',
+      btnVoltar: 'Kembali',
+
+      consoadaTitulo: 'Consoada di Quinta',
+      consoadaJaFeitaHoje: 'Hari ini kamu sudah menyiapkan meja. Consoada berikutnya baru besok.',
+      consoadaSubtitulo: 'Fygmo dan Fygmo II ingin membantu makan malam Natal',
+      consoadaCenas: [
+        { situacao: 'Ikan kod asin sudah direndam sejak kemarin. Fygmo membungkuk di atas baskom dan mengumumkan bahwa airnya perlu dicicipi, demi keamanan.', opcoes: ['Membiarkannya mencicipi seteguk saja, demi sopan santun', 'Mengganti airnya dan menutup baskom rapat-rapat', 'Menceritakan sejarah ikan kod asin kepadanya'], correta: 1 },
+        { situacao: 'Fygmo II menghitung kursi Consoada tiga kali dan bersikeras ada satu yang kurang. Kursinya sendiri, tentu saja, sebaiknya di samping rabanadas.', opcoes: ['Menaruh piring untuknya di ujung meja, jauh dari kue manis', 'Memberinya kursi di samping rabanadas, kan Natal', 'Menghitung kursi bersamanya untuk keempat kalinya'], correta: 0 },
+        { situacao: 'Di kandang Natal ada seekor sapi jantan, seekor sapi betina, dan seekor hewan merah muda yang kemarin belum ada. Napasnya pelan dan wajahnya menghadap ke dapur.', opcoes: ['Menambahkan bintang di atasnya, supaya cantik', 'Memindahkan seluruh kandang Natal jauh dari dapur', 'Menghitung hewan-hewannya dan menyuruh yang berlebih keluar'], correta: 2 },
+        { situacao: 'Kedua babi menawarkan diri memetik kubis untuk Consoada. Mereka kembali membawa enam lembar daun, semuanya tergigit di ujungnya, dengan wajah puas sekali.', opcoes: ['Pergi ke kebun sayur bersama Chizo dan memilih kubisnya sendiri', 'Berterima kasih banyak dan merebus daun-daun itu apa adanya', 'Menyuruh mereka pergi lagi, kali ini membawa keranjang'], correta: 0 },
+        { situacao: 'Keluarga berangkat ke Misa Tengah Malam. Fygmo dan Fygmo II berdiri di depan pintu dan berkata, dengan penuh khidmat, bahwa mereka akan menjaga rumah.', opcoes: ['Setuju dan membiarkan rabanadas terlihat di meja', 'Meminta mereka menjaga meja sampai semua kembali', 'Mengunci dapur dan membawa kuncinya di saku'], correta: 2 },
+        { situacao: 'Fygmo II menawarkan diri mengupas kentang. Setelah seperempat jam, ada satu kentang terkupas dan tiga kentang hilang.', opcoes: ['Memberinya serbet untuk dilipat saja', 'Membiarkannya lanjut, lama-lama juga terlatih', 'Menghitung kentangnya dan menunggu yang hilang kembali'], correta: 0 },
+        { situacao: 'Rabanadas didinginkan di ambang jendela. Di luar, Fygmo menyandarkan sebuah peti ke dinding dan memanjat dengan tenang sekali.', opcoes: ['Membuka jendela lebar-lebar untuk mengucapkan selamat malam', 'Menaruh rabanadas di meja dan Chizo di dekat jendela', 'Memindahkan peti itu selagi dia memanjat'], correta: 1 }
+      ],
+      consoadaVitoria: 'Meja Consoada sudah siap dan tidak ada yang ingat menghitung kursi. YoshiCat duduk, Chizo berbaring di bawah meja menunggu apa saja yang jatuh, dan Quinta terasa makin hangat.',
+      consoadaDerrota: 'Kali ini para Fygmo lebih cepat dan dapur kehilangan sesuatu. Meja tetap disiapkan. Tidak ada yang hilang.',
+
+      docesTitulo: 'Kue Manis Quinta',
+      docesJaFeitaHoje: 'Hari ini kamu sudah membuat kue manis. Yang untuk besok, besok saja.',
+      docesFalta: 'Tetes untuk kue manisnya masih kurang. Kumpulkan lagi lalu kembali ke sini.',
+      docesSucesso: 'Dapur Quinta beraroma Natal: rabanadas mulai keemasan, filhós mulai mengembang. Fygmo dan Fygmo II bersumpah cuma lewat untuk "memeriksa mutu".',
+
+      boloReiTitulo: 'Bolo-Rei',
+      boloReiSubtitulo: 'Fygmo dan Fygmo II berkeliaran di sekitar kue',
+      boloReiJaFeitaHoje: 'Hari ini Bolo-Rei sudah dipertahankan. Besok ada giliran lagi.',
+      boloReiCenas: [
+        { situacao: 'Bolo-Rei sedang didinginkan di meja Consoada. Fygmo dan Fygmo II memandanginya dengan hormat, seperti yang sudah memilih potongannya.', opcoes: ['Meminta mereka menunggu sampai tengah malam, sesuai tradisi', 'Menutup kuenya dengan kain dan membiarkan Chizo berjaga', 'Langsung memberi masing-masing sepotong besar, supaya urusannya selesai'], correta: 1 },
+        { situacao: 'Fygmo II naik ke kursi dan menjulurkan moncongnya ke arah Bolo-Rei, seolah cuma ingin melihat apakah kuenya matang.', opcoes: ['Menaruh kuenya di atas lemari, yang tidak terjangkau dari kursi', 'Menjelaskan bahwa Bolo-Rei baru dimakan sesudah Misa Tengah Malam', 'Menggeser kursinya pelan-pelan, dengan dia masih di atasnya'], correta: 0 },
+        { situacao: 'Fygmo mengajak mengobrol soal harga ikan kod asin sementara Fygmo II mengitari meja, berjingkat-jingkat, menuju kue.', opcoes: ['Menjawab dengan sabar, karena ikan kod asin itu urusan serius', 'Menyembunyikan kue di balik jaket dan menyelinap pergi', 'Memanggil Chizo untuk menjaga kue dan seluruh meja'], correta: 2 },
+        { situacao: 'Fygmo II muncul dengan kacang fava di kakinya dan mengumumkan bahwa, karena itu, Bolo-Rei berikutnya miliknya seorang.', opcoes: ['Memberinya selamat dan seluruh Bolo-Rei, tentu saja', 'Mengingatkannya bahwa yang mendapat kacang fava membayar kue berikutnya', 'Menyembunyikan kacang fava itu di dalam potongan baru'], correta: 1 },
+        { situacao: 'Bolo-Rei baru keluar dari oven dan sedang didinginkan di ambang jendela. Di bawah, Fygmo sudah menyandarkan tangga ke dinding.', opcoes: ['Membawa kuenya masuk dan menutup jendela', 'Mengambil tangganya dan membiarkan kue di tempatnya', 'Meminta Fygmo memegangi tangganya kuat-kuat'], correta: 0 },
+        { situacao: 'Fygmo mengusulkan memotong Bolo-Rei menjadi tiga: satu untuknya, satu untuk Fygmo II, dan satu untuk seluruh keluarga.', opcoes: ['Setuju, matematikanya memang orisinal', 'Memotong dua potong saja dan memberi masing-masing satu', 'Memotong sama besar untuk semua orang'], correta: 2 },
+        { situacao: 'Bolo-Rei sampai di meja tanpa satu pun buah manisan. Moncong Fygmo dan Fygmo II berwarna hijau dan merah.', opcoes: ['Bertanya kepada Chizo apakah dia melihat sesuatu', 'Memuji warna-warna mereka dan menghidangkan kuenya begitu saja', 'Meminta buah-buahnya dikembalikan, satu per satu'], correta: 2 }
+      ],
+      boloReiVitoria: 'Bolo-Rei selamat. Fygmo dan Fygmo II memandangi remah-remah yang tidak ada, mendesah, dan berjanji berkelakuan baik sampai Hari Raya Tiga Raja.',
+      boloReiDerrota: 'Terlambat: Fygmo dan Fygmo II sudah dalam perjalanan ke hutan, masing-masing membawa sepotong. Siapa yang menemukan kacang fava membayar Bolo-Rei berikutnya. Tidak ada yang hilang.'
     }
   },
   carnaval: {
@@ -1369,6 +1450,37 @@ const FESTAS_STRINGS = {
       ],
       quemEstaMascaradoVitoria: 'Викрито. Fygmo і Fygmo II знімають маски, сміються й обіцяють поводитися чемно до Попільної середи. Хода йде далі, тепер усі на видноті.',
       quemEstaMascaradoDerrota: 'Цього разу ряджений вислизає, насвистуючи, з плащем на вітрі. Ніхто не ображається: це ж Карнавал, і нічого не втрачено.'
+    },
+    ind: {
+      faixa: 'Karnaval di Quinta!',
+      titulo: 'Karnaval di Quinta',
+      subtitulo: 'Beberapa hari Karnaval, dengan hari besarnya pada hari Selasa.',
+      diaGrandeAviso: 'Hari ini Selasa Karnaval! Hadiahnya dihitung dua kali lipat.',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      btnCorso: 'Pawai',
+      btnFantasias: 'Kostum',
+      btnQuemEstaMascarado: 'Siapa yang Bertopeng?',
+      btnVoltar: 'Kembali',
+
+      corsoTitulo: 'Pawai di Quinta',
+      corsoJaFeitaHoje: 'Hari ini sudah ada pawai. Pawai berikutnya baru besok.',
+      corsoSucesso: 'Pawai melewati Quinta dengan meriah: mobil hias, musik, dan konfeti sampai ke telinga Chizo. YoshiCat berarak dengan kepala tegak dan Quinta jadi terkenal sebagai tempat yang paling suka berpesta.',
+
+      fantasiasTitulo: 'Kostum',
+      fantasiasJaFeitaHoje: 'Kostum untuk hari ini sudah ada. Yang untuk besok, besok saja.',
+      fantasiasFalta: 'Tetes untuk kostumnya masih kurang. Kumpulkan lagi lalu kembali ke sini.',
+      fantasiasSucesso: 'Topeng, bulu, payet, dan banyak lem: kostumnya sudah jadi! Chizo menolak memakai topi, tapi mau memakai pita.',
+
+      quemEstaMascaradoTitulo: 'Siapa yang Bertopeng?',
+      quemEstaMascaradoSubtitulo: 'Fygmo dan Fygmo II datang bertopeng',
+      quemEstaMascaradoJaFeitaHoje: 'Hari ini kamu sudah menebak yang bertopeng. Besok ada penyamaran lagi.',
+      quemEstaMascaradoCenas: [
+        { situacao: 'Seseorang bertopeng dengan jubah panjang mengitari meja kue, dengan sepasang telinga merah muda menyembul dari tudungnya dan langkah yang sama sekali tidak meyakinkan.', opcoes: ['Menyapanya dengan hormat dan menawarinya kursi di meja', 'Mengenali Fygmo dari telinganya dan menyuruhnya melepaskan kue', 'Memuji penyamarannya dan membiarkannya mengambil kue, kan Karnaval'], correta: 1 },
+        { situacao: 'Dua orang bertopeng mencoba ikut pawai dengan berpura-pura menjadi satu: Fygmo di atas bahu Fygmo II, ditutupi mantel panjang.', opcoes: ['Bertepuk tangan untuk tamu berkepala dua yang misterius itu', 'Menutup gerbang pawai supaya tidak ada lagi yang masuk', 'Menghitung telinganya dan mengajak mereka berarak tanpa topeng'], correta: 2 },
+        { situacao: 'Fygmo II memakai topeng kucing dan mengeong pelan di belakang YoshiCat, berharap bisa mengambil topinya.', opcoes: ['Berbalik tiba-tiba: «Selamat malam, Fygmo II»', 'Mengeong balik dan merelakan topinya, demi sopan santun', 'Lari, karena kucing yang tidak dikenal itu pertanda buruk'], correta: 0 }
+      ],
+      quemEstaMascaradoVitoria: 'Ketahuan. Fygmo dan Fygmo II melepas topeng, tertawa, dan berjanji berkelakuan baik sampai Rabu Abu. Pawai berlanjut, sekarang semua kelihatan wajahnya.',
+      quemEstaMascaradoDerrota: 'Kali ini yang bertopeng lolos sambil bersiul, jubahnya berkibar. Tidak ada yang marah: ini Karnaval, dan tidak ada yang hilang.'
     }
   },
   pascoa: {
@@ -1588,6 +1700,37 @@ const FESTAS_STRINGS = {
       ],
       ovosVitoria: 'Яйце знайдено. Fygmo і Fygmo II зітхають, клянуться, що лише проходили повз, і яйце повертається на стіл, поруч із Folar.',
       ovosDerrota: 'Цього разу не вгадано, і яйце змінює власника. Нічого не втрачено: завтра буде нова схованка.'
+    },
+    ind: {
+      faixa: 'Paskah di Quinta!',
+      titulo: 'Paskah di Quinta',
+      subtitulo: 'Beberapa hari Paskah, dengan hari besarnya pada hari Minggu.',
+      diaGrandeAviso: 'Hari ini Minggu Paskah! Hadiahnya dihitung dua kali lipat.',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      btnFolar: 'Folar',
+      btnAmendoas: 'Almond',
+      btnOvos: 'Telur',
+      btnVoltar: 'Kembali',
+
+      folarTitulo: 'Folar',
+      folarJaFeitaHoje: 'Hari ini sudah ada Folar. Yang berikutnya baru besok.',
+      folarSucesso: 'Folar keluar dari oven, hangat dan harum. YoshiCat memotongnya untuk semua, bahkan Chizo menunggu bagiannya.',
+
+      amendoasTitulo: 'Almond',
+      amendoasJaFeitaHoje: 'Almond untuk hari ini sudah ada. Yang untuk besok, besok saja.',
+      amendoasFalta: 'Tetes untuk almondnya masih kurang. Kumpulkan lagi lalu kembali ke sini.',
+      amendoasSucesso: 'Almond bergula sudah siap, manis dan renyah, di kantong-kantong kecil berikat pita. YoshiCat mencicipi satu dan Fygmo II bersumpah tidak melihat apa-apa.',
+
+      ovosTitulo: 'Telur',
+      ovosSubtitulo: 'Di mana telurnya?',
+      ovosJaFeitaHoje: 'Hari ini kamu sudah menemukan telurnya. Besok ada tempat persembunyian lain.',
+      ovosCenas: [
+        { situacao: 'YoshiCat menyembunyikan telur di tempat yang tidak terjangkau moncong Fygmo: tinggi sekali, jauh dari babi mana pun yang punya ambisi.', opcoes: ['Di keranjang di halaman, tersembunyi di bawah kain', 'Di atas rak paling tinggi, di belakang panci tembaga', 'Di bawah meja, karena tidak ada yang mencari di tempat makan'], correta: 1 },
+        { situacao: 'Fygmo II pura-pura tidur dan tidak tahu apa-apa. Tapi YoshiCat melihat telurnya di tempat yang empuk dan hangat, tempat para ayam berkuasa.', opcoes: ['Di ember air, tempat yang tidak akan dilihat siapa pun', 'Di tembok batu halaman, kena matahari pagi', 'Di jerami kandang ayam, yang masih hangat'], correta: 2 },
+        { situacao: 'Chizo tidak mengangkat moncongnya dari tanah dan mengibaskan ekor: telurnya ada di tempat yang beraroma Folar yang baru keluar dari oven.', opcoes: ['Di dekat oven, tempat Folar masih mengepul', 'Di dekat sumur, yang cuma beraroma lumut', 'Di dekat kebun sayur, yang beraroma tanah dan kubis'], correta: 0 }
+      ],
+      ovosVitoria: 'Telurnya ketemu. Fygmo dan Fygmo II mendesah, bersumpah cuma lewat, dan telurnya kembali ke meja, di samping Folar.',
+      ovosDerrota: 'Kali ini tebakanmu meleset dan telurnya berpindah tangan. Tidak ada yang hilang: besok ada tempat persembunyian lain.'
     }
   },
   reis: {
@@ -1877,6 +2020,47 @@ const FESTAS_STRINGS = {
       boloReisJaFeitaHoje: 'Сьогодні Bolo-Rei уже спечено. Завтрашній — завтра.',
       boloReisFalta: 'Для Bolo-Rei ще бракує Крапель. Збери більше й повертайся.',
       boloReisSucesso: 'З печі виходить круглий Bolo-Rei, повний цукатів, і кухня Quinta пахне Днем Трьох Царів. Fygmo і Fygmo II зголошуються скуштувати його першими, про всяк випадок.'
+    },
+    ind: {
+      faixa: 'Ada Janeiras di Quinta!',
+      titulo: 'Tiga Raja dan Janeiras di Quinta',
+      subtitulo: 'Dari Tahun Baru sampai Hari Raya Tiga Raja, dengan hari besarnya pada Hari Raya Tiga Raja.',
+      diaGrandeAviso: 'Hari ini Hari Raya Tiga Raja! Hadiahnya dihitung dua kali lipat.',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      modoTesteAviso: '(Mode uji: tidak ada yang tersimpan.)',
+      btnJaneiras: 'Menyanyikan Janeiras',
+      btnFava: 'Kacang Fava',
+      btnBoloReis: 'Bolo-Rei Tiga Raja',
+      btnVoltar: 'Kembali',
+
+      janeirasTitulo: 'Janeiras',
+      janeirasSubtitulo: 'Fygmo dan Fygmo II ikut rombongan',
+      janeirasJaFeitaHoje: 'Hari ini kamu sudah menyanyikan Janeiras. Besok masih ada pintu lain.',
+      janeirasCenas: [
+        { situacao: 'Di pintu pertama, Fygmo ikut rombongan dan bernyanyi begitu keras dan begitu sumbang sampai para tetangga menutup jendela.', opcoes: ['Bernyanyi lebih keras lagi, supaya suaranya tertutup', 'Memintanya ikut bagian paduan suara saja, pelan-pelan', 'Pindah jalan dan membiarkannya bernyanyi sendirian di sana'], correta: 1 },
+        { situacao: 'Fygmo II berlari ke depan dan mengetuk semua pintu sebelum rombongan tiba, supaya bisa mengambil pemberian para tetangga.', opcoes: ['Menaruhnya di belakang rombongan, di samping Chizo', 'Membiarkannya, toh itu menghemat tenaga rombongan', 'Ikut mengetuk pintu, tapi lebih cepat'], correta: 0 },
+        { situacao: 'Di tengah lagu, YoshiCat lupa liriknya. Fygmo membisikkan versi baru, semuanya tentang biji ek.', opcoes: ['Menyanyikan versi biji ek sampai habis, tanpa takut', 'Berpura-pura lagunya selesai di situ', 'Kembali ke awal dan menyanyikan lirik yang benar'], correta: 2 },
+        { situacao: 'Seorang tetangga memberi rombongan senampan filhós. Kedua babi itu sudah memasukkan moncongnya sampai ke tengah nampan.', opcoes: ['Berterima kasih dan membagi filhós untuk semua', 'Menyerahkan nampannya kepada para babi, karena baik hati', 'Menyembunyikan nampannya di belakang Chizo'], correta: 0 }
+      ],
+      janeirasVitoria: 'Lagunya selesai dengan benar dan merdu. Para tetangga mengucapkan selamat tahun baru kepada rombongan, Chizo mengibaskan ekor di setiap pintu, dan Fygmo serta Fygmo II bersumpah mereka juga ikut bernyanyi.',
+      janeirasDerrota: 'Kali ini lagunya sumbang dan ada satu pintu yang tidak dibuka. Tidak ada yang marah: besok masih ada pintu lain. Tidak ada yang hilang.',
+
+      favaTitulo: 'Kacang Fava',
+      favaSubtitulo: 'Siapa yang dapat kacang favanya? Para Fygmo tahu',
+      favaJaFeitaHoje: 'Hari ini urusan kacang fava sudah beres. Besok ada potongan lain.',
+      favaCenas: [
+        { situacao: 'Bolo-Rei tiba di meja. Fygmo memotong bagiannya dengan hati-hati sekali di sekeliling kacang fava dan meninggalkannya di piring.', opcoes: ['Memujinya karena bidikannya tepat', 'Mengingatkannya bahwa kacang fava itu ada di potongannya', 'Mengambil kacang favanya dan menyembunyikannya di serbet'], correta: 1 },
+        { situacao: 'Fygmo II menemukan kacang favanya dan bersumpah Chizo yang menaruhnya di potongannya, dengan sengaja.', opcoes: ['Memercayainya, toh Chizo kelihatan bersalah', 'Meminta Chizo membayar bolu berikutnya', 'Mengingatkannya: yang dapat kacang fava membayar bolunya'], correta: 2 },
+        { situacao: 'Kedua babi itu mengusulkan mencari kacang fava dengan moncong sebelum bolunya dipotong, supaya hemat waktu.', opcoes: ['Memotong bolunya dan membiarkan nasib yang menentukan', 'Membiarkan mereka mencari, tapi cuma dengan satu kaki', 'Membelah bolunya jadi dua dan memberi mereka setengah'], correta: 0 },
+        { situacao: 'Bolo-Rei sudah habis dan tidak ada yang menemukan kacang favanya. Fygmo bersiul pelan sambil menatap langit-langit.', opcoes: ['Menghitung semua remah di meja, satu per satu', 'Menyimpulkan bahwa bolu ini memang tanpa kacang fava', 'Bertanya kepada Fygmo dengan tenang soal kacang favanya'], correta: 2 }
+      ],
+      favaVitoria: 'Kacang fava muncul dan aturannya ditepati: yang menemukannya membayar Bolo-Rei berikutnya. Fygmo dan Fygmo II mendesah dan berjanji mengurusnya.',
+      favaDerrota: 'Kali ini soal kacang fava tetap jadi misteri dan para Fygmo pergi sambil bersiul. Tidak ada ruginya: besok ada potongan lain.',
+
+      boloReisTitulo: 'Bolo-Rei Tiga Raja',
+      boloReisJaFeitaHoje: 'Hari ini kamu sudah membuat Bolo-Rei. Yang untuk besok, besok saja.',
+      boloReisFalta: 'Tetes untuk Bolo-Rei masih kurang. Kumpulkan lagi lalu kembali ke sini.',
+      boloReisSucesso: 'Dari oven keluar Bolo-Rei yang bundar, penuh buah manisan, dan dapur Quinta beraroma Hari Raya Tiga Raja. Fygmo dan Fygmo II menawarkan diri untuk mencicipinya lebih dulu, demi keamanan.'
     }
   },
   santos: {
@@ -2191,6 +2375,51 @@ const FESTAS_STRINGS = {
       ],
       arraialVitoria: 'Багаття горить без пригод, і Arraial оживає. Fygmo і Fygmo II танцюють у своєму кутку, Chizo пильнує жар, і ніхто не обпікається.',
       arraialDerrota: 'Цього разу багаття лишилося на Fygmo і Fygmo II, і кошик із жолудями трохи пахне паленим. Arraial триває. Нічого не втрачено.'
+    },
+    ind: {
+      faixa: 'Ada Santos Populares di Quinta!',
+      titulo: 'Santos Populares di Quinta',
+      subtitulo: 'Santo Antonius, Santo Yohanes, dan Santo Petrus: tiga hari besar, dengan hadiah dua kali lipat.',
+      diaGrandeAviso: 'Hari ini hari besar! Hadiahnya dihitung dua kali lipat.',
+      // Um aviso «Hoje é...» por dia grande (a chave é o número do dia; ver festaAvisoDiaGrande).
+      diaGrandeAvisos: { 13: 'Hari ini hari Santo Antonius! Hadiahnya dihitung dua kali lipat.', 24: 'Hari ini hari Santo Yohanes! Hadiahnya dihitung dua kali lipat.', 29: 'Hari ini hari Santo Petrus! Hadiahnya dihitung dua kali lipat.' },
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      modoTesteAviso: '(Mode uji: tidak ada yang tersimpan.)',
+      btnManjerico: 'Manjerico',
+      btnSardinhada: 'Sardinhada',
+      btnArraial: 'Arraial',
+      btnVoltar: 'Kembali',
+
+      manjericoTitulo: 'Manjerico',
+      manjericoSubtitulo: 'Fygmo dan Fygmo II mau membantu membuat pantunnya',
+      manjericoJaFeitaHoje: 'Hari ini kamu sudah merawat manjerico. Besok ada pot lain.',
+      manjericoCenas: [
+        { situacao: 'Fygmo membacakan pantun manjerico keras-keras dan mengganti rima terakhirnya dengan "biji ek". Para tetangga bertepuk tangan tanpa sadar.', opcoes: ['Ikut bertepuk tangan, toh biji ek rima dadakan', 'Memintanya membaca pantun itu seperti yang tertulis', 'Menyembunyikan kertasnya dan mengarang pantun lain'], correta: 1 },
+        { situacao: 'Fygmo II mengendus manjerico begitu bersemangat sampai potnya setengah kosong. Dia bersumpah cuma mau memastikan baunya.', opcoes: ['Membiarkannya mengendus sepuasnya, tanamannya kuat', 'Menitipkan pot itu kepadanya, dia bisa dipercaya', 'Menaruh potnya di ambang jendela, jauh dari moncongnya'], correta: 2 },
+        { situacao: 'Seorang tetangga datang meminta manjerico untuk dihadiahkan. Fygmo sudah datang membawa selusin, semuanya tanpa pantun dan semuanya setengah tergigit.', opcoes: ['Memilih satu manjerico saja dan memberinya pantun', 'Memberikan selusin semuanya dan meminta tetangga itu tidak kembali', 'Memberinya yang tergigit dan menyimpan yang terbaik untuk kita'], correta: 0 },
+        { situacao: 'Fygmo berjanji menulis pantun manjerico. Sejam kemudian, dia baru punya satu baris: "Oh manjerico, oh biji ek".', opcoes: ['Memuji rimanya dan menggantungkan kertasnya di pot', 'Membantunya menyelesaikan pantun, baris demi baris', 'Bilang kepadanya bahwa pantun itu urusan orang lain'], correta: 1 },
+        { situacao: 'Fygmo II merasa manjerico itu butuh teman dan sudah membawakannya sebutir bawang dan sebuah topi.', opcoes: ['Memakaikan topinya, manjerico jadi lucu', 'Menanam bawangnya di sebelahnya, untuk menemani', 'Berterima kasih dan membiarkan manjerico itu tenang'], correta: 2 }
+      ],
+      manjericoVitoria: 'Manjerico tetap di potnya, dengan pantun yang benar dan harumnya utuh. Fygmo dan Fygmo II mendesah dan berjanji memperlakukannya dengan penuh hormat.',
+      manjericoDerrota: 'Kali ini manjerico mendapat pantun Fygmo, semuanya tentang biji ek. Tidak ada yang marah: besok ada pot lain. Tidak ada yang hilang.',
+
+      sardinhadaTitulo: 'Sardinhada',
+      sardinhadaJaFeitaHoje: 'Hari ini kamu sudah memanggang sarden. Yang untuk besok, besok saja.',
+      sardinhadaFalta: 'Tetes untuk Sardinhada masih kurang. Kumpulkan lagi lalu kembali ke sini.',
+      sardinhadaSucesso: 'Aroma sarden panggang naik ke seluruh Quinta dan mengumpulkan semua orang di meja. Fygmo dan Fygmo II bersumpah mereka cuma datang untuk menghitung durinya.',
+
+      arraialTitulo: 'Arraial dan Api Unggun',
+      arraialSubtitulo: 'Fygmo dan Fygmo II mau tempat di dekat api unggun',
+      arraialJaFeitaHoje: 'Hari ini kamu sudah mengurus Arraial. Besok ada malam lain.',
+      arraialCenas: [
+        { situacao: 'Fygmo mau melompati api unggun sambil berlari, dari ujung lapangan. Kayunya baru saja menyala.', opcoes: ['Memintanya menunggu sampai baranya lebih rendah', 'Memberinya ancang-ancang dan menghitung sampai tiga, keras-keras', 'Bilang kepadanya bahwa api unggun melompat duluan, demi sopan santun'], correta: 0 },
+        { situacao: 'Fygmo II menawarkan diri untuk mengobarkan api unggun. Dia datang membawa seikat ranting dan kotak korek api, serius sekali.', opcoes: ['Membiarkannya mengobarkan api, dia tidak pernah berbuat ulah', 'Memberinya korek api dan menonton, dari jauh sekali', 'Menyimpan korek apinya dan membiarkannya menumpuk ranting'], correta: 2 },
+        { situacao: 'Musik dimulai dan Fygmo II berdansa begitu bersemangat sampai menginjak semua yang bergerak.', opcoes: ['Berdansa dengannya dan meminta Chizo bersiap sebagai cadangan', 'Mengajarinya langkahnya, pelan-pelan, di sudut lapangan', 'Memintanya berdansa hanya kalau tidak ada orang di dekatnya'], correta: 1 },
+        { situacao: 'Fygmo membuka lapak di Arraial dan memungut satu biji ek per orang, tanpa bilang untuk apa.', opcoes: ['Menanyakan apa yang dia jual, baru membayar', 'Memberinya dua biji ek, supaya dia senang', 'Membayar biji eknya dan menunggu apa yang keluar'], correta: 0 },
+        { situacao: 'Sudah larut. Fygmo dan Fygmo II tertidur di samping api unggun, saling bersandar, padahal Arraial masih setengah jalan.', opcoes: ['Membiarkan mereka tidur di dekat bara, tanpa ada yang menjaga', 'Menyelimuti mereka dan membawa mereka jauh dari api', 'Membangunkan mereka untuk melihat siapa yang paling lama bisa terjaga'], correta: 1 }
+      ],
+      arraialVitoria: 'Api unggun menyala tanpa insiden dan Arraial makin meriah. Fygmo dan Fygmo II berdansa di sudut mereka, Chizo mengawasi bara, dan tidak ada yang terkena api.',
+      arraialDerrota: 'Kali ini api unggun diserahkan kepada para Fygmo dan keranjang biji ek sedikit berbau hangus. Arraial berlanjut. Tidak ada yang hilang.'
     }
   },
   santiago: {
@@ -2466,6 +2695,45 @@ const FESTAS_STRINGS = {
       ],
       noiteVitoria: 'Оце ніч! Була музика, вогні, і ніхто не загубився.',
       noiteDerrota: 'Ніч минула не так, як хотілося, але завтра буде ще музика.'
+    },
+    ind: {
+      faixa: 'Ada Pekan Raya Sant’Iago di Quinta! Dari 23 Juli sampai 2 Agustus.',
+      titulo: 'Pekan Raya Sant’Iago',
+      subtitulo: 'Lapak, kerajinan tangan, dan musik di Parque Sant’Iago. Fygmo II sudah lebih dulu pergi melihat lapak makanan.',
+      diaGrandeAviso: 'Hari ini 25 Juli, hari Santo Yakobus! Hadiahnya dihitung dua kali lipat.',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      modoTesteAviso: '(Mode uji: tidak ada yang tersimpan.)',
+      btnBanca: 'Menjaga lapak',
+      btnArtesanato: 'Membeli kerajinan',
+      btnNoite: 'Pergi ke konser',
+      btnVoltar: 'Kembali',
+
+      bancaTitulo: 'Lapak keju dan madu',
+      bancaSubtitulo: 'Fygmo II mau membantu melayani pembeli',
+      bancaJaFeitaHoje: 'Hari ini kamu sudah menjaga lapak. Besok ada pembeli lagi!',
+      bancaCenas: [
+        { situacao: 'Seorang pembeli mau membeli tiga keju dan minta potongan harga.', opcoes: ['Menolak tanpa berkata apa-apa lalu membelakanginya.', 'Memberi sedikit potongan harga, sambil tersenyum.', 'Menaikkan harga dan menyebutnya «harga pekan raya».'], correta: 1 },
+        { situacao: 'Sudah tengah sore dan panasnya menyengat. Keju di lapak mulai berkeringat.', opcoes: ['Menaruhnya di tempat teduh, ditutup kain basah.', 'Membiarkannya di bawah matahari supaya lebih cepat matang.', 'Memakaikannya topi jerami, supaya tetap sejuk.'], correta: 0 },
+        { situacao: 'Fygmo II mendekati lapak dengan wajah polos, sambil menatap madunya.', opcoes: ['Membiarkannya mencicipi «sedikit saja»… lagi.', 'Menyembunyikan stoples madu di belakang Chizo.', 'Memintanya membayar dulu, seperti semua orang.'], correta: 2 }
+      ],
+      bancaVitoria: 'Bagus! Lapaknya tidak pernah sepi dan para pembeli pulang dengan puas.',
+      bancaDerrota: 'Kali ini lapaknya kurang lancar, tapi besok ada pembeli lagi.',
+
+      artesanatoTitulo: 'Lapak perajin',
+      artesanatoJaFeitaHoje: 'Hari ini kamu sudah membeli kenang-kenanganmu. Besok ada kerajinan lagi.',
+      artesanatoFalta: 'Kamu perlu 30 Tetes untuk membeli satu kerajinan tangan.',
+      artesanatoSucesso: 'Kamu membeli sebuah kerajinan buatan tangan. Perajinnya senang dan namamu makin terkenal di pekan raya!',
+
+      noiteTitulo: 'Malam pekan raya',
+      noiteSubtitulo: 'Fygmo II mau menikmati malam ini sampai habis',
+      noiteJaFeitaHoje: 'Hari ini kamu sudah menikmati malam pekan raya. Besok ada musik lagi!',
+      noiteCenas: [
+        { situacao: 'Antrean komidi putar panjang sekali dan Fygmo II mencoba menyerobot.', opcoes: ['Membuat antrean baru, khusus untuk Fygmo II.', 'Berpura-pura jadi pemilik komidi putar, dengan wajah serius.', 'Tetap mengantre dan menunggu giliran, seperti semua orang.'], correta: 2 },
+        { situacao: 'Konser dimulai dan musiknya begitu keras sampai Chizo ketakutan.', opcoes: ['Memakaikannya topi supaya dia tidak mendengar musiknya.', 'Menjauh dari pengeras suara dan mengelusnya.', 'Naik ke panggung bersamanya, supaya bisa melihat dari dekat.'], correta: 1 },
+        { situacao: 'Fygmo II mau tambah lagi untuk keempat kalinya di lapak makanan.', opcoes: ['Bilang kepadanya bahwa tiga kali sudah cukup dan pergi beristirahat.', 'Membayar porsi keempatnya, toh hari ini hari pekan raya.', 'Menyembunyikan dompetnya di dalam keranjang.'], correta: 0 }
+      ],
+      noiteVitoria: 'Malam yang luar biasa! Ada musik, lampu-lampu, dan tidak ada yang tersesat.',
+      noiteDerrota: 'Malamnya tidak berjalan seperti harapanmu, tapi besok ada musik lagi.'
     }
   },
   vindimas: {
@@ -2741,6 +3009,45 @@ const FESTAS_STRINGS = {
       ],
       arraialVitoria: 'Оце вечір! Була музика, танці, і Королеві збору винограду аплодували.',
       arraialDerrota: 'Arraial минув не так, як хотілося, але завтра буде ще музика.'
+    },
+    ind: {
+      faixa: 'Ada Pesta Panen Anggur Palmela di Quinta! Pada awal September.',
+      titulo: 'Pesta Panen Anggur Palmela',
+      subtitulo: 'Arak-arakan, sari anggur baru, dan Arraial di Palmela. Bu Lurdes, si pemetik anggur, mengajakmu melihat pestanya.',
+      diaGrandeAviso: 'Hari ini hari besar Pesta Panen Anggur! Hadiahnya dihitung dua kali lipat.',
+      tarefaFeitaHoje: 'sudah dilakukan hari ini',
+      modoTesteAviso: '(Mode uji: tidak ada yang tersimpan.)',
+      btnCortejo: 'Melihat arak-arakan',
+      btnMosto: 'Mencicipi sari anggur baru',
+      btnArraial: 'Pergi ke Arraial',
+      btnVoltar: 'Kembali',
+
+      cortejoTitulo: 'Arak-arakan panen anggur',
+      cortejoSubtitulo: 'Fygmo II mau melihat mobil hiasnya dari dekat',
+      cortejoJaFeitaHoje: 'Hari ini kamu sudah melihat arak-arakan. Besok lewat mobil hias lain!',
+      cortejoCenas: [
+        { situacao: 'Mobil hias berhiaskan tandan anggur lewat pelan-pelan dan Fygmo II mau mengambil satu tandan.', opcoes: ['Mengambilkan satu tandan untuknya, diam-diam.', 'Meminta satu tandan kepada pengemudinya, sambil tersenyum.', 'Membiarkannya memanjat roda supaya sampai ke sana.'], correta: 1 },
+        { situacao: 'Kembang api meledak di udara dan Chizo ketakutan.', opcoes: ['Mengelusnya, jauh dari keributan.', 'Tertawa dan menyalakan kembang api lagi, coba-coba.', 'Menaruhnya di atas mobil hias, tinggi-tinggi.'], correta: 0 },
+        { situacao: 'Fygmo II mau naik ke mobil hias, di tengah tandan-tandan anggur.', opcoes: ['Mendorongnya sedikit ke atas mobil hias.', 'Membiarkannya naik sendiri saat mobil hias berjalan.', 'Mengajaknya ikut berjalan kaki, di samping mobil hias.'], correta: 2 }
+      ],
+      cortejoVitoria: 'Bagus! Mobil hias meneruskan perjalanannya dan tidak ada yang kerepotan.',
+      cortejoDerrota: 'Kali ini arak-arakannya agak kacau, tapi besok lewat mobil hias lain.',
+
+      mostoTitulo: 'Sari anggur baru',
+      mostoJaFeitaHoje: 'Hari ini kamu sudah mencicipi sari anggur baru. Besok Bu Lurdes menuangkan lagi!',
+      mostoFalta: 'Kamu perlu 30 Tetes untuk mencicipi sari anggur baru.',
+      mostoSucesso: 'Bu Lurdes menuangkan segelas sari anggur baru untukmu, manis dan segar. Namamu makin terkenal di pesta!',
+
+      arraialTitulo: 'Arraial',
+      arraialSubtitulo: 'Fygmo II mau menikmati Arraial sampai selesai',
+      arraialJaFeitaHoje: 'Hari ini kamu sudah pergi ke Arraial. Besok ada musik lagi!',
+      arraialCenas: [
+        { situacao: 'Ratu Panen Anggur sedang dipilih dan Fygmo II mau memberi suara lima kali.', opcoes: ['Menyelipkan empat kertas suara lagi kepadanya diam-diam.', 'Menyembunyikan kotak suara di belakang pemain akordeon.', 'Bilang kepadanya bahwa semua orang cuma punya satu suara.'], correta: 2 },
+        { situacao: 'YoshiCat diminta berdansa di tengah Arraial.', opcoes: ['Kabur ke belakang panggung, menutupi wajah dengan topi.', 'Berdansa satu putaran bersama yang lain, sambil tertawa.', 'Naik ke panggung dan meminta mikrofon dari penyanyinya.'], correta: 1 },
+        { situacao: 'Malam sudah hampir habis dan Fygmo II tidak mau pulang. Kebun anggur menunggu semua orang.', opcoes: ['Berjanji kembali besok dan pulang.', 'Membiarkannya berdansa sendirian sampai pagi.', 'Bilang kepadanya bahwa kebun anggur bisa menunggu seminggu.'], correta: 0 }
+      ],
+      arraialVitoria: 'Malam yang meriah! Ada musik, dansa, dan Ratu Panen Anggur disambut tepuk tangan.',
+      arraialDerrota: 'Arraial tidak berjalan seperti harapanmu, tapi besok ada musik lagi.'
     }
   }
 };
