@@ -276,7 +276,7 @@ function suite(fontes) {
       ['pt', 'en', 'es'].forEach(function (l) {
         const tx = function (k) { return g.ev('TRANSLATIONS.' + l + '[' + J(k) + ']'); };
         // o botão de entrada e o apagado, numa linha (44 px), como a conta da grelha
-        [tx('prova.btn'), tx('prova.jaHoje')].forEach(function (b) { ok(linhas(b, coluna - (/\.action-panel \.prova-botao \{ padding-left: 10px; padding-right: 10px; \}/.test(I) ? 20 : 32) - 2, 13.5, 0.6) === 1, '(i) ' + w + ' px ' + l + ': «' + b + '» cabe numa linha (44 px)'); });
+        [tx('prova.btn'), tx('prova.jaHoje')].forEach(function (b) { ok(linhas(b, coluna - (/\.action-panel \.prova-botao \{ padding-inline: 10px; \}/.test(I) ? 20 : 32) - 2, 13.5, 0.6) === 1, '(i) ' + w + ' px ' + l + ': «' + b + '» cabe numa linha (44 px)'); });
         // cada cor numa linha, ao lado da miniatura (34 px + 6 + as margens de 16 + 16 do .btn-pill no telemóvel + borda 2)
         ['adega.garrafaJovem', 'adega.garrafaDourado', 'adega.garrafaAmbar', 'adega.garrafaCobre'].forEach(function (k) { ok(linhas(tx(k), botao - 74, 13.5, 0.6) === 1, '(i) ' + w + ' px ' + l + ': a cor «' + tx(k) + '» cabe ao lado da miniatura'); });
         const cabeca = 32;
@@ -380,7 +380,7 @@ const MUTACOES = [
   ['a conta da grelha sem o botão novo', 'index.html', 'bottom: calc(var(--nav-altura) + 8px + 44px + 8px + 44px + 8px + 52px + 8px); /* Voltar + "Arrumar a Coleção" + "Prova', 'bottom: calc(var(--nav-altura) + 8px + 44px + 8px + 52px + 8px); /* Voltar + "Arrumar a Coleção" + "Prova'],
   ['o painel passa de metade do ecrã', 'index.html', '#colecao-container .action-panel.prova-a-decorrer { max-height: 50vh; }', '#colecao-container .action-panel.prova-a-decorrer { max-height: 60vh; }'],
   ['as cores com menos de 44 px', 'index.html', '      min-width: 0;\n      min-height: 44px;\n    }\n    .prova-cor img', '      min-width: 0;\n      min-height: 36px;\n    }\n    .prova-cor img'],
-  ['o botão de entrada com a margem de sempre', 'index.html', '    .action-panel .prova-botao { padding-left: 10px; padding-right: 10px; }\n', ''],
+  ['o botão de entrada com a margem de sempre', 'index.html', '    .action-panel .prova-botao { padding-inline: 10px; }\n', ''],
   ['as palavras compridas saem da caixa', 'index.html', '    .prova-cor span { min-width: 0; overflow-wrap: anywhere; }', '    .prova-cor span { min-width: 0; }'],
   ['sem o script no index', 'index.html', '<script src="js/prova-jogo.js?v=', '<script src="js/prova-jogo-x.js?v='],
   ['um texto com «dias»', 'i18n.js', "    'prova.jaHoje': 'Já provaste hoje',", "    'prova.jaHoje': 'Já provaste hoje, volta daqui a uns dias',"],

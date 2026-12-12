@@ -387,11 +387,28 @@ function construirFilaPastilhas(idContentor, botoesHtml, ariaI18nKey) {
   '</div>';
 }
 
+// RTL (<html dir="rtl">, ver RTL_LINGUAS em js/i18n.js): a fila começa à DIREITA. As classes pill-arrow-left/-right e
+// pill-fade-left/-right e os espaçadores --pastilhas-margem-esq/-dir querem dizer PRINCÍPIO/FIM da fila (o CSS usa propriedades
+// lógicas). O scrollLeft do browser, em RTL, é 0 no princípio e fica NEGATIVO para o fim: aqui conta-se sempre a distância ao
+// princípio (filaScrollLogico, nunca negativa) e só se volta ao sinal do browser ao escrever (filaPorScrollLogico). As contas
+// com getBoundingClientRect (filaPassoParaMostrar) são físicas e valem nos dois sentidos: um passo d soma-se ao scrollLeft tal
+// e qual (scrollLeft + d desloca a vista d px para a direita, em LTR e em RTL).
+function filaEhRtl() {
+  return typeof document !== 'undefined' && !!document.documentElement && document.documentElement.dir === 'rtl';
+}
+function filaScrollLogico(fila) {
+  return Math.abs(fila.scrollLeft);
+}
+function filaPorScrollLogico(fila, valor) {
+  fila.scrollLeft = filaEhRtl() ? -valor : valor;
+}
+
 // Desliza a fila (arrastar com o dedo continua a funcionar sozinho,
-// isto é só para quando se toca numa das setas).
+// isto é só para quando se toca numa das setas). quantidade < 0 é para
+// o princípio da fila e > 0 para o fim; em RTL o sinal físico inverte-se.
 function deslizarPastilhas(idContentor, quantidade) {
   const el = document.getElementById(idContentor);
-  if (el) el.scrollBy({ left: quantidade, behavior: 'smooth' });
+  if (el) el.scrollBy({ left: filaEhRtl() ? -quantidade : quantidade, behavior: 'smooth' });
 }
 
 // Todas as filas de pastilhas atualmente na página (id -> o seu
@@ -421,8 +438,9 @@ function atualizarSetasDaFila(idContentor) {
   const esbatidoDir = contentor.querySelector('.pill-fade-right');
   const folga = 1;
 
-  const podeEsq = fila.scrollLeft > folga;
-  const podeDir = fila.scrollWidth - fila.clientWidth - fila.scrollLeft > folga;
+  const pos = filaScrollLogico(fila); // distância ao princípio da fila (também em RTL)
+  const podeEsq = pos > folga;       // há mais para o lado do princípio
+  const podeDir = fila.scrollWidth - fila.clientWidth - pos > folga;
 
   if (setaEsq) setaEsq.classList.toggle('oculto', !podeEsq);
   if (esbatidoEsq) esbatidoEsq.classList.toggle('oculto', !podeEsq);
@@ -471,7 +489,7 @@ function configurarFilaPastilhas(idContentor) {
 
   fila.addEventListener('scroll', function () {
     atualizarSetasDaFila(idContentor);
-    FILA_PASTILHAS_POSICAO[idContentor] = fila.scrollLeft; // a posição que o jogador deixou
+    FILA_PASTILHAS_POSICAO[idContentor] = filaScrollLogico(fila); // a posição que o jogador deixou
   });
   atualizarSetasDaFila(idContentor);
 
@@ -490,7 +508,7 @@ function configurarFilaPastilhas(idContentor) {
 // animação. Só mexe no scroll da fila: não muda botões, ordem, textos nem regras.
 // ---------------------------------------------------------------------
 
-// Posição (scrollLeft) que o jogador deixou em cada fila, por id da fila.
+// Posição (distância ao princípio, filaScrollLogico) que o jogador deixou em cada fila, por id da fila.
 const FILA_PASTILHAS_POSICAO = {};
 // Filas (por id) que ainda vão deslizar ao objetivo, porque o ecrã acabou de abrir.
 const FILAS_PARA_ABRIR = new Set();
@@ -510,7 +528,7 @@ function filaGuardarPosicao(idContentor) {
   if (FILAS_PARA_ABRIR.has(idContentor)) return;
   const velha = document.getElementById(idContentor);
   // Uma fila acabada de desenhar, ainda por ajustar (_filaPendente), está no princípio: não é a posição do jogador.
-  if (velha && !velha._filaPendente && velha.clientWidth > 0) FILA_PASTILHAS_POSICAO[idContentor] = velha.scrollLeft;
+  if (velha && !velha._filaPendente && velha.clientWidth > 0) FILA_PASTILHAS_POSICAO[idContentor] = filaScrollLogico(velha);
 }
 
 // Repõe uma posição guardada (scrollLeft) sem animação. No princípio da fila (seta da esquerda escondida) fica no 0 de sempre;
@@ -522,7 +540,7 @@ function filaPosicionarSemAnimar(fila, scroll) {
   } else {
     fila.style.setProperty('--pastilhas-margem-esq', '56px');
     fila.style.setProperty('--pastilhas-margem-dir', '56px');
-    fila.scrollLeft = scroll;
+    filaPorScrollLogico(fila, scroll);
   }
   atualizarSetasDaFila(fila.id);
   fila.style.scrollBehavior = '';
@@ -542,13 +560,15 @@ function filaPassoParaMostrar(limEsq, limDir, btnEsq, btnDir) {
   return 0;
 }
 
-// A janela livre da fila: a própria fila menos as setas que estão visíveis (cobrem as pontas).
+// A janela livre da fila (em px do ecrã, esquerda..direita): a própria fila menos as setas que estão visíveis (cobrem as pontas).
+// Em RTL a seta do princípio (pill-arrow-left) está do lado direito do ecrã e a do fim do lado esquerdo.
 function filaLimites(fila) {
   const fr = fila.getBoundingClientRect();
   const wrap = fila.closest('.pill-scroll-wrap');
   let esq = fr.left, dir = fr.right;
-  const setaEsq = wrap && wrap.querySelector('.pill-arrow-left');
-  const setaDir = wrap && wrap.querySelector('.pill-arrow-right');
+  const rtl = filaEhRtl();
+  const setaEsq = wrap && wrap.querySelector(rtl ? '.pill-arrow-right' : '.pill-arrow-left');
+  const setaDir = wrap && wrap.querySelector(rtl ? '.pill-arrow-left' : '.pill-arrow-right');
   if (setaEsq && !setaEsq.classList.contains('oculto')) esq = Math.max(esq, setaEsq.getBoundingClientRect().right);
   if (setaDir && !setaDir.classList.contains('oculto')) dir = Math.min(dir, setaDir.getBoundingClientRect().left);
   return { esq: esq, dir: dir };
@@ -561,14 +581,14 @@ function filaBotaoInteiro(fila, btn) {
 }
 
 // Os espaçadores das pontas da fila crescem (12 -> 56 px) quando as setas aparecem (ver atualizarSetasDaFila): antes de deslizar
-// põe já os dois a 56 px, compensando o scroll do lado esquerdo para o conteúdo não saltar, para que o fim da animação seja o
-// mesmo que o cálculo do destino previu.
+// põe já os dois a 56 px, compensando o scroll do lado do princípio (a esquerda; a direita em RTL) para o conteúdo não saltar,
+// para que o fim da animação seja o mesmo que o cálculo do destino previu.
 function filaPrepararMargens(fila) {
   const antes = parseFloat(fila.style.getPropertyValue('--pastilhas-margem-esq')) || 12;
   fila.style.scrollBehavior = 'auto';
   fila.style.setProperty('--pastilhas-margem-esq', '56px');
   fila.style.setProperty('--pastilhas-margem-dir', '56px');
-  fila.scrollLeft = fila.scrollLeft + (56 - antes);
+  filaPorScrollLogico(fila, filaScrollLogico(fila) + (56 - antes));
   fila.style.scrollBehavior = '';
 }
 
@@ -596,7 +616,7 @@ function filaDeslizarParaBotao(fila, btn) {
     atualizarSetasDaFila(id);
     destino = fila.scrollLeft;
     if (!inteiro) inteiro = filaBotaoInteiro(fila, btn);
-    noFim = destino >= fila.scrollWidth - fila.clientWidth - 1;
+    noFim = Math.abs(destino) >= fila.scrollWidth - fila.clientWidth - 1;
     fila.scrollLeft = original;
     atualizarSetasDaFila(id);
   } finally {
@@ -605,7 +625,7 @@ function filaDeslizarParaBotao(fila, btn) {
   if (!inteiro || destino === original) return false;
   filaPrepararMargens(fila);
   // No fim da fila vai-se até onde der (com os espaçadores a 56 px; ao chegar a seta da direita some e o espaçador encolhe).
-  const alvo = noFim ? fila.scrollWidth - fila.clientWidth : destino;
+  const alvo = noFim ? (filaEhRtl() ? -1 : 1) * (fila.scrollWidth - fila.clientWidth) : destino;
   if (filaMovimentoReduzido()) {
     fila.style.scrollBehavior = 'auto';
     fila.scrollLeft = alvo;

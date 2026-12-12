@@ -200,7 +200,7 @@
     }
 
     .screen:not(#screen-home) .choice-list .btn {
-      padding-left: 18px;
+      padding-inline-start: 18px;
     }
 
     .screen:not(#screen-home) h2 {
@@ -398,8 +398,8 @@
     }
 
     .choice-list .btn {
-      text-align: left;
-      padding-left: 22px;
+      text-align: start;
+      padding-inline-start: 22px;
     }
 
     .options-grid {
@@ -500,7 +500,7 @@
       font-size: 15px;
       line-height: 1.5;
       color: #f0f0f0;
-      text-align: left;
+      text-align: start;
       min-height: 90px;
     }
 
@@ -591,7 +591,7 @@
     .topcard.perfil-topo { display: flex; align-items: center; gap: 6px; }
     .perfil-definicoes-btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 44px; min-height: 44px; margin: -8px -6px -8px 0; padding: 0;
+      min-width: 44px; min-height: 44px; margin-block: -8px; margin-inline: 0 -6px; padding: 0;
       background: none; border: none; border-radius: 12px; color: #f5d76e; cursor: pointer;
     }
     .perfil-definicoes-btn:focus-visible { outline: 2px solid #f5d76e; outline-offset: -4px; }
@@ -625,7 +625,7 @@
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 16px;
-      text-align: left;
+      text-align: start;
     }
 
     .phase-nome {
@@ -763,14 +763,14 @@
     .cooldown-suffix {
       font-size: 12px;
       opacity: 0.8;
-      margin-left: 4px;
+      margin-inline-start: 4px;
     }
 
     /* Vantagem da estação, junto ao nome do botão (Parte A das estações) */
     .bonus-suffix {
       font-size: 12px;
       opacity: 0.95;
-      margin-left: 4px;
+      margin-inline-start: 4px;
       color: #d7ffb8;
       font-weight: 700;
     }
@@ -861,7 +861,7 @@
     .objetivo-premio {
       opacity: 0.75;
       font-size: 11.5px;
-      margin-left: 2px;
+      margin-inline-start: 2px;
     }
 
     /* Linha "Hoje: {nome} está na Quinta" (ver js/visitas.js): tocável, com
@@ -873,7 +873,7 @@
       background: none;
       border: none;
       padding: 0;
-      text-align: left;
+      text-align: start;
       font: inherit;
       font-size: 12.5px;
       color: #f5d76e;
@@ -898,7 +898,7 @@
       grid-template-columns: 1fr;
       gap: 12px;
       margin: 16px 0;
-      text-align: left;
+      text-align: start;
       max-height: 48vh;
       overflow-y: auto;
     }
@@ -974,7 +974,7 @@
     .estrada-cena .estrada-foto { display: block; width: 100%; height: 100%; object-fit: cover; }
     .estrada-cena .estrada-cara {
       position: absolute;
-      left: 8px;
+      inset-inline-start: 8px;
       bottom: 8px;
       width: 48px;
       height: 48px;
@@ -1131,7 +1131,7 @@
        linha e os botões têm 44 px de toque (regras da PR 211). */
     /* O botão de entrada: menos margem dos lados para «Prova às cegas com o Dr. Henrique» caber numa linha a 320 px (44 px,
        como a conta da grelha); se mesmo assim partir, parte e cresce (regra dos .btn-pill no telemóvel). */
-    .action-panel .prova-botao { padding-left: 10px; padding-right: 10px; }
+    .action-panel .prova-botao { padding-inline: 10px; }
     .prova-botao:disabled { opacity: 0.55; cursor: default; }
     #colecao-container .action-panel.prova-a-decorrer { max-height: 50vh; }
     @supports (height: 100dvh) {
@@ -1185,7 +1185,7 @@
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
       padding: 0;
-      text-align: left;
+      text-align: start;
       max-height: none;
       overflow: visible;
     }
@@ -1365,7 +1365,8 @@
       align-items: center;
       gap: 8px;
       min-height: 44px;
-      padding: 0 4px 0 12px;
+      padding-block: 0;
+      padding-inline: 12px 4px;
       background: var(--topo-fundo);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -1491,7 +1492,7 @@
        ecrãs mais tarde (basta dar-lhe a classe "topcard"). ------------- */
     .topcard {
       position: fixed;
-      left: calc(50% - (var(--coluna) / 2));
+      inset-inline-start: calc(50% - (var(--coluna) / 2));
       top: calc(var(--topo-offset) + 44px + 8px);
       width: fit-content;
       max-width: calc(var(--coluna) * 0.6);
@@ -1510,7 +1511,7 @@
        veem, continuam lá a funcionar) e a camada das falas não recebe toques; o olho fica riscado e dourado. */
     .cenario-btn {
       position: fixed;
-      right: calc(50% - min(var(--coluna), 100vw - 20px) / 2); /* alinhado com a ponta direita da barra de cima */
+      inset-inline-end: calc(50% - min(var(--coluna), 100vw - 20px) / 2); /* alinhado com a ponta do fim da barra de cima (a direita em LTR) */
       top: calc(var(--topo-offset) + 44px + 8px);
       z-index: 19;
       width: 44px;
@@ -1596,7 +1597,7 @@
       border: none;
       padding: 0;
       margin: 0;
-      text-align: left;
+      text-align: start;
       color: inherit;
       cursor: pointer;
     }
@@ -1779,14 +1780,14 @@
       gap: 3px;
       font-size: 11px;
       opacity: 0.9;
-      margin-left: 2px;
+      margin-inline-start: 2px;
     }
 
     .btn-pill .pill-clock { flex: 0 0 auto; }
 
     .btn-pill .bonus-suffix {
       font-size: 11px;
-      margin-left: 2px;
+      margin-inline-start: 2px;
       color: #d7ffb8;
     }
 
@@ -1849,12 +1850,12 @@
     }
 
     .pill-fade-right {
-      right: 0;
+      inset-inline-end: 0;
       background: linear-gradient(to right, rgba(20, 8, 12, 0), rgba(20, 8, 12, 0.95) 60%, rgba(20, 8, 12, 0.95) 100%);
     }
 
     .pill-fade-left {
-      left: 0;
+      inset-inline-start: 0;
       background: linear-gradient(to left, rgba(20, 8, 12, 0), rgba(20, 8, 12, 0.95) 60%, rgba(20, 8, 12, 0.95) 100%);
     }
 
@@ -1876,8 +1877,13 @@
       z-index: 2;
     }
 
-    .pill-arrow-right { margin-left: -44px; }
-    .pill-arrow-left { margin-right: -44px; }
+    /* As classes -left/-right são as do PRINCÍPIO/FIM da fila (em RTL o princípio fica à direita): margens lógicas, e a
+       seta e o esbatido trocam de desenho em RTL (ver js/main.js: o scroll também se conta a partir do princípio). */
+    .pill-arrow-right { margin-inline-start: -44px; }
+    .pill-arrow-left { margin-inline-end: -44px; }
+    [dir="rtl"] .pill-arrow-btn svg { transform: scaleX(-1); }
+    [dir="rtl"] .pill-fade-right { background: linear-gradient(to left, rgba(20, 8, 12, 0), rgba(20, 8, 12, 0.95) 60%, rgba(20, 8, 12, 0.95) 100%); }
+    [dir="rtl"] .pill-fade-left { background: linear-gradient(to right, rgba(20, 8, 12, 0), rgba(20, 8, 12, 0.95) 60%, rgba(20, 8, 12, 0.95) 100%); }
 
     .oculto { display: none; }
 
@@ -1915,7 +1921,7 @@
     .barris-fila { position: relative; height: 92px; }
     .barril-btn {
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       top: 0;
       width: 33.333%;
       height: 100%;
@@ -1932,9 +1938,11 @@
       color: #2b1a10;
       cursor: pointer;
       opacity: 1;
-      transform: translateX(calc(var(--slot, 0) * 100%));
+      /* O slot 0 é o do princípio (à direita em RTL): o transform é físico, por isso em RTL desliza para a esquerda. */
+      transform: translateX(calc(var(--slot, 0) * 100% * var(--barril-sentido, 1)));
       transition: transform 0.5s ease-in-out, border-color 0.2s, box-shadow 0.2s;
     }
+    [dir="rtl"] .barril-btn { --barril-sentido: -1; }
     .barril-btn:disabled { cursor: default; opacity: 1; }
     /* A imagem do barril ocupa o botão todo mas não apanha o toque: quem recebe o clique é sempre o botão (min. 44 px). */
     .barril-img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; pointer-events: none; user-select: none; -webkit-user-drag: none; }
@@ -1979,7 +1987,7 @@
       min-height: 48px;
       display: flex;
       align-items: center;
-      text-align: left;
+      text-align: start;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.4);
       background: rgba(34, 16, 22, 0.85);
@@ -2028,7 +2036,7 @@
       border: 1px solid rgba(245, 215, 110, 0.3);
       border-radius: 14px;
       padding: 10px 12px;
-      text-align: left;
+      text-align: start;
     }
 
     /* --- Balão de fala (personagem) -------------------------------------- */
@@ -2075,7 +2083,7 @@
       display: block;
     }
 
-    .dialogue-text { min-width: 0; text-align: left; }
+    .dialogue-text { min-width: 0; text-align: start; }
 
     .dialogue-name {
       font-family: 'Fraunces', Georgia, serif;
@@ -2127,13 +2135,14 @@
       backdrop-filter: blur(10px);
       border: 1px solid rgba(245, 215, 110, 0.4);
       border-radius: 16px;
-      padding: 8px 10px 8px 12px;
+      padding-block: 8px;
+      padding-inline: 12px 10px;
       margin-bottom: 6px;
     }
 
     .unlock-card[hidden] { display: none; }
 
-    .unlock-textos { min-width: 0; text-align: left; }
+    .unlock-textos { min-width: 0; text-align: start; }
 
     .unlock-label {
       font-size: 10.5px;
@@ -2224,7 +2233,7 @@
       content: '🔒';
       position: absolute;
       top: 2px;
-      right: 20%;
+      inset-inline-end: 20%;
       font-size: 10px;
     }
 
@@ -2276,7 +2285,7 @@
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
       padding: 0;
-      text-align: left;
+      text-align: start;
       max-height: none;
       overflow: visible;
     }
@@ -2401,6 +2410,22 @@
       body:has(:is(#screen-quinta, #screen-vinha, #screen-garrafa, #screen-proteger, #screen-festa, #screen-lagar, #screen-camara, #screen-roxo).active) .dialogue-avatar { width: 32px; height: 32px; }
       body:has(:is(#screen-quinta, #screen-vinha, #screen-garrafa, #screen-proteger, #screen-festa, #screen-lagar, #screen-camara, #screen-roxo).active) .dialogue-msg { font-size: 12px; line-height: 1.25; }
     }
+    /* --- Árabe (ar) e outras línguas RTL (applyTranslations() põe <html dir="rtl">, ver RTL_LINGUAS em js/i18n.js) ---
+       As letras árabes ligam-se umas às outras: qualquer letter-spacing parte as ligações, por isso fica a 0. Os textos
+       corridos ganham um pouco mais de entrelinha (a escrita árabe tem traços acima e abaixo da linha). */
+    :lang(ar) * { letter-spacing: 0 !important; }
+    :lang(ar) body { line-height: 1.6; }
+    :lang(ar) .info-text,
+    :lang(ar) .story-box,
+    :lang(ar) .phase-desc,
+    :lang(ar) .game-result,
+    :lang(ar) .dialogue-msg,
+    :lang(ar) .estrada-texto,
+    :lang(ar) .explorar-texto,
+    :lang(ar) .loja-info,
+    :lang(ar) .lagar-info,
+    :lang(ar) .camara-info,
+    :lang(ar) .roxo-info { line-height: 1.6 !important; }
   </style>
 </head>
 <body class="tela-home">
@@ -2683,7 +2708,7 @@
   <script src="js/state.js?v=83"></script>
   <script src="js/som.js?v=53"></script>
   <script src="js/nuvem.js?v=72"></script>
-  <script src="js/i18n.js?v=146"></script>
+  <script src="js/i18n.js?v=147"></script>
   <script src="js/estacoes.js?v=42"></script>
   <script src="js/tempo.js?v=55"></script>
   <script src="js/festas.js?v=81"></script>
@@ -2692,7 +2717,7 @@
   <script src="js/explorar.js?v=75"></script>
   <script src="js/assaltos.js?v=5"></script>
   <script src="js/caderno.js?v=9"></script>
-  <script src="js/barril.js?v=2"></script>
+  <script src="js/barril.js?v=3"></script>
   <script src="js/proteger.js?v=74"></script>
   <script src="js/alambique.js?v=1"></script>
   <script src="js/garrafa.js?v=73"></script>
@@ -2740,6 +2765,6 @@
   <script src="js/rima-jogo.js?v=1"></script>
   <!-- «Ver cenário» na Quinta (o olho): antes do main.js, que o chama ao mudar de ecrã -->
   <script src="js/cenario.js?v=1"></script>
-  <script src="js/main.js?v=84"></script>
+  <script src="js/main.js?v=85"></script>
 </body>
 </html>
