@@ -157,6 +157,26 @@ Não se usa `id` porque `id` já é o nome do campo de identificação de muitas
 
 Os papéis dos vizinhos começam por minúscula, como em português («pembuat keju dari Azeitão»). Os vizinhos falam ao jogador por «kamu»; quando o chamam, é «tetangga», que não tem género. O Sr. Valentim, o Dr. Henrique e os vizinhos mais velhos dizem «saya»; a Marisa e os Fygmos (no Caderno) dizem «aku».
 
+## Dados (níveis, capítulos, palavras, Enciclopédia, histórias)
+| Português | Indonésio |
+|---|---|
+| Moscatel de X / do X (nomes dos níveis) | Moscatel dari X («Moscatel Sang Penyair», «Moscatel Rabelo») |
+| Enciclopédia / Descobre as 3 histórias de X na Enciclopédia. | Ensiklopedia / Temukan 3 kisah tentang X di Ensiklopedia. |
+| sobreiro / cortiça / tirada da cortiça | pohon ek gabus / gabus / pengupasan gabus |
+| lagar de azeite / azeitona / azeite | penggilingan zaitun / buah zaitun / minyak zaitun |
+| salina / salineiro | tambak garam / petani garam |
+| colmeia / apicultor | sarang lebah / peternak lebah |
+| golfinho-roaz | lumba-lumba hidung botol |
+| estuário | muara |
+| arrozal / arroz | sawah / padi (na planta), beras (o grão), nasi (cozinhado) |
+| pinha / pinhão / pinheiro-manso | buah pinus / kacang pinus / pinus payung |
+| castanheiro / ouriço | pohon kastanye / kulit berduri |
+| coalho / soro / flor de cardo | pengental susu / cairan yang keluar dari keju / bunga thistle |
+| feira / feirante | pekan raya / orang yang berjualan di pekan raya |
+| alvará régio, marnoto, redura, desbóia, entrecasco, maquia, pousada, Assobiador | ficam em português (onde o pt os usa) |
+
+Nas Palavras da Quinta a explicação não repete a palavra que o ecrã já mostra (só se o pt a disser), nem acrescenta «Dalam bahasa Indonesia: …» ou siglas entre parênteses que o pt não tem.
+
 ## Ficam em português (sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também como estão as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino («beras carolino»). Podem levar uma explicação curta à volta («kue Bolo-Rei», «minuman jeropiga») quando a frase o pedir.

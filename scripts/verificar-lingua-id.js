@@ -16,8 +16,13 @@
 // ficam: Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé), a Estrada
 // (js/estrada-dados.js: vizinhos «Pak …»/«Bu …» ou só o nome, falas, bens, trocas e agradecimentos), o Caderno (js/caderno.js)
 // e as frases neutras (nada que dependa do género de quem joga: o vizinho é «tetangga», sem «saudara/saudari», «nyonya»…).
-// No fim conta onde há fr sem ind: nas partes 1 e 2 tem de ser zero; o resto (dados/, Enciclopédia, rimas) fica para as
-// partes 3 e 4 e só se mostra com ID_COMPLETO_VERBOSO=1.
+// Parte 3: dados/ (níveis, objetivos, capítulos, visitas, palavras, Enciclopédia, histórias, provas) com ind onde há fr, a
+// grafia, os números iguais aos de pt, as palavras que ficam em português (marnoto, redura, desbóia, entrecasco, maquia,
+// alvará régio, pousada, Assobiador…), o vocabulário fixo (tambak garam, sotong, pohon ek gabus, penggilingan zaitun, brendi),
+// as Palavras da Quinta sem repetir a palavra nem «Dalam bahasa Indonesia:», e as provas às cegas em ind (sem números, tempo
+// nem Fygmo; descrições sem nome de cor; só a linha que ensina diz a sua).
+// No fim conta onde há fr sem ind: nas partes 1 a 3 tem de ser zero; o resto (Enciclopédia no código, rimas) fica para a
+// parte 4 e só se mostra com ID_COMPLETO_VERBOSO=1.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-id.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -291,14 +296,14 @@ function constDe(ficheiro, nome) {
     Object.keys(o).forEach(function (k) { if (k !== 'ind' && k !== 'fr') compararFrInd(rotulo + '.' + k, o[k]); });
   };
   compararFrInd('PROTEGER_STRINGS', PROT); compararFrInd('ENCOMENDAS_FALAS_PEDIDO', FALAS_PEDIDO); compararFrInd('ENCOMENDAS_FALAS_OBRIGADO', FALAS_OBRIGADO);
-  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO|FESTAS_STRINGS|FESTAS_CONFIG|CADERNO_PAGINAS|ESTRADA_[A-Z_]+)\./;
+  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO|FESTAS_STRINGS|FESTAS_CONFIG|CADERNO_PAGINAS|ESTRADA_[A-Z_]+|NIVEIS_CONFIG|CAPITULOS_CONFIG|PALAVRAS_DA_QUINTA|OBJETIVOS_POOL_[AB]|VISITAS)\./;
   const visitasDoCodigo = new Set(JSON.parse(ev('JSON.stringify(' + NOCODIGO + '.map(function (v) { return v.id; }))')));
   const faltasParte1 = completo.faltas.concat(faltasLidas).filter(function (f) {
     if (PARTE1.test(f)) return true;
     const m = /^VISITAS\.(\d+)\./.exec(f);
     return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
   });
-  ok(faltasParte1.length === 0, 'textos das partes 1 e 2 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
+  ok(faltasParte1.length === 0, 'textos das partes 1 a 3 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
   if (process.env.ID_COMPLETO_VERBOSO) {
     console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ind: ' + chavesInd.size + '; sem ind (partes 2 a 4): ' + completo.faltas.length);
     const grupos = {};
@@ -421,6 +426,76 @@ function constDe(ficheiro, nome) {
   ok(bens.every(function (b) { return b.nome && /^[A-Z]/.test(b.nome.ind); }), 'os nomes dos bens da Estrada em ind começam por maiúscula');
   ok(/^Keju! Kamu menyelamatkan/.test(estradaConst('ESTRADA_OFERTA_FALAS').marisa.queijo_azeitao.texto.ind), 'a Marisa agradece o queijo tratando o jogador por «kamu»');
   ok(/^Kamu punya brendi ampas, tetangga\?/.test(estradaConst('ESTRADA_PEDIDO_FALAS').bagaceira.texto.ind), 'o pedido de bagaceira na Estrada em ind usa «brendi ampas» (glossário) e chama o jogador «tetangga»');
+})();
+
+// Parte 3: dados/ (níveis, objetivos, capítulos, visitas, palavras, Enciclopédia, histórias e provas) em indonésio.
+(function () {
+  const lerDados = function (tipo) {
+    const lista = [];
+    vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', tipo + '.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === tipo) lista.push(e); } });
+    return lista;
+  };
+  const TIPOS = ['niveis', 'objetivos', 'capitulos', 'visitas', 'palavras'];
+  const DADOS = {};
+  TIPOS.forEach(function (t) { DADOS[t] = lerDados(t); });
+  ok(DADOS.niveis.length >= 13 && DADOS.capitulos.length >= 13 && DADOS.palavras.length >= 54 && DADOS.visitas.length >= 5 && DADOS.objetivos.length >= 2, 'os ficheiros de dados/ deviam estar lidos');
+  ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("ind") !== -1'), 'ind devia ser língua opcional dos dados');
+  // Todos os textos {pt, …} de dados/: onde há fr há ind, e cada ind passa a grafia e as regras do glossário.
+  const MANTER_PT = ['marnoto', 'redura', 'desb[óo]ia', 'entrecasco', 'maquia', 'alvará régio', 'pousada', 'Assobiador', 'Consoada', 'Bolo-Rei', 'Folar', 'Manjerico', 'Sardinhada', 'Arraial', 'Janeiras', 'Jeropiga', 'rabanadas', 'filhós', 'água-pé'];
+  const VOCATIVO = /\b(saudara|saudari|nyonya|nak|anakku|sayang|bung)\b/i;
+  // Os números (datas, hectares, percentagens) são os de pt: «24 600» conta como 24600 e «13.ª» como 13.
+  const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  const semAcento = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/’/g, '\''); };
+  const textos = [];
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.pt === 'string') textos.push([rotulo, no]);
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  TIPOS.forEach(function (t) { DADOS[t].forEach(function (e) { andar(t + ' ' + e.id, e); }); });
+  let nFr = 0, nInd = 0;
+  textos.forEach(function (x) {
+    const r = x[0], o = x[1];
+    ok(o.id === undefined, r + ': um texto não pode ter o campo id (o código da língua é ind)');
+    if (o.fr !== undefined) { nFr++; ok(typeof o.ind === 'string', r + ' devia ter ind (tem fr)'); }
+    if (typeof o.ind !== 'string') return;
+    nInd++;
+    grafia(r, o.ind);
+    ok(!VOCATIVO.test(o.ind), r + ' em ind chama o jogador com uma palavra de género ou idade (saudara, nyonya, nak…): ' + o.ind);
+    ok(numeros(o.ind) === numeros(o.pt), r + ' em ind: os números têm de ser os de pt (' + numeros(o.ind) + ' ≠ ' + numeros(o.pt) + ')');
+    MANTER_PT.forEach(function (w) { const re = new RegExp(w, 'i'); if (re.test(o.pt)) ok(re.test(o.ind), r + ' em ind: «' + w + '» fica em português, como em pt'); });
+    // Sem explicações à parte da língua nem siglas que o pt não tem.
+    ok(!/\bbahasa (Indonesia|Portugis)\s*:|\bdalam bahasa\b/i.test(o.ind), r + ' em ind: sem «Dalam bahasa Indonesia: …» (o texto não traduz a palavra à parte)');
+    (o.ind.match(/\(([A-Z]{2,})\)/g) || []).forEach(function (sigla) { ok(o.pt.indexOf(sigla) !== -1, r + ' em ind: «' + sigla + '» entre parênteses só onde o pt o tem'); });
+    ['YoshiCat', 'Fygmo II'].forEach(function (w) { if (o.pt.indexOf(w) !== -1) ok(o.ind.indexOf(w) !== -1, r + ' em ind devia dizer «' + w + '»'); });
+  });
+  ok(nFr >= 100 && nFr === nInd, 'dados/ devia ter ind em todos os textos que têm fr (' + nInd + ' de ' + nFr + ')');
+  TIPOS.forEach(function (n) {
+    const src = fs.readFileSync(path.join(RAIZ, 'dados', n + '.js'), 'utf8');
+    const a = (src.match(/\bfr: /g) || []).length, b = (src.match(/\bind: /g) || []).length;
+    ok(a > 0 && a === b, 'dados/' + n + '.js devia ter ind onde tem fr (' + b + ' de ' + a + ')');
+  });
+  // Regras próprias de cada tipo.
+  ok(DADOS.niveis.every(function (n) { return !n.nome || /^Moscatel /.test(n.nome.ind); }), 'os nomes dos níveis em ind começam por «Moscatel»');
+  DADOS.objetivos.forEach(function (o) {
+    const nums = (o.texto.ind || '').match(/\d+/g) || [];
+    ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em ind devia trazer só o número do alvo (' + o.alvo + ') em algarismos');
+    ok(/^(Temukan|Buat) /.test(o.texto.ind || ''), 'objetivo ' + o.id + ' em ind é uma ordem a «kamu» sem sujeito («Temukan…», «Buat…»)');
+  });
+  ok(DADOS.capitulos.every(function (c) { return !c.objetivo || / di Ensiklopedia\.$/.test(c.objetivo.ind); }), 'os objetivos dos capítulos em ind acabam em «di Ensiklopedia.»');
+  // Palavras da Quinta: a explicação não repete a palavra que o ecrã já mostra (só se o pt a usar).
+  DADOS.palavras.forEach(function (w) {
+    const e = w.explicacao || {};
+    if (typeof e.ind !== 'string') return;
+    const chave = semAcento(w.palavra);
+    if (semAcento(e.pt).indexOf(chave) === -1) ok(semAcento(e.ind).indexOf(chave) === -1, 'palavra ' + w.id + ' em ind: a explicação não repete «' + w.palavra + '» (o pt não a diz)');
+  });
+  const tudo = JSON.stringify(textos.map(function (x) { return x[1].ind; }));
+  ok(/tambak garam/.test(tudo), 'a salina em ind é «tambak garam»');
+  ok(/sotong/.test(tudo), 'o choco em ind é «sotong»');
+  ok(/pohon ek gabus/.test(tudo), 'o sobreiro em ind é «pohon ek gabus»');
+  ok(/penggilingan zaitun/.test(tudo), 'o lagar de azeite em ind é «penggilingan zaitun» (o «Lagar» é o do vinho)');
+  ok(/\bbrendi\b/.test(tudo) && !/aguardente/i.test(tudo), 'a aguardente em ind é «brendi» («brendi ampas», «brendi anggur»)');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
