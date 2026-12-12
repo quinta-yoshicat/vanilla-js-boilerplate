@@ -52,6 +52,18 @@
       src: url('assets/fontes/nunito-cyrillic-wght-normal.woff2') format('woff2');
       unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
     }
+    /* Árabe (ar, ainda DESLIGADO: ver LINGUA_AR_ATIVA em js/i18n.js): Baloo Bhaijaan 2 (licença OFL, ver
+       LICENSE-BalooBhaijaan2-OFL.txt), fonte variável wght 400-800, só o subconjunto árabe. Só se descarrega quando há
+       letras árabes no ecrã (unicode-range); se faltar, as letras árabes caem para a Noto Sans Arabic do sistema (ver
+       :lang(ar) no fim deste <style>). Sem pré-carregamento, como as outras fontes. */
+    @font-face {
+      font-family: 'Baloo Bhaijaan 2';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('assets/fontes/baloo-bhaijaan-2-arabic-wght-normal.woff2') format('woff2');
+      unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+    }
 
     * {
       margin: 0;
@@ -2414,6 +2426,10 @@
        As letras árabes ligam-se umas às outras: qualquer letter-spacing parte as ligações, por isso fica a 0. Os textos
        corridos ganham um pouco mais de entrelinha (a escrita árabe tem traços acima e abaixo da linha). */
     :lang(ar) * { letter-spacing: 0 !important; }
+    /* A fonte árabe primeiro (só tem letras árabes: o resto passa à seguinte), depois a Nunito para as letras latinas
+       (YoshiCat, Fygmo II, números) e a Noto Sans Arabic do sistema como reserva das letras árabes. Também nos títulos:
+       a Fraunces não tem árabe. */
+    :lang(ar) * { font-family: 'Baloo Bhaijaan 2', 'Nunito', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif !important; }
     :lang(ar) body { line-height: 1.6; }
     :lang(ar) .info-text,
     :lang(ar) .story-box,
@@ -2694,6 +2710,9 @@
     <button id="btn-lingua-it" class="btn btn-secondary" hidden onclick="selecionarLingua('it')" data-i18n="lingua.it">🇮🇹 Italiano</button>
     <button id="btn-lingua-uk" class="btn btn-secondary" hidden onclick="selecionarLingua('uk')" data-i18n="lingua.uk">🇺🇦 Українська</button>
     <button id="btn-lingua-ind" class="btn btn-secondary" hidden onclick="selecionarLingua('ind')" data-i18n="lingua.ind">🇮🇩 Bahasa Indonesia</button>
+    <!-- Árabe: escondido (LINGUA_AR_ATIVA = false). O nome é o da própria língua, sem bandeira (o árabe é de muitos países), e não
+         tem data-i18n: é igual em todas as línguas. -->
+    <button id="btn-lingua-ar" class="btn btn-secondary" hidden onclick="selecionarLingua('ar')" lang="ar" dir="rtl">العربية</button>
     <button class="btn btn-secondary" onclick="goTo('home')" data-i18n="nav.voltar">⬅ Voltar</button>
   </div>
 
@@ -2708,7 +2727,7 @@
   <script src="js/state.js?v=83"></script>
   <script src="js/som.js?v=53"></script>
   <script src="js/nuvem.js?v=72"></script>
-  <script src="js/i18n.js?v=147"></script>
+  <script src="js/i18n.js?v=148"></script>
   <script src="js/estacoes.js?v=42"></script>
   <script src="js/tempo.js?v=55"></script>
   <script src="js/festas.js?v=81"></script>
