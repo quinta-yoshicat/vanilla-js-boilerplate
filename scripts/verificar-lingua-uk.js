@@ -152,7 +152,7 @@ if (uk) {
   const faltam = chavesIt.filter(function (k) { return uk[k] === undefined || String(uk[k]).trim() === ''; });
   ok(faltam.length === 0, 'TRANSLATIONS.uk devia ter todas as chaves de it; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
   ok(Object.keys(uk).join() === chavesIt.join(), 'TRANSLATIONS.uk devia ter as chaves pela mesma ordem que it');
-  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|perfil\.diag\.nada|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk))$/;
+  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|perfil\.diag\.nada|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind))$/;
   Object.keys(uk).forEach(function (k) {
     if (pt[k] === undefined) return;
     ok(marc(uk[k]) === marc(pt[k]), 'a chave ' + k + ' em uk devia ter os mesmos {marcadores} que pt');

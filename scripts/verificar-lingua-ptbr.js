@@ -250,7 +250,7 @@ const MUTACOES = [
   ['linguaDisponivel ignora o interruptor', { 'i18n.js': [["if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;", "if (lang === 'ptbr') return true;"]] }],
   ['o ptbr não se conhece nunca', { 'i18n.js': [["if (lang === 'ptbr') return LINGUA_PTBR_ATIVA === true;", "if (lang === 'ptbr') return false;"]] }],
   ['o botão não se esconde', { 'i18n.js': [['if (botaoPtbr) botaoPtbr.hidden = !LINGUA_PTBR_ATIVA;', 'if (botaoPtbr) botaoPtbr.hidden = false;']] }],
-  ['o html lang escreve ptbr', { 'i18n.js': [["ptbr: 'pt-BR' };\n", "ptbr: 'ptbr' };\n"]] }],
+  ['o html lang escreve ptbr', { 'i18n.js': [["ptbr: 'pt-BR', ind: 'id' };\n", "ptbr: 'ptbr', ind: 'id' };\n"]] }],
   ['o html lang não tem mapa', { 'i18n.js': [['HTML_LANG_DO_IDIOMA[currentLang] || currentLang', 'currentLang']] }],
   ['as datas em ptbr são pt-PT', { 'i18n.js': [["ptbr: 'pt-BR', en:", "ptbr: 'pt-PT', en:"]] }],
   ['a reserva do ptbr é o inglês', { 'i18n.js': [["if (!proprio || typeof proprio !== 'object') return base;", "if (!proprio || typeof proprio !== 'object') return dicionarios.en;"]] }],
