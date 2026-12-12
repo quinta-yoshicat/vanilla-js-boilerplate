@@ -12,8 +12,12 @@
 // capítulos, visitas e encomendas em indonésio. A grafia é só latina; recusa «Anda» (o jogador é «kamu»), formas de tratamento com
 // género ou idade (Mas, Mbak, Kak…; «Pak»/«Bu» só antes de um nome), plurais dobrados depois de um número («{n} botol-botol»),
 // palavras de outras línguas e «lagar» sem maiúscula. O glossário fixo está em mestre/GLOSSARIO-ID.md.
-// No fim conta onde há fr sem ind: nas partes da parte 1 tem de ser zero; o resto (festas, Estrada, Caderno, dados, Enciclopédia)
-// fica para as partes 2 a 4 e só se mostra com ID_COMPLETO_VERBOSO=1.
+// Parte 2: as 8 festas (FESTAS_STRINGS.*.ind com a forma de fr: chaves, listas e opção certa; os nomes portugueses das festas
+// ficam: Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé), a Estrada
+// (js/estrada-dados.js: vizinhos «Pak …»/«Bu …» ou só o nome, falas, bens, trocas e agradecimentos), o Caderno (js/caderno.js)
+// e as frases neutras (nada que dependa do género de quem joga: o vizinho é «tetangga», sem «saudara/saudari», «nyonya»…).
+// No fim conta onde há fr sem ind: nas partes 1 e 2 tem de ser zero; o resto (dados/, Enciclopédia, rimas) fica para as
+// partes 3 e 4 e só se mostra com ID_COMPLETO_VERBOSO=1.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-id.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -117,7 +121,7 @@ function grafia(rotulo, x) {
   ok(!/[а-яА-ЯіїєґІЇЄҐ]/.test(x), rotulo + ' em ind tem letras cirílicas: ' + x);
   ok(x === x.trim() && !/ {2}|\s[.,;:!?]/.test(x), rotulo + ' em ind tem espaços a mais: ' + x);
   ok(!/\bAnda\b/.test(x), rotulo + ' em ind: o jogador é «kamu», nunca «Anda»: ' + x);
-  ok(!/\b(Mas|Mbak|Bang|Kak|Kakak|Abang|Sobat|sobat|bro|sis|Nona|Tuan)\b/.test(x) && !/\b(Pak|Bu|Bapak|Ibu)\b(?!\s+[A-Z])/.test(x), rotulo + ' em ind: forma de tratamento com género ou idade (Pak/Bu só antes de um nome): ' + x);
+  ok(!/\b(Mas|Mbak|Bang|Kak|Kakak|Abang|Sobat|sobat|bro|sis|Nona|Tuan)\b/.test(x) && !/\b(Pak|Bu|Bapak|Ibu)\b(?!\s+[A-ZÀ-Ý])/.test(x), rotulo + ' em ind: forma de tratamento com género ou idade (Pak/Bu só antes de um nome): ' + x);
   ok(!/(?:\}|\d)\s+([a-z]+)-\1\b/i.test(x), rotulo + ' em ind: depois de um número o substantivo não se dobra («{n} botol», nunca «{n} botol-botol»): ' + x);
   ok(!/\b(Sr\.|Sra\.|Dona|Mr\.|Signor|Herr|não|você|também|está|estão|obrigad[oa]|então|uma|the|and|you|il|della|und|der|nicht)\b/.test(semMarc), rotulo + ' em ind tem uma palavra de outra língua (pt/en/it/de) ou «Sr.»: ' + x);
   ok(!/\blagar\b/.test(x), rotulo + ' em ind: «Lagar» escreve-se com maiúscula');
@@ -125,6 +129,8 @@ function grafia(rotulo, x) {
   // (em indonésio «karena», «saja», «bisa/boleh-jadi»).
   ok(!/\bpokok(?:-pokok)?\s+anggur|\bpokok-pokok\b/i.test(x), rotulo + ' em ind: a planta é «pohon anggur» («pohon-pohon anggur»), nunca «pokok anggur» (malaio): ' + x);
   ok(!/\b(kerana|sahaja|boleh)\b/i.test(x), rotulo + ' em ind: palavra malaia («kerana» → «karena», «sahaja» → «saja», «boleh» → «bisa»): ' + x);
+  ok(!/\bkereta hias\b|\bpasar raya\b/i.test(x), rotulo + ' em ind: o carro do cortejo é «mobil hias» e a feira é «pekan raya» («kereta hias» e «pasar raya» soam a malaio; «pasar raya» é supermercado): ' + x);
+  ok(!/\b(awak|faham|tak|sangat)\b/i.test(x), rotulo + ' em ind: palavra a evitar por soar a malaio («awak» → «kamu», «faham» → «paham», «tak» → «tidak», «sangat» → «sekali»/«penuh»): ' + x);
 }
 ok(ind !== undefined, 'devia existir TRANSLATIONS.ind');
 if (ind) {
@@ -267,7 +273,7 @@ function constDe(ficheiro, nome) {
   ok(CADERNO.length > 0 && CADERNO.every(function (p) { return typeof p.id === 'string' && (p.ind === undefined || typeof p.ind === 'object'); }), 'as páginas do Caderno têm id (texto) e, se tiverem indonésio, é em ind');
 
   // Onde há fr e falta ind. A parte 1 cobre i18n, Proteger, capítulos, visitas e encomendas: aí não pode faltar nada.
-  // O resto (festas, Estrada, Caderno, dados/, Enciclopédia, rimas) chega nas partes 2 a 4.
+  // O resto (dados/, Enciclopédia, rimas) chega nas partes 3 e 4.
   const chavesFr = ev('Object.keys(TRANSLATIONS.fr)'), chavesInd = new Set(ev('Object.keys(TRANSLATIONS.ind)'));
   const semInd = chavesFr.filter(function (k) { return !chavesInd.has(k); });
   ok(semInd.length === 0, 'chaves de i18n com fr e sem ind: ' + semInd.slice(0, 8).join(', ') + (semInd.length > 8 ? ' … (' + semInd.length + ')' : ''));
@@ -283,14 +289,14 @@ function constDe(ficheiro, nome) {
     Object.keys(o).forEach(function (k) { if (k !== 'ind' && k !== 'fr') compararFrInd(rotulo + '.' + k, o[k]); });
   };
   compararFrInd('PROTEGER_STRINGS', PROT); compararFrInd('ENCOMENDAS_FALAS_PEDIDO', FALAS_PEDIDO); compararFrInd('ENCOMENDAS_FALAS_OBRIGADO', FALAS_OBRIGADO);
-  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO)\./;
+  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO|FESTAS_STRINGS|FESTAS_CONFIG|CADERNO_PAGINAS|ESTRADA_[A-Z_]+)\./;
   const visitasDoCodigo = new Set(JSON.parse(ev('JSON.stringify(' + NOCODIGO + '.map(function (v) { return v.id; }))')));
   const faltasParte1 = completo.faltas.concat(faltasLidas).filter(function (f) {
     if (PARTE1.test(f)) return true;
     const m = /^VISITAS\.(\d+)\./.exec(f);
     return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
   });
-  ok(faltasParte1.length === 0, 'textos da parte 1 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
+  ok(faltasParte1.length === 0, 'textos das partes 1 e 2 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
   if (process.env.ID_COMPLETO_VERBOSO) {
     console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ind: ' + chavesInd.size + '; sem ind (partes 2 a 4): ' + completo.faltas.length);
     const grupos = {};
@@ -298,6 +304,119 @@ function constDe(ficheiro, nome) {
     console.log(JSON.stringify(grupos));
   }
   ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr', 'it', 'uk'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
+})();
+
+// Parte 2: festas, Estrada, Caderno e frases neutras.
+(function () {
+  const MANTER_PT = ['Consoada', 'Bolo-Rei', 'Folar', 'Manjerico', 'Sardinhada', 'Arraial', 'Janeiras', 'Jeropiga', 'rabanadas', 'filhós', 'água-pé'];
+  // Palavras que tratam o jogador com género (saudara/saudari, nyonya, tuan já estão na grafia) ou o chamam «anak».
+  const VOCATIVO = /\b(saudara|saudari|nyonya|nak|anakku|sayang|bung)\b/i;
+  const neutra = function (rotulo, x) {
+    ok(!VOCATIVO.test(String(x)), rotulo + ' em ind chama o jogador com uma palavra de género ou idade (saudara, nyonya, nak…): ' + x);
+  };
+  // Festas: o bloco ind de cada festa tem exatamente a forma do fr (mesmas chaves, mesmas listas, mesma opção certa).
+  const FESTAS = constDe('festas.js', 'FESTAS_STRINGS');
+  let nFestas = 0;
+  const comparar = function (rotulo, fr, x, p) {
+    if (typeof fr === 'function') return;
+    if (fr !== null && typeof fr === 'object') {
+      ok(x !== null && typeof x === 'object' && Array.isArray(fr) === Array.isArray(x), rotulo + ' em ind devia ter a mesma forma que fr');
+      if (x === null || typeof x !== 'object') return;
+      ok(Object.keys(x).sort().join(',') === Object.keys(fr).sort().join(','), rotulo + ' em ind devia ter as mesmas chaves (e o mesmo número de itens) que fr');
+      Object.keys(fr).forEach(function (k) { if (x[k] !== undefined) comparar(rotulo + '.' + k, fr[k], x[k], p && p[k]); });
+      return;
+    }
+    if (typeof fr === 'number') { ok(x === fr, rotulo + ' (opção certa) em ind devia ser igual à de fr'); return; }
+    nFestas++;
+    // Um texto que em fr começa por espaço (continua outra frase) começa também por espaço em ind.
+    ok(typeof x === 'string' && (fr.charAt(0) === ' ') === (x.charAt(0) === ' '), rotulo + ' em ind devia começar por espaço só quando fr começa');
+    grafia(rotulo, typeof x === 'string' && fr.charAt(0) === ' ' ? x.slice(1) : x);
+    neutra(rotulo, x);
+    ok(marc(x) === marc(fr), rotulo + ' em ind devia ter os mesmos {marcadores} que fr');
+    if (typeof p === 'string') {
+      ok(simb(x) === simb(p), rotulo + ' em ind devia ter os mesmos símbolos que pt (« » … —): ' + x);
+      ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (termo) { if (p.indexOf(termo) !== -1) ok(String(x).indexOf(termo) !== -1, rotulo + ' em ind devia manter «' + termo + '»'); });
+      MANTER_PT.forEach(function (w) {
+        if (p.toLowerCase().indexOf(w.toLowerCase()) !== -1) ok(String(x).toLowerCase().indexOf(w.toLowerCase()) !== -1, rotulo + ' em ind devia manter «' + w + '» em português: ' + x);
+      });
+    }
+  };
+  Object.keys(FESTAS).forEach(function (festa) {
+    ok(FESTAS[festa].ind !== undefined, 'a festa ' + festa + ' devia ter o bloco ind');
+    ok(FESTAS[festa].id === undefined, 'a festa ' + festa + ' não pode ter um bloco id (o código é ind)');
+    if (FESTAS[festa].ind !== undefined) comparar('festa ' + festa, FESTAS[festa].fr, FESTAS[festa].ind, FESTAS[festa].pt);
+  });
+  ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
+  ok(nFestas >= 400, 'as festas em ind deviam ter pelo menos 400 textos (têm ' + nFestas + ')');
+  const festasInd = JSON.stringify(Object.keys(FESTAS).map(function (f) { return FESTAS[f].ind; }));
+  ok(/Fygmo II/.test(festasInd), 'as festas em ind deviam dizer «Fygmo II»');
+  // Glossário das festas (mestre/GLOSSARIO-ID.md).
+  const fi = function (f, k) { return FESTAS[f] && FESTAS[f].ind ? FESTAS[f].ind[k] : undefined; };
+  ok(/Hari Santo Martinus/.test(fi('saomartinho', 'titulo')) && /Misa Tengah Malam/.test(festasInd) && /Rabu Abu/.test(fi('carnaval', 'quemEstaMascaradoVitoria')) && /Hari Raya Tiga Raja/.test(fi('reis', 'diaGrandeAviso')), 'festas em ind: Hari Santo Martinus, Misa Tengah Malam, Rabu Abu, Hari Raya Tiga Raja');
+  ok(/Santo Antonius/.test(fi('santos', 'subtitulo')) && /Santo Yohanes/.test(fi('santos', 'subtitulo')) && /Santo Petrus/.test(fi('santos', 'subtitulo')), 'os Santos Populares em ind: Santo Antonius, Santo Yohanes, Santo Petrus');
+  ok(/Pesta Panen Anggur/.test(fi('vindimas', 'titulo')) && /Bu Lurdes/.test(fi('vindimas', 'subtitulo')) && !/Dona/.test(festasInd), 'a Festa das Vindimas em ind é «Pesta Panen Anggur» e a Dona Lurdes é «Bu Lurdes»');
+  ok(fi('santiago', 'titulo') === 'Pekan Raya Sant’Iago', 'a Feira de Sant’Iago em ind é «Pekan Raya Sant’Iago» (o nome fica, com ’)');
+  // Caderno
+  const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');
+  ok(CADERNO.length >= 15, 'o Caderno devia ter pelo menos 15 páginas');
+  CADERNO.forEach(function (p) {
+    ok(p.ind !== undefined, 'a página ' + p.id + ' do Caderno devia ter ind');
+    ok(p.id === undefined || typeof p.id === 'string', 'a página ' + p.id + ' do Caderno: o campo id continua a ser a identificação');
+    if (!p.ind) return;
+    ok(Object.keys(p.ind).sort().join() === 'corpo,titulo', 'Caderno ' + p.id + ' em ind só tem titulo e corpo');
+    grafia('Caderno ' + p.id + ' título', p.ind.titulo);
+    grafia('Caderno ' + p.id + ' corpo', p.ind.corpo);
+    neutra('Caderno ' + p.id, p.ind.corpo);
+    ok(simb(p.ind.corpo) === simb(p.pt.corpo), 'Caderno ' + p.id + ' em ind devia ter os mesmos símbolos que pt');
+    ok(p.ind.corpo.indexOf('Fygmo2') === -1, 'Caderno ' + p.id + ' em ind: «Fygmo II», nunca «Fygmo2»');
+    if (/Fygmo II|YoshiCat/.test(p.pt.corpo)) ok((p.pt.corpo.match(/Fygmo II|YoshiCat/g) || []).join() === (p.ind.corpo.match(/Fygmo II|YoshiCat/g) || []).join(), 'Caderno ' + p.id + ' em ind devia manter YoshiCat/Fygmo II');
+  });
+  ok(CADERNO.some(function (p) { return p.ind && /Fygmo II/.test(p.ind.corpo); }), 'o Caderno em ind devia dizer «Fygmo II»');
+  const cad = function (id) { const p = CADERNO.filter(function (x) { return x.id === id; })[0]; return p && p.ind ? p.ind : { titulo: '', corpo: '' }; };
+  ok(cad('cave_1').titulo === 'Catatan Ruang Bawah Tanah' && /^Simpanan Istimewa/.test(cad('cave_2').titulo) && cad('adega_1').titulo === 'Rencana Kilang Anggur' && /^Rencana Kebun Anggur/.test(cad('vinha_1').titulo), 'Caderno em ind: Ruang Bawah Tanah, Simpanan Istimewa, Kilang Anggur, Kebun Anggur (glossário)');
+  ok(/brendi anggur/i.test(cad('adega_2').titulo + cad('adega_2').corpo), 'Caderno em ind: a aguardente é «brendi anggur»');
+  // Estrada: todos os textos com fr têm ind.
+  const ESTRADA_NOMES = ['ESTRADA_VIZINHOS', 'ESTRADA_BENS', 'ESTRADA_TROCA', 'ESTRADA_PEDIDOS', 'ESTRADA_PEDIDO_FALAS', 'ESTRADA_OFERTA', 'ESTRADA_OFERTA_FALAS', 'ESTRADA_MESA_SADO', 'ESTRADA_MESA_AZEITAO', 'ESTRADA_MESA_SESIMBRA', 'ESTRADA_MESA_PALMELA', 'ESTRADA_MESA_ALCACER', 'ESTRADA_MESA_MONTADO', 'ESTRADA_MOINHO_MARE'];
+  const fonteEstrada = fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8');
+  const ctxEstrada = vm.createContext({});
+  vm.runInContext(fonteEstrada, ctxEstrada);
+  const estradaConst = function (n) { return vm.runInContext(n, ctxEstrada); };
+  let nFr = 0, nInd = 0;
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.fr === 'string') {
+      nFr++;
+      ok(typeof no.ind === 'string', rotulo + ' devia ter ind (tem fr)');
+      if (typeof no.ind === 'string') {
+        nInd++;
+        grafia('Estrada ' + rotulo, no.ind);
+        neutra('Estrada ' + rotulo, no.ind);
+        if (typeof no.pt === 'string') {
+          ok(simb(no.ind) === simb(no.pt), 'Estrada ' + rotulo + ' em ind devia ter os mesmos símbolos que pt: ' + no.ind);
+          const num = function (t) { return (t.match(/\d+/g) || []).join(); };
+          ok(num(no.ind) === num(no.pt.replace(/XIX/, '19').replace(/XVI/, '16').replace(/XX/, '20')), 'Estrada ' + rotulo + ' em ind: os números têm de ser os de pt: ' + no.ind);
+        }
+      }
+    }
+    ok(no.id === undefined || typeof no.id === 'string', rotulo + ': o campo id é a identificação, nunca um texto por língua');
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  ESTRADA_NOMES.forEach(function (n) { andar(n, estradaConst(n)); });
+  // Constantes da Estrada que não estejam na lista acima também não podem ter fr sem ind.
+  const outras = (fonteEstrada.match(/^const [A-Z][A-Z0-9_]+(?= =)/gm) || []).map(function (m) { return m.slice(6); }).filter(function (n) { return ESTRADA_NOMES.indexOf(n) === -1; });
+  outras.forEach(function (n) { andar(n, estradaConst(n)); });
+  ok(nFr >= 117 && nFr === nInd, 'a Estrada devia ter ind em todos os textos que têm fr (' + nInd + ' de ' + nFr + ')');
+  const viz = estradaConst('ESTRADA_VIZINHOS');
+  ok(viz.every(function (v) { return /^(Pak|Bu) [A-ZÀ-Ý][a-zà-ÿ]+$|^Tomás$/.test(v.nome.ind); }), 'os nomes dos vizinhos em ind: «Pak …», «Bu …» ou só o nome (Tomás): ' + viz.map(function (v) { return v.nome.ind; }).join(', '));
+  ok(viz.every(function (v) { return /^Dona |^Sr\. /.test(v.nome.pt) ? (/^Dona /.test(v.nome.pt) ? /^Bu /.test(v.nome.ind) : /^Pak /.test(v.nome.ind)) : true; }), 'em ind a Dona X é «Bu X» e o Sr. X é «Pak X»');
+  ok(viz.every(function (v) { return v.nome.ind.split(' ').pop() === v.nome.pt.split(' ').pop(); }), 'os vizinhos em ind mantêm o nome português (com acentos)');
+  ok(viz.every(function (v) { return /^[a-z]/.test(v.papel.ind); }), 'os papéis dos vizinhos em ind começam com minúscula (como em pt)');
+  // «vizinho» (com género em pt) é «tetangga», que não tem género.
+  ok(viz.every(function (v) { return v.falas.concat([v.troca]).every(function (f) { return !/vizinho/.test(f.texto.pt) || /tetangga/.test(f.texto.ind); }); }), 'em ind o «vizinho» com que os vizinhos chamam o jogador é «tetangga» (sem género)');
+  const bens = estradaConst('ESTRADA_BENS');
+  ok(bens.every(function (b) { return b.nome && /^[A-Z]/.test(b.nome.ind); }), 'os nomes dos bens da Estrada em ind começam por maiúscula');
+  ok(/^Keju! Kamu menyelamatkan/.test(estradaConst('ESTRADA_OFERTA_FALAS').marisa.queijo_azeitao.texto.ind), 'a Marisa agradece o queijo tratando o jogador por «kamu»');
+  ok(/^Kamu punya brendi ampas, tetangga\?/.test(estradaConst('ESTRADA_PEDIDO_FALAS').bagaceira.texto.ind), 'o pedido de bagaceira na Estrada em ind usa «brendi ampas» (glossário) e chama o jogador «tetangga»');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
