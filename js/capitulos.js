@@ -281,6 +281,19 @@ const CAPITULOS_STRINGS = {
     cap8: { titulo: 'Buah Anggur ke Lagar', objetivo: 'Injak buah anggur di Lagar pada 3 hari yang berbeda.' },
     cap9: { titulo: 'Anggur untuk Dicicipi', objetivo: 'Cicipi anggur bersama Dr. Henrique pada 3 hari yang berbeda.' },
     cap10: { titulo: 'Bersulang untuk Quinta', objetivo: 'Bersulang dengan Moscatel Roxo pada 3 hari yang berbeda.' }
+  },
+  ar: {
+    ui: { rotulo: 'الفصل', proximo: 'الفصل التالي في المستوى {n}', todos: 'تمت كل الفصول المتاحة الآن. فصول أخرى في الطريق!' },
+    cap1: { titulo: 'إعادة الحياة إلى الكرم', objetivo: 'إنجاز 4 مهام مختلفة في الكرم.' },
+    cap2: { titulo: 'حراس المحصول', objetivo: 'إنجاز الحصاد الأول.' },
+    cap3: { titulo: 'الموسكاتيل الأول', objetivo: 'صنع الزجاجة الأولى.' },
+    cap4: { titulo: 'دعوة البلدة', objetivo: 'اكتشاف 6 مداخل من الموسوعة.' },
+    cap5: { titulo: 'ما يرتاح أطول', objetivo: 'ترك زجاجة ترتاح في القبو حتى تصير كهرمانية.' },
+    cap6: { titulo: 'المجموعة', objetivo: 'إضافة زجاجة من كل لون إلى مجموعتك: فتي وذهبي وكهرماني ونحاسي.' },
+    cap7: { titulo: 'جيران عند الباب', objetivo: 'مقايضة العنب مع الجيران وحفظ الجبن والملح والعسل في المؤونة.' },
+    cap8: { titulo: 'العنب إلى المعصرة', objetivo: 'دوس العنب في المعصرة في 3 أيام مختلفة.' },
+    cap9: { titulo: 'النبيذ على المحك', objetivo: 'تذوق النبيذ مع الدكتور هنريكي في 3 أيام مختلفة.' },
+    cap10: { titulo: 'نخب المزرعة', objetivo: 'رفع النخب بموسكاتيل روشو في 3 أيام مختلفة.' }
   }
 };
 

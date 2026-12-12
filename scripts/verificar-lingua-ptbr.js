@@ -254,7 +254,7 @@ const MUTACOES = [
   ['o html lang não tem mapa', { 'i18n.js': [['HTML_LANG_DO_IDIOMA[currentLang] || currentLang', 'currentLang']] }],
   ['as datas em ptbr são pt-PT', { 'i18n.js': [["ptbr: 'pt-BR', en:", "ptbr: 'pt-PT', en:"]] }],
   ['a reserva do ptbr é o inglês', { 'i18n.js': [["if (!proprio || typeof proprio !== 'object') return base;", "if (!proprio || typeof proprio !== 'object') return dicionarios.en;"]] }],
-  ['textoNaLingua cai para o inglês', { 'i18n.js': [["return texto[currentLang] || texto.pt || '';", "return texto[currentLang] || texto.en || '';"]] }],
+  ['textoNaLingua cai para o inglês', { 'i18n.js': [["return textoParaMostrar(texto[currentLang] || texto.pt || '');", "return textoParaMostrar(texto[currentLang] || texto.en || '');"]] }],
   ['t() cai para o inglês', { 'i18n.js': [['(TRANSLATIONS.pt[key] !== undefined ? TRANSLATIONS.pt[key] : key)', '(TRANSLATIONS.en[key] !== undefined ? TRANSLATIONS.en[key] : key)']] }],
   ['juntarComReserva não junta dentro dos objetos', { 'i18n.js': [['r[k] = eObjeto(base[k]) && eObjeto(extra[k]) ? juntarObjetos(base[k], extra[k]) : extra[k];', 'r[k] = extra[k];']] }],
   ['juntarComReserva altera o pt', { 'i18n.js': [['  const r = {};\n  Object.keys(base).forEach(function (k) { r[k] = base[k]; });', '  const r = base;']] }],

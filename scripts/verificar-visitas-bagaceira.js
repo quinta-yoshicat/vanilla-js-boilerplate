@@ -232,7 +232,7 @@ const MUTANTES = [
   ['sem bagaceira o botão fica ativo', 'class="btn-pill pill-main oferta-botao" disabled>', 'class="btn-pill pill-main oferta-botao" onclick="visitaBagaceiraClique()">'],
   ['sem a frase do Alambique', "'<p class=\"oferta-linha\">' + t('bagaceira.sem') + '</p></div>'", "'</div>'"],
   ['sem a linha de já ofereceu', "if (p.motivo === 'ja_hoje') return", "if (false) return"],
-  ['sem fala no resultado', "(fala ? '<p class=\"oferta-fala\">«' + cadernoEscapar(fala[currentLang] || fala.pt) + '»</p>' : '')", "''"],
+  ['sem fala no resultado', "(fala ? '<p class=\"oferta-fala\">«' + cadernoEscapar(textoNaLingua(fala)) + '»</p>' : '')", "''"],
   ['não liga à linha da Quinta', "(function () { try { return visitaBagaceiraHtml(); } catch (e) { return ''; } })() +", "'' +"],
   ['fala do Chizo', "  henrique: {", "  chizo: { pt: 'a', en: 'a', es: 'a' },\n  henrique: {"],
   ['fala em falta (ES Marisa)', "es: '¿Para mí? ¡Qué amable! Un brindis por el viñedo y luego, a trabajar.'", "es: ''"],
