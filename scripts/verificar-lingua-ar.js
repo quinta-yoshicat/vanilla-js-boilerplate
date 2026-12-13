@@ -97,7 +97,7 @@ ok(ev('typeof TRANSLATIONS.ar') === 'object', 'há textos em árabe (TRANSLATION
   ok(botao !== null, 'o index.html devia ter o botão «العربية» (btn-lingua-ar) no ecrã Escolher Língua');
   ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('ar'\)/.test(botao[0]) && /lang="ar"/.test(botao[0]) && botao[1] === 'العربية', 'o botão do árabe nasce escondido no html, como os das outras línguas opcionais (o ecrã mostra-o), chama selecionarLingua(\'ar\'), tem lang="ar" e diz «العربية»');
   ok(botao && !/data-i18n=/.test(botao[0]), 'o botão do árabe não tem data-i18n (o nome da língua é igual em todas; sem chave, applyTranslations() não lhe mexe)');
-  ok((htmlBase.match(/selecionarLingua\('/g) || []).length === 10, 'o ecrã Escolher Língua tem 10 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar)');
+  ok((htmlBase.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua tem 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e o ru, escondido)');
 })();
 // Ligado: o ecrã mostra os 10 botões; escolher «العربية» muda a língua (rtl); um save com 'ar' lê-se em árabe.
 (function () {
