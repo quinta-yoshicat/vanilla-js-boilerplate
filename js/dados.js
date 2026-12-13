@@ -53,9 +53,9 @@ const DADOS_LINGUAS = ['pt', 'en', 'es'];
 const DADOS_LINGUA_OPCIONAL = 'fr';
 // As línguas opcionais: fr (francês), ptbr (português do Brasil, só o que muda em relação ao de Portugal) de (alemão), it (italiano), uk (ucraniano)
 // ind (indonésio; o código é 'ind' e não 'id', que é o campo de identificação das entradas) e ar (árabe, escrito da direita para a esquerda;
-// os nomes latinos isolam-se ao mostrar, nunca à mão nos dados). Se a entrada as trouxer
+// os nomes latinos isolam-se ao mostrar, nunca à mão nos dados) e ru (russo). Se a entrada as trouxer
 // aceitam-se (texto não vazio, sem < > &), mas nunca se exigem.
-const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it', 'uk', 'ind', 'ar'];
+const DADOS_LINGUAS_OPCIONAIS = ['fr', 'ptbr', 'de', 'it', 'uk', 'ind', 'ar', 'ru'];
 // pt, en e es, mais as opcionais que o objeto traga.
 function dadosLinguasDe(obj) {
   return DADOS_LINGUAS.concat(DADOS_LINGUAS_OPCIONAIS.filter(function (l) { return obj[l] !== undefined; }));
@@ -304,6 +304,7 @@ function dadosInserirPalavra(e) {
   if (e.explicacao.de !== undefined) p.explicacao.de = e.explicacao.de;
   if (e.explicacao.it !== undefined) p.explicacao.it = e.explicacao.it;
   if (e.explicacao.uk !== undefined) p.explicacao.uk = e.explicacao.uk;
+  if (e.explicacao.ru !== undefined) p.explicacao.ru = e.explicacao.ru;
   if (e.explicacao.ind !== undefined) p.explicacao.ind = e.explicacao.ind;
   if (e.explicacao.ar !== undefined) p.explicacao.ar = e.explicacao.ar;
   if (e.nivel !== undefined) p.nivel = e.nivel;
@@ -316,15 +317,20 @@ const DADOS_PROVA_PROIBIDO = /\d|\b(dias?|days?|d[ií]as?|horas?|hours?|anos?|ye
 // e «minggu» também valem com se-/ber- e -an (sehari, bertahun-tahun, bulanan).
 // Em árabe (\b não serve: só conhece letras latinas) a palavra é limitada por não-letras árabes; vale com os prefixos و ف ب ل ك ال لل
 // e os sufixos pronominais (ه ها هم هما هن نا ك كم ي), no singular, dual e plural (dia يوم, hora ساعة, ano سنة/عام, mês شهر, semana أسبوع).
+// Em russo (\b também não serve: é cirílico) a palavra inteira, limitada por não-letras russas: dia (день), hora (час), ano (год, лет),
+// mês (месяц), semana (неделя) e «сутки», em todos os casos, singular e plural, e os compostos com пол-, полу-, еже- ou um número
+// (полдня, ежедневно, двухлетний, многолетний, шестимесячный). Não contam «сейчас», «сегодня», «летний» (de verão) nem «годный».
+const DADOS_PROVA_PROIBIDO_RU = /(?:^|[^а-яё])(?:день|дн(?:я|ю|ём|ем|е|и|ей|ям|ями|ях)|час(?:а|у|ом|е|ы|ов|ам|ами|ах)?|часов[а-яё]+|год(?:а|у|ом|е|ы|ов|ам|ами|ах)?|годов[а-яё]+|лет|месяц(?:а|у|ем|е|ы|ев|ам|ами|ах)?|недел(?:я|и|е|ю|ей|ею|ь|ям|ями|ях)|сут(?:ки|ок|кам|ками|ках)|(?:пол-?|полу|еже|одно|двух|трёх|трех|четырёх|четырех|пяти|шести|семи|восьми|девяти|десяти|много|несколько|сто)(?:дн|час|год|лет|месяц|месяч|недел|сут)[а-яё]*)(?![а-яё])/i;
 const DADOS_PROVA_PROIBIDO_POR_LINGUA = {
   ind: /\b(?:se|ber)?(?:hari|jam|tahun|bulan|minggu|pekan)(?:an)?\b/i,
+  ru: DADOS_PROVA_PROIBIDO_RU,
   ar: /(?:^|[^\u0621-\u064A])[وف]?(?:لل|[بلك]?(?:ال)?)(?:(?:يوم|يوما|يومي|يومية|يوميا|[أا]يام|[أا]ياما|يومين|يومان|ساعة|ساعات|ساعتين|ساعتان|سنة|سنوات|سنين|سنتين|سنتان|سنوي|سنوية|سنويا|عام|عاما|[أا]عوام|[أا]عواما|عامين|عامان|شهر|شهرا|[أا]شهر|[أا]شهرا|شهور|شهورا|شهرين|شهران|شهري|شهرية|شهريا|[أا]سبوع|[أا]سبوعا|[أا]سابيع|[أا]سبوعين|[أا]سبوعان|[أا]سبوعي|[أا]سبوعية|[أا]سبوعيا)(?:ه|ها|هم|هما|هن|نا|ك|كم|ي)?|(?:ساعت|سنت)(?:ه|ها|هم|هما|هن|نا|ك|كم|ي))(?![\u0621-\u064A])/
 };
 const DADOS_PROVA_CORES = {
-  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i, it: /giovan/i, uk: /молод/i, ind: /\b(?:ter)?muda\b/i, ar: /(?:^|[^\u0621-\u064A])[وف]?(?:لل|[بلك]?(?:ال)?)فتي(?:ة|ا)?(?![\u0621-\u064A])/ },
-  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i, ind: /\b(?:ke)?emas(?:an)?\b/i, ar: /ذهب/ },
-  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i, ind: /\bambar\b/i, ar: /كهرمان/ },
-  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i, ind: /\btembaga\b/i, ar: /نحاس/ }
+  1: { pt: /jove(m|ns)/i, ptbr: /jove(m|ns)/i, en: /young/i, es: /joven/i, fr: /jeunes?\b/i, de: /jung/i, it: /giovan/i, uk: /молод/i, ind: /\b(?:ter)?muda\b/i, ar: /(?:^|[^\u0621-\u064A])[وف]?(?:لل|[بلك]?(?:ال)?)فتي(?:ة|ا)?(?![\u0621-\u064A])/, ru: /молод/i },
+  2: { pt: /dourad/i, ptbr: /dourad/i, en: /golden/i, es: /dorad/i, fr: /dor[ée]e?s?(?![a-zà-ÿ])/i, de: /gold/i, it: /dorat[oaie]/i, uk: /золот/i, ind: /\b(?:ke)?emas(?:an)?\b/i, ar: /ذهب/, ru: /золот/i },
+  3: { pt: /[âa]mbar/i, ptbr: /[âa]mbar/i, en: /amber/i, es: /[áa]mbar/i, fr: /ambr[ée]e?s?(?![a-zà-ÿ])/i, de: /bernstein/i, it: /\bambr(a|ato|ata|ati|ate)\b/i, uk: /бурштин/i, ind: /\bambar\b/i, ar: /كهرمان/, ru: /янтар/i },
+  4: { pt: /cobre|acobread/i, ptbr: /cobre|acobread/i, en: /copper/i, es: /cobr[ei]/i, fr: /cuivr/i, de: /kupfer/i, it: /\bram(e|ato|ata|ati|ate)\b/i, uk: /мідн|(?:^|[^а-яіїєґ])мід(?:ь|і|дю)(?![а-яіїєґ])/i, ind: /\btembaga\b/i, ar: /نحاس/, ru: /медн|(?:^|[^а-яё])мед(?:ь|и|ью)(?![а-яё])/i }
 };
 
 function dadosMotivoProva(e) {
@@ -355,6 +361,7 @@ function dadosInserirProva(e) {
   if (e.texto.de !== undefined) texto.de = e.texto.de;
   if (e.texto.it !== undefined) texto.it = e.texto.it;
   if (e.texto.uk !== undefined) texto.uk = e.texto.uk;
+  if (e.texto.ru !== undefined) texto.ru = e.texto.ru;
   if (e.texto.ind !== undefined) texto.ind = e.texto.ind;
   if (e.texto.ar !== undefined) texto.ar = e.texto.ar;
   if (e.ensino === true) PROVA_ENSINO[e.cor] = { id: e.id, texto: texto };

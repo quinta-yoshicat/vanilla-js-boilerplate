@@ -1,6 +1,6 @@
 # Glossário do russo (русский)
 
-**Estado: partes 1 e 2 de 4 (língua DESLIGADA).** A parte 1 traduziu `TRANSLATIONS.ru` (todas as chaves de `js/i18n.js`, pela ordem do português), o Proteger, os capítulos, as visitas de `js/visitas.js` e as falas das encomendas. A parte 2 traduziu as 8 festas (`js/festas.js`), a Estrada (`js/estrada-dados.js`) e o Caderno (`js/caderno.js`), com o bloco `ru` logo a seguir ao `uk`. `dados/` chega na parte 3; a Enciclopédia e a língua ligada na parte 4. Os termos abaixo estão decididos e são fixos: usam-se sempre, em todas as partes (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia). Um termo novo de uma parte seguinte decide-se aqui primeiro, respeitando estas regras.
+**Estado: partes 1 a 3 de 4 (língua DESLIGADA).** A parte 1 traduziu `TRANSLATIONS.ru` (todas as chaves de `js/i18n.js`, pela ordem do português), o Proteger, os capítulos, as visitas de `js/visitas.js` e as falas das encomendas. A parte 2 traduziu as 8 festas (`js/festas.js`), a Estrada (`js/estrada-dados.js`) e o Caderno (`js/caderno.js`), com o bloco `ru` logo a seguir ao `uk`. A parte 3 traduziu `dados/` (visitas, níveis, histórias, capítulos, objetivos, palavras e provas; o campo `ru` logo a seguir ao `uk`). A Enciclopédia, as rimas e a língua ligada chegam na parte 4. Os termos abaixo estão decididos e são fixos: usam-se sempre, em todas as partes (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia). Um termo novo de uma parte seguinte decide-se aqui primeiro, respeitando estas regras.
 
 ## O código da língua: `ru`
 No jogo a língua chama-se **`ru`**: `state.lang = 'ru'`, `TRANSLATIONS.ru`, textos `{ pt, en, es, ..., ru }`, botão `btn-lingua-ru` («🇷🇺 Русский», com `data-i18n="lingua.ru"`, como os outros). `<html lang="ru">` (`HTML_LANG_DO_IDIOMA.ru`), datas em `ru-RU` (`LOCALE_DO_IDIOMA.ru`: «суббота, 12.10»). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`). A constante que liga e desliga a língua é `LINGUA_RU_ATIVA` (em `js/i18n.js`), hoje `false`: o botão está escondido, o jogo não aceita `ru` e um save com `ru` lê-se como português. Só se liga na parte 4.
@@ -273,7 +273,49 @@ Lugares (transcrição): Beira → Бейра, Mitrena → Митрена, Ponta
 ## Caderno dos Fygmos (parte 2)
 As páginas são escritas pelos Fygmos (masculinos): o passado de quem escreve usa-se normalmente («Я уже измерил», «Я изучил»). A carta da Adega começa «Дорогой YoshiCat:» (o YoshiCat é masculino e é chamado pelo nome) e assina «F. и F2.»; «P.S.» fica em latim. «3.ª tentativa» → «3-я попытка». A aguardente do Caderno é a da fortificação: «винный спирт».
 
-## Provas às cegas: cores e palavras proibidas (para a parte 3)
+## Dados (parte 3)
+Os textos de `dados/` levam o campo `ru` logo a seguir ao `uk`. O jogo aceita-o (texto não vazio, sem < > &) e guarda-o, mas nunca o exige; o texto publicado (pt, en, es) não muda. Os números são os do pt, com os séculos em numeração romana como em pt («в XII веке», «в XVI и XVII веках»); os anos dizem «году» («в 1980 году»). A sigla DOP fica em latim, como no ecrã das Palavras.
+
+- **Histórias:** quem fala é o YoshiCat (masculino: «я остался», «я его удержал»); com o Chizo, «Мы с Chizo…». «Abriu: …» é «Открыто: …», como na parte 1.
+- **Capítulos:** o objetivo é sempre «Открой 3 истории … в Энциклопедии.».
+- **Objetivos:** o ru traz o número do alvo em algarismos, e só esse («Сделай 3 компостные кучи…»); concorda à mão porque é fixo.
+- **Níveis:** «Мускат» + o lugar no genitivo (ou invariável): Мускат Аррабиды, Мускат Саду, Мускат Палмелы, Мускат Азейтана, Мускат Сезимбры, Мускат Сетубала, Мускат Алкасера, Мускат Компорты, Мускат Монтаду, Мускат Поэта, Мускат Фаваюша, Мускат Алту-Дору, Мускат Рабелу.
+- **Palavras da Quinta:** o ecrã já mostra a palavra portuguesa; a explicação não a repete, nem em latim nem transcrita (salvo onde o pt a repete: «алвара режиу»). A primeira letra segue o pt (maiúscula ou minúscula).
+
+| Português | Russo |
+|---|---|
+| Serra da Arrábida | горы Аррабиды |
+| Reserva da Biosfera / UNESCO | биосферный заповедник / ЮНЕСКО |
+| Reserva Natural; Zona Húmida de Importância Internacional (Ramsar) | природный заповедник; водно-болотное угодье международного значения (Рамсарская конвенция) |
+| golfinhos / roaz | дельфины (a palavra «roaz»: крупный дельфин) |
+| castelo / mouros / Ordem de Santiago | замок / мавры / Орден Сантьягу |
+| D. Sancho I / D. Afonso Henriques | король Саншу I / король Афонсу Энрикеш |
+| Hermenegildo Capelo, Roberto Ivens | Эрменежилду Капелу, Роберту Ивенс |
+| pousada | поузада (declina-se: «стал поузадой») |
+| Forte de São Filipe / Filipe II de Espanha | форт Сан-Филипе / Филипп II Испанский |
+| Tróia / Comporta / Mondego / Tejo | Троя / Компорта / Мондегу / Тежу |
+| salinas / salineiro / redura / marnoto | солеварни / солевар / редура / марноту |
+| montado / sobreiro / tiragem (tirada) | монтаду / пробковый дуб / съём (снятие коры) |
+| Assobiador (sobreiro de Águas de Moura) | Ассобиадор (Агуаш-де-Моура) |
+| Casa Bocage / Manuel Maria Barbosa du Bocage | Дом Бокаже / Мануэл Мария Барбоза ду Бокаже |
+| Lisboa / Macau / Porto | Лиссабон / Макао / Порту |
+| Douro / Alto Douro / Favaios | Дору / Алту-Дору / Фаваюш (decl.: «Фаваюша») |
+| Moscatel de Alexandria / Moscatel Galego Branco (castas) | Мускат Александрийский / Мускат Галегу Бранку |
+| miradouro / marco de pedra | смотровая площадка / каменный столб |
+| barco rabelo / pipas / vela quadrada | лодка рабелу / бочки / прямой парус |
+| arroz malandro / arroz de marisco / de tamboril | рис маландру / рис с морепродуктами / с морским чёртом |
+| lagar de azeite (maquia, galga, seira) | маслодавильня (a «Давильня» é só a do vinho) |
+| maquia | макия (a paga em azeite) |
+| alvará régio | алвара режиу |
+| azeite / azeitona | оливковое масло / оливки |
+| coalho / soro / cardo | закваска / сыворотка / чертополох |
+| colmeia / néctar / apicultor | улей / нектар / пчеловод |
+| colhereiro | колпица |
+| flor de sal / cristalizador | цветок соли / кристаллизационный бассейн |
+| bacelo / pousio / souto / pinhal / regadio | саженец / пар / каштановая роща / сосновый лес / орошаемая земля |
+| vinho generoso / torna-viagem | крепкое вино / вино, вернувшееся из плавания |
+
+## Provas às cegas: cores e palavras proibidas
 A descrição de uma prova **nunca diz o nome da cor**, não tem **números**, não fala em **Fygmo** e não usa **palavras de tempo**. Só a linha que ensina uma cor diz a sua.
 
 Nomes das cores (raízes recusadas na descrição):
@@ -298,3 +340,6 @@ Palavras de tempo recusadas (palavra inteira, em todos os casos, singular e plur
 
 ## Termos decididos na parte 2 (resumo)
 Рождество, Консоада, Полуночная месса, Болу-Рей (não se declina), боб, цукаты, Сладости Усадьбы, Карнавал, Шествие, Костюмы, ряженый, Пепельная среда, Пасха, Фолар, засахаренный миндаль, День волхвов, Жанейраш, Народные праздники святых, святой Антоний / Иоанн / Пётр, Манжерику, четверостишие, жёлудь, Сардиньяда, Арраял, костёр, Ярмарка Сантьягу, день святого Иакова, прилавок, изделие мастера, Праздник сбора винограда в Палмеле, повозка, свежее сусло, Королева сбора винограда, «Сеньор X / Сеньора X» para os vizinhos, os 13 bens da Estrada, «Награды удваиваются», «Ничего не потеряно».
+
+## Termos decididos na parte 3 (resumo)
+Мускат + lugar nos níveis (Мускат Аррабиды … Мускат Рабелу), горы Аррабиды, биосферный заповедник, поузада, Ассобиадор, алвара режиу, маслодавильня, Фаваюш, Алту-Дору, рабелу, Мускат Александрийский, Мускат Галегу Бранку, «Открой 3 истории … в Энциклопедии», «Открыто: …», as provas às cegas (Молодое / Золотистое / Янтарное / Медное na linha que ensina; sem palavras de tempo, números nem Fygmo).
