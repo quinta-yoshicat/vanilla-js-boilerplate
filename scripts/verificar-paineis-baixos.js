@@ -121,7 +121,7 @@ function suite(fontes) {
     const semCenario = function (x) { return normal(semCenarioSo(x).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*moinho-mare[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-azeitao[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-sesimbra[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-palmela[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-alcacer[^{}]*\{[^{}]*\}/g, '').replace(/[^{}]*mesa-montado[^{}]*\{[^{}]*\}/g, '')); };
     // E os tipos de letra (@font-face: o cirílico da Nunito, para o ucraniano), que não mexem no tamanho de nada.
     const semFontes = function (x) { return x.replace(/@font-face\s*\{[^{}]*\}/g, ''); };
-    // E o layout RTL (árabe, parte 0): as regras só de RTL ([dir="rtl"], :lang(ar)) saem, e no master trocam-se as propriedades
+    // E o layout RTL (árabe, parte 0): as regras só de RTL ([dir="rtl"], :lang(ar)) saem (e as :lang(hi) da fonte do hindi), e no master trocam-se as propriedades
     // físicas pelas lógicas que as substituíram, uma a uma (em LTR dão o mesmo). Os comentários não contam. Se o master já
     // estiver em lógico, as trocas não acham nada e a comparação fica a de sempre.
     const RTL_TROCAS = [
@@ -145,9 +145,9 @@ function suite(fontes) {
     ];
     const semComentarios = function (x) { return x.replace(/\/\*[\s\S]*?\*\//g, ''); };
     // As regras só de RTL saem dos DOIS lados (o master também as tem desde a parte 0 do árabe).
-    const semRegrasRtl = function (x) { return normal(semComentarios(x)).replace(/[^{}]*(\[dir="rtl"\]|:lang\(ar\))[^{}]*\{[^{}]*\}/g, ''); };
+    const semRegrasRtl = function (x) { return normal(semComentarios(x)).replace(/[^{}]*(\[dir="rtl"\]|:lang\((?:ar|hi)\))[^{}]*\{[^{}]*\}/g, ''); };
     const rtlMaster = function (x) { let r = semRegrasRtl(x); RTL_TROCAS.forEach(function (t) { r = r.split(t[0]).join(t[1]); }); return r; };
-    ok(semCenario(semProva(semFontes(rtlMaster(M.fora)))) === semCenario(semProva(semFontes(semRegrasRtl(fora)))), '(c) o CSS de fora do bloco é igual ao do master (origin/master), tirando o layout RTL (propriedades lógicas, regras [dir="rtl"] e :lang(ar)), os @font-face e as regras da Prova às cegas, da «Rima do dia», do «Ver cenário», da «Mesa do Sado», da «Mesa de Azeitão», da «Mesa de Sesimbra», da «Mesa de Palmela», da «Mesa de Alcácer», da «Mesa do Montado» e do «Moinho de Maré»');
+    ok(semCenario(semProva(semFontes(rtlMaster(M.fora)))) === semCenario(semProva(semFontes(semRegrasRtl(fora)))), '(c) o CSS de fora do bloco é igual ao do master (origin/master), tirando o layout RTL (propriedades lógicas, regras [dir="rtl"] e :lang(ar)), as regras :lang(hi) do hindi, os @font-face e as regras da Prova às cegas, da «Rima do dia», do «Ver cenário», da «Mesa do Sado», da «Mesa de Azeitão», da «Mesa de Sesimbra», da «Mesa de Palmela», da «Mesa de Alcácer», da «Mesa do Montado» e do «Moinho de Maré»');
     ok(semCenarioSo(fora) !== fora || !/cenario/.test(fora), '(c) (as regras do «Ver cenário» saem mesmo da comparação)');
     ok(semCenario(fora) !== semCenarioSo(fora) || !/mesa-sado/.test(fora), '(c) (as regras da «Mesa do Sado» saem mesmo da comparação)');
     ok(!/moinho-mare/.test(fora) || semCenario(fora) !== semCenarioSo(fora).replace(/[^{}]*mesa-sado[^{}]*\{[^{}]*\}/g, ''), '(c) (as regras do «Moinho de Maré» saem mesmo da comparação)');

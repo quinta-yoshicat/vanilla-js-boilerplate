@@ -49,7 +49,7 @@ const botao = html.match(/<button[^>]*data-i18n="lingua\.ind"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Bahasa Indonesia» (lingua.ind) no ecrã Escolher Língua');
 ok(botao && /selecionarLingua\('ind'\)/.test(botao[0]) && /id="btn-lingua-ind"/.test(botao[0]), 'o botão «Bahasa Indonesia» devia ter id btn-lingua-ind e chamar selecionarLingua(\'ind\')');
 ok(!/selecionarLingua\('id'\)|data-i18n="lingua\.id"|btn-lingua-id"/.test(html), 'o código da língua no index.html é ind, nunca id');
-ok((html.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru), todos visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi; o do hi escondido até à parte 4 do hindi), 11 visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk", "ind"].every(function (l) { return TRANSLATIONS[l]["lingua.ind"] === "🇮🇩 Bahasa Indonesia"; })'), 'lingua.ind devia existir em pt, en, es, fr, de, it, uk e ind');
 
 // a) desligada; e «id» nunca é uma língua (colidia com o campo id das entradas)
@@ -106,7 +106,8 @@ if (ativa === true) {
     });
   };
   // Todas as letras que os textos ind usam de facto (sem os emojis, que vêm da fonte do sistema).
-  const textosInd = JSON.stringify(ev('TRANSLATIONS.ind')) + JSON.stringify(ev('ENCYCLOPEDIA_ENTRIES.ind')) + JSON.stringify(ev('RIMAS.map(function (r) { return r.ind; })'));
+  // (sem a chave lingua.hi: o nome do hindi escreve-se em Devanagari, com as fontes do sistema)
+  const textosInd = JSON.stringify(ev('(function () { const o = Object.assign({}, TRANSLATIONS.ind); delete o["lingua.hi"]; return o; })()')) + JSON.stringify(ev('ENCYCLOPEDIA_ENTRIES.ind')) + JSON.stringify(ev('RIMAS.map(function (r) { return r.ind; })'));
   const letras = new Set(Array.from('Bahasa Indonesia' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz’«»…—' + textosInd.replace(/[^\p{L}’«»…—]/gu, '')));
   const falta = Array.from(letras).filter(function (ch) { return !cobre(ch); });
   ok(falta.length === 0, 'a Nunito do jogo devia cobrir as letras dos textos em indonésio (falta: ' + falta.join('') + ')');
@@ -180,7 +181,7 @@ if (ind) {
   ok(faltam.length === 0, 'TRANSLATIONS.ind devia ter todas as chaves de it; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
   ok(Object.keys(ind).join() === chavesIt.join(), 'TRANSLATIONS.ind devia ter as chaves pela mesma ordem que it');
   // Chaves que podem ficar iguais a pt (nomes próprios, símbolos, nomes das línguas).
-  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|nivel\.label|visita\.nome\.(marisa|henrique)|perfil\.diag\.(nada|o\.nuvem)|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind|ru))$/;
+  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|nivel\.label|visita\.nome\.(marisa|henrique)|perfil\.diag\.(nada|o\.nuvem)|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind|ru|hi))$/;
   Object.keys(ind).forEach(function (k) {
     if (pt[k] === undefined) return;
     ok(marc(ind[k]) === marc(pt[k]), 'a chave ' + k + ' em ind devia ter os mesmos {marcadores} que pt');
@@ -336,7 +337,7 @@ function constDe(ficheiro, nome) {
   });
   ok(faltasParte1.length === 0, 'textos das partes 1 a 3 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
   ok(completo.faltas.length === 0 && faltasLidas.length === 0, 'textos com fr e sem ind (nada pode faltar): ' + completo.faltas.concat(faltasLidas).slice(0, 8).join('; '));
-  ok(chavesInd.size === 667 && chavesFr.length === 667, 'TRANSLATIONS.ind devia ter as 667 chaves de fr (tem ' + chavesInd.size + ' de ' + chavesFr.length + ')');
+  ok(chavesInd.size === 668 && chavesFr.length === 668, 'TRANSLATIONS.ind devia ter as 668 chaves de fr (tem ' + chavesInd.size + ' de ' + chavesFr.length + ')');
   if (process.env.ID_COMPLETO_VERBOSO) {
     console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ind: ' + chavesInd.size + '; sem ind: ' + completo.faltas.length);
     const grupos = {};

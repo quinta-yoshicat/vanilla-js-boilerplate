@@ -1,0 +1,200 @@
+# Glossário do hindi (हिन्दी)
+
+**Estado: parte 1 de 4 (língua DESLIGADA, `LINGUA_HI_ATIVA = false`, à espera de revisão por uma pessoa que fale hindi).** A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Faltam as festas, a Estrada, o Caderno, `dados/` e a Enciclopédia (partes 2 a 4); a língua liga-se só na parte 4. Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
+
+## O código da língua: `hi`
+No jogo a língua chama-se **`hi`**: `state.lang = 'hi'`, `TRANSLATIONS.hi`, textos `{ pt, en, es, ..., hi }`, botão `btn-lingua-hi` («🇮🇳 हिन्दी», com `data-i18n="lingua.hi"`, como os outros; o nome da língua escreve-se «हिन्दी», a grafia pedida para o botão, mesmo sendo exceção à regra do anusvara abaixo). `<html lang="hi">` (`HTML_LANG_DO_IDIOMA.hi`), datas em **`hi-IN-u-nu-latn`** (`LOCALE_DO_IDIOMA.hi`): algarismos ocidentais e calendário gregoriano, com os meses e os dias em hindi («शनिवार, 10 अक्टूबर 2026»; nas encomendas «शनिवार, 10/10»; meses जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`), e os nomes em letras latinas não se isolam (isso é só do árabe). A constante que liga e desliga a língua é `LINGUA_HI_ATIVA` (em `js/i18n.js`), hoje `false`: o botão fica escondido, o jogo recusa `hi` e um save com `hi` lê-se como português, sem ser reposto.
+
+**Fonte**: não há fonte Devanagari em `assets/fontes/` e nesta parte não se descarregou nenhuma (não se inventam fontes). O `:lang(hi)` do `index.html` usa a Nunito para as letras latinas (YoshiCat, Fygmo II, números) e as fontes Devanagari do sistema: 'Noto Sans Devanagari' (Android, Linux), 'Nirmala UI' e 'Mangal' (Windows), sans-serif. `letter-spacing: 0` (as letras ligam-se pela linha de cima, a shirorekha) e entrelinha 1.6 nos textos, porque as matras (sinais por cima e por baixo das letras) ficam cortadas com entrelinha curta. O teste avisa (não falha) enquanto faltar uma fonte Devanagari própria.
+
+## Regras
+- **Hindi padrão moderno, simples e claro**, para crianças e adultos. Sem urdu pesado nem sânscrito pesado: as palavras que os falantes usam no dia a dia («पानी», «ख़ुशबू», «इंतज़ार», «शुक्रिया», «कोशिश»). Palavras inglesas já correntes em hindi servem quando são a palavra comum: «बोतल», «वाइन», «ब्रांडी», «ऑर्डर», «प्रोफ़ाइल», «सेटिंग्स», «क्लाउड», «टेस्ट मोड», «बोनस», «कार्ड», «केक».
+- **Tratamento do jogador: «आप»** (respeitoso): imperativo em «-इए» («कीजिए», «दीजिए», «बनाइए», «आइए»), «आपका/आपकी», «आपके पास», «आपको … चाहिए».
+- **Sem género dirigido ao jogador.** O hindi marca o género no verbo e no particípio que concordam com o sujeito: «आप गए/गई», «आप करते/करती हैं», «आप कर रहे/रही हैं», «आप करेंगे/करेंगी», «आप कर सकते/सकती हैं». Nas frases para quem joga nunca se usam. Em vez disso:
+  - passado com «ने», que concorda com a coisa e não com a pessoa: «आपने अपनी एक वाइन चखी», «आपने बोतलें घुमाईं», «आपने 1 नमक दिया»;
+  - passiva ou impessoal: «आज अंगूर कुचले जा चुके हैं», «आज मेज़ सजाई जा चुकी है», «अब पानी छोड़ा जा सकता है», «कुछ ख़र्च नहीं होता»;
+  - «आपको … मिला/चाहिए» e «आपके पास … है»: «आपको विश्वकोश में एक नया कार्ड मिला», «{n} अंगूर चाहिए»;
+  - imperativo respeitoso nos botões e objetivos: «मिट्टी खोदिए», «बोतल बनाइए»; nome de ação nos botões curtos: «वाइन का आसवन», «खोई का आसवन»; conjuntivo neutro: «अभी बोतल में भरें, तो …»;
+  - títulos e conquistas dizem a qualidade, não a pessoa: «जिज्ञासा» (Curioso), «समझदारी» (Sábio), «मुश्कातेल के इतिहास की रखवाली» (Guardião), «भरोसेमंद सप्लाई» (Fornecedor de confiança). O «anfitrião generoso» do Dr. Henrique é «दिलदार मेज़बानी». «Ganhaste» diz-se «जीत आपकी»; «subiste ao nível» diz-se «नया स्तर».
+- **As personagens têm género**: YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim e o Dr. Henrique são masculinos, a Marisa feminina; nas falas delas o verbo concorda normalmente («मैं थका हुआ हूँ», «मैं कहती हूँ»). Quem fala numa fala «geral» (sem personagem) não tem género: «मुझे इंतज़ार रहेगा». O YoshiCat trata o Chizo por «तुम» (são amigos; só em `ronda.pedido` e `ronda.saiu`); o jogador é sempre «आप». Os mais velhos e o Dr. Henrique, na 3.ª pessoa, levam o plural de respeito («डॉक्टर एनरीक कहते हैं»).
+- **Plurais com {n}.** O substantivo hindi não muda com o número no singular/plural direto de muitos nomes (अंगूर), mas muda noutros e no oblíquo («बोतल/बोतलें/बोतलों», «बूँद/बूँदें», «मुहर/मुहरें»), e o verbo também concorda. Nunca se escreve um substantivo variável nem um verbo concordado colado a `{n}`. Usam-se construções que servem para qualquer número:
+  - rótulo com dois pontos: «बोतलें: {n}», «ले जाने के लिए बोतलें: {n}», «पहुँचाए गए ऑर्डर: {n}», «आज की बिक्री: {n}»;
+  - prémios: **«प्रतिष्ठा +{n}», «अंगूर +{n}», «बूँदें +{n}»** (o nome primeiro, o número depois);
+  - «अंगूर» é invariável no caso direto: «{n} अंगूर चाहिए», «{n} अंगूर देकर बदलिए» servem para qualquer número (nunca «{n} अंगूरों»);
+  - «3 में से {n} सही», «राउंड {n} (3 में से)», «पंक्ति {n} (3 में से)».
+  - Números fixos escritos no texto (1, 3, 5, 6, 10, 30, 100) concordam à mão: «5 बोतलें», «100 बूँदें», «6 घंटे».
+- **Os {marcadores} são os do português**, sem acrescentar nem tirar. Nas chaves de `js/i18n.js` os símbolos «—», «·», «×», «…», «+», «%», as aspas «» e os emojis só aparecem onde o português os tem, pela mesma ordem (o teste compara-os chave a chave). «1.ª vez» escreve-se «1ली बार» (com o algarismo do português).
+- **Pontuação**: o fim de frase é o **danda «।»** (nunca «.» depois de uma letra Devanagari), sem espaço antes; «?» e «!» normais; vírgula «,»; dois pontos «:»; «...» e «…» onde o português os tem. Sem abreviaturas com ponto: «डॉक्टर», nunca «डॉ.».
+- **Aspas (decidido): «»**, como o português (o teste compara-as com o português chave a chave). Onde o português usa aspas direitas (Proteger: "quem está aí?") passam a «» («कौन है?»). Nunca " “ ” nem ' ’.
+- **Algarismos ocidentais (0 a 9), nunca os devanagari (०१२३४५६७८९)**; os números (datas, hectares, percentagens, quantidades) são os do português.
+- **Ortografia (decidida, uma forma só)**:
+  - **nukta sempre** nos sons de origem persa ou inglesa: ज़ (ज़रूर, ज़्यादा, इंतज़ार, दरवाज़ा), फ़ (फ़ार्म, फ़सल), ख़ (ख़ास, ख़ाली, ख़र्च), ग़ (बाग़, ग़लत), क़ (क़दम, क़िला). E ड़/ढ़ (पड़ोसी, बढ़त) são sempre letras com ponto, diferentes de ड/ढ;
+  - **anusvara «ं»** para o nasal antes de consoante (अंगूर, घंटा, ठंड, संग्रह, अंदर), nunca a meia letra (ङ्, ञ्, ण्, न्, म्) nesses casos; a única exceção é o nome da língua no botão, «हिन्दी»;
+  - **chandrabindu «ँ»** na vogal nasal sem sinal por cima da linha (हाँ, पहुँच, बूँद, ताँबई, सूँघ, यहाँ); com sinal por cima passa a ponto (में, हैं, नहीं, बोतलें);
+  - «ए/ये»: verbos em «-ए» (गए, लिए, चाहिए, आइए), nunca «गये/लिये».
+- **Vinho e aguardente** falam-se sem rodeios, como nas outras línguas: «वाइन», «ब्रांडी», «जाम उठाना» (brindar). **Aguardente: nunca «grappa»/«ग्रैपा»** (nome protegido italiano).
+- **Porcos e vacas**: o jogo tem porcos (Fygmo e Fygmo II, «सूअर») e vinho; trata-se tudo com naturalidade. Nada de piadas sobre vacas («गाय»); o queijo é «पनीर» (nunca «चीज़», que se confunde com «coisa»).
+- **Letras**: Devanagari, mais as letras latinas dos nomes que ficam em latim (YoshiCat, Fygmo, Fygmo II, Chizo, Telegram, state.js, yc_state_*, /apagar). Nunca uma palavra com letras latinas e Devanagari misturadas: o nome latino separa-se da palavra hindi por um espaço («Fygmo II ने», «Chizo को», «YoshiCat।»), e assim a frase não se parte (o hindi é LTR como o latim; o teste confirma que nenhum nome fica colado a uma letra Devanagari).
+
+## Nomes que não se traduzem (em letras latinas)
+As personagens inventadas do jogo ficam **em letras latinas e não se declinam**: a pospositiva hindi vem a seguir, separada por espaço.
+
+| Português | Hindi | Nota |
+|---|---|---|
+| YoshiCat | YoshiCat | «YoshiCat और मुश्कातेल फ़ार्म» |
+| Fygmo | Fygmo | «Fygmo गुच्छों को नाप रहा है» |
+| Fygmo II | Fygmo II | **nunca «Fygmo 2»** nem «Fygmo दूसरा» |
+| Chizo | Chizo | «Chizo को भेजिए», «Chizo की गश्त» |
+| os Fygmos | Fygmo | «Fygmo की कॉपी» (Caderno dos Fygmos) |
+
+## Nomes portugueses: transcrição Devanagari (regra única)
+As palavras portuguesas que ficam (nomes de lugar, pessoas, comidas e bebidas típicas) escrevem-se em Devanagari **pela pronúncia de Portugal**, sempre da mesma maneira:
+- «o» átono e final → **उ** (Sado → सादु, marnoto → मार्नोतु); «e» átono final cai (Henrique → एनरीक, Bocage → बुकाज़);
+- «s/z» no fim da sílaba ou da palavra → **श** (Janeiras → ज़ानेइराश, Mourisca → मोरिश्का, filhós → फ़िल्योश); «s» entre vogais → **ज़** (Marisa → मारीज़ा);
+- «j» e «g» antes de e/i (som de «já») → **ज़** (Jeropiga → ज़ेरुपिगा, Janeiras → ज़ानेइराश, Bocage → बुकाज़);
+- «ch» e «x» → **श**; «lh» → **ल्य** (filhós → फ़िल्योश); «nh» → **न्य** (São Martinho → साउँ मार्तिन्यु, Sardinhada → सार्दिन्यादा);
+- «ão» → **आउँ** (Azeitão → अज़ेइताउँ, Castelão → काश्तेलाउँ, São → साउँ); «im» final → **ईं** (Valentim → वालेंतीं, Joaquim → ज़ुआकीं); «ei» → **एइ** (Bolo-Rei → बोलु-रेइ);
+- «r» e «rr» → **र** (sem distinção); «u» → **उ**; o acento não se marca.
+
+| Português | Hindi |
+|---|---|
+| Consoada | कोंसुआदा |
+| Bolo-Rei | बोलु-रेइ |
+| Folar | फ़ुलार |
+| Manjerico | मंज़ेरिकु |
+| Sardinhada | सार्दिन्यादा |
+| Arraial | अराइयाल |
+| Janeiras | ज़ानेइराश |
+| Jeropiga | ज़ेरुपिगा |
+| rabanadas | राबानादाश |
+| filhós | फ़िल्योश |
+| água-pé | आगुआ-पे |
+| marnoto | मार्नोतु |
+| redura | रेदुरा |
+| desbóia | देज़बोया |
+| entrecasco | एंत्रेकाश्कु |
+| maquia | माकिया |
+| Setúbal | सेतुबाल |
+| Sado | सादु |
+| Arrábida | अराबिदा |
+| Azeitão | अज़ेइताउँ |
+| Sesimbra | सेज़िंब्रा |
+| Palmela | पालमेला |
+| Alcácer | आलकासेर |
+| Montado | मोंतादु |
+| Mourisca (Moinho de Maré da) | मोरिश्का (की ज्वार-चक्की) |
+| Livramento | लिव्रामेंतु |
+| Casa Bocage | कासा बुकाज़ |
+| São Martinho | साउँ मार्तिन्यु |
+| Alentejo / Rafeiro do Alentejo | आलेंतेज़ु / रफ़ेइरु दु आलेंतेज़ु (नस्ल का कुत्ता) |
+| Castelão (casta) | काश्तेलाउँ |
+| arroz carolino | कारोलिनु चावल |
+| Moscatel | मुश्कातेल |
+| Moscatel Roxo | मुश्कातेल रोशु |
+| Moscatel Graúdo | मुश्कातेल ग्राउदु |
+
+## Lugares e recursos da Quinta
+| Português | Hindi | Nota |
+|---|---|---|
+| Quinta | फ़ार्म | «मुश्कातेल फ़ार्म» (A Quinta do Moscatel) |
+| Vinha | अंगूर-बाग़ | sempre com hífen |
+| Adega | वाइनरी | |
+| Cave | तहख़ाना | |
+| Cave de Reserva | रिज़र्व तहख़ाना | |
+| Reserva / Reserva Especial | रिज़र्व / ख़ास रिज़र्व | masculino («आपका {cor} रिज़र्व») |
+| Lagar | लागार | o tanque de pedra onde se pisam as uvas |
+| Câmara (de Provadores) | चखने का कमरा / चखने वालों का कमरा | |
+| Cepa Roxa | बैंगनी बेल | |
+| Loja da Quinta | फ़ार्म की दुकान | |
+| Despensa | भंडार | |
+| Estrada | सड़क | |
+| Explorar | खोज | |
+| Proteger (a Quinta) | (फ़ार्म की) रखवाली | |
+| Enciclopédia do Moscatel | मुश्कातेल विश्वकोश | entrada = प्रविष्टि; ficha = कार्ड |
+| Caderno dos Fygmos | Fygmo की कॉपी | página = पन्ना |
+| Rima do dia | आज की तुकबंदी | verso = पंक्ति; rimar = तुक मिलना |
+| Palavras da Quinta | फ़ार्म के शब्द | |
+| Prova às cegas | बिन देखे चखना | prova (com o Dr. Henrique) = चखाई |
+| Uvas | अंगूर | invariável no caso direto |
+| Gotas | बूँदें | «बूँदें +{n}» |
+| Reputação | प्रतिष्ठा | **«प्रतिष्ठा +{n}»** sempre |
+| Garrafas | बोतलें | «बोतलें: {n}» |
+| Conhecimento | ज्ञान | |
+| Resíduos (orgânicos) | (जैविक) कचरा | |
+| Adubo (orgânico) | (जैविक) खाद | |
+| Compostagem | कंपोस्ट | |
+| Selos | मुहरें | |
+| Nível | स्तर | |
+| Capítulo | अध्याय | |
+| Conquistas | उपलब्धियाँ | Livro de Conquistas = उपलब्धियों की किताब |
+| Coleção | संग्रह | |
+| Encomenda | ऑर्डर | entregar = पहुँचाना |
+| Visita (personagem) | मेहमान | |
+| Oferta / oferecer | भेंट / भेंट करना | «{nome} भेंट दी: {bem}» |
+| Festa | त्योहार | |
+| Vindima | अंगूर-तुड़ाई | colher = तोड़ना |
+| Videira, cepa | बेल | |
+| Cacho | गुच्छा | bago = दाना |
+| Bacelos | नई क़लमें | |
+| Poda | छँटाई | |
+| Estacas | खूँटे | |
+| Estação do ano | ऋतु | inverno सर्दी, primavera वसंत, verão गर्मी, outono पतझड़ |
+| Tempo (meteorologia) | मौसम | nevoeiro कोहरा, trovoada गरज-तूफ़ान, granizo ओले |
+| Míldio / oídio | डाउनी मिल्ड्यू / पाउडरी मिल्ड्यू | os nomes que os viticultores usam |
+| Moinho de maré / comporta | ज्वार-चक्की / जल-फाटक | tanque = हौज़ |
+| Mesa (pôr a mesa) | मेज़ (मेज़ सजाना) | «सादु की मेज़» |
+| queijo | पनीर | nunca «चीज़» |
+| sal / mel | नमक / शहद | |
+| choco / ostra | कटलफ़िश / सीप | |
+| peixe-espada preto | काली तलवार-मछली | |
+| pinhão / pinhas | चिलगोज़े / चीड़ के शंकु | |
+| cortiça / rolha | कॉर्क / कॉर्क की डाट | sobreiros = कॉर्क ओक के पेड़ |
+| torta de Azeitão | अज़ेइताउँ का रोल केक | |
+| ervas da Arrábida | अराबिदा की जड़ी-बूटियाँ | molho = गुच्छा |
+
+## Vinho e destilação
+| Português | Hindi | Nota |
+|---|---|---|
+| vinho | वाइन | feminino («वाइन चखी») |
+| Moscatel (o vinho) | मुश्कातेल | masculino |
+| aguardente (vínica) | (अंगूरी) ब्रांडी | o recurso curto «Vínica» = «ब्रांडी»; nunca «grappa» |
+| bagaço | खोई | o que fica depois de pisar e prensar (como a खोई da cana) |
+| bagaceira | बागासेइरा | feminino; a aguardente do bagaço, nome português mantido; conta-se em «गिलास» |
+| alambique | भभका | destilar = आसवन («वाइन का आसवन», «खोई का आसवन») |
+| prensa / prensar | कोल्हू / पेरना | |
+| pisar as uvas | अंगूर (पैरों से) कुचलना | |
+| fortificar | ब्रांडी मिलाना | |
+| lote | खेप | |
+| engarrafar | बोतल में भरना | |
+| rodar as garrafas | बोतलें घुमाना | |
+| barril, barrica | पीपा | |
+| brindar / brinde | जाम उठाना / जाम | «चियर्स!» |
+| provar / provador | चखना / चखने वाले | |
+| copo | गिलास | |
+
+## Pessoas
+| Português | Hindi | Nota |
+|---|---|---|
+| Sr. Valentim | सेन्योर वालेंतीं | enólogo = वाइन-विशेषज्ञ; «सेन्योर वालेंतीं को» (a quem) |
+| Marisa | मारीज़ा | trabalhadora da vindima = अंगूर तोड़ने वाली |
+| Dr. Henrique | डॉक्टर एनरीक | provador = वाइन चखने वाले; na prova, sem artigo: «डॉक्टर एनरीक» |
+| Sr. Joaquim | सेन्योर ज़ुआकीं | |
+| vizinhos | पड़ोसी | |
+
+## Provas às cegas: cores e palavras proibidas
+Para a parte 3 (as descrições das provas em `dados/`), já fixas aqui. As 4 cores do vinho na Cave são **nomes fixos**, iguais em todo o jogo; usam-se como rótulo («रंग: सुनहरा», ««{cor}» या उससे गहरा») e com «रिज़र्व» (masculino), por isso nunca mudam de forma:
+
+| Cor | Hindi |
+|---|---|
+| Jovem | युवा |
+| Dourado | सुनहरा |
+| Âmbar | एंबर |
+| Cobre | ताँबई |
+
+Numa descrição de prova:
+- **nunca o nome da cor** (युवा, सुनहरा/सुनहरी/सुनहरे, एंबर, ताँबई/ताँबा), nem algarismos, nem Fygmo;
+- **nunca palavras de tempo**, em nenhuma forma (singular, plural, oblíquo, com ou sem nukta, com prefixos e sufixos comuns): **दिन** (दिनों, दिनभर, दैनिक), **घंटा/घण्टा** (घंटे, घंटों), **साल/वर्ष** (सालों, बरस, बरसों, वर्षों, सालाना, वार्षिक), **महीना/माह** (महीने, महीनों, मासिक), **सप्ताह/हफ़्ता/हफ्ता** (हफ़्ते, हफ़्तों, साप्ताहिक).
+- Ortografia fixa nas provas como no resto: «हफ़्ता» com nukta, «घंटा» com anusvara; o teste da parte 3 procura as duas grafias (हफ़्ता/हफ्ता, घंटा/घण्टा) para que nenhuma escape.
+
+## Termos decididos na parte 1 (resumo)
+फ़ार्म (Quinta) · अंगूर-बाग़ (Vinha) · वाइनरी (Adega) · तहख़ाना (Cave) · रिज़र्व (Reserva) · लागार (Lagar) · चखने का कमरा (Câmara) · बैंगनी बेल (Cepa Roxa) · भंडार (Despensa) · सड़क (Estrada) · खोज (Explorar) · रखवाली (Proteger) · प्रतिष्ठा (Reputação) · बूँदें (Gotas) · अंगूर (Uvas) · बोतलें (Garrafas) · ज्ञान (Conhecimento) · मुहरें (Selos) · स्तर (Nível) · ऑर्डर (Encomenda) · मेहमान (Visita) · त्योहार (Festa) · अंगूर-तुड़ाई (Vindima) · खोई (Bagaço) · बागासेइरा (Bagaceira) · ब्रांडी (Aguardente) · भभका (Alambique) · पनीर (Queijo) · मुश्कातेल / मुश्कातेल रोशु (Moscatel / Moscatel Roxo) · युवा, सुनहरा, एंबर, ताँबई (as 4 cores) · «आप» e imperativo «-इए» · danda «।» · aspas «» · algarismos 0 a 9.
