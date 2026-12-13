@@ -1,6 +1,6 @@
 # Glossário do russo (русский)
 
-**Estado: parte 1 de 4 (textos base, língua DESLIGADA).** Esta parte traduz `TRANSLATIONS.ru` (todas as chaves de `js/i18n.js`, pela ordem do português), o Proteger, os capítulos, as visitas de `js/visitas.js` e as falas das encomendas. Festas, Estrada, Caderno e `dados/` chegam nas partes 2 e 3; a Enciclopédia e a língua ligada na parte 4. Os termos abaixo estão decididos e são fixos: usam-se sempre, em todas as partes (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia). Um termo novo de uma parte seguinte decide-se aqui primeiro, respeitando estas regras.
+**Estado: partes 1 e 2 de 4 (língua DESLIGADA).** A parte 1 traduziu `TRANSLATIONS.ru` (todas as chaves de `js/i18n.js`, pela ordem do português), o Proteger, os capítulos, as visitas de `js/visitas.js` e as falas das encomendas. A parte 2 traduziu as 8 festas (`js/festas.js`), a Estrada (`js/estrada-dados.js`) e o Caderno (`js/caderno.js`), com o bloco `ru` logo a seguir ao `uk`. `dados/` chega na parte 3; a Enciclopédia e a língua ligada na parte 4. Os termos abaixo estão decididos e são fixos: usam-se sempre, em todas as partes (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia). Um termo novo de uma parte seguinte decide-se aqui primeiro, respeitando estas regras.
 
 ## O código da língua: `ru`
 No jogo a língua chama-se **`ru`**: `state.lang = 'ru'`, `TRANSLATIONS.ru`, textos `{ pt, en, es, ..., ru }`, botão `btn-lingua-ru` («🇷🇺 Русский», com `data-i18n="lingua.ru"`, como os outros). `<html lang="ru">` (`HTML_LANG_DO_IDIOMA.ru`), datas em `ru-RU` (`LOCALE_DO_IDIOMA.ru`: «суббота, 12.10»). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`). A constante que liga e desliga a língua é `LINGUA_RU_ATIVA` (em `js/i18n.js`), hoje `false`: o botão está escondido, o jogo não aceita `ru` e um save com `ru` lê-se como português. Só se liga na parte 4.
@@ -179,12 +179,99 @@ Maiúsculas como em português (Consoada, Bolo-Rei, Folar… com maiúscula; jer
 | `{nome}` no nominativo (`visita.nome.*`) | nunca depois de uma preposição que pede outro caso: «Заказ ({nome})», «Сегодня в Усадьбе: {nome}» |
 | `{dia}` (data `ru-RU`, «суббота, 12.10») | nunca depois de «до»: «Срок: {dia}» |
 
-## Festas (só o que já aparece nesta parte; o resto decide-se na parte 2)
+## Festas (parte 2)
+Nas festas a opção certa de cada cena é a mesma do português (o mesmo índice); os {marcadores}, os números, os emojis, o travessão e as reticências são os do pt (as aspas direitas do pt passam a «»). As frases que dizem o que quem joga já fez ficam sem género: particípio que concorda com a coisa («Сегодня жеропига уже сделана», «Сегодня сардины уже пожарены», «Сувенир на сегодня уже куплен»), «уже позади» («Сегодняшнее шествие уже позади»), ou impessoal («На этот раз ошибка…», «Ночь прошла не так, как хотелось»). O fim de uma derrota é sempre «Ничего не потеряно.»; o da Fava (Reis) «Это ничего не стоило». Os Fygmos no plural são «оба Fygmo» (sem declinar).
+
 | Português | Russo |
 |---|---|
-| São Martinho | День святого Мартина |
-| castanhas | каштаны |
+| É … na Quinta! (faixa) | В Усадьбе … ! («В Усадьбе Рождество!») |
+| os prémios contam a dobrar | Награды удваиваются |
+| já feita hoje | сегодня уже сделано |
+| (Modo de teste: nada ficou gravado.) | (Тестовый режим: ничего не сохранено.) |
+| Voltar | Назад |
+| São Martinho / dia de São Martinho | День святого Мартина |
+| verão de São Martinho | лето святого Мартина |
+| castanhas / assador | каштаны / жаровня (o tabuleiro: противень) |
+| vinho novo | молодое вино (minúscula; não é a cor «Молодое») |
+| Natal | Рождество |
+| Consoada (ceia) / Missa do Galo | Консоада / Полуночная месса |
+| bacalhau | треска (сушёная треска) |
+| presépio | рождественский вертеп |
+| Bolo-Rei / bolo-rei | Болу-Рей / болу-рей (não se declina: «к болу-рей») |
+| fava (do bolo-rei) | боб |
+| frutas cristalizadas | цукаты |
+| Doces da Quinta | Сладости Усадьбы |
+| Carnaval / terça-feira de Carnaval / Quarta-feira de Cinzas | Карнавал / карнавальный вторник / Пепельная среда |
+| Corso | Шествие |
+| Fantasias | Костюмы |
+| mascarado / Quem Está Mascarado? | ряженый / Кто под маской? |
+| Páscoa / domingo de Páscoa | Пасха / пасхальное воскресенье |
+| Folar | Фолар (declina-se: «рядом с фоларом») |
+| Amêndoas | Миндаль (засахаренный миндаль) |
+| Os Ovos | Яйца |
+| Dia de Reis / Reis | День волхвов |
+| Ano Novo | Новый год |
+| Janeiras / Cantar as Janeiras | Жанейраш / Петь Жанейраш (plural, não se declina) |
+| Bolo-Rei de Reis | Болу-Рей ко Дню волхвов |
+| Santos Populares | Народные праздники святых |
+| Santo António, São João, São Pedro | святой Антоний, святой Иоанн, святой Пётр |
+| Manjerico | Манжерику (não se declina) |
+| quadra (do manjerico) | четверостишие |
+| bolota | жёлудь |
+| Sardinhada | Сардиньяда (declina-se: «для сардиньяды») |
+| Arraial / arraial | Арраял / арраял (declina-se: «на арраяле») |
+| fogueira | костёр |
+| Feira de Sant'Iago / Parque Sant'Iago | Ярмарка Сантьягу / парк Сантьягу (sem apóstrofo) |
+| dia de São Tiago | день святого Иакова |
+| banca / artesanato / artesão | прилавок / изделие мастера / мастер |
+| Festa das Vindimas de Palmela | Праздник сбора винограда в Палмеле |
+| cortejo / carro (do cortejo) | шествие / повозка |
+| mosto novo | свежее сусло |
+| Rainha das Vindimas | Королева сбора винограда |
+| Dona Lurdes, a vindimadora | сеньора Лурдеш, сборщица винограда |
 | jeropiga | жеропига |
+
+## Estrada (parte 2)
+Os vizinhos chamam-se **«Сеньор X» / «Сеньора X»** (com maiúscula, porque o nome aparece sozinho no cartão; a meio da frase «сеньор Жоакин»), com o nome transcrito pelo esquema acima; o Tomás é só «Томаш». O papel começa com minúscula, como em pt. Ninguém chama o jogador «vizinho»: o «vizinho» do pt cai («Leva lá uma torta, vizinho!» → «Бери торт!»). Os séculos ficam em numeração romana («в конце XIX века»), como em pt; os anos são os do pt («с 1999», «в 1876»).
+
+| Português | Russo |
+|---|---|
+| Dona Amélia, queijeira de Azeitão | Сеньора Амелия, сыровар из Азейтана |
+| Sr. Joaquim, salineiro do Sado | Сеньор Жоакин, солевар с Саду |
+| Tomás, apicultor de Sesimbra | Томаш, пчеловод из Сезимбры |
+| Sr. Armindo, pescador do Sado | Сеньор Арминду, рыбак с Саду |
+| Dona Natália, pasteleira de Azeitão | Сеньора Наталия, кондитер из Азейтана |
+| Sr. Albano, apanhador de pinha de Alcácer | Сеньор Албану, сборщик шишек из Алкасера |
+| Dona Fernanda, arrozeira da Comporta | Сеньора Фернанда, рисовод из Компорты |
+| Sr. Anselmo, tirador de cortiça do montado | Сеньор Анселму, сборщик пробки из монтаду |
+| Dona Rosa, apanhadora de ervas da Arrábida | Сеньора Роза, собирательница трав из Аррабиды |
+| Sr. Álvaro, criador de ostras do Sado | Сеньор Алвару, устричник с Саду |
+| Dona Lurdes, vindimadora de Palmela | Сеньора Лурдеш, сборщица винограда из Палмелы |
+| Sr. Zeferino, pescador de Sesimbra | Сеньор Зеферину, рыбак из Сезимбры |
+| Dona Maria, peixeira do Mercado do Livramento | Сеньора Мария, торговка рыбой на рынке Ливраменту |
+
+Bens (os mesmos nomes dos pedidos das Mesas, decididos na parte 1):
+
+| Português | Russo |
+|---|---|
+| Queijo de Azeitão | Сыр из Азейтана |
+| Sal do Sado | Соль с Саду |
+| Mel de Sesimbra | Мёд из Сезимбры |
+| Choco do Sado (choco frito) | Каракатица с Саду (жареная каракатица) |
+| Torta de Azeitão | Торт из Азейтана |
+| Pinhão de Alcácer | Орешки пинии из Алкасера (pinheiro-manso: итальянская сосна; pinha: шишка) |
+| Arroz Carolino do Sado | Рис каролину с Саду |
+| Cortiça do Montado | Пробка из Монтаду (sobreiro: пробковый дуб) |
+| Ervas da Arrábida | Травы из Аррабиды |
+| Ostras do Sado | Устрицы с Саду |
+| Castelão de Palmela | Каштелан из Палмелы |
+| Peixe-espada preto de Sesimbra | Чёрная рыба-сабля из Сезимбры |
+| Peixe do Livramento | Рыба из Ливраменту |
+
+Lugares (transcrição): Beira → Бейра, Mitrena → Митрена, Pontal → Понтал, Alcácer do Sal → Алкасер-ду-Сал, Possanco → Посанку, Tróia → Троя, Zimbramel → Зимбрамел, Comporta → Компорта, Museu do Arroz → Музей риса, Parque Natural da Arrábida → природный парк Аррабида, Convento da Arrábida → монастырь Аррабиды, Tejo → Тежу, Mercado do Livramento → рынок Ливраменту, Península de Setúbal → полуостров Сетубал; estuário → эстуарий, salinas → солеварни, azulejos → изразцы азулежу.
+
+## Caderno dos Fygmos (parte 2)
+As páginas são escritas pelos Fygmos (masculinos): o passado de quem escreve usa-se normalmente («Я уже измерил», «Я изучил»). A carta da Adega começa «Дорогой YoshiCat:» (o YoshiCat é masculino e é chamado pelo nome) e assina «F. и F2.»; «P.S.» fica em latim. «3.ª tentativa» → «3-я попытка». A aguardente do Caderno é a da fortificação: «винный спирт».
 
 ## Provas às cegas: cores e palavras proibidas (para a parte 3)
 A descrição de uma prova **nunca diz o nome da cor**, não tem **números**, não fala em **Fygmo** e não usa **palavras de tempo**. Só a linha que ensina uma cor diz a sua.
@@ -206,5 +293,8 @@ Palavras de tempo recusadas (palavra inteira, em todos os casos, singular e plur
 - e as palavras compostas com estas raízes depois de um número ou «много-/несколько-» (двухдневный, трёхлетний, многолетний, шестимесячный, двухнедельный, двухчасовой), e «сутки/суток».
 - Palavras parecidas que **não** contam: «сейчас», «летний» (de verão), «годный», «полёт».
 
-## Termos decididos nesta parte (resumo)
+## Termos decididos na parte 1 (resumo)
 Усадьба, мускат, Мускат Рошу, Мускат Граудо, сетубальский мускат, Виноградник, Винодельня, Погреб, Резервный погреб, Резерв, Особый резерв, Кладовая, Давильня, перегонный куб, Дегустационный зал, Зал дегустаторов, Лавка Усадьбы, Дорога, Фиолетовая лоза, Капли, Виноград, Репутация, Знания, Уровень, Глава, Коллекция, Исследовать, Защита, Тетрадь Fygmo, Обход Chizo, Слепая дегустация, Рифма дня, Слова Усадьбы, Книга достижений, Выпуск святого Мартина, Стол Саду (e as outras mesas), Приливная мельница, шлюз, печать, задание, выжимки, виноградная водка, винный спирт, спирт, крепить, партия, разлить по бутылкам, сусло, сбор винограда, обрезка, Молодое / Золотистое / Янтарное / Медное, сеньор Валентин, Мариза, доктор Энрике.
+
+## Termos decididos na parte 2 (resumo)
+Рождество, Консоада, Полуночная месса, Болу-Рей (não se declina), боб, цукаты, Сладости Усадьбы, Карнавал, Шествие, Костюмы, ряженый, Пепельная среда, Пасха, Фолар, засахаренный миндаль, День волхвов, Жанейраш, Народные праздники святых, святой Антоний / Иоанн / Пётр, Манжерику, четверостишие, жёлудь, Сардиньяда, Арраял, костёр, Ярмарка Сантьягу, день святого Иакова, прилавок, изделие мастера, Праздник сбора винограда в Палмеле, повозка, свежее сусло, Королева сбора винограда, «Сеньор X / Сеньора X» para os vizinhos, os 13 bens da Estrada, «Награды удваиваются», «Ничего не потеряно».

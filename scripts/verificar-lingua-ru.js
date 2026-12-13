@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O russo (ru) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_RU_ATIVA = false, em js/i18n.js). Parte 1 de 4.
+// O russo (ru) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_RU_ATIVA = false, em js/i18n.js). Partes 1 e 2 de 4.
 // a) desligada: o botão «🇷🇺 Русский» (btn-lingua-ru, data-i18n="lingua.ru") nasce escondido e o ecrã esconde-o; o jogo recusa 'ru'
 //    (linguaDisponivel, setLanguage, selecionarLingua) e um save com 'ru' lê-se como português sem ser reposto; as outras línguas
 //    continuam a escolher-se e o ecrã Escolher Língua tem 11 botões, 10 visíveis. Numa cópia de js/ com a constante a true o russo
@@ -12,7 +12,10 @@
 //    com letras latinas e cirílicas misturadas, sem letras ucranianas, aspas só «», «ё» sempre, sem género dirigido ao jogador
 //    (passado ou adjetivo curto com «ты»), sem substantivo concordado com {n}; termos fixos do glossário.
 // e) Proteger, capítulos, visitas (personagens, visitas e falas da bagaceira) e encomendas em russo, com as chaves de pt.
-// f) Nada da parte 1 em falta onde há fr (o resto, partes 2 a 4, só com RU_COMPLETO_VERBOSO=1).
+// f) Nada das partes 1 e 2 em falta onde há fr (o resto, partes 3 e 4, só com RU_COMPLETO_VERBOSO=1).
+// g) Parte 2: as 8 festas (FESTAS_STRINGS.*.ru com a forma de pt: chaves, listas e opção certa), o Caderno (15 páginas) e a
+//    Estrada (todos os textos com fr têm ru): grafia, {marcadores}, algarismos e símbolos iguais a pt, palavras portuguesas das
+//    festas em cirílico (Консоада, Болу-Рей, Жеропига…), vizinhos «Сеньор/Сеньора X», bens com os nomes do glossário.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-ru.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  GLOSSARIO=ficheiro  FONTE_CIRILICA=ficheiro  corre sobre outra versão (para provar que o teste
 // apanha o que se estraga).
@@ -159,12 +162,15 @@ function cmapWoff2(ficheiro) {
 (function () {
   ok(fs.existsSync(GLOSSARIO), 'devia existir mestre/GLOSSARIO-RU.md');
   const txt = fs.existsSync(GLOSSARIO) ? fs.readFileSync(GLOSSARIO, 'utf8') : '';
-  ['## O código da língua: `ru`', '## Regras', '## Nomes que não se traduzem', '## Nomes portugueses: transcrição cirílica', '## Lugares e recursos da Quinta', '## Vinho e destilação', '## Pessoas', '## Provas às cegas'].forEach(function (s) {
+  ['## O código da língua: `ru`', '## Regras', '## Nomes que não se traduzem', '## Nomes portugueses: transcrição cirílica', '## Lugares e recursos da Quinta', '## Vinho e destilação', '## Pessoas', '## Festas (parte 2)', '## Estrada (parte 2)', '## Caderno dos Fygmos (parte 2)', '## Provas às cegas'].forEach(function (s) {
     ok(txt.indexOf(s) !== -1, 'o glossário devia ter a secção «' + s + '»');
   });
   ok(/«ты»/.test(txt) && /ru-RU/.test(txt) && /[Nn]unca «граппа»\/«grappa»/.test(txt) && /nunca «Fygmo 2»/.test(txt) && /«ё» sempre/.test(txt) && /Algarismos ocidentais/.test(txt), 'o glossário devia ter as regras: «ты», ru-RU, nunca «grappa», nunca «Fygmo 2», «ё» sempre, algarismos ocidentais');
   ['Консоада', 'Болу-Рей', 'Фолар', 'Манжерику', 'Сардиньяда', 'Арраял', 'Жанейраш', 'Жеропига', 'рабанадаш', 'фильош', 'агуа-пе', 'марноту', 'редура', 'дежбойя', 'энтрекашку', 'макия', 'Сетубал', 'Аррабида'].forEach(function (w) {
     ok(txt.indexOf(w) !== -1, 'o glossário devia fixar a transcrição «' + w + '»');
+  });
+  ['Рождество', 'Полуночная месса', 'День волхвов', 'Народные праздники святых', 'Ярмарка Сантьягу', 'Праздник сбора винограда в Палмеле', 'Сеньор Жоакин', 'Сеньора Амелия', 'Орешки пинии из Алкасера', 'Ничего не потеряно'].forEach(function (w) {
+    ok(txt.indexOf(w) !== -1, 'o glossário devia fixar o termo da parte 2 «' + w + '»');
   });
   ['Молодое', 'Золотистое', 'Янтарное', 'Медное', 'день', 'час', 'год', 'лет', 'месяц', 'неделя'].forEach(function (w) {
     ok(txt.indexOf(w) !== -1, 'o glossário devia ter, nas provas às cegas, «' + w + '»');
@@ -185,19 +191,21 @@ const palavraRu = function (re, flags) { return new RegExp('(?:^|[^' + CIR + '])
 // Género dirigido ao jogador: «ты» + verbo no passado ou adjetivo curto; e as palavras com género que chamam o jogador.
 const PASSADO_TY = palavraRu('ты\\s+(?:уже\\s+|тоже\\s+|сам[аи]?\\s+|ещё\\s+|не\\s+)?[' + CIR + ']+(?:л|ла|ло|ли|лся|лась)');
 const CURTO_TY = palavraRu('(?:ты|тебе)\\s+(?:уже\\s+|не\\s+)?(?:готов[аы]?|рад[аы]?|должен|должна|уверен[аы]?|прав[аы]?|сам[аи]?|один|одна|молодец)');
-const CHAMAR = palavraRu('сосед|соседка|дружище|друг мой|дорогой|дорогая|милый|милая');
+// («Дорогой YoshiCat» numa carta dos Fygmos fala com a personagem pelo nome, e o YoshiCat é masculino: aceita-se.)
+const CHAMAR = palavraRu('сосед|соседка|дружище|друг мой|дорогой(?! YoshiCat)|дорогая|милый|милая');
 // «ё» sempre: estas grafias sem «ё» são recusadas.
 // (Só as formas que levam «ё»: «желтеть», «тепло», «легко», «пчела», «чернила» escrevem-se com «е».)
 const ADJ = '(?:ый|ий|ая|ое|ые|ие|ого|ой|ую|ым|им|ых|их|ыми|ими|ому|ом)';
 const SEM_YO = palavraRu('еще|ее|мед|меда|медом|меду|пчелы|пчел|пчелам|пчелами|пчелах|желт' + ADJ + '|тепл' + ADJ + '|черн' + ADJ + '|легк' + ADJ + '|вперед|идет|дает|пес|ждет|зелен' + ADJ, 'i');
 // Substantivos concordados com {n} (as formas que mudam com o número): recusados colados a um {marcador}.
 const CONCORDADO = /\{[a-z]+\}\s+(?:бутыл|капел|кап[ле]|винограда|ягод|заказ|дн[еяи]|дней|раз[а]?\b|очк|единиц|порци|монет|стих|рифм|недел|час|минут|год|лет)/i;
+const NAO_CHACHA = palavraRu('чач(?:а|и|е|у|ей|ой|ою)');
 function grafia(rotulo, x) {
   ok(typeof x === 'string' && x.trim() !== '', rotulo + ' em ru devia ser um texto não vazio');
   x = String(x);
   const semMarc = x.replace(/\{[^}]*\}/g, '');
   ok(!/Fygmo ?2\b|Fygmo ii|Fygmo Ii|Фигмо|Йоши|Чизо|Yoshi Cat|Yoshi_Cat/.test(x), rotulo + ' em ru: YoshiCat, Fygmo II e Chizo ficam em latim (e nunca «Fygmo 2»): ' + x);
-  ok(!/grappa|граппа|чача/i.test(x), rotulo + ' em ru: a aguardente nunca é «grappa»/«граппа» nem «чача»: ' + x);
+  ok(!/grappa|грапп/i.test(x) && !NAO_CHACHA.test(x), rotulo + ' em ru: a aguardente nunca é «grappa»/«граппа» nem «чача» (em nenhum caso: граппой, чачи…): ' + x);
   ok(!/[<>&]/.test(x.replace(/<[^>]*>/g, '')), rotulo + ' em ru tem < > ou & fora de tags');
   ok(!/["“”„‚‘’']/.test(x.replace(/<[^>]*>/g, '')), rotulo + ' em ru: as aspas são «» (sem " “ ” „ nem apóstrofos): ' + x);
   ok(!/[іїєґІЇЄҐ]/.test(x), rotulo + ' em ru tem letras ucranianas (і ї є ґ): ' + x);
@@ -327,7 +335,7 @@ function constDe(ficheiro, nome) {
   fs.readdirSync(JS_DIR).forEach(function (f) { if (/\.js$/.test(f)) (fs.readFileSync(path.join(JS_DIR, f), 'utf8').match(/^(?:const|let|var) [A-Z][A-Z0-9_]+(?= =)/gm) || []).forEach(function (m) { nomesConst.push(m.split(' ')[1]); }); });
   const completo = JSON.parse(ev('(function (nomes) { const faltas = [], vistos = new Set(); let nos = 0; function achatar(o, p, r) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { achatar(o[k], p + "." + k, r); }); else r.push(p); return r; } function andar(o, p, d) { if (!o || typeof o !== "object" || vistos.has(o) || d > 12) return; vistos.add(o); if (Object.prototype.hasOwnProperty.call(o, "fr") && (typeof o.fr === "string" || typeof o.fr === "object")) { nos++; if (o.ru === undefined) faltas.push(p + " (sem ru)"); else { const a = achatar(o.fr, "", []), b = new Set(achatar(o.ru, "", [])); a.forEach(function (k) { if (!b.has(k)) faltas.push(p + k + " (ru não tem a chave)"); }); } } Object.keys(o).forEach(function (k) { if (k !== "ru") andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let v; try { v = eval(n); } catch (e) { return; } andar(v, n, 0); }); return JSON.stringify({ nos: nos, faltas: faltas }); })(' + JSON.stringify(nomesConst) + ')'));
   ok(completo.nos >= 200, 'a verificação de textos em falta devia percorrer pelo menos 200 textos com fr (percorreu ' + completo.nos + ')');
-  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO)\./;
+  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO|FESTAS_STRINGS|FESTAS_CONFIG|CADERNO_PAGINAS|ESTRADA_[A-Z_]+)\./;
   const visitasDoCodigo = new Set(JSON.parse(ev('JSON.stringify(' + NOCODIGO + '.map(function (v) { return v.id; }))')));
   const faltasParte1 = completo.faltas.filter(function (f) {
     if (PARTE1.test(f)) return true;
@@ -335,14 +343,111 @@ function constDe(ficheiro, nome) {
     return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
   });
   // Os encomendas não correm no vm: confere-se à parte (já acima) que cada fala tem ru.
-  ok(faltasParte1.length === 0, 'textos da parte 1 com fr e sem ru: ' + faltasParte1.slice(0, 8).join('; '));
+  ok(faltasParte1.length === 0, 'textos das partes 1 e 2 com fr e sem ru: ' + faltasParte1.slice(0, 8).join('; '));
   if (process.env.RU_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ru: ' + chavesRu.size + '; sem ru (partes 2 a 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ru: ' + chavesRu.size + '; sem ru (partes 3 e 4): ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
   }
 })();
 
+// ---------------------------------------------------------------- g) parte 2: festas, Caderno e Estrada
+(function () {
+  // As palavras portuguesas das festas ficam, transcritas em cirílico (glossário): onde pt tem a palavra, ru tem a transcrição
+  // (em qualquer caso gramatical) e nunca a forma latina.
+  const MANTER = { 'consoada': 'консоад', 'bolo-rei': 'болу-рей', 'folar': 'фолар', 'manjerico': 'манжерику', 'sardinhada': 'сардиньяд', 'arraial': 'арраял', 'janeiras': 'жанейраш', 'jeropiga': 'жеропиг', 'rabanadas': 'рабанадаш', 'filhós': 'фильош', 'água-pé': 'агуа-пе' };
+  // Símbolos iguais a pt; as aspas direitas de pt ("…") passam a «» em ru.
+  const simbPt = function (x) { return simb(String(x).replace(/"([^"]*)"/g, '«$1»')); };
+  const texto = function (rotulo, x, xpt) {
+    ok(typeof x === 'string' && (xpt.charAt(0) === ' ') === (x.charAt(0) === ' '), rotulo + ' em ru devia começar por espaço só quando pt começa');
+    if (typeof x !== 'string') return;
+    grafia(rotulo, xpt.charAt(0) === ' ' ? x.slice(1) : x);
+    ok(new RegExp('[' + CIR + ']').test(x), rotulo + ' em ru devia estar em russo: ' + x);
+    ok(marc(x) === marc(xpt), rotulo + ' em ru devia ter os mesmos {marcadores} que pt');
+    ok(digitos(x) === digitos(xpt), rotulo + ' em ru devia ter os mesmos algarismos que pt: ' + x);
+    ok(simb(x) === simbPt(xpt), rotulo + ' em ru devia ter os mesmos símbolos que pt (— … « » e emojis só onde pt os tem): ' + x);
+    ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (termo) { if (xpt.indexOf(termo) !== -1) ok(x.indexOf(termo) !== -1, rotulo + ' em ru devia manter «' + termo + '» em latim: ' + x); });
+    Object.keys(MANTER).forEach(function (w) {
+      if (xpt.toLowerCase().indexOf(w) !== -1) ok(x.toLowerCase().indexOf(MANTER[w]) !== -1, rotulo + ' em ru devia dizer «' + MANTER[w] + '…» (transcrição de «' + w + '»): ' + x);
+      ok(x.toLowerCase().indexOf(w) === -1, rotulo + ' em ru: «' + w + '» escreve-se em cirílico: ' + x);
+    });
+  };
+  // Festas: o bloco ru de cada festa tem exatamente a forma de pt (mesmas chaves, mesmas listas, mesma opção certa).
+  const FESTAS = constDe('festas.js', 'FESTAS_STRINGS');
+  let nFestas = 0;
+  const comparar = function (rotulo, pt, x) {
+    if (pt !== null && typeof pt === 'object') {
+      ok(x !== null && typeof x === 'object' && Array.isArray(pt) === Array.isArray(x), rotulo + ' em ru devia ter a mesma forma que pt');
+      if (x === null || typeof x !== 'object') return;
+      ok(Object.keys(x).join(',') === Object.keys(pt).join(','), rotulo + ' em ru devia ter as mesmas chaves (e o mesmo número de itens), pela mesma ordem, que pt');
+      Object.keys(pt).forEach(function (k) { if (x[k] !== undefined) comparar(rotulo + '.' + k, pt[k], x[k]); });
+      return;
+    }
+    if (typeof pt === 'number') { ok(x === pt, rotulo + ' (opção certa) em ru devia ser igual à de pt'); return; }
+    nFestas++;
+    texto(rotulo, x, pt);
+  };
+  Object.keys(FESTAS).forEach(function (festa) {
+    ok(FESTAS[festa].ru !== undefined, 'a festa ' + festa + ' devia ter o bloco ru');
+    if (FESTAS[festa].ru !== undefined) comparar('festa ' + festa, FESTAS[festa].pt, FESTAS[festa].ru);
+    const linguas = Object.keys(FESTAS[festa]);
+    ok(linguas.indexOf('ru') === linguas.indexOf('uk') + 1, 'a festa ' + festa + ': o bloco ru vem a seguir ao uk');
+  });
+  ok(Object.keys(FESTAS).length >= 8, 'devia haver pelo menos 8 festas');
+  ok(nFestas >= 300, 'as festas em ru deviam ter pelo menos 300 textos (têm ' + nFestas + ')');
+  const festasRu = JSON.stringify(Object.keys(FESTAS).map(function (f) { return FESTAS[f].ru; }));
+  ok(/Fygmo II/.test(festasRu) && /YoshiCat/.test(festasRu), 'as festas em ru deviam dizer «Fygmo II» e «YoshiCat»');
+  ok(/Усадьб/.test(festasRu) && /Полуночн/.test(festasRu) && /Дня волхвов/.test(festasRu), 'termos das festas: Усадьба, Полуночная месса, День волхвов');
+  // Caderno
+  const CADERNO = constDe('caderno.js', 'CADERNO_PAGINAS');
+  ok(CADERNO.length >= 15, 'o Caderno devia ter pelo menos 15 páginas');
+  CADERNO.forEach(function (p) {
+    ok(p.ru !== undefined, 'a página ' + p.id + ' do Caderno devia ter ru');
+    if (!p.ru) return;
+    ok(Object.keys(p.ru).join() === 'titulo,corpo', 'Caderno ' + p.id + ' em ru só tem titulo e corpo');
+    texto('Caderno ' + p.id + ' título', p.ru.titulo, p.pt.titulo);
+    texto('Caderno ' + p.id + ' corpo', p.ru.corpo, p.pt.corpo);
+    ok(p.ru.corpo.indexOf('Fygmo2') === -1, 'Caderno ' + p.id + ' em ru: «Fygmo II», nunca «Fygmo2»');
+    const ks = Object.keys(p);
+    ok(ks.indexOf('ru') === ks.indexOf('uk') + 1, 'Caderno ' + p.id + ': ru vem a seguir ao uk');
+  });
+  ok(CADERNO.some(function (p) { return p.ru && /Fygmo II/.test(p.ru.corpo); }), 'o Caderno em ru devia dizer «Fygmo II»');
+  // Estrada: todos os textos com fr têm ru, logo a seguir ao uk.
+  const ctxEstrada = vm.createContext({});
+  vm.runInContext(fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8'), ctxEstrada);
+  const estradaConst = function (n) { return vm.runInContext(n, ctxEstrada); };
+  const nomes = (fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8').match(/^const [A-Z][A-Z0-9_]+(?= =)/gm) || []).map(function (m) { return m.slice(6); });
+  let nFr = 0, nRu = 0;
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.fr === 'string') {
+      nFr++;
+      ok(typeof no.ru === 'string', rotulo + ' devia ter ru (tem fr)');
+      if (typeof no.ru === 'string') {
+        nRu++;
+        texto('Estrada ' + rotulo, no.ru, no.pt);
+        const ks = Object.keys(no);
+        ok(ks.indexOf('ru') === ks.indexOf('uk') + 1, 'Estrada ' + rotulo + ': ru vem a seguir ao uk');
+      }
+    }
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  nomes.forEach(function (n) { andar(n, estradaConst(n)); });
+  ok(nFr >= 117 && nFr === nRu, 'a Estrada devia ter ru em todos os textos que têm fr (' + nRu + ' de ' + nFr + ')');
+  const viz = estradaConst('ESTRADA_VIZINHOS');
+  ok(viz.every(function (v) { return /^(Сеньора|Сеньор) [А-ЯЁ][а-яё]+$|^Томаш$/.test(v.nome.ru); }), 'os nomes dos vizinhos em ru: «Сеньора …», «Сеньор …» ou só o nome (Томаш): ' + viz.map(function (v) { return v.nome.ru; }).join(', '));
+  ok(viz.every(function (v) { return /^[а-яё]/.test(v.papel.ru); }), 'os papéis dos vizinhos em ru começam com minúscula (como em pt)');
+  const bens = {};
+  estradaConst('ESTRADA_BENS').forEach(function (b) { bens[b.id] = b.nome.ru; });
+  const BENS = { queijo_azeitao: 'Сыр из Азейтана', sal_sado: 'Соль с Саду', mel_sesimbra: 'Мёд из Сезимбры', choco_sado: 'Каракатица с Саду', torta_azeitao: 'Торт из Азейтана', pinhao_alcacer: 'Орешки пинии из Алкасера', arroz_sado: 'Рис каролину с Саду', cortica_montado: 'Пробка из Монтаду', ervas_arrabida: 'Травы из Аррабиды', ostras_sado: 'Устрицы с Саду', castelao_palmela: 'Каштелан из Палмелы', peixe_espada_sesimbra: 'Чёрная рыба-сабля из Сезимбры', peixe_livramento: 'Рыба из Ливраменту' };
+  Object.keys(bens).forEach(function (id) { ok(BENS[id] === undefined || bens[id] === BENS[id], 'termo do glossário: o bem ' + id + ' em ru é «' + BENS[id] + '» (está «' + bens[id] + '»)'); });
+  ok(Object.keys(bens).filter(function (id) { return BENS[id] !== undefined; }).length === 13, 'os 13 bens da Estrada deviam ter os nomes do glossário (ids: ' + Object.keys(bens).join(', ') + ')');
+  // A Marisa agradece no presente («Ты спасаешь мне обед»): nunca o passado com «ты».
+  ok(/^Сыр! Ты спасаешь/.test(estradaConst('ESTRADA_OFERTA_FALAS').marisa.queijo_azeitao.texto.ru), 'a Marisa agradece o queijo no presente («Ты спасаешь мне обед»), sem passado com «ты»');
+  // As imagens das Mesas (texto alternativo) dizem «YoshiCat» em ru onde pt o diz.
+  if (ru) Object.keys(pt).filter(function (k) { return /Alt[A-Za-z]*$/.test(k) && /YoshiCat/.test(pt[k]); }).forEach(function (k) { ok(/YoshiCat/.test(ru[k]), 'o texto alternativo ' + k + ' em ru devia dizer «YoshiCat»'); });
+})();
+
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
-console.log('OK: o russo (parte 1) está traduzido e ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_RU_ATIVA = ' + ativa + ').');
+console.log('OK: o russo (partes 1 e 2) está traduzido e ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_RU_ATIVA = ' + ativa + ').');
