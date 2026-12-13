@@ -5541,7 +5541,7 @@ const TRANSLATIONS = {
     'lingua.ind': '🇮🇩 Bahasa Indonesia'
   },
   ar: {
-    // Árabe (parte 2 de 5: textos base; ainda DESLIGADO, ver LINGUA_AR_ATIVA). Glossário: mestre/GLOSSARIO-AR.md. Os nomes latinos
+    // Árabe (ligado: ver LINGUA_AR_ATIVA). Glossário: mestre/GLOSSARIO-AR.md. Os nomes latinos
     // (YoshiCat, Fygmo II, Fygmos, Fygmo, Chizo) isolam-se com FSI/PDI só ao mostrar (t() → textoParaMostrar()): aqui ficam sem eles.
     'home.title': 'YoshiCat وكينتا دو موسكاتيل',
     'home.subtitle': 'حماية الكرم. صنع أفضل موسكاتيل.',
@@ -6248,14 +6248,15 @@ const LINGUA_UK_ATIVA = true;
 // Nunito do subconjunto latin (sem subconjunto novo).
 const LINGUA_ID_ATIVA = true;
 
-// Árabe (ar): língua OPCIONAL e DESLIGADA (parte 1 de 4: só a base, ainda sem textos). Escreve-se da direita para a esquerda (está em
+// Árabe (ar): língua OPCIONAL, já ligada (à espera de revisão por quem fale árabe). Escreve-se da direita para a esquerda (está em
 // RTL_LINGUAS, abaixo: <html dir="rtl">). Com esta constante a false o botão «العربية» fica escondido e o jogo não aceita 'ar', nem
-// por parâmetro de endereço (um save com state.lang = 'ar' lê-se como português, sem ser reposto). Enquanto não houver TRANSLATIONS.ar
-// também não se aceita, mesmo com a constante a true. A reserva será sempre o português (pt), chave a chave, nunca o inglês.
+// por parâmetro de endereço (um save com state.lang = 'ar' lê-se como português, sem ser reposto). Sem TRANSLATIONS.ar também não
+// se aceitaria, mesmo com a constante a true. A reserva é sempre o português (pt), chave a chave, nunca o inglês.
+// Sem o woff2 da Baloo Bhaijaan 2 em assets/fontes/, o árabe usa a Noto Sans Arabic do sistema (a reserva do :lang(ar)).
 // Datas e números em 'ar-u-nu-latn' (algarismos ocidentais, calendário gregoriano; nunca ar-SA, que dá o calendário hijri).
 // Glossário: mestre/GLOSSARIO-AR.md. Fonte: Baloo Bhaijaan 2 (subconjunto árabe, @font-face no index.html), com a Noto Sans Arabic
 // do sistema como reserva. Os nomes latinos (YoshiCat, Fygmo II) isolam-se com isolarNomesLatinos() (abaixo).
-const LINGUA_AR_ATIVA = false;
+const LINGUA_AR_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR, e ind (indonésio), que é id.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR', ind: 'id', ar: 'ar' };
@@ -6375,7 +6376,7 @@ function escaparHtml(texto) {
 }
 
 // Línguas que se escrevem da direita para a esquerda. Com uma delas o <html> leva dir="rtl" (o CSS usa propriedades lógicas:
-// margin-inline-*, inset-inline-*, text-align: start...); com as outras volta a dir="ltr". O árabe ainda não está ligado.
+// margin-inline-*, inset-inline-*, text-align: start...); com as outras volta a dir="ltr".
 const RTL_LINGUAS = ['ar'];
 
 function direcaoDaLingua(lang) {

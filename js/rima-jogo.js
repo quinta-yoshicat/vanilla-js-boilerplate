@@ -72,10 +72,12 @@ function rimaCabecaHtml(personagem, subtitulo) {
 }
 
 // O verso: a linha 1 e a linha 2, com o «___» (o espaço em branco) por uma lacuna, ou pela palavra dada.
+// Em árabe os nomes latinos (Chizo, Fygmo II…) saem isolados (textoParaMostrar, js/i18n.js); nas outras línguas, tal e qual.
 function rimaVersoHtml(texto, palavra) {
-  const partes = texto.linha2.split('___');
+  const mostrar = typeof textoParaMostrar === 'function' ? textoParaMostrar : function (x) { return x; };
+  const partes = texto.linha2.split('___').map(mostrar);
   const meio = palavra ? '<strong class="rima-palavra">' + rimaEscapar(palavra) + '</strong>' : '<span class="rima-lacuna">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>';
-  return '<p class="rima-verso"><span class="rima-linha">' + rimaEscapar(texto.linha1) + '</span><br>' +
+  return '<p class="rima-verso"><span class="rima-linha">' + rimaEscapar(mostrar(texto.linha1)) + '</span><br>' +
     '<span class="rima-linha">' + rimaEscapar(partes[0]) + meio + rimaEscapar(partes[1]) + '</span></p>';
 }
 

@@ -1,6 +1,6 @@
 # Glossário do árabe (العربية)
 
-**Estado: parte 4 de 5 (textos base da parte 2; festas, Estrada e Caderno da parte 3; dados da parte 4).** O árabe continua desligado. Os termos destas partes estão decididos abaixo; os que só aparecerem na Enciclopédia decidem-se na parte 5, respeitando as regras e os termos já fixos. Quando um termo for decidido, escreve-se na coluna «Árabe» e passa a ser fixo: usa-se sempre, em todas as partes da tradução (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia).
+**Estado: parte 5 de 5 (textos base da parte 2; festas, Estrada e Caderno da parte 3; dados da parte 4; Enciclopédia, rimas e a língua LIGADA na parte 5).** O árabe está ligado (`LINGUA_AR_ATIVA = true`), à espera de revisão por quem fale árabe. Os termos destas partes estão decididos abaixo; os que só aparecerem na Enciclopédia decidem-se na parte 5, respeitando as regras e os termos já fixos. Quando um termo for decidido, escreve-se na coluna «Árabe» e passa a ser fixo: usa-se sempre, em todas as partes da tradução (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia).
 
 ## O código da língua: `ar`
 No jogo a língua chama-se **`ar`**: `state.lang = 'ar'`, `TRANSLATIONS.ar`, textos `{ pt, en, es, ..., ar }`, botão `btn-lingua-ar` («العربية», sem bandeira porque o árabe é de muitos países, e sem `data-i18n`). `<html lang="ar" dir="rtl">` (`HTML_LANG_DO_IDIOMA.ar`, `RTL_LINGUAS`). Datas e números em `ar-u-nu-latn` (`LOCALE_DO_IDIOMA.ar`): algarismos ocidentais e calendário gregoriano; nunca `ar-SA` (calendário hijri). A constante que liga e desliga a língua é `LINGUA_AR_ATIVA` (em `js/i18n.js`), hoje `false`.
@@ -197,7 +197,7 @@ Decididos na parte 4 (fixos também para a Enciclopédia, na parte 5).
 | arrozal / arroz | حقل الأرز (حقول الأرز) / الأرز | |
 | pinha / pinhão / pinheiro-manso | كوز الصنوبر / حب الصنوبر / الصنوبر الثمري | |
 | castanheiro / castanha | شجرة الكستناء / الكستناء | |
-| coalho / soro / flor de cardo | المخثر / مصل الجبن / زهرة الشوك | |
+| coalho / soro / flor de cardo | المنفحة / مصل الجبن / زهرة الشوك | «المنفحة» (corrigido na parte 5; antes «المخثر») |
 | feira | السوق | |
 | alvará régio, marnoto, redura, desbóia, entrecasco, maquia, pousada, Assobiador | transcritos | ver «Ficam em português» |
 | peixe-espada preto / espinhel | سمك السيف الأسود / خيط الصيد الطويل | |
@@ -263,6 +263,14 @@ Com e sem hamza (أ/ا). Também se recusam algarismos e «Fygmo». Atenção: �
 | maquia | ماكيا |
 | pousada | بوزادا |
 | Assobiador (o sobreiro) | أسوبيادور |
+| Curtimenta | كورتيمينتا |
+| Pintor | بينتور |
+| Magusto | ماغوشتو |
+| marchas | مارشاش |
+| aletria | أليتريا |
+| Enterro do Bacalhau | إنتيرو دو باكالياو |
+| careto(s) | كاريتو (كاريتوش) |
+| Entrudo | إنترودو |
 
 
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé; as castas e vinhos Moscatel Graúdo, Moscatel Roxo, Castelão; arroz carolino; e na Enciclopédia Curtimenta, Pintor, Torna-Viagem, Magusto, marchas, aletria, Enterro do Bacalhau, careto.
@@ -281,4 +289,10 @@ Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, r
 Decidido na parte 2: tratamento do jogador, forma dos textos com `{n}`, regra dos nomes portugueses (transcrição), aguardente e bagaceira, lugares, recursos, pessoas das visitas e os termos de vinho e destilação usados nos ecrãs. Fica para as partes 3 a 5:
 - (parte 3: festas, Estrada e Caderno decididos acima)
 - (parte 4: dados, cores das provas e palavras de tempo decididos acima)
-- parte 5: a Enciclopédia, as rimas e a Prova (js/prova.js), com os termos já fixos.
+- (parte 5: a Enciclopédia, as rimas e a Prova no ecrã feitas; a língua ligada.)
+
+## Regras da parte 5 (Enciclopédia, rimas, língua ligada)
+- **Enciclopédia**: as 34 entradas de `js/explorar.js` (`ENCYCLOPEDIA_ENTRIES.ar`, mesmos ids, ordem, imagens e meses) e as 60 de `dados/enciclopedia.js`, com os termos fixos acima; golfinho-roaz «الدلفين قاروري الأنف» (plural «الدلافين قارورية الأنف»), Património Mundial «التراث العالمي», coalho «المنفحة» (antes «المخثر», corrigido também nas Palavras da Quinta). Mostra-se com os nomes latinos isolados (`encyclopediaMostrar()`).
+- **Outros termos da Enciclopédia**: Moinho de Maré «طاحونة المد», comporta «البوابة», ICNF fica latino («معهد ICNF»), casa de vinhos «بيت نبيذ» (também a de José Maria da Fonseca), a Adega de Favaios (nome próprio) «أديغا دي فافايوس», Moscatel Clássico «موسكاتيل كلاسيكو», espinhel «خيط الصيد الطويل (بالانغري)», «anos 60» = «سنوات 60 من القرن الماضي» (o número fica).
+- **Rimas em árabe**: escritas de raiz (não traduzidas), árabe padrão simples, com a mesma letra final (a «rawiy», sem contar o ة final nem o alif do tanwin) na palavra certa e no fim da linha1; a errada do Fygmo faz graça e não rima; a normal faz sentido e não rima; uma só palavra cada, sem harakat nem tatweel.
+- **Língua ligada**: `LINGUA_AR_ATIVA = true`; o botão «العربية» aparece no ecrã Escolher Língua (10 botões); `<html lang="ar" dir="rtl">`; sem o woff2 da Baloo Bhaijaan 2 usa-se a Noto Sans Arabic do sistema (`FONTE_AR_OBRIGATORIA = false`).

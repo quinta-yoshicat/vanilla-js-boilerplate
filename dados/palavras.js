@@ -126,7 +126,7 @@ dadosAcrescentar('palavras', {
     pt: 'Planta de flor roxa que nasce sozinha no monte; a sua flor serve de coalho.',
     en: 'Plant with a purple flower that grows wild in the countryside; its flower is used as rennet.',
     es: 'Planta de flor morada que nace sola en el monte; su flor sirve de cuajo.',
-    fr: 'Plante à fleur violette qui pousse toute seule sur la colline ; sa fleur sert de présure.', de: 'Pflanze mit violetter Blüte, die von allein auf dem Hügel wächst; ihre Blüte dient als Lab.', it: 'Pianta dal fiore viola che nasce da sola sul monte; il suo fiore serve da caglio.', uk: 'Рослина з фіолетовою квіткою, що сама росте на пагорбах; її квітка служить заквашувачем.', ind: 'Tanaman berbunga ungu yang tumbuh sendiri di bukit; bunganya dipakai sebagai pengental susu.', ar: 'نبتة بزهرة بنفسجية تنبت وحدها في التلال؛ زهرتها تستعمل لتخثير الحليب.'
+    fr: 'Plante à fleur violette qui pousse toute seule sur la colline ; sa fleur sert de présure.', de: 'Pflanze mit violetter Blüte, die von allein auf dem Hügel wächst; ihre Blüte dient als Lab.', it: 'Pianta dal fiore viola che nasce da sola sul monte; il suo fiore serve da caglio.', uk: 'Рослина з фіолетовою квіткою, що сама росте на пагорбах; її квітка служить заквашувачем.', ind: 'Tanaman berbunga ungu yang tumbuh sendiri di bukit; bunganya dipakai sebagai pengental susu.', ar: 'نبتة بزهرة بنفسجية تنبت وحدها في التلال؛ زهرتها تستعمل منفحة للجبن.'
   }
 });
 

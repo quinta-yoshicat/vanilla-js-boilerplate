@@ -295,6 +295,42 @@ const ENCYCLOPEDIA_ENTRIES = {
     { id: 'ovosAmendoas', manual: true, titulo: 'Telur dan Almond', texto: 'Telur adalah lambang Paskah karena mengingatkan pada kehidupan baru: cangkang tertutup yang membuka. Di Eropa abad pertengahan orang saling memberi telur rebus yang dicat, dan telur cokelat baru muncul pada abad XIX, di Prancis dan Jerman. Almond Paskah, manis dan berlapis gula, adalah salah satu kebiasaan tertua di masa itu dan menghormati telur tersebut. Di Ponta Delgada, di Azores, almond ini masih dibuat dengan tangan di panci tembaga, selama sekitar sepuluh jam. Fygmo II bersumpah tidak mencicipi satu pun.' },
     { id: 'janeiras', manual: true, titulo: 'Janeiras dan Hari Raya Tiga Raja', texto: 'Janeiras dinyanyikan di awal tahun: sekelompok orang pergi dari pintu ke pintu, bernyanyi untuk para tetangga dan mengucapkan selamat tahun baru, dan yang membuka pintu biasanya memberi mereka sesuatu. Janeiras terutama dinyanyikan antara Tahun Baru dan Hari Raya Tiga Raja, pada 6 Januari, hari yang mengenang kunjungan Tiga Raja kepada Kanak-Kanak Yesus. Sampai Hari Raya Tiga Raja juga orang makan Bolo-Rei. Chizo ikut bernyanyi dengan caranya sendiri.' },
     { id: 'santosPopulares', manual: true, titulo: 'Santos Populares', texto: 'Santos Populares adalah pesta-pesta bulan Juni: Santo Antonius pada 13, Santo Yohanes pada 24, dan Santo Petrus pada 29. Pada hari Santo Antonius ada pawai marchas, pot manjerico dengan pantun, dan sarden panggang; pada hari Santo Yohanes api unggun dinyalakan dan Arraial diadakan. Fygmo dan Fygmo II bersumpah mereka datang cuma untuk sardennya.' }
+  ],
+  ar: [
+    { id: 'origem', titulo: 'أصول الموسكاتيل', texto: 'يقال إن شهرة موسكاتيل سيتوبال تعود إلى القرن XIV، حين كان ملك إنجلترا ريتشارد الثاني يستورده كثيرا، لكن الأصل الدقيق لهذا النبيذ ما زال لغزا.' },
+    { id: 'terroir', titulo: 'أرض أرابيدا', texto: 'كثير من كروم موسكاتيل سيتوبال تنمو على تلال من الطين والحجر الجيري، في جبل أرابيدا، قرب أزيتاو.' },
+    { id: 'secagem', titulo: 'الموسكاتيل الذي كان يعود', texto: 'في الماضي كانت براميل الموسكاتيل تسافر بالسفينة إلى بلاد بعيدة ثم تعود. وكانت الرحلة، بين الشمس وتمايل البحر، تحسن النبيذ: هكذا ولد تورنا فياجيم.' },
+    { id: 'estagio', titulo: 'التعتيق في براميل البلوط', texto: 'سر الموسكاتيل الجيد هو الصبر: يرتاح النبيذ في براميل البلوط سنوات، ومع تقدمه في العمر يكتسب نكهات العسل والمكسرات والزبيب.' },
+    { id: 'reconhecimento', titulo: 'بين كبار النبيذ المدعم في البرتغال', texto: 'يعد موسكاتيل سيتوبال من كبار أنواع النبيذ المدعم في البرتغال، إلى جانب بورتو وماديرا وكاركافيلوش.' },
+    { id: 'protecao', titulo: 'العناية بالكرم كل يوم', texto: 'تعلمت من مزارعي الكرم القدامى أن حماية الكرم مهمة مثل قطافه — فبلا عناية يومية لا تعطي حتى أفضل أرض نبيذا جيدا.' },
+    { id: 'vindima', meses: [9, 10], titulo: 'القطاف', texto: 'في القطاف تقطف عناقيد الموسكاتيل حين تبلغ النضج المناسب. هناك من ما زال يقطعها واحدا واحدا باليد، وهناك من يستعمل الآلات.' },
+    { id: 'poda', imagem: 'assets/ecras/inverno_poda_2.jpg', meses: [11, 12, 1, 2, 3], titulo: 'تقليم الكرم', texto: 'في الشتاء، والكرمة في راحة، يجري التقليم: تقطع الأغصان الزائدة لتتركز قوة النبتة في العناقيد التي ستولد في الموسم التالي.' },
+    { id: 'aguardente', titulo: 'عرق النبيذ', texto: 'يدعم الموسكاتيل بإضافة عرق النبيذ إلى العصير وهو يتخمر. يوقف الكحول التخمر ويحفظ سكر العنب الطبيعي، فيعطي النبيذ حلاوته المميزة.' },
+    { id: 'regiao', titulo: 'منطقة سيتوبال المحددة', texto: 'بدأ تحديد منطقة موسكاتيل سيتوبال سنة 1907، وهي من أقدم تسميات المنشأ في البرتغال.' },
+    { id: 'vindimasMaisCedo', titulo: 'قطاف يبكر أكثر فأكثر', texto: 'في البرتغال كان القطاف تقليديا من سبتمبر إلى منتصف أكتوبر. وفي السنوات الأخيرة، وفي مناطق عدة، صار يبدأ أبكر، أحيانا منذ أغسطس، لأن الحر والجفاف يسرعان نضج العنب. وفي 2026، في دورو، تقدم القطاف نحو أسبوع عن السنة السابقة.' },
+    { id: 'repousoInverno', estacao: 'inverno', titulo: 'راحة الكرمة', texto: 'في الشتاء تكون الكرمة بلا أوراق وترتاح. وفي مرحلة الراحة هذه يجري التقليم.' },
+    { id: 'choroVideira', estacao: 'primavera', titulo: 'بكاء الكرمة', texto: 'في آخر الشتاء أو أول الربيع، بعد التقليم، «تبكي» الكرمة: تقطر قطرات من النسغ من أماكن القطع. إنها علامة على أنها استيقظت من راحتها.' },
+    { id: 'floracao', estacao: 'primavera', titulo: 'الإزهار', texto: 'في مايو ويونيو تزهر الكرمة نحو عشرة أيام. ومن كل زهرة تعقد تولد حبة عنب.' },
+    { id: 'pintor', estacao: 'verao', titulo: 'بينتور', texto: 'في يوليو وأغسطس يظهر «البينتور»: يبدأ العنب في النضج. وفي الأصناف البيضاء، مثل موسكاتيل غراودو، تصير القشرة شبه شفافة.' },
+    { id: 'epocaVindima', estacao: 'outono', titulo: 'موسم القطاف', texto: 'إنه جني العنب حين تكتمل حلاوته. وفي شبه جزيرة سيتوبال يقطف الموسكاتيل غالبا في سبتمبر.' },
+    { id: 'quedaFolha', estacao: 'outono', titulo: 'تساقط الأوراق', texto: 'في نوفمبر تصفر الأوراق وتسقط، وتستعد الكرمة للراحة.' },
+    { id: 'bagacoAlambique', manual: true, titulo: 'التفل والإنبيق', texto: 'بعد عصر العنب يبقى التفل: القشور والبذور. وفي مزرعة تقليدية يذهب التفل إلى الإنبيق ويقطر عرق تفل. لا يضيع شيء.' },
+    { id: 'aguardenteAdega', manual: true, titulo: 'العرق', texto: 'في موسكاتيل سيتوبال يضاف عرق النبيذ (من النبيذ لا من التفل) إلى العصير في بداية التخمر. فيوقفه الكحول: يحتفظ النبيذ بجزء من السكر ويصير حلوا وأقوى.' },
+    { id: 'curtimenta', manual: true, titulo: 'كورتيمينتا', texto: 'بعد التدعيم يبقى الموسكاتيل ملامسا لقشور العنب شهورا. وهذه الكورتيمينتا هي التي تعطيه رائحته القوية.' },
+    { id: 'lendaSaoMartinho', manual: true, imagem: 'assets/ecras/sao_martinho_lenda.jpg', titulo: 'أسطورة ساو مارتينيو', texto: 'يروى أن مارتينيو، وهو جندي روماني، كان مسافرا في يوم شديد البرد حين وجد فقيرا يرتجف على جانب الطريق. ودون تردد قطع عباءته نصفين بسيفه وأعطاه نصفها. وفي تلك الليلة، كما تقول الأسطورة، تغير الطقس: عادت الشمس ودفئت الأيام بعض الوقت — وهذا ما يسمى "صيف ساو مارتينيو". ويحب YoshiCat أن يتخيل أنه كان في مكان ما من تلك العباءة المقطوعة متسع لحبة كستناء مشوية.' },
+    { id: 'jeropiga', manual: true, titulo: 'جيروبيغا', texto: 'الجيروبيغا مشروب حلو: يضاف العرق إلى عصير العنب في بداية التخمر، فيتوقف. وهي من مشروبات الخريف، وترافق الكستناء المشوية في عيد ساو مارتينيو.' },
+    { id: 'mildio', imagem: 'assets/ecras/doencas_e_pragas.jpg', manual: true, titulo: 'البياض الزغبي', texto: 'البياض الزغبي مرض يصيب الكرم ويسببه فطر. يحب الرطوبة ويترك على الأوراق بقعا صفراء «زيتية». لذلك من العادات الجيدة مراقبة الكرم بعد المطر أو الضباب، والتهوية تساعد.' },
+    { id: 'oidio', manual: true, titulo: 'البياض الدقيقي', texto: 'البياض الدقيقي مرض آخر يصيب الكرم ويسببه فطر. يترك «مسحوقا» أبيض على الأوراق والعناقيد، ويظهر في الطقس الجاف والحار. ومراقبة الكرم مبكرا تساعد على التعرف إليه.' },
+    { id: 'eutipiose', manual: true, titulo: 'مرض الأوتيبيوز', texto: 'الأوتيبيوز مرض يصيب الخشب: يهاجم جذوع الكرمة وأذرعها. لذلك من يراقب الكرم ينظر إلى الكرمة كلها، لا إلى الأوراق فقط.' },
+    { id: 'magusto', manual: true, imagem: 'assets/ecras/enciclopedia_magusto.jpg', titulo: 'ماغوشتو', texto: 'الماغوشتو عيد الكستناء المشوية، ويحتفل به قرابة ساو مارتينيو، في 11 نوفمبر. تجتمع العائلات حول النار لشي الكستناء وتذوق النبيذ الجديد — وحتى الخنزيران Fygmo وFygmo II لا يقاومان الرائحة.' },
+    { id: 'consoada', manual: true, titulo: 'كونسوادا', texto: 'الكونسوادا هي عشاء ليلة 24 ديسمبر، حين تجتمع العائلة حول المائدة. والاسم من اللاتينية consolata، أي «المواساة». وأشهر طبق فيها البكالاو المسلوق مع البطاطا والكرنب (وفي بعض مناطق الشمال الأخطبوط)، والحلويات هي الرابانادا والفيليوش والأليتريا. وبعدها يذهب بعض الناس إلى قداس منتصف الليل. ويستقر Chizo تحت المائدة منتظرا ما يسقط.' },
+    { id: 'boloRei', manual: true, titulo: 'بولو ري', texto: 'البولو ري كعكة حلوة مستديرة، مليئة بالفواكه المسكرة والمكسرات، تؤكل من عيد الميلاد إلى عيد الملوك، في 6 يناير. وصلت إلى البرتغال في القرن XIX قادمة من فرنسا، وأدخلتها حلوانية كونفيتاريا ناسيونال في لشبونة. وكانت تقليديا تخفي حبة فول: من يجدها يدفع ثمن الكعكة التالية. وكأس صغيرة من موسكاتيل سيتوبال، الحلو بنكهات العسل والمشمش المجفف، ترافق عادة حلويات عيد الميلاد.' },
+    { id: 'entrudo', manual: true, titulo: 'إنترودو والكرنفال', texto: 'الكرنفال عيد يأتي قبل الصوم الكبير مباشرة، لذلك يقع دائما يوم ثلاثاء، 47 يوما قبل عيد الفصح. وكان اسمه في البرتغال إنترودو، أي «الدخول» في الصوم الكبير، وكان يذكر منذ القرن XIII. وفي الماضي كان الناس يلعبون بالماء والطحين والبيض. وفي شبه جزيرة سيتوبال، في سيزيمبرا، يختتم الكرنفال بإنتيرو دو باكالياو (دفن البكالاو). أما من لا يتنكر فهو Chizo، الذي لا يقبل إلا شريطة.' },
+    { id: 'caretos', manual: true, titulo: 'كاريتوش بودينسي', texto: 'في بودينسي، في ترازوش مونتيش، يخرج الكاريتوش إلى الشوارع في إنترودو بأزياء من أهداب الصوف الملونة وأقنعة معدنية وأجراس معلقة على الخصر. يركضون ويقفزون في القرية و«يقرعون الأجراس» على من يمسكون به. إنه عيد لتوديع الشتاء، واعترفت به اليونسكو تراثا ثقافيا غير مادي للبشرية سنة 2019. أما أقنعة Fygmo وFygmo II فهي للمزاح فقط، ولا تقنع دائما.' },
+    { id: 'folar', manual: true, titulo: 'فولار', texto: 'الفولار خبز عيد الفصح في البرتغال، والهدية التقليدية من العرابين إلى أبناء المعمودية. يرمز إلى الوفرة بعد صيام الصوم الكبير، ويختلف من منطقة إلى أخرى: في ترازوش مونتيش يكون باللحم، بلحم الخنزير واللحم المقدد والنقانق؛ وفي أولياو يكون حلوا، من طبقات، بالقرفة والليمون؛ وبعضهم يضيف إليه بيضة مسلوقة. وهو رمز للصداقة والمصالحة. وChizo ينتظر دائما شريحته.' },
+    { id: 'ovosAmendoas', manual: true, titulo: 'البيضة وحلوى اللوز', texto: 'البيضة رمز عيد الفصح لأنها تذكر بالحياة الجديدة: القشرة المغلقة التي تنفتح. وفي أوروبا في القرون الوسطى كان الناس يتهادون البيض المسلوق والملون، ولم يظهر بيض الشوكولاتة إلا في القرن XIX، في فرنسا وألمانيا. وحلوى اللوز في عيد الفصح، المغطاة بالسكر، من أقدم عادات هذا الموسم وهي تكريم لتلك البيضة. وفي بونتا ديلغادا، في جزر الأزور، ما زالت تصنع باليد في قدور من النحاس نحو عشر ساعات. ويقسم Fygmo II أنه لم يتذوق منها شيئا.' },
+    { id: 'janeiras', manual: true, titulo: 'جانيراس وعيد الملوك', texto: 'تغنى الجانيراس في بداية العام: تمضي مجموعة من باب إلى باب، تغني للجيران وتتمنى لهم عاما جديدا سعيدا، ومن يفتح الباب يقدم لهم عادة شيئا. وتغنى خصوصا بين رأس السنة وعيد الملوك، في 6 يناير، اليوم الذي يذكر بزيارة المجوس للطفل يسوع. وحتى عيد الملوك أيضا يؤكل البولو ري. ويرافق Chizo الغناء على طريقته.' },
+    { id: 'santosPopulares', manual: true, titulo: 'أعياد القديسين الشعبية', texto: 'أعياد القديسين الشعبية هي أعياد يونيو: سانتو أنطونيو في 13، وساو جواو في 24، وساو بيدرو في 29. في عيد سانتو أنطونيو هناك المارشاش، والمانجيريكو مع الرباعية، والسردين المشوي؛ وفي عيد ساو جواو تشعل النيران وتقام الأرايال. ويقسم Fygmo وFygmo II أنهما لا يذهبان إلا من أجل السردين.' }
   ]
 };
 
@@ -322,10 +358,16 @@ function encyclopediaDisponivelNoNivel(e, nivel) {
   return typeof e.nivelMinimo !== 'number' || e.nivelMinimo <= nivel;
 }
 
+// O título ou o texto de uma entrada, como se mostra: em árabe com os nomes latinos isolados (textoParaMostrar, js/i18n.js); nas outras
+// línguas tal e qual. Só ao mostrar: as listas de ENCYCLOPEDIA_ENTRIES ficam sem FSI/PDI.
+function encyclopediaMostrar(texto) {
+  return typeof textoParaMostrar === 'function' ? textoParaMostrar(texto) : texto;
+}
+
 // Todas as entradas da língua pedida que o jogador já pode ter (as do nível dele ou abaixo).
 function encyclopediaEntriesDe(lingua) {
-  // ptbr (só o que muda), de, it, uk e ind (se uma entrada ainda não tiver essa língua) juntam-se com pt, entrada a entrada: nunca desaparece uma entrada.
-  const todas = (lingua === 'ptbr' || lingua === 'de' || lingua === 'it' || lingua === 'uk' || lingua === 'ind') ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES[lingua], ENCYCLOPEDIA_ENTRIES.pt) : (ENCYCLOPEDIA_ENTRIES[lingua] || ENCYCLOPEDIA_ENTRIES.pt);
+  // ptbr (só o que muda), de, it, uk, ind e ar (se uma entrada ainda não tiver essa língua) juntam-se com pt, entrada a entrada: nunca desaparece uma entrada.
+  const todas = (lingua === 'ptbr' || lingua === 'de' || lingua === 'it' || lingua === 'uk' || lingua === 'ind' || lingua === 'ar') ? juntarListaComReserva(ENCYCLOPEDIA_ENTRIES[lingua], ENCYCLOPEDIA_ENTRIES.pt) : (ENCYCLOPEDIA_ENTRIES[lingua] || ENCYCLOPEDIA_ENTRIES.pt);
   if (!todas.some(function (e) { return typeof e.nivelMinimo === 'number'; })) return todas; // só o conteúdo de hoje: a mesma lista
   const nivel = encyclopediaNivelDoJogador();
   return todas.filter(function (e) { return encyclopediaDisponivelNoNivel(e, nivel); });
@@ -457,7 +499,7 @@ function explorarCartaoEnciclopediaHtml(nova, mensagem) {
   const total = encyclopediaContarDesbloqueadas() + ' / ' + encyclopediaEntries().length;
   const corpo = nova
     ? '<p class="explorar-etiqueta">' + explorarEscapar(t('explorar.novaEntradaCurta')) + '</p>' +
-      '<p class="explorar-frase explorar-novo">' + explorarEscapar(nova.titulo) + '</p>'
+      '<p class="explorar-frase explorar-novo">' + explorarEscapar(encyclopediaMostrar(nova.titulo)) + '</p>'
     : '<p class="explorar-frase">' + total + '</p>' +
       (mensagem ? '<p class="explorar-frase">' + explorarEscapar(mensagem) + '</p>' : '');
   return '<div class="explorar-cartao explorar-cartao-enciclopedia" data-sitio="enciclopedia">' +
@@ -534,7 +576,7 @@ function renderEnciclopedia() {
     if (desbloqueada) {
       // Título, texto e imagem podem vir de dados/: sempre escapados (escaparHtml, js/i18n.js), uma só vez.
       const imagemHtml = e.imagem ? '<img src="' + escaparHtml(e.imagem) + '" alt="">' : '';
-      return '<div class="encyclopedia-card">' + imagemHtml + '<h3>' + escaparHtml(e.titulo) + '</h3><p>' + escaparHtml(e.texto) + '</p></div>';
+      return '<div class="encyclopedia-card">' + imagemHtml + '<h3>' + escaparHtml(encyclopediaMostrar(e.titulo)) + '</h3><p>' + escaparHtml(encyclopediaMostrar(e.texto)) + '</p></div>';
     }
     // Uma entrada de estação mostra qual é, em vez de "???", para o
     // jogador saber que tem de voltar ao Explorar nessa altura do ano.

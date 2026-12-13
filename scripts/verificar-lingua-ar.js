@@ -5,6 +5,12 @@
 //    texto de js/estrada-dados.js) e Caderno (as 15 páginas), com as regras de cada texto; Consoada, Bolo-Rei… com a transcrição
 //    do glossário; nomes latinos do pt presentes no ar (textos alternativos incluídos); «Voltar» com ➡ e nunca ⬅ nos textos ar;
 //    a seta do balão de fala espelhada em RTL; fStr(), estradaTexto() e o Caderno isolam os nomes latinos só em árabe.
+// Parte 5 de 5 (j abaixo, e a/d): o árabe LIGADO (LINGUA_AR_ATIVA = true): o botão «العربية» aparece (10 botões de língua), 'ar'
+//    escolhe-se (selecionarLingua/setLanguage), <html lang="ar" dir="rtl"> e de volta a ltr com o lang certo; um save com 'ar'
+//    lê-se em árabe; numa cópia com a constante a false volta a desligar-se. ENCYCLOPEDIA_ENTRIES.ar (34 entradas, mesmos ids e
+//    campos de pt) e dados/enciclopedia.js com ar, com as regras de cada texto, os números, séculos e transcrições; a Enciclopédia,
+//    o verso da rima e a prova no ecrã em árabe (nomes latinos isolados ao mostrar); as 12 rimas em ar (a certa rima com a linha1,
+//    as erradas não); o coalho «المنفحة»; e, no fim, nenhum texto do jogo com ind fica sem ar (AR_COMPLETO_VERBOSO=1 lista-os).
 // Parte 4 de 5 (i abaixo): dados/ (visitas, níveis, histórias, capítulos, objetivos, palavras, provas; a Enciclopédia e as rimas
 //    são da parte 5): ar onde há ind, com as regras de cada texto; os números do pt; séculos em romano (também na Estrada); as
 //    palavras portuguesas transcritas como no glossário; níveis «موسكاتيل X»; objetivos com nome de ação e só o número do alvo;
@@ -15,8 +21,8 @@
 //    escritos à mão, e com letras árabes. O mesmo para os dicionários ar do Proteger, dos capítulos, das visitas e das
 //    encomendas. Ao MOSTRAR em árabe (t(), textoNaLingua(), juntarComReserva(), falas das visitas e encomendas) os nomes
 //    latinos (YoshiCat, Fygmo II, Fygmos, Fygmo, Chizo) saem isolados com FSI/PDI; nas outras línguas os textos saem intactos.
-// Parte 1 (d, e, f abaixo):
-// d) LINGUA_AR_ATIVA é uma constante false; 'ar' é recusado (linguaDisponivel, setLanguage, selecionarLingua, um save com 'ar'
+// Parte 1 (d, e, f abaixo; d passou a «ligado» na parte 5):
+// d) (parte 1) LINGUA_AR_ATIVA era uma constante false; 'ar' é recusado (linguaDisponivel, setLanguage, selecionarLingua, um save com 'ar'
 //    lê-se como português sem ser reposto); o botão «العربية» existe, nasce escondido e o ecrã Escolher Língua esconde-o.
 //    Numa cópia de js/ com a constante a true, o árabe escolhe-se: <html lang="ar" dir="rtl">,
 //    o botão aparece e as datas saem em 'ar-u-nu-latn' (algarismos ocidentais, calendário gregoriano, «يناير»); sem
@@ -54,92 +60,103 @@ function ok(cond, msg) { if (!cond) { falhas++; console.log('FALHA: ' + msg); } 
 const jogo = abrirJogo({ jsDir: JS_DIR });
 const ev = jogo.ev;
 ok(JSON.stringify(ev('RTL_LINGUAS')) === '["ar"]', 'RTL_LINGUAS devia ser [\'ar\'] (js/i18n.js)');
-ok(ev('linguaDisponivel("ar")') === false, 'o árabe ainda NÃO está ligado (linguaDisponivel("ar") === false)');
+ok(ev('linguaDisponivel("ar")') === true, 'parte 5: o árabe está LIGADO (linguaDisponivel("ar") === true)');
 ev('document.documentElement = { lang: "", dir: "" }');
 ev('applyTranslations()');
 ok(ev('document.documentElement.dir') === 'ltr', 'em português o <html> devia ficar com dir="ltr"');
-// Força o árabe (ainda desligado) só para ver o dir: currentLang = 'ar' e applyTranslations().
-ev('currentLang = "ar"; applyTranslations()');
-ok(ev('document.documentElement.dir') === 'rtl', 'com uma língua RTL (ar) o <html> devia ficar com dir="rtl"');
-ok(ev('document.documentElement.lang') === 'ar', 'com ar o <html lang> devia ser ar');
-ev('setLanguage("pt")');
-ok(ev('document.documentElement.dir') === 'ltr', 'ao trocar de ar para pt o <html> devia voltar a dir="ltr"');
-['en', 'fr', 'uk', 'ind', 'ptbr'].forEach(function (l) {
-  ev('currentLang = "ar"; applyTranslations(); setLanguage("' + l + '")');
-  ok(ev('document.documentElement.dir') === 'ltr', 'ao trocar de ar para ' + l + ' o <html> devia voltar a dir="ltr"');
+ev('setLanguage("ar")');
+ok(ev('currentLang') === 'ar' && ev('state.lang') === 'ar', 'setLanguage("ar") escolhe o árabe e guarda-o');
+ok(ev('document.documentElement.dir') === 'rtl', 'com o árabe o <html> devia ficar com dir="rtl"');
+ok(ev('document.documentElement.lang') === 'ar', 'com o árabe o <html lang> devia ser ar');
+['pt', 'ptbr', 'en', 'es', 'fr', 'de', 'it', 'uk', 'ind'].forEach(function (l) {
+  ev('setLanguage("ar"); setLanguage("' + l + '")');
+  const langHtml = l === 'ptbr' ? 'pt-BR' : (l === 'ind' ? 'id' : l);
+  ok(ev('document.documentElement.dir') === 'ltr' && ev('document.documentElement.lang') === langHtml && ev('currentLang') === l, 'ao trocar de ar para ' + l + ' o <html> devia voltar a dir="ltr" e lang="' + langHtml + '"');
 });
-ok(ev('direcaoDaLingua("ar")') === 'rtl' && ev('["pt", "ptbr", "en", "es", "fr", "de", "it", "uk", "ind"].every(function (l) { return direcaoDaLingua(l) === "ltr"; })'), 'direcaoDaLingua: rtl só para ar, ltr para as 9 línguas que já existem');
-ok(ev('setLanguage("pt"); setLanguage("ar"); currentLang') === 'pt', 'setLanguage("ar") ainda é ignorado (o árabe está desligado)');
+ok(ev('direcaoDaLingua("ar")') === 'rtl' && ev('["pt", "ptbr", "en", "es", "fr", "de", "it", "uk", "ind"].every(function (l) { return direcaoDaLingua(l) === "ltr"; })'), 'direcaoDaLingua: rtl só para ar, ltr para as outras 9 línguas');
+ev('setLanguage("pt")');
 
-// ---------------------------------------------------------------- d) a base do árabe, DESLIGADA
+// ---------------------------------------------------------------- d) a base do árabe, LIGADA (parte 5)
 const os = require('os');
 const FONTE_AR_OBRIGATORIA = false; // passa a true quando o woff2 e a licença da Baloo Bhaijaan 2 estiverem em assets/fontes/
 const htmlBase = fs.readFileSync(INDEX_HTML, 'utf8');
-ok(ev('typeof LINGUA_AR_ATIVA') === 'boolean' && ev('LINGUA_AR_ATIVA') === false, 'LINGUA_AR_ATIVA devia ser uma constante false (parte 1: o árabe está DESLIGADO)');
-ok(/\nconst LINGUA_AR_ATIVA = false;\n/.test(fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8')), 'js/i18n.js devia ter a linha «const LINGUA_AR_ATIVA = false;»');
+ok(ev('typeof LINGUA_AR_ATIVA') === 'boolean' && ev('LINGUA_AR_ATIVA') === true, 'LINGUA_AR_ATIVA devia ser uma constante true (parte 5: o árabe está LIGADO)');
+ok(/\nconst LINGUA_AR_ATIVA = true;\n/.test(fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8')), 'js/i18n.js devia ter a linha «const LINGUA_AR_ATIVA = true;»');
 ok(ev('HTML_LANG_DO_IDIOMA.ar') === 'ar', 'HTML_LANG_DO_IDIOMA.ar devia ser ar');
 ok(ev('LOCALE_DO_IDIOMA.ar') === 'ar-u-nu-latn', 'o locale do árabe devia ser ar-u-nu-latn (algarismos ocidentais, calendário gregoriano)');
 ok(ev('new Intl.DateTimeFormat(LOCALE_DO_IDIOMA.ar).resolvedOptions().calendar') === 'gregory', 'ar-u-nu-latn dá o calendário gregoriano');
 ok(ev('new Intl.DateTimeFormat(LOCALE_DO_IDIOMA.ar).resolvedOptions().numberingSystem') === 'latn', 'ar-u-nu-latn dá os algarismos ocidentais');
 ok(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(LOCALE_DO_IDIOMA.ar, { month: "long", timeZone: "UTC" })') === 'يناير', 'ar-u-nu-latn dá os meses em árabe («يناير»)');
-ok(/^[0-9\u200f\/]+$/.test(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(LOCALE_DO_IDIOMA.ar, { timeZone: "UTC" })')), 'as datas em ar-u-nu-latn só têm algarismos ocidentais (sem \u0660\u0661\u0662…)');
+ok(/^[0-9‏\/]+$/.test(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(LOCALE_DO_IDIOMA.ar, { timeZone: "UTC" })')), 'as datas em ar-u-nu-latn só têm algarismos ocidentais (sem ٠١٢…)');
 fs.readdirSync(JS_DIR).filter(function (f) { return /\.js$/.test(f); }).forEach(function (f) {
   ok(!/['"`]ar-SA/.test(fs.readFileSync(path.join(JS_DIR, f), 'utf8')), 'js/' + f + ' não pode usar o locale ar-SA (calendário hijri)');
 });
-ok(ev('typeof TRANSLATIONS.ar') === 'object', 'parte 2: já há textos em árabe (TRANSLATIONS.ar)');
-ok(ev('linguaDisponivel("ar")') === false, 'desligado: linguaDisponivel("ar") devia ser false');
-ok(ev('typeof TRANSLATIONS.ar === "object" && linguaDisponivel("ar") === false'), 'desligado: com TRANSLATIONS.ar, o árabe é recusado enquanto LINGUA_AR_ATIVA for false');
+ok(ev('typeof TRANSLATIONS.ar') === 'object', 'há textos em árabe (TRANSLATIONS.ar)');
 (function () {
   const botao = htmlBase.match(/<button[^>]*id="btn-lingua-ar"[^>]*>([^<]*)<\/button>/);
   ok(botao !== null, 'o index.html devia ter o botão «العربية» (btn-lingua-ar) no ecrã Escolher Língua');
-  ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('ar'\)/.test(botao[0]) && /lang="ar"/.test(botao[0]) && botao[1] === 'العربية', 'o botão do árabe nasce escondido (hidden), chama selecionarLingua(\'ar\'), tem lang="ar" e diz «العربية»');
+  ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('ar'\)/.test(botao[0]) && /lang="ar"/.test(botao[0]) && botao[1] === 'العربية', 'o botão do árabe nasce escondido no html, como os das outras línguas opcionais (o ecrã mostra-o), chama selecionarLingua(\'ar\'), tem lang="ar" e diz «العربية»');
   ok(botao && !/data-i18n=/.test(botao[0]), 'o botão do árabe não tem data-i18n (o nome da língua é igual em todas; sem chave, applyTranslations() não lhe mexe)');
+  ok((htmlBase.match(/selecionarLingua\('/g) || []).length === 10, 'o ecrã Escolher Língua tem 10 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar)');
 })();
-// Um save com 'ar' lê-se como português, sem ser reposto; escolher o árabe é ignorado; o botão fica escondido.
+// Ligado: o ecrã mostra os 10 botões; escolher «العربية» muda a língua (rtl); um save com 'ar' lê-se em árabe.
 (function () {
-  const g = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'ar' }) });
+  const g = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
   g.ev('document.documentElement = { lang: "", dir: "" }');
   g.ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
-  ok(g.ev('currentLang') === 'pt' && g.ev('state.lang') === 'ar', 'desligado: um save com lang "ar" devia ler-se como português, sem ser reposto');
-  g.ev('document.getElementById("btn-lingua-ar").hidden = false; renderLinguaScreen()');
-  ok(g.ev('document.getElementById("btn-lingua-ar").hidden') === true, 'desligado: o ecrã Escolher Língua devia esconder o botão «العربية»');
-  ok(g.ev('document.documentElement.dir') === 'ltr' && g.ev('document.documentElement.lang') === 'pt', 'desligado: com um save em ar o <html> fica lang="pt" dir="ltr"');
+  const opcionais = ['ptbr', 'fr', 'de', 'it', 'uk', 'ind', 'ar'];
+  opcionais.forEach(function (l) { g.ev('document.getElementById("btn-lingua-' + l + '").hidden = true'); });
+  g.ev('renderLinguaScreen()');
+  const escondidos = opcionais.filter(function (l) { return g.ev('document.getElementById("btn-lingua-' + l + '").hidden') !== false; });
+  const fixos = (htmlBase.match(/<button[^>]*selecionarLingua\('[a-z]+'\)[^>]*>/g) || []).filter(function (b) { return !/\shidden[\s>=]/.test(b); }).length;
+  ok(escondidos.length === 0 && fixos + opcionais.length === 10, 'ligado: o ecrã Escolher Língua mostra os 10 botões (os 3 sempre visíveis e as 7 opcionais ligadas); escondidos: ' + escondidos.join(', '));
   g.ev('selecionarLingua("ar")');
-  ok(g.ev('currentLang') === 'pt' && g.ev('__irPara') === null, 'desligado: selecionarLingua("ar") devia ser ignorado');
-  g.ev('setLanguage("ar")');
-  ok(g.ev('currentLang') === 'pt', 'desligado: setLanguage("ar") devia ser ignorado');
+  ok(g.ev('currentLang') === 'ar' && g.ev('state.lang') === 'ar' && g.ev('__irPara') === 'home', 'ligado: escolher «العربية» (selecionarLingua("ar")) muda a língua para ar, guarda-a e volta ao início');
+  ok(g.ev('document.documentElement.lang') === 'ar' && g.ev('document.documentElement.dir') === 'rtl', 'ligado: <html lang="ar" dir="rtl">');
+  ok(g.ev('localeAtual()') === 'ar-u-nu-latn', 'ligado: localeAtual() é ar-u-nu-latn');
+  ok(g.ev('t("home.title")') === g.ev('isolarNomesLatinos(TRANSLATIONS.ar["home.title"])') && g.ev('t("home.title")').indexOf('⁨YoshiCat⁩') !== -1, 'ligado: t() em árabe mostra o texto de TRANSLATIONS.ar com YoshiCat isolado');
+  g.ev('selecionarLingua("en")');
+  ok(g.ev('currentLang') === 'en' && g.ev('document.documentElement.lang') === 'en' && g.ev('document.documentElement.dir') === 'ltr', 'ligado: trocar de ar para en repõe lang="en" dir="ltr"');
+  const g2 = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'ar' }) });
+  g2.ev('document.documentElement = { lang: "", dir: "" }; applyTranslations()');
+  ok(g2.ev('currentLang') === 'ar' && g2.ev('state.lang') === 'ar' && g2.ev('document.documentElement.dir') === 'rtl' && g2.ev('document.documentElement.lang') === 'ar', 'ligado: um save com lang "ar" lê-se em árabe (já não como português), com <html lang="ar" dir="rtl">');
 })();
-// Numa cópia de js/ com a constante a true: sem TRANSLATIONS.ar continua recusado; com os textos de TRANSLATIONS.ar escolhe-se.
+// Numa cópia de js/ com a constante a false o árabe volta a desligar-se; com a constante a true mas sem TRANSLATIONS.ar continua recusado.
 (function () {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ar-js-'));
-  try {
+  const copia = function (valor) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ar-js-'));
     fs.readdirSync(JS_DIR).forEach(function (f) {
       if (!/\.js$/.test(f)) return;
       let s = fs.readFileSync(path.join(JS_DIR, f), 'utf8');
-      if (f === 'i18n.js') s = s.replace(/const LINGUA_AR_ATIVA = (false|true);/, 'const LINGUA_AR_ATIVA = true;');
+      if (f === 'i18n.js') s = s.replace(/const LINGUA_AR_ATIVA = (false|true);/, 'const LINGUA_AR_ATIVA = ' + valor + ';');
       fs.writeFileSync(path.join(dir, f), s);
     });
-    const g = abrirJogo({ jsDir: dir, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
+    return dir;
+  };
+  const desl = copia('false');
+  try {
+    const g = abrirJogo({ jsDir: desl, estadoGuardado: JSON.stringify({ lang: 'ar' }) });
     g.ev('document.documentElement = { lang: "", dir: "" }');
     g.ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
-    g.ev('var __arGuardado = TRANSLATIONS.ar; delete TRANSLATIONS.ar');
+    ok(g.ev('currentLang') === 'pt' && g.ev('state.lang') === 'ar', 'desligado (cópia): um save com lang "ar" lê-se como português, sem ser reposto');
+    g.ev('document.getElementById("btn-lingua-ar").hidden = false; renderLinguaScreen()');
+    ok(g.ev('document.getElementById("btn-lingua-ar").hidden') === true, 'desligado (cópia): o ecrã Escolher Língua esconde o botão «العربية»');
+    g.ev('selecionarLingua("ar")');
+    ok(g.ev('currentLang') === 'pt' && g.ev('__irPara') === null, 'desligado (cópia): selecionarLingua("ar") é ignorado');
+    g.ev('setLanguage("ar")');
+    ok(g.ev('currentLang') === 'pt', 'desligado (cópia): setLanguage("ar") é ignorado');
+  } finally {
+    fs.rmSync(desl, { recursive: true, force: true });
+  }
+  const lig = copia('true');
+  try {
+    const g = abrirJogo({ jsDir: lig, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
+    g.ev('delete TRANSLATIONS.ar');
     ok(g.ev('linguaDisponivel("ar")') === false, 'ligado mas sem TRANSLATIONS.ar: o árabe continua recusado');
     g.ev('renderLinguaScreen()');
     ok(g.ev('document.getElementById("btn-lingua-ar").hidden') === true, 'ligado mas sem TRANSLATIONS.ar: o botão continua escondido');
-    g.ev('TRANSLATIONS.ar = __arGuardado');
-    g.ev('renderLinguaScreen()');
-    ok(g.ev('document.getElementById("btn-lingua-ar").hidden') === false, 'ligado e com textos: o botão «العربية» aparece');
-    g.ev('selecionarLingua("ar")');
-    ok(g.ev('currentLang') === 'ar' && g.ev('state.lang') === 'ar' && g.ev('__irPara') === 'home', 'ligado: escolher «العربية» muda a língua para ar, guarda-a e volta ao início');
-    ok(g.ev('document.documentElement.lang') === 'ar' && g.ev('document.documentElement.dir') === 'rtl', 'ligado: <html lang="ar" dir="rtl">');
-    ok(g.ev('localeAtual()') === 'ar-u-nu-latn', 'ligado: localeAtual() é ar-u-nu-latn');
-    ok(g.ev('t("home.title")') === g.ev('isolarNomesLatinos(TRANSLATIONS.ar["home.title"])') && g.ev('t("home.title")').indexOf('\u2068YoshiCat\u2069') !== -1, 'ligado: t() em árabe mostra o texto de TRANSLATIONS.ar com YoshiCat isolado');
-    const g2 = abrirJogo({ jsDir: dir, estadoGuardado: JSON.stringify({ lang: 'ar' }) });
-    ok(g2.ev('currentLang') === 'ar', 'ligado: um save com lang "ar" lê-se em árabe');
-    g.ev('setLanguage("pt")');
-    ok(g.ev('document.documentElement.dir') === 'ltr', 'ligado: voltar ao português repõe dir="ltr"');
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(lig, { recursive: true, force: true });
   }
 })();
 
@@ -389,7 +406,7 @@ const LIMITE_AR = 'ء-ي';
 const TEMPO_AR = new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك]?(?:ال)?)(?:(?:يوم|يوما|يومي|يومية|يوميا|[أا]يام|[أا]ياما|يومين|يومان|ساعة|ساعات|ساعتين|ساعتان|سنة|سنوات|سنين|سنتين|سنتان|سنوي|سنوية|سنويا|عام|عاما|[أا]عوام|[أا]عواما|عامين|عامان|شهر|شهرا|[أا]شهر|[أا]شهرا|شهور|شهورا|شهرين|شهران|شهري|شهرية|شهريا|[أا]سبوع|[أا]سبوعا|[أا]سابيع|[أا]سبوعين|[أا]سبوعان|[أا]سبوعي|[أا]سبوعية|[أا]سبوعيا)(?:ه|ها|هم|هما|هن|نا|ك|كم|ي)?|(?:ساعت|سنت)(?:ه|ها|هم|هما|هن|نا|ك|كم|ي))(?![' + LIMITE_AR + '])');
 const COR_AR = { 1: new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك]?(?:ال)?)فتي(?:ة|ا)?(?![' + LIMITE_AR + '])'), 2: /ذهب/, 3: /كهرمان/, 4: /نحاس/ };
 (function () {
-  const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'objetivos', 'palavras', 'provas'];
+  const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'objetivos', 'palavras', 'provas', 'enciclopedia'];
   const DADOS = {};
   TIPOS.forEach(function (t) {
     DADOS[t] = [];
@@ -413,7 +430,7 @@ const COR_AR = { 1: new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك
     Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
   };
   TIPOS.forEach(function (t) { DADOS[t].forEach(function (e) { andar(t + ' ' + e.id, e); }); });
-  ok(textos.length >= 189, '(o teste devia ver os 189 textos de dados/ com ind; viu ' + textos.length + ')');
+  ok(textos.length >= 309, '(o teste devia ver os 309 textos de dados/ com ind; viu ' + textos.length + ')');
   textos.forEach(function (x) {
     const r = x[0] + '.ar', o = x[1];
     regrasDoTexto(r, o.pt, o.ar);
@@ -436,7 +453,7 @@ const COR_AR = { 1: new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك
   });
   DADOS.capitulos.forEach(function (c) { if (c.objetivo) ok(/^اكتشاف 3 قصص عن .+ في الموسوعة\.$/.test(c.objetivo.ar || ''), 'capítulo ' + c.id + ': o objetivo em ar é «اكتشاف 3 قصص عن X في الموسوعة.»: ' + (c.objetivo.ar || '')); });
   // Palavras da Quinta: a explicação não repete a palavra que o ecrã mostra (nem o termo árabe do glossário), só se o pt a usar.
-  const TERMO_AR = { aguardente_vinica: 'عرق النبيذ', alambique: 'الإنبيق', alvara: 'ألفارا', apicultor: 'نحال', arrozal: 'حقل الأرز', bagaceira: 'عرق التفل', bagaco: 'التفل', casta: 'الصنف', choco: 'حبار', coalho: 'المخثر', colmeia: 'خلية', desboia: 'ديشبويا', entrecasco: 'إنتريكاشكو', estuario: 'مصب', jeropiga: 'جيروبيغا', lagar: 'المعصرة', magusto: 'ماغوشتو', maquia: 'ماكيا', marnoto: 'مارنوتو', montado: 'المونتادو', mosto: 'العصير', pinha: 'كوز الصنوبر', redura: 'ريدورا', roaz: 'قاروري', soro: 'مصل', torna_viagem: 'تورنا فياجيم', cardo: 'الشوك' };
+  const TERMO_AR = { aguardente_vinica: 'عرق النبيذ', alambique: 'الإنبيق', alvara: 'ألفارا', apicultor: 'نحال', arrozal: 'حقل الأرز', bagaceira: 'عرق التفل', bagaco: 'التفل', casta: 'الصنف', choco: 'حبار', coalho: 'المنفحة', colmeia: 'خلية', desboia: 'ديشبويا', entrecasco: 'إنتريكاشكو', estuario: 'مصب', jeropiga: 'جيروبيغا', lagar: 'المعصرة', magusto: 'ماغوشتو', maquia: 'ماكيا', marnoto: 'مارنوتو', montado: 'المونتادو', mosto: 'العصير', pinha: 'كوز الصنوبر', redura: 'ريدورا', roaz: 'قاروري', soro: 'مصل', torna_viagem: 'تورنا فياجيم', cardo: 'الشوك' };
   const semAcento = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   DADOS.palavras.forEach(function (w) {
     const e = w.explicacao || {};
@@ -496,6 +513,137 @@ const COR_AR = { 1: new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك
     ok(txt.indexOf('| ' + p[0] + ' | ' + p[1] + ' |') !== -1, 'o glossário devia ter «' + p[0] + '» transcrito «' + p[1] + '»');
   });
   ok(/algarismos romanos/.test(txt) && !/algarismos ocidentais, «القرن 19»/.test(txt), 'o glossário diz que os séculos ficam em romano');
+})();
+
+// ---------------------------------------------------------------- j) parte 5: Enciclopédia, rimas, prova no ecrã e o que falta
+// ENCYCLOPEDIA_ENTRIES.ar (js/explorar.js) com as 34 entradas de pt (mesmos ids, ordem, campos), dados/enciclopedia.js com ar
+// (secção i), a Enciclopédia em árabe completa e com os nomes latinos isolados ao mostrar; js/prova.js copia o ar; as 12 rimas
+// escritas de raiz em árabe (a certa rima com o fim da linha1, as erradas não); e, no fim, nenhum texto do jogo com ind fica sem ar.
+const LETRA_AR = /[ء-ي]/;
+// A rima árabe (a «rawiy»): a última letra da palavra, sem a pontuação, sem o ة final e sem o alif do tanwin («صباحا»/«أفراحا» → ح).
+function rimaArDe(w) {
+  let s = String(w).replace(/[^ء-ي]/g, '');
+  if (/ة$/.test(s)) s = s.slice(0, -1);
+  else if (s.length > 2 && /ا$/.test(s) && !/[اء]$/.test(s.slice(0, -1))) s = s.slice(0, -1);
+  return s.slice(-1);
+}
+const MANTER_PT_ENC = [[/consoada/i, 'كونسوادا'], [/bolo-rei/i, 'بولو ري'], [/folar/i, 'فولار'], [/janeiras/i, 'جانيراس'], [/magusto/i, 'ماغوشتو'], [/curtimenta/i, 'كورتيمينتا'], [/torna-viagem/i, 'تورنا فياجيم'], [/enterro do bacalhau/i, 'إنتيرو دو باكالياو'], [/aletria/i, 'أليتريا'], [/caretos?/i, 'كاريتو'], [/marchas/i, 'مارشاش'], [/jeropiga/i, 'جيروبيغا'], [/rabanadas/i, 'رابانادا'], [/filhós/i, 'فيليوش'], [/manjerico/i, 'مانجيريكو'], [/entrudo/i, 'إنترودو'], [/pintor/i, 'بينتور']];
+(function () {
+  const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  // As 34 entradas de js/explorar.js.
+  const src = fs.readFileSync(path.join(JS_DIR, 'explorar.js'), 'utf8');
+  const ENC = vm.runInNewContext(/const ENCYCLOPEDIA_ENTRIES = \{[\s\S]*?\n\};/.exec(src)[0].replace('const ENCYCLOPEDIA_ENTRIES =', '(').replace(/;$/, ')'), {});
+  ok(Array.isArray(ENC.ar), '(j) js/explorar.js devia ter ENCYCLOPEDIA_ENTRIES.ar');
+  const encAr = ENC.ar || [];
+  ok(encAr.length === 34 && encAr.length === ENC.pt.length, '(j) ENCYCLOPEDIA_ENTRIES.ar devia ter as 34 entradas de pt (tem ' + encAr.length + ')');
+  ok(encAr.map(function (e) { return e.id; }).join() === ENC.pt.map(function (e) { return e.id; }).join(), '(j) ENCYCLOPEDIA_ENTRIES.ar devia ter os ids de pt, pela mesma ordem');
+  const todosEnc = [];
+  encAr.forEach(function (e, i) {
+    const q = ENC.pt[i] || {};
+    const r = 'ENCYCLOPEDIA_ENTRIES.ar ' + e.id;
+    ok(Object.keys(e).sort().join() === Object.keys(q).sort().join(), r + ': os mesmos campos de pt (imagem, meses, estacao, manual)');
+    Object.keys(q).forEach(function (k) { if (k !== 'titulo' && k !== 'texto') ok(JSON.stringify(e[k]) === JSON.stringify(q[k]), r + ': ' + k + ' igual ao de pt'); });
+    todosEnc.push([r + '.titulo', q.titulo, e.titulo], [r + '.texto', q.texto, e.texto]);
+  });
+  const DE = [];
+  vm.runInNewContext(fs.readFileSync(path.join(DADOS_DIR, 'enciclopedia.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === 'enciclopedia') DE.push(e); } });
+  ok(DE.length >= 60 && DE.every(function (e) { return typeof e.titulo.ar === 'string' && typeof e.texto.ar === 'string'; }), '(j) as 60 entradas de dados/enciclopedia.js deviam ter título e texto em ar');
+  DE.forEach(function (e) { todosEnc.push(['enciclopedia ' + e.id + '.titulo.ar', e.titulo.pt, e.titulo.ar], ['enciclopedia ' + e.id + '.texto.ar', e.texto.pt, e.texto.ar]); });
+  ok(todosEnc.length >= 188, '(o teste devia ver os 188 textos da Enciclopédia; viu ' + todosEnc.length + ')');
+  todosEnc.forEach(function (x) {
+    const r = x[0], p = x[1], a = x[2];
+    regrasDoTexto(r, p, a);
+    if (typeof a !== 'string') return;
+    ok(numeros(a) === numeros(p), r + ': os números têm de ser os do pt (' + numeros(a) + ' ≠ ' + numeros(p) + ')');
+    ok(!/القرن(?:ين)? \d/.test(a), r + ': séculos em romano («القرن XIX»)');
+    (p.match(/s[ée]culos? [IVXL]+(?: e [IVXL]+)?/g) || []).forEach(function (s) { s.match(/[IVXL]+/g).forEach(function (rom) { ok(new RegExp('(^|[^A-Z])' + rom + '([^A-Z]|$)').test(a), r + ': o século ' + rom + ' fica em romano, como no pt'); }); });
+    MANTER_PT_ENC.concat([[/marnoto/i, 'مارنوتو'], [/redura/i, 'ريدورا'], [/desb[óo]ia/i, 'ديشبويا'], [/entrecasco/i, 'إنتريكاشكو'], [/maquia/i, 'ماكيا'], [/alvará régio/i, 'ألفارا ريجيو'], [/pousada/i, 'بوزادا'], [/Assobiador/, 'أسوبيادور']]).forEach(function (par) { if (par[0].test(p)) ok(a.indexOf(par[1]) !== -1, r + ': ' + par[0].source + ' fica em português, transcrito «' + par[1] + '» (glossário)'); });
+    (a.match(/\(([A-Z]{2,})\)/g) || []).forEach(function (s) { ok(p.indexOf(s) !== -1, r + ': «' + s + '» entre parênteses só onde o pt o tem'); });
+    ok(!/دار النبيذ/.test(a) || /\bAdega\b/.test(p), r + ': «دار النبيذ» é a Adega do jogo (uma casa de vinhos é «بيت نبيذ»)');
+    ok(a !== p, r + ': devia estar em árabe');
+  });
+  const tudoEnc = todosEnc.map(function (x) { return x[2]; }).join(' ');
+  ok(/قارور/.test(tudoEnc) && /التراث العالمي/.test(tudoEnc) && /المنفحة|منفحة/.test(tudoEnc) && /البياض الزغبي/.test(tudoEnc) && /عرق النبيذ/.test(tudoEnc) && /الكرمة/.test(tudoEnc), '(j) a Enciclopédia em ar usa o glossário (الدلفين قاروري الأنف، التراث العالمي، المنفحة، البياض الزغبي، عرق النبيذ، الكرمة)');
+  ok(!/مخثر/.test(tudoEnc + JSON.stringify(fs.readFileSync(path.join(DADOS_DIR, 'palavras.js'), 'utf8'))), '(j) o coalho é «المنفحة», nunca «المخثر»');
+  // No jogo: a Enciclopédia em ar junta o código e dados/, cai para pt entrada a entrada, e mostra os nomes latinos isolados.
+  const g = abrirJogo({ jsDir: JS_DIR, explorar: true, dadosDir: DADOS_DIR, aoAvisar: function () {} });
+  ok(g.ev('ENCYCLOPEDIA_ENTRIES.ar.length') === g.ev('ENCYCLOPEDIA_ENTRIES.pt.length') && g.ev('ENCYCLOPEDIA_ENTRIES.ar.length') >= 94 && g.ev('encyclopediaEntriesDe("ar").length') === g.ev('encyclopediaEntriesDe("pt").length'), '(j) a Enciclopédia em ar tem tantas entradas como a de pt (34 do código + 60 de dados/)');
+  ok(g.ev('encyclopediaEntriesDe("ar").every(function (e, i) { const q = encyclopediaEntriesDe("pt")[i]; return e.id === q.id && e.texto !== q.texto && /[ء-ي]/.test(e.texto); })'), '(j) a Enciclopédia em ar está toda em árabe, pela ordem de pt');
+  ok(g.ev('(function () { const l = ENCYCLOPEDIA_ENTRIES.ar, c = l.slice(); l.splice(0, 1); const r = encyclopediaEntriesDe("ar")[0].texto === ENCYCLOPEDIA_ENTRIES.pt[0].texto; l.length = 0; c.forEach(function (x) { l.push(x); }); return r; })()'), '(j) uma entrada sem ar aparece em português na Enciclopédia em árabe');
+  g.ev('currentLang = "ar"');
+  ok(g.ev('encyclopediaMostrar("يحب YoshiCat")') === 'يحب ⁨YoshiCat⁩', '(j) em árabe a Enciclopédia mostra os nomes latinos isolados (encyclopediaMostrar)');
+  g.ev('currentLang = "pt"');
+  ok(g.ev('encyclopediaMostrar("O YoshiCat")') === 'O YoshiCat', '(j) nas outras línguas a Enciclopédia mostra o texto tal e qual');
+  ok(/escaparHtml\(encyclopediaMostrar\(e\.titulo\)\)/.test(src) && /escaparHtml\(encyclopediaMostrar\(e\.texto\)\)/.test(src) && /explorarEscapar\(encyclopediaMostrar\(nova\.titulo\)\)/.test(src), '(j) os cartões da Enciclopédia e a «Nova entrada» passam por encyclopediaMostrar()');
+  ok(!/[⁦-⁩]/.test(src + fs.readFileSync(path.join(DADOS_DIR, 'enciclopedia.js'), 'utf8') + fs.readFileSync(path.join(DADOS_DIR, 'rimas.js'), 'utf8')), '(j) js/explorar.js, dados/enciclopedia.js e dados/rimas.js sem FSI/PDI escritos à mão');
+
+  // js/prova.js: as descrições levam o ar; no ecrã, em árabe, a descrição e a linha que ensina saem em ar.
+  ok(g.ev('provaTextoDaDescricao({ pt: "P", en: "E", es: "S", ind: "I", ar: "A" }).ar') === 'A' && g.ev('provaTextoDaDescricao({ pt: "P", en: "E", es: "S", ar: "" }).ar') === undefined, '(j) provaTextoDaDescricao copia o ar (e não um ar vazio)');
+  ok(g.ev('PROVA_DESCRICOES.length >= 20 && PROVA_DESCRICOES.every(function (d) { return typeof d.texto.ar === "string" && d.texto.ar !== ""; })'), '(j) todas as descrições da prova no jogo têm ar');
+  ok(g.ev('provaRondasDoDia ? provaRondasDoDia("2026-12-13").every(function (r) { return r.descricao.texto.ar === PROVA_DESCRICOES.filter(function (d) { return d.id === r.descricao.id; })[0].texto.ar; }) : true'), '(j) as rondas do dia levam o ar da descrição (o ecrã mostra-o em árabe)');
+  ok([1, 2, 3, 4].every(function (c) { return g.ev('provaEnsino(' + c + ', "ar")') === g.ev('PROVA_ENSINO[' + c + '].texto.ar') && /^(فتي|ذهبي|كهرماني|نحاسي): /.test(g.ev('provaEnsino(' + c + ', "ar")')); }), '(j) a linha que ensina cada cor sai em ar («فتي: …»)');
+
+  // Rimas: as 12 em ar, escritas de raiz.
+  const RIM = [];
+  vm.runInNewContext(fs.readFileSync(path.join(DADOS_DIR, 'rimas.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === 'rimas') RIM.push(e); } });
+  ok(RIM.length === 12 && RIM.every(function (r) { return r.ar && r.ind; }), '(j) as 12 rimas deviam ter ar');
+  ok(g.ev('RIMAS.length === 12 && RIMAS.every(function (r) { return r.ar && r.ar.linha1; })'), '(j) as 12 rimas no jogo têm o verso ar');
+  const certas = new Set();
+  RIM.forEach(function (e) {
+    const r = e.ar, rot = 'rima ' + e.id + ' ar';
+    if (!r) return;
+    ok(g.ev('dadosMotivoRimaLingua(' + JSON.stringify(r) + ', "ar")') === null, rot + ': o validador do jogo aceita-a (2 linhas, um «___», 3 palavras)');
+    regrasDoTexto(rot + '.linha1', e.pt.linha1, r.linha1);
+    regrasDoTexto(rot + '.linha2', e.pt.linha2.replace('___', ''), r.linha2.replace('___', ''));
+    [r.certa].concat(r.erradas).forEach(function (w) { ok(typeof w === 'string' && /^[ء-ي]+$/.test(w), rot + ': cada palavra é uma só palavra árabe, sem espaços, harakat nem tatweel: ' + w); });
+    const fim = r.linha1.replace(/[^ء-ي\s]/g, '').trim().split(/\s+/).pop();
+    ok(rimaArDe(r.certa) !== '' && rimaArDe(r.certa) === rimaArDe(fim), rot + ': a certa («' + r.certa + '») rima com o fim da linha1 («' + fim + '»)');
+    r.erradas.forEach(function (w) { ok(rimaArDe(w) !== rimaArDe(r.certa), rot + ': a errada «' + w + '» não pode rimar com a certa'); });
+    ok(r.certa !== fim, rot + ': a certa não é a mesma palavra do fim da linha1');
+    ok(r.linha1 !== e.pt.linha1 && LETRA_AR.test(r.linha1 + r.linha2), rot + ': em árabe');
+    ['YoshiCat', 'Fygmo II', 'Chizo', 'Fygmos'].forEach(function (w) { if ((e.pt.linha1 + e.pt.linha2).indexOf(w) !== -1) ok((r.linha1 + r.linha2).indexOf(w) !== -1, rot + ': devia falar de «' + w + '», como o pt'); });
+    [['Marisa', 'ماريزا'], ['Valentim', 'فالنتين'], ['Setúbal', 'سيتوبال'], ['Sado', 'سادو']].forEach(function (p) { if ((e.pt.linha1 + e.pt.linha2).indexOf(p[0]) !== -1) ok((r.linha1 + r.linha2).indexOf(p[1]) !== -1, rot + ': devia falar de «' + p[1] + '», como o pt'); });
+    certas.add(r.certa);
+  });
+  ok(certas.size === 12, '(j) as 12 rimas em ar têm palavras certas diferentes');
+  ok(g.ev('dadosMotivoRimaLingua({ linha1: "أ،", linha2: "ب ___", certa: "كلمتان هنا", erradas: ["س", "ص"] }, "ar")') !== null && g.ev('dadosMotivoRimaLingua({ linha1: "أ،", linha2: "ب", certa: "ك", erradas: ["س", "ص"] }, "ar")') !== null, '(j) o validador recusa uma rima ar com palavra de 2 palavras ou sem «___»');
+  // No ecrã da rima, em árabe, os nomes latinos do verso saem isolados.
+  const rimaSrc = fs.readFileSync(path.join(JS_DIR, 'rima-jogo.js'), 'utf8');
+  const fns = ['rimaEscapar', 'rimaVersoHtml'].map(function (n) { const m = new RegExp('function ' + n + '\\([^)]*\\) \\{[\\s\\S]*?\\n\\}').exec(rimaSrc); return m ? m[0] : ''; });
+  ok(fns.every(Boolean), '(j) js/rima-jogo.js devia ter rimaEscapar() e rimaVersoHtml()');
+  g.ev(fns.join('\n'));
+  g.ev('currentLang = "ar"');
+  const verso = g.ev('rimaVersoHtml(RIMAS.filter(function (r) { return r.id === "rima_fygmos_noite"; })[0].ar, "")');
+  ok(verso.indexOf('⁨Fygmos⁩') !== -1 && verso.indexOf('⁨Chizo⁩') !== -1, '(j) em árabe o verso da rima mostra os nomes latinos isolados (Fygmos, Chizo)');
+  g.ev('currentLang = "pt"');
+  ok(!/[⁨⁩]/.test(g.ev('rimaVersoHtml(RIMAS[0].pt, "")')), '(j) em português o verso da rima sai sem FSI/PDI');
+
+  // O que falta: em TODO o jogo (chaves, Proteger, capítulos, visitas, encomendas, festas, Estrada, Caderno, dados/, Enciclopédia,
+  // provas, rimas) nenhum texto com ind fica sem ar, nem com menos chaves. AR_COMPLETO_VERBOSO=1 mostra os números.
+  ['proteger.js', 'encomendas.js', 'festas.js', 'estrada-dados.js', 'caderno.js'].forEach(function (f) { try { g.ev(fs.readFileSync(path.join(JS_DIR, f), 'utf8')); } catch (e) { ok(false, '(j) não consegui carregar js/' + f + ': ' + e.message); } });
+  const nomesConst = [];
+  fs.readdirSync(JS_DIR).forEach(function (f) { if (/\.js$/.test(f)) (fs.readFileSync(path.join(JS_DIR, f), 'utf8').match(/^(?:const|let|var) [A-Z][A-Z0-9_]+(?= =)/gm) || []).forEach(function (m) { nomesConst.push(m.split(' ')[1]); }); });
+  const completo = JSON.parse(g.ev('(function (nomes) { const faltas = [], vistos = new Set(); let nos = 0; function achatar(o, p, r) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { achatar(o[k], p + "." + k, r); }); else r.push(p); return r; } function andar(o, p, d) { if (!o || typeof o !== "object" || vistos.has(o) || d > 12) return; vistos.add(o); if (Object.prototype.hasOwnProperty.call(o, "ind") && (typeof o.ind === "string" || typeof o.ind === "object")) { nos++; if (o.ar === undefined) faltas.push(p + " (sem ar)"); else { const a = achatar(o.ind, "", []), b = new Set(achatar(o.ar, "", [])); a.forEach(function (k) { if (!b.has(k)) faltas.push(p + k + " (o ar não tem a chave)"); }); } } Object.keys(o).forEach(function (k) { if (k !== "ar" && k !== "ind") andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let v; try { v = eval(n); } catch (e) { return; } andar(v, n, 0); }); return JSON.stringify({ nos: nos, faltas: faltas }); })(' + JSON.stringify(nomesConst) + ')'));
+  ok(completo.nos >= 350, '(j) a verificação de textos em falta devia percorrer pelo menos 350 textos com ind (percorreu ' + completo.nos + ')');
+  const chavesPtJ = g.ev('Object.keys(TRANSLATIONS.pt)'), chavesArJ = new Set(g.ev('Object.keys(TRANSLATIONS.ar)'));
+  const semArChave = chavesPtJ.filter(function (k) { return !chavesArJ.has(k); });
+  ok(semArChave.length === 0, '(j) chaves de TRANSLATIONS.pt sem ar: ' + semArChave.slice(0, 8).join(', '));
+  ok(completo.faltas.length === 0, '(j) textos do jogo com ind e sem ar (nada pode faltar): ' + completo.faltas.slice(0, 12).join('; ') + (completo.faltas.length > 12 ? ' … (' + completo.faltas.length + ')' : ''));
+  if (process.env.AR_COMPLETO_VERBOSO) console.log('Textos com ind verificados: ' + completo.nos + '; chaves pt: ' + chavesPtJ.length + ', ar: ' + chavesArJ.size + '; sem ar: ' + completo.faltas.length + (completo.faltas.length ? '\n' + completo.faltas.join('\n') : ''));
+})();
+
+// O glossário e os documentos da parte 5.
+(function () {
+  const txt = fs.readFileSync(path.join(RAIZ, 'mestre', 'GLOSSARIO-AR.md'), 'utf8');
+  ok(/\| coalho \/ soro \/ flor de cardo \| المنفحة /.test(txt), 'o glossário: coalho é «المنفحة»');
+  [['Curtimenta', 'كورتيمينتا'], ['Pintor', 'بينتور'], ['Magusto', 'ماغوشتو'], ['marchas', 'مارشاش'], ['aletria', 'أليتريا'], ['Enterro do Bacalhau', 'إنتيرو دو باكالياو'], ['careto(s)', 'كاريتو (كاريتوش)'], ['Entrudo', 'إنترودو']].forEach(function (p) {
+    ok(txt.indexOf('| ' + p[0] + ' | ' + p[1] + ' |') !== -1, 'o glossário devia ter «' + p[0] + '» transcrito «' + p[1] + '»');
+  });
+  ok(/Rimas em árabe/.test(txt), 'o glossário devia ter as regras das rimas em árabe');
+  const livro = fs.readFileSync(path.join(RAIZ, 'mestre', 'LIVRO.md'), 'utf8');
+  ok(/ÁRABE/.test(livro) && /GLOSSARIO-AR\.md/.test(livro) && /não escrevas `?ar`?/i.test(livro), 'mestre/LIVRO.md devia ter a secção do árabe (glossário; o Mestre não escreve ar)');
+  const leiame = fs.readFileSync(path.join(DADOS_DIR, 'LEIAME.md'), 'utf8');
+  ok(/\*\*ar \(árabe\)[^\n]*LIGADO/.test(leiame) && /ar-u-nu-latn/.test(leiame) && /RTL|direita para a esquerda/.test(leiame), 'dados/LEIAME.md devia ter o parágrafo do ar (opcional e LIGADO, RTL, ar-u-nu-latn)');
 })();
 
 // ---------------------------------------------------------------- b) CSS lógico no index.html
