@@ -1,9 +1,9 @@
 # Glossário do russo (русский)
 
-**Estado: partes 1 a 3 de 4 (língua DESLIGADA).** A parte 1 traduziu `TRANSLATIONS.ru` (todas as chaves de `js/i18n.js`, pela ordem do português), o Proteger, os capítulos, as visitas de `js/visitas.js` e as falas das encomendas. A parte 2 traduziu as 8 festas (`js/festas.js`), a Estrada (`js/estrada-dados.js`) e o Caderno (`js/caderno.js`), com o bloco `ru` logo a seguir ao `uk`. A parte 3 traduziu `dados/` (visitas, níveis, histórias, capítulos, objetivos, palavras e provas; o campo `ru` logo a seguir ao `uk`). A Enciclopédia, as rimas e a língua ligada chegam na parte 4. Os termos abaixo estão decididos e são fixos: usam-se sempre, em todas as partes (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia). Um termo novo de uma parte seguinte decide-se aqui primeiro, respeitando estas regras.
+**Estado: partes 1 a 4 de 4 (língua LIGADA, `LINGUA_RU_ATIVA = true`, à espera de revisão por uma pessoa que fale russo).** A parte 1 traduziu `TRANSLATIONS.ru` (todas as chaves de `js/i18n.js`, pela ordem do português), o Proteger, os capítulos, as visitas de `js/visitas.js` e as falas das encomendas. A parte 2 traduziu as 8 festas (`js/festas.js`), a Estrada (`js/estrada-dados.js`) e o Caderno (`js/caderno.js`), com o bloco `ru` logo a seguir ao `uk`. A parte 3 traduziu `dados/` (visitas, níveis, histórias, capítulos, objetivos, palavras e provas; o campo `ru` logo a seguir ao `uk`). A parte 4 traduziu a Enciclopédia (`ENCYCLOPEDIA_ENTRIES.ru` em `js/explorar.js` e o `ru` das 60 entradas de `dados/enciclopedia.js`), escreveu de raiz as 12 rimas em russo, pôs a Prova às cegas em russo no ecrã (`js/prova.js`) e ligou a língua. Os termos abaixo estão decididos e são fixos: usam-se sempre, em todas as partes (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia). Um termo novo decide-se aqui primeiro, respeitando estas regras.
 
 ## O código da língua: `ru`
-No jogo a língua chama-se **`ru`**: `state.lang = 'ru'`, `TRANSLATIONS.ru`, textos `{ pt, en, es, ..., ru }`, botão `btn-lingua-ru` («🇷🇺 Русский», com `data-i18n="lingua.ru"`, como os outros). `<html lang="ru">` (`HTML_LANG_DO_IDIOMA.ru`), datas em `ru-RU` (`LOCALE_DO_IDIOMA.ru`: «суббота, 12.10»). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`). A constante que liga e desliga a língua é `LINGUA_RU_ATIVA` (em `js/i18n.js`), hoje `false`: o botão está escondido, o jogo não aceita `ru` e um save com `ru` lê-se como português. Só se liga na parte 4.
+No jogo a língua chama-se **`ru`**: `state.lang = 'ru'`, `TRANSLATIONS.ru`, textos `{ pt, en, es, ..., ru }`, botão `btn-lingua-ru` («🇷🇺 Русский», com `data-i18n="lingua.ru"`, como os outros). `<html lang="ru">` (`HTML_LANG_DO_IDIOMA.ru`), datas em `ru-RU` (`LOCALE_DO_IDIOMA.ru`: «суббота, 12.10»). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`). A constante que liga e desliga a língua é `LINGUA_RU_ATIVA` (em `js/i18n.js`), hoje `true` (parte 4): o botão aparece na escolha da língua, o jogo aceita `ru` e um save com `ru` lê-se em russo. Com a constante a `false` a língua volta a esconder-se (sem botão, e um save com `ru` lê-se como português).
 
 **Fonte**: a Nunito do subconjunto cirílico que já existe (`assets/fontes/nunito-cyrillic-wght-normal.woff2`, `unicode-range` U+0400-045F). Confirmado na tabela `cmap` do ficheiro: tem as 66 letras russas, maiúsculas e minúsculas (ы э ё ъ щ ю я Ё ь й incluídas). As aspas «», o travessão — e as reticências … vêm do subconjunto latino. Sem fonte nova e sem pré-carregamento.
 
@@ -315,6 +315,60 @@ Os textos de `dados/` levam o campo `ru` logo a seguir ao `uk`. O jogo aceita-o 
 | bacelo / pousio / souto / pinhal / regadio | саженец / пар / каштановая роща / сосновый лес / орошаемая земля |
 | vinho generoso / torna-viagem | крепкое вино / вино, вернувшееся из плавания |
 
+## Enciclopédia (parte 4)
+As 94 entradas (34 de `js/explorar.js`, em `ENCYCLOPEDIA_ENTRIES.ru`, pela ordem e com os campos de `pt`; 60 de `dados/enciclopedia.js`, com o `ru` logo a seguir ao `uk` no título e no texto). Imagens, meses, estações e níveis iguais ao `pt` (entradas sem imagem continuam sem imagem). Texto informativo na 3.ª pessoa; onde o `pt` fala ao jogador no passado («Aprendeste com os antigos vinhateiros…») o russo diz-o no presente («Старые виноградари учат: …»). Os números são os do `pt` («13-й», «40-я» para 13.ª e 40.ª; «60-х годов» para «anos 60»; os séculos em romano). Os símbolos (— « » %) só onde o `pt` os tem: onde o russo pediria «X — Y», escreve-se «X: …», «X называют …» ou «Это …». Em latim só YoshiCat, Fygmo, Chizo, as siglas DOP e DOC (como no ecrã das Palavras) e o latim «consolata» citado na Consoada.
+
+| Português | Russo |
+|---|---|
+| Alambique | перегонный куб (minúscula a meio da frase) |
+| Torna-Viagem | вино, вернувшееся из плавания |
+| vinhos generosos / Porto, Madeira, Carcavelos | крепкие вина / портвейн, мадера, каркавелуш |
+| Região Demarcada de Setúbal / demarcação | демаркированный регион Сетубал / демаркация |
+| pintor (o pintor da uva) | пинтор (entre aspas, como em pt) |
+| Moscatel Graúdo | Мускат Граудо |
+| curtimenta | куртимента (Куртимента no título) |
+| eutipiose | эутипоз (Эутипоз no título) |
+| magusto | магушту (Магушту no título) |
+| aletria | алетрия |
+| Missa do Galo | Полуночная месса |
+| Dia de Reis / Reis Magos | День волхвов / волхвы |
+| Entrudo / Enterro do Bacalhau | Энтруду / Похороны трески, Энтерру-ду-Бакальяу |
+| caretos / Podence / Trás-os-Montes | каретуш (Каретуш no título) / Поденсе / Траз-уш-Монтеш |
+| Olhão / Ponta Delgada / Açores | Ольян / Понта-Делгада / Азорские острова |
+| Confeitaria Nacional | кондитерская Конфейтария Насьонал |
+| Santos Populares / marchas / arraiais | Народные праздники святых / шествия / арраялы |
+| estufa (armazém do Moscatel) | эштуфа (entre aspas, como em pt) |
+| galga / seiras | галга / сейры |
+| golfinho-roaz | крупный дельфин |
+| covos | ловушки, которые называют кову |
+| íbis-preta / colhereiro | каравайка / колпица |
+| sugador das pinhas | сосновый клоп |
+| DOP / DOC Palmela | DOP / DOC Палмела (siglas em latim) |
+| ICNF | Институт охраны природы и лесов (sem a sigla) |
+| Herdade da Mourisca | поместье Эрдаде-да-Моуришка |
+| Tróia / garum | Троя / гарум |
+| Salacia | Салация |
+| Lurdes (Dona Lurdes, vindimadora) | Сеньора Лурдеш, сборщица винограда |
+| José Maria da Fonseca / Venâncio da Costa Lima | Жозе Мария да Фонсека / Венансиу да Кошта Лима |
+| Vila Nogueira de Azeitão / Palácio dos Duques de Aveiro | Вила-Ногейра-де-Азейтан / Дворец герцогов Авейру |
+| Torta de Azeitão / O Cego | Торта из Азейтана / О Сегу («Слепой») |
+| Cabo Espichel / Senhora do Cabo | мыс Эшпишел / Богоматерь Мыса |
+| peixe-espada preto / espinhel, «aparelho» | чёрная рыба-сабля / ярусная снасть, «апарелью» |
+| Alcácer do Sal | Алкасер-ду-Сал |
+| Alijó / Baixo Corgo / Cima Corgo / Douro Superior | Алижо / Байшу-Коргу / Сима-Коргу / Верхнее Дору |
+| Carta Régia / Companhia Geral da Agricultura das Vinhas do Alto Douro | королевская грамота / Генеральная компания сельского хозяйства виноградников Алту-Дору |
+| Vila Nova de Gaia / Porto (cidade) / São João do Porto | Вила-Нова-ди-Гая / Порту / праздник святого Иоанна в Порту |
+| Moscatel Clássico | классический мускат |
+| Terra Fria, Padrela, Soutos da Lapa, Marvão-Portalegre, Viseu, Guarda, Alto Alentejo | Терра-Фрия, Падрела, Соутуш-да-Лапа, Марван-Порталегре, Визеу, Гуарда, Алту-Алентежу |
+| Longal, Martaínha, Judia, Colarinha | Лонгал, Мартаинья, Жудия, Коларинья |
+| Universidade do Algarve, Castro Marim | Университет Алгарве, Каштру-Марим |
+| Serra da Estrela | Серра-да-Эштрела |
+| Possanco | Посанку |
+| Tomar / Cortes / Manteigadas | Томар / Кортесы / Мантейгадаш |
+
+## Rimas em russo
+As 12 rimas de `dados/rimas.js` têm `ru` (logo a seguir ao `uk`), **escritas de raiz em russo**, não traduzidas: o tema de cada uma é o do `pt` (o Chizo de ronda, os Fygmo de noite, o Moscatel no Погреб…), mas o verso e a rima são outros. A certa rima ao ouvido com a última palavra da linha1, com o acento na mesma sílaba («рассвéте / свéте», «кустóв / готóв», «вокрýг / звук», «рáно / фонтáна»); a errada do Fygmo faz graça para crianças («огурце», «авокадо», «бутерброд», «бегемота», «космонавт») e a normal faz sentido na frase mas não rima. Cada palavra é uma só palavra, com «ё» sempre («шлёпнулся», «поёт»). O teste confere a rima de forma aproximada (os 2 últimos sons, com o ensurdecimento final); o acento confere-o quem escreve.
+
 ## Provas às cegas: cores e palavras proibidas
 A descrição de uma prova **nunca diz o nome da cor**, não tem **números**, não fala em **Fygmo** e não usa **palavras de tempo**. Só a linha que ensina uma cor diz a sua.
 
@@ -343,3 +397,6 @@ Palavras de tempo recusadas (palavra inteira, em todos os casos, singular e plur
 
 ## Termos decididos na parte 3 (resumo)
 Мускат + lugar nos níveis (Мускат Аррабиды … Мускат Рабелу), горы Аррабиды, биосферный заповедник, поузада, Ассобиадор, алвара режиу, маслодавильня, Фаваюш, Алту-Дору, рабелу, Мускат Александрийский, Мускат Галегу Бранку, «Открой 3 истории … в Энциклопедии», «Открыто: …», as provas às cegas (Молодое / Золотистое / Янтарное / Медное na linha que ensina; sem palavras de tempo, números nem Fygmo).
+
+## Termos decididos na parte 4 (resumo)
+перегонный куб, вино, вернувшееся из плавания, пинтор, куртимента, эутипоз, магушту, алетрия, Полуночная месса, День волхвов, Энтруду, Похороны трески, каретуш, Траз-уш-Монтеш, Народные праздники святых, эштуфа, галга, сейры, крупный дельфин, кову, сосновый клоп, DOP / DOC (siglas em latim), Институт охраны природы и лесов (ICNF), Сеньора Лурдеш, Торта из Азейтана, чёрная рыба-сабля, «апарелью», классический мускат, as 12 rimas escritas de raiz.

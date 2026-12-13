@@ -6220,7 +6220,7 @@ const TRANSLATIONS = {
     'lingua.confirmado': 'تم تغيير اللغة.'
   },
   ru: {
-    // Russo (desligado: ver LINGUA_RU_ATIVA). Mesmas chaves e mesma ordem que pt; tratamento por «ты», sem passado nem adjetivos curtos
+    // Russo (ligado: ver LINGUA_RU_ATIVA). Mesmas chaves e mesma ordem que pt; tratamento por «ты», sem passado nem adjetivos curtos
     // dirigidos ao jogador (o russo marca o género). Glossário: mestre/GLOSSARIO-RU.md.
     'home.title': 'YoshiCat и Мускатная усадьба',
     'home.subtitle': 'Защити виноградник. Сделай лучший мускат.',
@@ -6966,13 +6966,14 @@ const LINGUA_ID_ATIVA = true;
 // do sistema como reserva. Os nomes latinos (YoshiCat, Fygmo II) isolam-se com isolarNomesLatinos() (abaixo).
 const LINGUA_AR_ATIVA = true;
 
-// Russo (ru): língua OPCIONAL e DESLIGADA (parte 1 de 4: textos base; festas, Estrada, Caderno, dados e Enciclopédia nas partes 2 a 4).
-// Com esta constante a false o botão «🇷🇺 Русский» fica escondido e o jogo não aceita 'ru', nem por parâmetro de endereço (um save com
-// state.lang = 'ru' lê-se como português, sem ser reposto). A reserva é sempre o português (pt), chave a chave, nunca o inglês.
+// Russo (ru): língua OPCIONAL, já ligada (à espera de revisão por quem fale russo). Com esta constante a false o botão «🇷🇺 Русский»
+// fica escondido e o jogo não aceita 'ru', nem por parâmetro de endereço (um save com state.lang = 'ru' lê-se como português, sem ser
+// reposto). Sem TRANSLATIONS.ru também não se aceitaria, mesmo com a constante a true. A reserva é sempre o português (pt), chave a
+// chave, nunca o inglês.
 // TRANSLATIONS.ru tem as chaves de pt, pela mesma ordem. Escreve-se da esquerda para a direita (não está em RTL_LINGUAS).
 // Datas em 'ru-RU'. Glossário: mestre/GLOSSARIO-RU.md. O cirílico usa a Nunito (subconjunto cyrillic em assets/fontes/, que cobre
 // todas as letras russas, ё, ъ, ы e э incluídas).
-const LINGUA_RU_ATIVA = false;
+const LINGUA_RU_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR, e ind (indonésio), que é id.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR', ind: 'id', ar: 'ar', ru: 'ru' };
