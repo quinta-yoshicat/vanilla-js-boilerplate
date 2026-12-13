@@ -6,18 +6,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap11',
   nivel: 11,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['arrabida_biosfera', 'arrabida_plantas', 'arrabida_mar'] }],
-  titulo: { pt: 'A Serra e o Mar', en: 'The Sierra and the Sea', es: 'La Sierra y el Mar', fr: 'La Montagne et la Mer', de: 'Das Gebirge und das Meer', it: 'La Serra e il Mare', uk: 'Гори й Море', ru: 'Горы и море', ind: 'Pegunungan dan Laut', ar: 'الجبل والبحر' },
+  titulo: { pt: 'A Serra e o Mar', en: 'The Sierra and the Sea', es: 'La Sierra y el Mar', fr: 'La Montagne et la Mer', de: 'Das Gebirge und das Meer', it: 'La Serra e il Mare', uk: 'Гори й Море', ru: 'Горы и море', hi: 'पर्वत और समुद्र', ind: 'Pegunungan dan Laut', ar: 'الجبل والبحر' },
   objetivo: {
     pt: 'Descobre as 3 histórias da Arrábida na Enciclopédia.',
     en: 'Discover the 3 stories about the Arrábida in the Encyclopedia.',
     es: 'Descubre las 3 historias de la Arrábida en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires de l’Arrábida dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten der Arrábida in der Enzyklopädie.', it: 'Scopri le 3 storie dell’Arrábida nell’Enciclopedia.', uk: 'Відкрий 3 історії про Arrábida в Енциклопедії.', ru: 'Открой 3 истории Аррабиды в Энциклопедии.', ind: 'Temukan 3 kisah tentang Arrábida di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن أرابيدا في الموسوعة.'
+    fr: 'Découvre les 3 histoires de l’Arrábida dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten der Arrábida in der Enzyklopädie.', it: 'Scopri le 3 storie dell’Arrábida nell’Enciclopedia.', uk: 'Відкрий 3 історії про Arrábida в Енциклопедії.', ru: 'Открой 3 истории Аррабиды в Энциклопедии.', hi: 'विश्वकोश में अराबिदा की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Arrábida di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن أرابيدا في الموسوعة.'
   },
   conclusao: {
     pt: 'Serra, mar e vinha na mesma paisagem. A Arrábida já faz parte da nossa história.',
     en: 'Sierra, sea and vineyard in the same landscape. The Arrábida is now part of our story.',
     es: 'Sierra, mar y viña en el mismo paisaje. La Arrábida ya forma parte de nuestra historia.',
-    fr: 'Montagne, mer et vigne dans le même paysage. L’Arrábida fait déjà partie de notre histoire.', de: 'Gebirge, Meer und Weinberg in derselben Landschaft. Die Arrábida ist jetzt Teil unserer Geschichte.', it: 'Serra, mare e vigna nello stesso paesaggio. L’Arrábida fa già parte della nostra storia.', uk: 'Гори, море й виноградник в одному краєвиді. Arrábida вже стала частиною нашої історії.', ru: 'Горы, море и виноградник в одном пейзаже. Аррабида уже часть нашей истории.', ind: 'Pegunungan, laut, dan kebun anggur dalam satu pemandangan. Arrábida kini sudah menjadi bagian dari kisah kita.', ar: 'جبل وبحر وكرم في منظر واحد. صارت أرابيدا جزءا من قصتنا.'
+    fr: 'Montagne, mer et vigne dans le même paysage. L’Arrábida fait déjà partie de notre histoire.', de: 'Gebirge, Meer und Weinberg in derselben Landschaft. Die Arrábida ist jetzt Teil unserer Geschichte.', it: 'Serra, mare e vigna nello stesso paesaggio. L’Arrábida fa già parte della nostra storia.', uk: 'Гори, море й виноградник в одному краєвиді. Arrábida вже стала частиною нашої історії.', ru: 'Горы, море и виноградник в одном пейзаже. Аррабида уже часть нашей истории.', hi: 'पर्वत, समुद्र और अंगूर-बाग़ एक ही दृश्य में। अराबिदा अब हमारी कहानी का हिस्सा है।', ind: 'Pegunungan, laut, dan kebun anggur dalam satu pemandangan. Arrábida kini sudah menjadi bagian dari kisah kita.', ar: 'جبل وبحر وكرم في منظر واحد. صارت أرابيدا جزءا من قصتنا.'
   }
 });
 
@@ -25,18 +25,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap12',
   nivel: 12,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['sado_reserva', 'sado_golfinhos', 'sado_troia'] }],
-  titulo: { pt: 'O Rio e os Golfinhos', en: 'The River and the Dolphins', es: 'El Río y los Delfines', fr: 'Le Fleuve et les Dauphins', de: 'Der Fluss und die Delfine', it: 'Il Fiume e i Delfini', uk: 'Річка й Дельфіни', ru: 'Река и дельфины', ind: 'Sungai dan Lumba-Lumba', ar: 'النهر والدلافين' },
+  titulo: { pt: 'O Rio e os Golfinhos', en: 'The River and the Dolphins', es: 'El Río y los Delfines', fr: 'Le Fleuve et les Dauphins', de: 'Der Fluss und die Delfine', it: 'Il Fiume e i Delfini', uk: 'Річка й Дельфіни', ru: 'Река и дельфины', hi: 'नदी और डॉल्फ़िन', ind: 'Sungai dan Lumba-Lumba', ar: 'النهر والدلافين' },
   objetivo: {
     pt: 'Descobre as 3 histórias do Sado na Enciclopédia.',
     en: 'Discover the 3 stories about the Sado in the Encyclopedia.',
     es: 'Descubre las 3 historias del Sado en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires du Sado dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten des Sado in der Enzyklopädie.', it: 'Scopri le 3 storie del Sado nell’Enciclopedia.', uk: 'Відкрий 3 історії про Sado в Енциклопедії.', ru: 'Открой 3 истории Саду в Энциклопедии.', ind: 'Temukan 3 kisah tentang Sado di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن سادو في الموسوعة.'
+    fr: 'Découvre les 3 histoires du Sado dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten des Sado in der Enzyklopädie.', it: 'Scopri le 3 storie del Sado nell’Enciclopedia.', uk: 'Відкрий 3 історії про Sado в Енциклопедії.', ru: 'Открой 3 истории Саду в Энциклопедии.', hi: 'विश्वकोश में सादु की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Sado di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن سادو في الموسوعة.'
   },
   conclusao: {
     pt: 'O rio, o peixe e os golfinhos contam a mesma história. O Sado já faz parte da nossa.',
     en: 'The river, the fish and the dolphins tell the same story. The Sado is now part of ours.',
     es: 'El río, el pescado y los delfines cuentan la misma historia. El Sado ya forma parte de la nuestra.',
-    fr: 'Le fleuve, le poisson et les dauphins racontent la même histoire. Le Sado fait déjà partie de la nôtre.', de: 'Der Fluss, der Fisch und die Delfine erzählen dieselbe Geschichte. Der Sado ist jetzt Teil unserer.', it: 'Il fiume, il pesce e i delfini raccontano la stessa storia. Il Sado fa già parte della nostra.', uk: 'Річка, риба й дельфіни розповідають одну історію. Sado вже став частиною нашої.', ru: 'Река, рыба и дельфины рассказывают одну историю. Саду уже часть нашей.', ind: 'Sungai, ikan, dan lumba-lumba menceritakan kisah yang sama. Sado kini sudah menjadi bagian dari kisah kita.', ar: 'النهر والسمك والدلافين تحكي القصة نفسها. صار سادو جزءا من قصتنا.'
+    fr: 'Le fleuve, le poisson et les dauphins racontent la même histoire. Le Sado fait déjà partie de la nôtre.', de: 'Der Fluss, der Fisch und die Delfine erzählen dieselbe Geschichte. Der Sado ist jetzt Teil unserer.', it: 'Il fiume, il pesce e i delfini raccontano la stessa storia. Il Sado fa già parte della nostra.', uk: 'Річка, риба й дельфіни розповідають одну історію. Sado вже став частиною нашої.', ru: 'Река, рыба и дельфины рассказывают одну историю. Саду уже часть нашей.', hi: 'नदी, मछली और डॉल्फ़िन एक ही कहानी कहते हैं। सादु अब हमारी कहानी का हिस्सा है।', ind: 'Sungai, ikan, dan lumba-lumba menceritakan kisah yang sama. Sado kini sudah menjadi bagian dari kisah kita.', ar: 'النهر والسمك والدلافين تحكي القصة نفسها. صار سادو جزءا من قصتنا.'
   }
 });
 
@@ -44,18 +44,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap13',
   nivel: 13,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['palmela_castelo', 'palmela_capelo', 'palmela_castelao'] }],
-  titulo: { pt: 'Do Castelo ao Mundo', en: 'From the Castle to the World', es: 'Del Castillo al Mundo', fr: 'Du Château au Monde', de: 'Von der Burg in die Welt', it: 'Dal Castello al Mondo', uk: 'Від Замку до Світу', ru: 'От замка к миру', ind: 'Dari Kastel ke Dunia', ar: 'من القلعة إلى العالم' },
+  titulo: { pt: 'Do Castelo ao Mundo', en: 'From the Castle to the World', es: 'Del Castillo al Mundo', fr: 'Du Château au Monde', de: 'Von der Burg in die Welt', it: 'Dal Castello al Mondo', uk: 'Від Замку до Світу', ru: 'От замка к миру', hi: 'क़िले से दुनिया तक', ind: 'Dari Kastel ke Dunia', ar: 'من القلعة إلى العالم' },
   objetivo: {
     pt: 'Descobre as 3 histórias de Palmela na Enciclopédia.',
     en: 'Discover the 3 stories about Palmela in the Encyclopedia.',
     es: 'Descubre las 3 historias de Palmela en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires de Palmela dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Palmela in der Enzyklopädie.', it: 'Scopri le 3 storie di Palmela nell’Enciclopedia.', uk: 'Відкрий 3 історії про Palmela в Енциклопедії.', ru: 'Открой 3 истории Палмелы в Энциклопедии.', ind: 'Temukan 3 kisah tentang Palmela di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن بالميلا في الموسوعة.'
+    fr: 'Découvre les 3 histoires de Palmela dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Palmela in der Enzyklopädie.', it: 'Scopri le 3 storie di Palmela nell’Enciclopedia.', uk: 'Відкрий 3 історії про Palmela в Енциклопедії.', ru: 'Открой 3 истории Палмелы в Энциклопедии.', hi: 'विश्वकोश में पालमेला की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Palmela di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن بالميلا في الموسوعة.'
   },
   conclusao: {
     pt: 'Castelo, exploradores e vinha: Palmela já faz parte da nossa história.',
     en: 'Castle, explorers and vineyards: Palmela is now part of our story.',
     es: 'Castillo, exploradores y viñedos: Palmela ya forma parte de nuestra historia.',
-    fr: 'Château, explorateurs et vigne : Palmela fait déjà partie de notre histoire.', de: 'Burg, Entdecker und Weinberg: Palmela ist jetzt Teil unserer Geschichte.', it: 'Castello, esploratori e vigna: Palmela fa già parte della nostra storia.', uk: 'Замок, мореплавці й виноградник: Palmela вже стала частиною нашої історії.', ru: 'Замок, путешественники и виноградник: Палмела уже часть нашей истории.', ind: 'Kastel, para penjelajah, dan kebun anggur: Palmela kini sudah menjadi bagian dari kisah kita.', ar: 'قلعة ومستكشفون وكرم: صارت بالميلا جزءا من قصتنا.'
+    fr: 'Château, explorateurs et vigne : Palmela fait déjà partie de notre histoire.', de: 'Burg, Entdecker und Weinberg: Palmela ist jetzt Teil unserer Geschichte.', it: 'Castello, esploratori e vigna: Palmela fa già parte della nostra storia.', uk: 'Замок, мореплавці й виноградник: Palmela вже стала частиною нашої історії.', ru: 'Замок, путешественники и виноградник: Палмела уже часть нашей истории.', hi: 'क़िला, खोजी यात्री और अंगूर-बाग़: पालमेला अब हमारी कहानी का हिस्सा है।', ind: 'Kastel, para penjelajah, dan kebun anggur: Palmela kini sudah menjadi bagian dari kisah kita.', ar: 'قلعة ومستكشفون وكرم: صارت بالميلا جزءا من قصتنا.'
   }
 });
 
@@ -63,18 +63,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap14',
   nivel: 14,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['azeitao_queijo', 'azeitao_adega', 'azeitao_palacio'] }],
-  titulo: { pt: 'Queijo, Vinho e Palácios', en: 'Cheese, Wine and Palaces', es: 'Queso, Vino y Palacios', fr: 'Fromage, Vin et Palais', de: 'Käse, Wein und Paläste', it: 'Formaggio, Vino e Palazzi', uk: 'Сир, Вино й Палаци', ru: 'Сыр, вино и дворцы', ind: 'Keju, Anggur, dan Istana', ar: 'جبن ونبيذ وقصور' },
+  titulo: { pt: 'Queijo, Vinho e Palácios', en: 'Cheese, Wine and Palaces', es: 'Queso, Vino y Palacios', fr: 'Fromage, Vin et Palais', de: 'Käse, Wein und Paläste', it: 'Formaggio, Vino e Palazzi', uk: 'Сир, Вино й Палаци', ru: 'Сыр, вино и дворцы', hi: 'पनीर, वाइन और महल', ind: 'Keju, Anggur, dan Istana', ar: 'جبن ونبيذ وقصور' },
   objetivo: {
     pt: 'Descobre as 3 histórias de Azeitão na Enciclopédia.',
     en: 'Discover the 3 stories about Azeitão in the Encyclopedia.',
     es: 'Descubre las 3 historias de Azeitão en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires d’Azeitão dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Azeitão in der Enzyklopädie.', it: 'Scopri le 3 storie di Azeitão nell’Enciclopedia.', uk: 'Відкрий 3 історії про Azeitão в Енциклопедії.', ru: 'Открой 3 истории Азейтана в Энциклопедии.', ind: 'Temukan 3 kisah tentang Azeitão di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن أزيتاو في الموسوعة.'
+    fr: 'Découvre les 3 histoires d’Azeitão dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Azeitão in der Enzyklopädie.', it: 'Scopri le 3 storie di Azeitão nell’Enciclopedia.', uk: 'Відкрий 3 історії про Azeitão в Енциклопедії.', ru: 'Открой 3 истории Азейтана в Энциклопедии.', hi: 'विश्वकोश में अज़ेइताउँ की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Azeitão di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن أزيتاو في الموسوعة.'
   },
   conclusao: {
     pt: 'Queijo, vinho e palácios: Azeitão tem sabor a história. E agora também faz parte da nossa.',
     en: 'Cheese, wine and palaces: Azeitão tastes of history. And now it is part of ours too.',
     es: 'Queso, vino y palacios: Azeitão sabe a historia. Y ahora también forma parte de la nuestra.',
-    fr: 'Fromage, vin et palais : Azeitão a un goût d’histoire. Et maintenant, il fait aussi partie de la nôtre.', de: 'Käse, Wein und Paläste: Azeitão schmeckt nach Geschichte. Und jetzt ist es auch Teil unserer.', it: 'Formaggio, vino e palazzi: Azeitão sa di storia. E ora fa parte anche della nostra.', uk: 'Сир, вино й палаци: Azeitão смакує історією. А тепер він став і частиною нашої.', ru: 'Сыр, вино и дворцы: у Азейтана вкус истории. А теперь он и часть нашей.', ind: 'Keju, anggur, dan istana: Azeitão punya rasa sejarah. Dan sekarang juga menjadi bagian dari kisah kita.', ar: 'جبن ونبيذ وقصور: لأزيتاو طعم التاريخ. والآن صارت أيضا جزءا من قصتنا.'
+    fr: 'Fromage, vin et palais : Azeitão a un goût d’histoire. Et maintenant, il fait aussi partie de la nôtre.', de: 'Käse, Wein und Paläste: Azeitão schmeckt nach Geschichte. Und jetzt ist es auch Teil unserer.', it: 'Formaggio, vino e palazzi: Azeitão sa di storia. E ora fa parte anche della nostra.', uk: 'Сир, вино й палаци: Azeitão смакує історією. А тепер він став і частиною нашої.', ru: 'Сыр, вино и дворцы: у Азейтана вкус истории. А теперь он и часть нашей.', hi: 'पनीर, वाइन और महल: अज़ेइताउँ में इतिहास का स्वाद है। और अब यह हमारी कहानी का भी हिस्सा है।', ind: 'Keju, anggur, dan istana: Azeitão punya rasa sejarah. Dan sekarang juga menjadi bagian dari kisah kita.', ar: 'جبن ونبيذ وقصور: لأزيتاو طعم التاريخ. والآن صارت أيضا جزءا من قصتنا.'
   }
 });
 
@@ -82,18 +82,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap15',
   nivel: 15,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['sesimbra_castelo', 'sesimbra_vila', 'sesimbra_espichel'] }],
-  titulo: { pt: 'Entre o Castelo e o Mar', en: 'Between the Castle and the Sea', es: 'Entre el Castillo y el Mar', fr: 'Entre le Château et la Mer', de: 'Zwischen Burg und Meer', it: 'Tra il Castello e il Mare', uk: 'Між Замком і Морем', ru: 'Между замком и морем', ind: 'Di Antara Kastel dan Laut', ar: 'بين القلعة والبحر' },
+  titulo: { pt: 'Entre o Castelo e o Mar', en: 'Between the Castle and the Sea', es: 'Entre el Castillo y el Mar', fr: 'Entre le Château et la Mer', de: 'Zwischen Burg und Meer', it: 'Tra il Castello e il Mare', uk: 'Між Замком і Морем', ru: 'Между замком и морем', hi: 'क़िले और समुद्र के बीच', ind: 'Di Antara Kastel dan Laut', ar: 'بين القلعة والبحر' },
   objetivo: {
     pt: 'Descobre as 3 histórias de Sesimbra na Enciclopédia.',
     en: 'Discover the 3 stories about Sesimbra in the Encyclopedia.',
     es: 'Descubre las 3 historias de Sesimbra en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires de Sesimbra dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Sesimbra in der Enzyklopädie.', it: 'Scopri le 3 storie di Sesimbra nell’Enciclopedia.', uk: 'Відкрий 3 історії про Sesimbra в Енциклопедії.', ru: 'Открой 3 истории Сезимбры в Энциклопедии.', ind: 'Temukan 3 kisah tentang Sesimbra di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن سيزيمبرا في الموسوعة.'
+    fr: 'Découvre les 3 histoires de Sesimbra dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Sesimbra in der Enzyklopädie.', it: 'Scopri le 3 storie di Sesimbra nell’Enciclopedia.', uk: 'Відкрий 3 історії про Sesimbra в Енциклопедії.', ru: 'Открой 3 истории Сезимбры в Энциклопедии.', hi: 'विश्वकोश में सेज़िंब्रा की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Sesimbra di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن سيزيمبرا في الموسوعة.'
   },
   conclusao: {
     pt: 'Do castelo à baía e do cabo ao horizonte: Sesimbra já é nossa, e o caminho continua.',
     en: 'From the castle to the bay and from the cape to the horizon: Sesimbra is ours now, and the road goes on.',
     es: 'Del castillo a la bahía y del cabo al horizonte: Sesimbra ya es nuestra, y el camino continúa.',
-    fr: 'Du château à la baie et du cap à l’horizon : Sesimbra est déjà à nous, et le chemin continue.', de: 'Von der Burg zur Bucht und vom Kap zum Horizont: Sesimbra gehört jetzt zu uns, und der Weg geht weiter.', it: 'Dal castello alla baia e dal capo all’orizzonte: Sesimbra è già nostra, e il cammino continua.', uk: 'Від замку до затоки й від мису до обрію: Sesimbra вже наша, а дорога триває.', ru: 'От замка к бухте и от мыса к горизонту: Сезимбра уже наша, и путь продолжается.', ind: 'Dari kastel ke teluk dan dari tanjung ke cakrawala: Sesimbra sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من القلعة إلى الخليج ومن الرأس إلى الأفق: صارت سيزيمبرا لنا، والطريق مستمر.'
+    fr: 'Du château à la baie et du cap à l’horizon : Sesimbra est déjà à nous, et le chemin continue.', de: 'Von der Burg zur Bucht und vom Kap zum Horizont: Sesimbra gehört jetzt zu uns, und der Weg geht weiter.', it: 'Dal castello alla baia e dal capo all’orizzonte: Sesimbra è già nostra, e il cammino continua.', uk: 'Від замку до затоки й від мису до обрію: Sesimbra вже наша, а дорога триває.', ru: 'От замка к бухте и от мыса к горизонту: Сезимбра уже наша, и путь продолжается.', hi: 'क़िले से खाड़ी तक और अंतरीप से क्षितिज तक: सेज़िंब्रा अब हमारा है, और रास्ता आगे जारी है।', ind: 'Dari kastel ke teluk dan dari tanjung ke cakrawala: Sesimbra sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من القلعة إلى الخليج ومن الرأس إلى الأفق: صارت سيزيمبرا لنا، والطريق مستمر.'
   }
 });
 
@@ -101,18 +101,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap16',
   nivel: 16,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['setubal_forte', 'setubal_roxo', 'setubal_familias'] }],
-  titulo: { pt: 'A Uva que Voltou', en: 'The Grape That Came Back', es: 'La Uva que Volvió', fr: 'Le Retour du Raisin', de: 'Die Traube, die zurückkam', it: 'L’Uva che è Tornata', uk: 'Виноград, що Повернувся', ru: 'Виноград, который вернулся', ind: 'Buah Anggur yang Kembali', ar: 'العنب الذي عاد' },
+  titulo: { pt: 'A Uva que Voltou', en: 'The Grape That Came Back', es: 'La Uva que Volvió', fr: 'Le Retour du Raisin', de: 'Die Traube, die zurückkam', it: 'L’Uva che è Tornata', uk: 'Виноград, що Повернувся', ru: 'Виноград, который вернулся', hi: 'वह अंगूर जो लौट आया', ind: 'Buah Anggur yang Kembali', ar: 'العنب الذي عاد' },
   objetivo: {
     pt: 'Descobre as 3 histórias de Setúbal na Enciclopédia.',
     en: 'Discover the 3 stories about Setúbal in the Encyclopedia.',
     es: 'Descubre las 3 historias de Setúbal en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires de Setúbal dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Setúbal in der Enzyklopädie.', it: 'Scopri le 3 storie di Setúbal nell’Enciclopedia.', uk: 'Відкрий 3 історії про Setúbal в Енциклопедії.', ru: 'Открой 3 истории Сетубала в Энциклопедии.', ind: 'Temukan 3 kisah tentang Setúbal di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن سيتوبال في الموسوعة.'
+    fr: 'Découvre les 3 histoires de Setúbal dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Setúbal in der Enzyklopädie.', it: 'Scopri le 3 storie di Setúbal nell’Enciclopedia.', uk: 'Відкрий 3 історії про Setúbal в Енциклопедії.', ru: 'Открой 3 истории Сетубала в Энциклопедии.', hi: 'विश्वकोश में सेतुबाल की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Setúbal di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن سيتوبال في الموسوعة.'
   },
   conclusao: {
     pt: 'Do forte à uva que voltou: Setúbal já é nossa, e há mais caminho pela frente.',
     en: 'From the fort to the grape that came back: Setúbal is ours now, and there is more road ahead.',
     es: 'Del fuerte a la uva que volvió: Setúbal ya es nuestra, y queda más camino por delante.',
-    fr: 'Du fort au raisin de retour : Setúbal est déjà à nous, et il reste du chemin devant nous.', de: 'Vom Fort zur Traube, die zurückkam: Setúbal gehört jetzt zu uns, und vor uns liegt noch mehr Weg.', it: 'Dal forte all’uva tornata: Setúbal è già nostra, e c’è ancora strada davanti a noi.', uk: 'Від фортеці до винограду, що повернувся: Setúbal уже наш, а попереду ще довга дорога.', ru: 'От форта до вернувшегося винограда: Сетубал уже наш, и впереди ещё много пути.', ind: 'Dari benteng sampai buah anggur yang kembali: Setúbal sudah menjadi milik kita, dan masih ada perjalanan di depan.', ar: 'من الحصن إلى العنب الذي عاد: صارت سيتوبال لنا، وأمامنا طريق أطول.'
+    fr: 'Du fort au raisin de retour : Setúbal est déjà à nous, et il reste du chemin devant nous.', de: 'Vom Fort zur Traube, die zurückkam: Setúbal gehört jetzt zu uns, und vor uns liegt noch mehr Weg.', it: 'Dal forte all’uva tornata: Setúbal è già nostra, e c’è ancora strada davanti a noi.', uk: 'Від фортеці до винограду, що повернувся: Setúbal уже наш, а попереду ще довга дорога.', ru: 'От форта до вернувшегося винограда: Сетубал уже наш, и впереди ещё много пути.', hi: 'क़िले से लौट आए अंगूर तक: सेतुबाल अब हमारा है, और आगे और रास्ता है।', ind: 'Dari benteng sampai buah anggur yang kembali: Setúbal sudah menjadi milik kita, dan masih ada perjalanan di depan.', ar: 'من الحصن إلى العنب الذي عاد: صارت سيتوبال لنا، وأمامنا طريق أطول.'
   }
 });
 
@@ -120,18 +120,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap17',
   nivel: 17,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['sal_alcacer', 'sal_setubal', 'sal_redura'] }],
-  titulo: { pt: 'O Sal que Navegou', en: 'The Salt That Sailed', es: 'La Sal que Navegó', fr: 'Le Sel qui a Navigué', de: 'Das Salz, das in See stach', it: 'Il Sale che ha Navigato', uk: 'Сіль, що Плавала Морями', ru: 'Соль, которая плавала по морям', ind: 'Garam yang Berlayar', ar: 'الملح الذي أبحر' },
+  titulo: { pt: 'O Sal que Navegou', en: 'The Salt That Sailed', es: 'La Sal que Navegó', fr: 'Le Sel qui a Navigué', de: 'Das Salz, das in See stach', it: 'Il Sale che ha Navigato', uk: 'Сіль, що Плавала Морями', ru: 'Соль, которая плавала по морям', hi: 'वह नमक जो समुद्र पार गया', ind: 'Garam yang Berlayar', ar: 'الملح الذي أبحر' },
   objetivo: {
     pt: 'Descobre as 3 histórias do sal do Sado na Enciclopédia.',
     en: "Discover the 3 stories about the Sado's salt in the Encyclopedia.",
     es: 'Descubre las 3 historias de la sal del Sado en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires du sel du Sado dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten des Salzes vom Sado in der Enzyklopädie.', it: 'Scopri le 3 storie del sale del Sado nell’Enciclopedia.', uk: 'Відкрий 3 історії про сіль із Sado в Енциклопедії.', ru: 'Открой 3 истории о соли Саду в Энциклопедии.', ind: 'Temukan 3 kisah tentang garam dari Sado di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن ملح سادو في الموسوعة.'
+    fr: 'Découvre les 3 histoires du sel du Sado dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten des Salzes vom Sado in der Enzyklopädie.', it: 'Scopri le 3 storie del sale del Sado nell’Enciclopedia.', uk: 'Відкрий 3 історії про сіль із Sado в Енциклопедії.', ru: 'Открой 3 истории о соли Саду в Энциклопедии.', hi: 'विश्वकोश में सादु के नमक की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang garam dari Sado di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن ملح سادو في الموسوعة.'
   },
   conclusao: {
     pt: 'Do sal ao navio e do navio à mesa: o Sado já é nosso, e a viagem continua.',
     en: 'From salt to ship and from ship to table: the Sado is ours now, and the voyage goes on.',
     es: 'De la sal al barco y del barco a la mesa: el Sado ya es nuestro, y el viaje continúa.',
-    fr: 'Du sel au navire et du navire à la table : le Sado est déjà à nous, et le voyage continue.', de: 'Vom Salz zum Schiff und vom Schiff auf den Tisch: Der Sado gehört jetzt zu uns, und die Reise geht weiter.', it: 'Dal sale alla nave e dalla nave alla tavola: il Sado è già nostro, e il viaggio continua.', uk: 'Від солі до корабля й від корабля до столу: Sado вже наш, а подорож триває.', ru: 'От соли к кораблю и от корабля к столу: Саду уже наш, и путешествие продолжается.', ind: 'Dari garam ke kapal dan dari kapal ke meja makan: Sado sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من الملح إلى السفينة ومن السفينة إلى المائدة: صار سادو لنا، والرحلة مستمرة.'
+    fr: 'Du sel au navire et du navire à la table : le Sado est déjà à nous, et le voyage continue.', de: 'Vom Salz zum Schiff und vom Schiff auf den Tisch: Der Sado gehört jetzt zu uns, und die Reise geht weiter.', it: 'Dal sale alla nave e dalla nave alla tavola: il Sado è già nostro, e il viaggio continua.', uk: 'Від солі до корабля й від корабля до столу: Sado вже наш, а подорож триває.', ru: 'От соли к кораблю и от корабля к столу: Саду уже наш, и путешествие продолжается.', hi: 'नमक से जहाज़ तक और जहाज़ से मेज़ तक: सादु अब हमारा है, और सफ़र जारी है।', ind: 'Dari garam ke kapal dan dari kapal ke meja makan: Sado sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من الملح إلى السفينة ومن السفينة إلى المائدة: صار سادو لنا، والرحلة مستمرة.'
   }
 });
 
@@ -139,18 +139,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap18',
   nivel: 18,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['arroz_arrozais', 'arroz_carolino', 'arroz_consumo'] }],
-  titulo: { pt: 'O Arroz da Nossa Mesa', en: 'The Rice on Our Table', es: 'El Arroz de Nuestra Mesa', fr: 'Le Riz de Notre Table', de: 'Der Reis auf unserem Tisch', it: 'Il Riso della Nostra Tavola', uk: 'Рис на Нашому Столі', ru: 'Рис для нашего стола', ind: 'Nasi di Meja Kita', ar: 'الأرز الذي على مائدتنا' },
+  titulo: { pt: 'O Arroz da Nossa Mesa', en: 'The Rice on Our Table', es: 'El Arroz de Nuestra Mesa', fr: 'Le Riz de Notre Table', de: 'Der Reis auf unserem Tisch', it: 'Il Riso della Nostra Tavola', uk: 'Рис на Нашому Столі', ru: 'Рис для нашего стола', hi: 'हमारी मेज़ का चावल', ind: 'Nasi di Meja Kita', ar: 'الأرز الذي على مائدتنا' },
   objetivo: {
     pt: 'Descobre as 3 histórias do arroz do Sado na Enciclopédia.',
     en: "Discover the 3 stories about the Sado's rice in the Encyclopedia.",
     es: 'Descubre las 3 historias del arroz del Sado en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires du riz du Sado dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten des Reises vom Sado in der Enzyklopädie.', it: 'Scopri le 3 storie del riso del Sado nell’Enciclopedia.', uk: 'Відкрий 3 історії про рис із Sado в Енциклопедії.', ru: 'Открой 3 истории о рисе Саду в Энциклопедии.', ind: 'Temukan 3 kisah tentang padi dari Sado di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن أرز سادو في الموسوعة.'
+    fr: 'Découvre les 3 histoires du riz du Sado dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten des Reises vom Sado in der Enzyklopädie.', it: 'Scopri le 3 storie del riso del Sado nell’Enciclopedia.', uk: 'Відкрий 3 історії про рис із Sado в Енциклопедії.', ru: 'Открой 3 истории о рисе Саду в Энциклопедии.', hi: 'विश्वकोश में सादु के चावल की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang padi dari Sado di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن أرز سادو في الموسوعة.'
   },
   conclusao: {
     pt: 'Dos arrozais à nossa mesa: a Comporta já é nossa, e o caminho continua.',
     en: 'From the paddies to our table: Comporta is ours now, and the road goes on.',
     es: 'De los arrozales a nuestra mesa: la Comporta ya es nuestra, y el camino continúa.',
-    fr: 'Des rizières à notre table : la Comporta est déjà à nous, et le chemin continue.', de: 'Von den Reisfeldern auf unseren Tisch: Comporta gehört jetzt zu uns, und der Weg geht weiter.', it: 'Dalle risaie alla nostra tavola: la Comporta è già nostra, e il cammino continua.', uk: 'Від рисових полів до нашого столу: Comporta вже наша, а дорога триває.', ru: 'С рисовых полей на наш стол: Компорта уже наша, и путь продолжается.', ind: 'Dari sawah ke meja makan kita: Comporta sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من حقول الأرز إلى مائدتنا: صارت كومبورتا لنا، والطريق مستمر.'
+    fr: 'Des rizières à notre table : la Comporta est déjà à nous, et le chemin continue.', de: 'Von den Reisfeldern auf unseren Tisch: Comporta gehört jetzt zu uns, und der Weg geht weiter.', it: 'Dalle risaie alla nostra tavola: la Comporta è già nostra, e il cammino continua.', uk: 'Від рисових полів до нашого столу: Comporta вже наша, а дорога триває.', ru: 'С рисовых полей на наш стол: Компорта уже наша, и путь продолжается.', hi: 'धान के खेतों से हमारी मेज़ तक: कोंपोर्ता अब हमारा है, और रास्ता आगे जारी है।', ind: 'Dari sawah ke meja makan kita: Comporta sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من حقول الأرز إلى مائدتنا: صارت كومبورتا لنا، والطريق مستمر.'
   }
 });
 
@@ -158,18 +158,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap19',
   nivel: 19,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['sobreiro_cortica', 'sobreiro_assobiador', 'sobreiro_rolha'] }],
-  titulo: { pt: 'A Casca que Volta', en: 'The Bark That Grows Back', es: 'La Corteza que Vuelve', fr: 'L’Écorce qui Revient', de: 'Die Rinde, die wiederkommt', it: 'La Corteccia che Ritorna', uk: 'Кора, що Відростає', ru: 'Кора, которая возвращается', ind: 'Kulit yang Tumbuh Kembali', ar: 'اللحاء الذي يعود' },
+  titulo: { pt: 'A Casca que Volta', en: 'The Bark That Grows Back', es: 'La Corteza que Vuelve', fr: 'L’Écorce qui Revient', de: 'Die Rinde, die wiederkommt', it: 'La Corteccia che Ritorna', uk: 'Кора, що Відростає', ru: 'Кора, которая возвращается', hi: 'छाल जो लौट आती है', ind: 'Kulit yang Tumbuh Kembali', ar: 'اللحاء الذي يعود' },
   objetivo: {
     pt: 'Descobre as 3 histórias do sobreiro e da cortiça na Enciclopédia.',
     en: 'Discover the 3 stories about the cork oak and cork in the Encyclopedia.',
     es: 'Descubre las 3 historias del alcornoque y el corcho en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires du chêne-liège et du liège dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten der Korkeiche und des Korks in der Enzyklopädie.', it: 'Scopri le 3 storie della quercia da sughero e del sughero nell’Enciclopedia.', uk: 'Відкрий 3 історії про корковий дуб і корок в Енциклопедії.', ru: 'Открой 3 истории о пробковом дубе и пробке в Энциклопедии.', ind: 'Temukan 3 kisah tentang pohon ek gabus dan gabus di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن البلوط الفليني والفلين في الموسوعة.'
+    fr: 'Découvre les 3 histoires du chêne-liège et du liège dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten der Korkeiche und des Korks in der Enzyklopädie.', it: 'Scopri le 3 storie della quercia da sughero e del sughero nell’Enciclopedia.', uk: 'Відкрий 3 історії про корковий дуб і корок в Енциклопедії.', ru: 'Открой 3 истории о пробковом дубе и пробке в Энциклопедии.', hi: 'विश्वकोश में कॉर्क ओक और कॉर्क की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang pohon ek gabus dan gabus di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن البلوط الفليني والفلين في الموسوعة.'
   },
   conclusao: {
     pt: 'Do montado à rolha: o sobreiro já é nosso, e o caminho continua.',
     en: 'From the montado to the stopper: the cork oak is ours now, and the road goes on.',
     es: 'Del montado al tapón: el alcornoque ya es nuestro, y el camino continúa.',
-    fr: 'Du montado au bouchon : le chêne-liège est déjà à nous, et le chemin continue.', de: 'Vom Montado zum Korken: Die Korkeiche gehört jetzt zu uns, und der Weg geht weiter.', it: 'Dal montado al tappo: la quercia da sughero è già nostra, e il cammino continua.', uk: 'Від Montado до корка: корковий дуб уже наш, а дорога триває.', ru: 'От монтаду до пробки: пробковый дуб уже наш, и путь продолжается.', ind: 'Dari montado ke tutup botol: pohon ek gabus sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من المونتادو إلى السدادة: صار البلوط الفليني لنا، والطريق مستمر.'
+    fr: 'Du montado au bouchon : le chêne-liège est déjà à nous, et le chemin continue.', de: 'Vom Montado zum Korken: Die Korkeiche gehört jetzt zu uns, und der Weg geht weiter.', it: 'Dal montado al tappo: la quercia da sughero è già nostra, e il cammino continua.', uk: 'Від Montado до корка: корковий дуб уже наш, а дорога триває.', ru: 'От монтаду до пробки: пробковый дуб уже наш, и путь продолжается.', hi: 'मोंतादु से डाट तक: कॉर्क ओक अब हमारा है, और रास्ता आगे जारी है।', ind: 'Dari montado ke tutup botol: pohon ek gabus sudah menjadi milik kita, dan perjalanan berlanjut.', ar: 'من المونتادو إلى السدادة: صار البلوط الفليني لنا، والطريق مستمر.'
   }
 });
 
@@ -177,18 +177,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap20',
   nivel: 20,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['bocage_poeta', 'bocage_casa', 'bocage_dia'] }],
-  titulo: { pt: 'O Poeta que Partiu', en: 'The Poet Who Set Out', es: 'El Poeta que Partió', fr: 'Le Poète qui est Parti', de: 'Der Dichter, der fortging', it: 'Il Poeta che è Partito', uk: 'Поет, що Поїхав', ru: 'Поэт, который уехал', ind: 'Penyair yang Pergi', ar: 'الشاعر الذي رحل' },
+  titulo: { pt: 'O Poeta que Partiu', en: 'The Poet Who Set Out', es: 'El Poeta que Partió', fr: 'Le Poète qui est Parti', de: 'Der Dichter, der fortging', it: 'Il Poeta che è Partito', uk: 'Поет, що Поїхав', ru: 'Поэт, который уехал', hi: 'वह कवि जो चला गया', ind: 'Penyair yang Pergi', ar: 'الشاعر الذي رحل' },
   objetivo: {
     pt: 'Descobre as 3 histórias de Bocage na Enciclopédia.',
     en: 'Discover the 3 stories about Bocage in the Encyclopedia.',
     es: 'Descubre las 3 historias de Bocage en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires de Bocage dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Bocage in der Enzyklopädie.', it: 'Scopri le 3 storie di Bocage nell’Enciclopedia.', uk: 'Відкрий 3 історії про Bocage в Енциклопедії.', ru: 'Открой 3 истории о Бокаже в Энциклопедии.', ind: 'Temukan 3 kisah tentang Bocage di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن بوكاج في الموسوعة.'
+    fr: 'Découvre les 3 histoires de Bocage dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten von Bocage in der Enzyklopädie.', it: 'Scopri le 3 storie di Bocage nell’Enciclopedia.', uk: 'Відкрий 3 історії про Bocage в Енциклопедії.', ru: 'Открой 3 истории о Бокаже в Энциклопедии.', hi: 'विश्वकोश में बुकाज़ की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Bocage di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن بوكاج في الموسوعة.'
   },
   conclusao: {
     pt: 'De Setúbal para o mundo: o poeta partiu, e o nosso caminho também continua.',
     en: 'From Setúbal to the world: the poet set out, and our road goes on too.',
     es: 'De Setúbal al mundo: el poeta partió, y nuestro camino también continúa.',
-    fr: 'De Setúbal vers le monde : le poète est parti, et notre chemin continue aussi.', de: 'Von Setúbal in die Welt: Der Dichter ist fortgegangen, und unser Weg geht auch weiter.', it: 'Da Setúbal verso il mondo: il poeta è partito, e anche il nostro cammino continua.', uk: 'Із Setúbal у світ: поет поїхав, і наша дорога теж триває.', ru: 'Из Сетубала в мир: поэт уехал, и наш путь тоже продолжается.', ind: 'Dari Setúbal ke seluruh dunia: sang penyair pergi, dan perjalanan kita juga berlanjut.', ar: 'من سيتوبال إلى العالم: رحل الشاعر، وطريقنا أيضا مستمر.'
+    fr: 'De Setúbal vers le monde : le poète est parti, et notre chemin continue aussi.', de: 'Von Setúbal in die Welt: Der Dichter ist fortgegangen, und unser Weg geht auch weiter.', it: 'Da Setúbal verso il mondo: il poeta è partito, e anche il nostro cammino continua.', uk: 'Із Setúbal у світ: поет поїхав, і наша дорога теж триває.', ru: 'Из Сетубала в мир: поэт уехал, и наш путь тоже продолжается.', hi: 'सेतुबाल से दुनिया तक: कवि चले गए, और हमारा रास्ता भी आगे जारी है।', ind: 'Dari Setúbal ke seluruh dunia: sang penyair pergi, dan perjalanan kita juga berlanjut.', ar: 'من سيتوبال إلى العالم: رحل الشاعر، وطريقنا أيضا مستمر.'
   }
 });
 
@@ -196,18 +196,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap21',
   nivel: 21,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['favaios_moscatel', 'favaios_adega', 'favaios_planalto'] }],
-  titulo: { pt: 'O Moscatel do Douro', en: 'The Moscatel of the Douro', es: 'El Moscatel del Duero', fr: 'Le Moscatel du Douro', de: 'Der Moscatel vom Douro', it: 'Il Moscatel del Douro', uk: 'Moscatel із Douro', ru: 'Мускат с Дору', ind: 'Moscatel dari Douro', ar: 'موسكاتيل دورو' },
+  titulo: { pt: 'O Moscatel do Douro', en: 'The Moscatel of the Douro', es: 'El Moscatel del Duero', fr: 'Le Moscatel du Douro', de: 'Der Moscatel vom Douro', it: 'Il Moscatel del Douro', uk: 'Moscatel із Douro', ru: 'Мускат с Дору', hi: 'दोरु का मुश्कातेल', ind: 'Moscatel dari Douro', ar: 'موسكاتيل دورو' },
   objetivo: {
     pt: 'Descobre as 3 histórias de Favaios na Enciclopédia.',
     en: 'Discover the 3 stories about Favaios in the Encyclopedia.',
     es: 'Descubre las 3 historias de Favaios en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires de Favaios dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten über Favaios in der Enzyklopädie.', it: 'Scopri le 3 storie di Favaios nell’Enciclopedia.', uk: 'Відкрий 3 історії про Favaios в Енциклопедії.', ru: 'Открой 3 истории Фаваюша в Энциклопедии.', ind: 'Temukan 3 kisah tentang Favaios di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن فافايوس في الموسوعة.'
+    fr: 'Découvre les 3 histoires de Favaios dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten über Favaios in der Enzyklopädie.', it: 'Scopri le 3 storie di Favaios nell’Enciclopedia.', uk: 'Відкрий 3 історії про Favaios в Енциклопедії.', ru: 'Открой 3 истории Фаваюша в Энциклопедии.', hi: 'विश्वकोश में फ़ावाइउश की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Favaios di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن فافايوس في الموسوعة.'
   },
   conclusao: {
     pt: 'De Setúbal ao Douro: há Moscatel em mais de uma terra, e o nosso caminho continua.',
     en: 'From Setúbal to the Douro: there is Moscatel in more than one land, and our road goes on.',
     es: 'De Setúbal al Duero: hay Moscatel en más de una tierra, y nuestro camino continúa.',
-    fr: 'De Setúbal au Douro : il y a du Moscatel dans plus d’une terre, et notre chemin continue.', de: 'Von Setúbal zum Douro: Es gibt Moscatel in mehr als einer Gegend, und unser Weg geht weiter.', it: 'Da Setúbal al Douro: c’è Moscatel in più di una terra, e il nostro cammino continua.', uk: 'Від Setúbal до Douro: Moscatel є не в одному краї, а наша дорога триває.', ru: 'От Сетубала до Дору: мускат есть не в одном краю, и наш путь продолжается.', ind: 'Dari Setúbal ke Douro: Moscatel ada di lebih dari satu daerah, dan perjalanan kita berlanjut.', ar: 'من سيتوبال إلى دورو: الموسكاتيل موجود في أكثر من أرض، وطريقنا مستمر.'
+    fr: 'De Setúbal au Douro : il y a du Moscatel dans plus d’une terre, et notre chemin continue.', de: 'Von Setúbal zum Douro: Es gibt Moscatel in mehr als einer Gegend, und unser Weg geht weiter.', it: 'Da Setúbal al Douro: c’è Moscatel in più di una terra, e il nostro cammino continua.', uk: 'Від Setúbal до Douro: Moscatel є не в одному краї, а наша дорога триває.', ru: 'От Сетубала до Дору: мускат есть не в одном краю, и наш путь продолжается.', hi: 'सेतुबाल से दोरु तक: मुश्कातेल एक से ज़्यादा जगह बनता है, और हमारा रास्ता आगे जारी है।', ind: 'Dari Setúbal ke Douro: Moscatel ada di lebih dari satu daerah, dan perjalanan kita berlanjut.', ar: 'من سيتوبال إلى دورو: الموسكاتيل موجود في أكثر من أرض، وطريقنا مستمر.'
   }
 });
 
@@ -215,18 +215,18 @@ dadosAcrescentar('capitulos', {
   id: 'cap22',
   nivel: 22,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['douro_1756', 'douro_unesco', 'douro_vales'] }],
-  titulo: { pt: 'O Alto Douro', en: 'The Alto Douro', es: 'El Alto Duero', fr: 'Le Haut-Douro', de: 'Der Alto Douro', it: 'L’Alto Douro', uk: 'Alto Douro', ru: 'Алту-Дору', ind: 'Alto Douro', ar: 'ألتو دورو' },
+  titulo: { pt: 'O Alto Douro', en: 'The Alto Douro', es: 'El Alto Duero', fr: 'Le Haut-Douro', de: 'Der Alto Douro', it: 'L’Alto Douro', uk: 'Alto Douro', ru: 'Алту-Дору', hi: 'आल्तु दोरु', ind: 'Alto Douro', ar: 'ألتو دورو' },
   objetivo: {
     pt: 'Descobre as 3 histórias do Alto Douro na Enciclopédia.',
     en: 'Discover the 3 stories about the Alto Douro in the Encyclopedia.',
     es: 'Descubre las 3 historias del Alto Duero en la Enciclopedia.',
-    fr: 'Découvre les 3 histoires du Haut-Douro dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten über den Alto Douro in der Enzyklopädie.', it: 'Scopri le 3 storie dell’Alto Douro nell’Enciclopedia.', uk: 'Відкрий 3 історії про Alto Douro в Енциклопедії.', ru: 'Открой 3 истории Алту-Дору в Энциклопедии.', ind: 'Temukan 3 kisah tentang Alto Douro di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن ألتو دورو في الموسوعة.'
+    fr: 'Découvre les 3 histoires du Haut-Douro dans l’Encyclopédie.', de: 'Entdecke die 3 Geschichten über den Alto Douro in der Enzyklopädie.', it: 'Scopri le 3 storie dell’Alto Douro nell’Enciclopedia.', uk: 'Відкрий 3 історії про Alto Douro в Енциклопедії.', ru: 'Открой 3 истории Алту-Дору в Энциклопедии.', hi: 'विश्वकोश में आल्तु दोरु की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang Alto Douro di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن ألتو دورو في الموسوعة.'
   },
   conclusao: {
     pt: 'O Douro guarda histórias antigas, e o nosso caminho continua.',
     en: 'The Douro keeps old stories, and our road goes on.',
     es: 'El Duero guarda historias antiguas, y nuestro camino continúa.',
-    fr: 'Le Douro garde de vieilles histoires, et notre chemin continue.', de: 'Der Douro bewahrt alte Geschichten, und unser Weg geht weiter.', it: 'Il Douro custodisce storie antiche, e il nostro cammino continua.', uk: 'Douro береже давні історії, а наша дорога триває.', ru: 'Дору хранит старинные истории, и наш путь продолжается.', ind: 'Douro menyimpan kisah-kisah lama, dan perjalanan kita berlanjut.', ar: 'دورو يحفظ قصصا قديمة، وطريقنا مستمر.'
+    fr: 'Le Douro garde de vieilles histoires, et notre chemin continue.', de: 'Der Douro bewahrt alte Geschichten, und unser Weg geht weiter.', it: 'Il Douro custodisce storie antiche, e il nostro cammino continua.', uk: 'Douro береже давні історії, а наша дорога триває.', ru: 'Дору хранит старинные истории, и наш путь продолжается.', hi: 'दोरु पुरानी कहानियाँ सँभाले हुए है, और हमारा रास्ता आगे जारी है।', ind: 'Douro menyimpan kisah-kisah lama, dan perjalanan kita berlanjut.', ar: 'دورو يحفظ قصصا قديمة، وطريقنا مستمر.'
   }
 });
 
@@ -234,19 +234,19 @@ dadosAcrescentar('capitulos', {
   id: 'cap23',
   nivel: 23,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['rabelo_barco', 'rabelo_gaia', 'rabelo_regata'] }],
-  titulo: { pt: 'O Rabelo do Douro', en: 'The Rabelo of the Douro', es: 'El Rabelo del Duero', fr: 'Le Rabelo du Douro', de: 'Das Rabelo vom Douro', it: 'Il Rabelo del Douro', uk: 'Човен rabelo з Douro', ru: 'Рабелу с Дору', ind: 'Rabelo dari Douro', ar: 'رابيلو دورو' },
+  titulo: { pt: 'O Rabelo do Douro', en: 'The Rabelo of the Douro', es: 'El Rabelo del Duero', fr: 'Le Rabelo du Douro', de: 'Das Rabelo vom Douro', it: 'Il Rabelo del Douro', uk: 'Човен rabelo з Douro', ru: 'Рабелу с Дору', hi: 'दोरु की राबेलु नाव', ind: 'Rabelo dari Douro', ar: 'رابيلو دورو' },
   objetivo: {
     pt: 'Descobre as 3 histórias do rabelo na Enciclopédia.',
     en: 'Discover the 3 stories about the rabelo in the Encyclopedia.',
     es: 'Descubre las 3 historias del rabelo en la Enciclopedia.',
     fr: 'Découvre les 3 histoires du rabelo dans l’Encyclopédie.',
-    de: 'Entdecke die 3 Geschichten über das Rabelo in der Enzyklopädie.', it: 'Scopri le 3 storie del rabelo nell’Enciclopedia.', uk: 'Відкрий 3 історії про човен rabelo в Енциклопедії.', ru: 'Открой 3 истории о рабелу в Энциклопедии.', ind: 'Temukan 3 kisah tentang rabelo di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن الرابيلو في الموسوعة.'
+    de: 'Entdecke die 3 Geschichten über das Rabelo in der Enzyklopädie.', it: 'Scopri le 3 storie del rabelo nell’Enciclopedia.', uk: 'Відкрий 3 історії про човен rabelo в Енциклопедії.', ru: 'Открой 3 истории о рабелу в Энциклопедии.', hi: 'विश्वकोश में राबेलु नाव की 3 कहानियाँ खोजिए।', ind: 'Temukan 3 kisah tentang rabelo di Ensiklopedia.', ar: 'اكتشاف 3 قصص عن الرابيلو في الموسوعة.'
   },
   conclusao: {
     pt: 'O rio ainda tem muito para contar, e o nosso caminho continua.',
     en: 'The river still has plenty to tell, and our road goes on.',
     es: 'El río aún tiene mucho que contar, y nuestro camino continúa.',
     fr: 'Le fleuve a encore beaucoup à raconter, et notre chemin continue.',
-    de: 'Der Fluss hat noch viel zu erzählen, und unser Weg geht weiter.', it: 'Il fiume ha ancora molto da raccontare, e il nostro cammino continua.', uk: 'Річці ще є що розповісти, а наша дорога триває.', ru: 'Реке ещё есть что рассказать, и наш путь продолжается.', ind: 'Sungai itu masih punya banyak cerita, dan perjalanan kita berlanjut.', ar: 'ما زال عند النهر الكثير ليحكيه، وطريقنا مستمر.'
+    de: 'Der Fluss hat noch viel zu erzählen, und unser Weg geht weiter.', it: 'Il fiume ha ancora molto da raccontare, e il nostro cammino continua.', uk: 'Річці ще є що розповісти, а наша дорога триває.', ru: 'Реке ещё есть что рассказать, и наш путь продолжается.', hi: 'नदी के पास अभी बहुत कुछ कहने को है, और हमारा रास्ता आगे जारी है।', ind: 'Sungai itu masih punya banyak cerita, dan perjalanan kita berlanjut.', ar: 'ما زال عند النهر الكثير ليحكيه، وطريقنا مستمر.'
   }
 });

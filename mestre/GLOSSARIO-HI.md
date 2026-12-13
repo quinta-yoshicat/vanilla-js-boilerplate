@@ -1,6 +1,6 @@
 # Glossário do hindi (हिन्दी)
 
-**Estado: partes 1 e 2 de 4 (língua DESLIGADA, `LINGUA_HI_ATIVA = false`, à espera de revisão por uma pessoa que fale hindi).** A parte 2 traduziu as 8 festas (`js/festas.js`), os textos da Estrada (`js/estrada-dados.js`) e as 15 páginas do Caderno (`js/caderno.js`); os termos novos estão na secção «Festas, Estrada e Caderno (parte 2)». A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Faltam `dados/` e a Enciclopédia (partes 3 e 4); a língua liga-se só na parte 4. Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
+**Estado: partes 1 a 3 de 4 (língua DESLIGADA, `LINGUA_HI_ATIVA = false`, à espera de revisão por uma pessoa que fale hindi).** A parte 3 traduziu os textos de `dados/` (visitas, níveis, histórias, capítulos, objetivos, Palavras da Quinta e Prova às cegas); os termos novos e o registo dos termos ambíguos estão na secção «Dados (parte 3)». A parte 2 traduziu as 8 festas (`js/festas.js`), os textos da Estrada (`js/estrada-dados.js`) e as 15 páginas do Caderno (`js/caderno.js`); os termos novos estão na secção «Festas, Estrada e Caderno (parte 2)». A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Faltam a Enciclopédia e as rimas (parte 4); a língua liga-se só na parte 4. Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
 
 ## O código da língua: `hi`
 No jogo a língua chama-se **`hi`**: `state.lang = 'hi'`, `TRANSLATIONS.hi`, textos `{ pt, en, es, ..., hi }`, botão `btn-lingua-hi` («🇮🇳 हिन्दी», com `data-i18n="lingua.hi"`, como os outros; o nome da língua escreve-se «हिन्दी», a grafia pedida para o botão, mesmo sendo exceção à regra do anusvara abaixo). `<html lang="hi">` (`HTML_LANG_DO_IDIOMA.hi`), datas em **`hi-IN-u-nu-latn`** (`LOCALE_DO_IDIOMA.hi`): algarismos ocidentais e calendário gregoriano, com os meses e os dias em hindi («शनिवार, 10 अक्टूबर 2026»; nas encomendas «शनिवार, 10/10»; meses जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`), e os nomes em letras latinas não se isolam (isso é só do árabe). A constante que liga e desliga a língua é `LINGUA_HI_ATIVA` (em `js/i18n.js`), hoje `false`: o botão fica escondido, o jogo recusa `hi` e um save com `hi` lê-se como português, sem ser reposto.
@@ -298,3 +298,58 @@ Regras de sempre (as de cima), mais estas:
 | nevoeiro / trovoada / trovão / relâmpago | कोहरा / गरज-तूफ़ान / गरज / बिजली |
 | P.S. | पुनश्च |
 
+
+## Dados (parte 3)
+Os textos de `dados/` (visitas, níveis, histórias, capítulos, objetivos, Palavras da Quinta e Prova às cegas) com as regras de sempre, mais estas:
+- **Exónimos**: os lugares fora de Portugal e os países usam o nome hindi corrente: पुर्तगाल, स्पेन, यूरोप, अफ़्रीका, अंगोला, मोज़ांबिक, लिस्बन, पोर्टो, मकाऊ; यूनेस्को (UNESCO), रामसर संधि (Convenção de Ramsar). Os nomes portugueses que não têm nome hindi transcrevem-se (a regra da transcrição, acima).
+- **Os reis** dizem-se «राजा» + nome transcrito, e o número ordinal em palavra hindi, como nos livros de história: D. Sancho I = **राजा सांशु प्रथम**, D. Afonso Henriques = **राजा अफ़ोंसु एनरीकिश**, Filipe II de Espanha = **स्पेन के राजा फ़िलिप द्वितीय**. Os séculos ficam em romano, como no pt: «XII सदी», «XV सदी», «XVI और XVII सदी».
+- **Níveis**: «X का मुश्कातेल» (Moscatel da Arrábida = अराबिदा का मुश्कातेल; do Poeta = कवि का मुश्कातेल; do Rabelo = राबेलु का मुश्कातेल).
+- **Capítulos**: o objetivo é sempre «विश्वकोश में X की 3 कहानियाँ खोजिए।»; a fala que abre as histórias é «खुल गईं: विश्वकोश में X की नई कहानियाँ।».
+- **As personagens falam com o Chizo** nas histórias sem «तुम» (que no jogo só existe na ronda): «चलें, … और जानें?» (vamos descobrir?), «मैं और Chizo».
+- **Provas às cegas**: a cor do ouro diz-se «सोने जैसा रंग» (como o ouro: «सोना» é o metal e não o nome da cor «सुनहरा»); os frutos de cada cor: laranja cristalizada = **चाशनी वाला संतरा** e frutos secos = **सूखे मेवे** (só no एंबर), figo = **अंजीर** e noz = **अखरोट** (só no ताँबई). «O final comprido» é «स्वाद बहुत देर तक टिकता है» («देर» não é palavra de tempo proibida). Também se recusam «रोज़ाना», «दैनिक», «सालाना», «वार्षिक», «मासिक», «साप्ताहिक», «दिनभर» e «सालभर».
+
+### Termos ambíguos (regista-se aqui cada um)
+Palavras hindis que, ditas de certa maneira, querem dizer outra coisa. Usa-se sempre a coluna «Hindi» e nunca a da direita.
+
+| Português | Hindi | Nunca | Porquê |
+|---|---|---|---|
+| dia grande (das festas) | मुख्य दिन | बड़ा दिन | «बड़ा दिन» é o Natal |
+| Reserva Natural / Reserva da Biosfera | प्राकृतिक संरक्षित क्षेत्र / जैवमंडल संरक्षित क्षेत्र | रिज़र्व | «रिज़र्व» é a Reserva da Cave |
+| Ordem de Santiago | सांतियागु का धर्मसंघ | ऑर्डर | «ऑर्डर» é a encomenda |
+| miradouro | व्यूपॉइंट | दर्शन-स्थल | «दर्शन» é ver uma divindade ou um santo |
+| lagar de azeite | तेल-घानी | लागार | «लागार» é o lagar do vinho |
+| âmbar (cor) | एंबर | अंबर | «अंबर» quer dizer «céu» |
+| queijo | पनीर | चीज़ | «चीज़» é «coisa» (como «coisa», usa-se: «कुछ चीज़ें», «किस चीज़ की») |
+| ouro (o metal, nas provas) | सोना | — | «सोना» também é «dormir»: só «सोने जैसा» (como o ouro), sempre ao lado de «रंग»/«चमक» |
+| casta | क़िस्म (अंगूर की क़िस्म) | जाति | «जाति» é a casta social |
+| ouriço (da castanha) | काँटेदार खोल | — | o animal (ouriço-cacheiro) é «झाऊ चूहा», e a explicação diz que não é ele |
+
+### Lugares, pessoas e coisas dos dados
+| Português | Hindi | Nota |
+|---|---|---|
+| Serra da Arrábida | अराबिदा पर्वत | a serra = पर्वत; colina = पहाड़ी |
+| Douro / Alto Douro | दोरु / आल्तु दोरु | |
+| Favaios | फ़ावाइउश | |
+| barco rabelo | राबेलु नाव | pipas = पीपे; vela quadrada = चौकोर पाल; remo = चप्पू |
+| Águas de Moura | आगुआश दि मोरा | |
+| Assobiador (o sobreiro) | असुबियादोर | |
+| Forte de São Filipe | साउँ फ़िलिप का क़िला | |
+| Tróia / Comporta | त्रोया / कोंपोर्ता | |
+| Tejo / Mondego | तेज़ु / मोंदेगु | «… नदियों के पास» |
+| Bocage / Casa Bocage | बुकाज़ / कासा बुकाज़ | Manuel Maria Barbosa du Bocage = मानुएल मरीया बारबोज़ा दु बुकाज़ |
+| Hermenegildo Capelo / Roberto Ivens | एरमेनेज़िल्दु कापेलु / रोबर्तु ईवेंश | |
+| mouros | मूर | |
+| pousada | पोज़ादा | com a explicação «यानी ऐतिहासिक होटल» |
+| alvará régio | आलवारा रेज़िउ | |
+| Moscatel de Alexandria / Moscatel Galego Branco | मुश्कातेल दि अलेशांद्रिया / मुश्कातेल गालेगु ब्रांकु | |
+| DOP | DOP | em latim, como no pt; por extenso «संरक्षित उत्पत्ति पदनाम» |
+| estuário | मुहाना | |
+| salina / salineiro | नमक का खेत / नमक बनाने वाला | |
+| arrozal / arroz | धान का खेत / चावल (o grão), धान (a planta no campo) | |
+| montado | मोंतादु | (o nome do bem «मोंतादु का कॉर्क») |
+| sobreiro | कॉर्क ओक | tirada/tiragem da cortiça = कॉर्क की उतराई |
+| golfinho / roaz | डॉल्फ़िन | |
+| flamingos | फ़्लेमिंगो | |
+| colmeia | छत्ता | apicultor = मधुमक्खी पालक |
+| maquia | माकिया | |
+| vales (de pagamento) | उधार की पर्चियाँ | |
