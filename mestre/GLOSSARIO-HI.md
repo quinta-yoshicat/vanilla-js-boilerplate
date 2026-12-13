@@ -269,6 +269,7 @@ Regras de sempre (as de cima), mais estas:
 |---|---|---|
 | São Martinho | साउँ मार्तिन्यु | verão de São Martinho = साउँ मार्तिन्यु की गर्मी |
 | Natal | क्रिसमस | |
+| dia grande (das festas) | मुख्य दिन | dia grande = मुख्य दिन (nunca बड़ा दिन: significa Natal); «três dias grandes» = तीन मुख्य दिन |
 | Missa do Galo | आधी रात की मिस्सा | |
 | Carnaval | कार्निवल | terça-feira de Carnaval = कार्निवल का मंगलवार; Quarta-feira de Cinzas = राख बुधवार |
 | corso | झाँकियों की परेड | |

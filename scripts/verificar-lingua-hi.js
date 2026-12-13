@@ -20,7 +20,8 @@
 // g) Parte 2: as 8 festas (FESTAS_STRINGS.*.hi com a forma de pt: chaves, listas e opção certa, logo a seguir ao ru), o Caderno
 //    (15 páginas) e a Estrada (todos os textos com fr têm hi, logo a seguir ao ru): grafia, {marcadores}, algarismos e símbolos
 //    iguais a pt, danda onde pt acaba em ponto, palavras portuguesas das festas em Devanagari (कोंसुआदा, बोलु-रेइ, ज़ेरुपिगा…),
-//    vizinhos «दोना/सेन्योर X», bens com os nomes do glossário, séculos em romano como em pt («XIX सदी»).
+//    vizinhos «दोना/सेन्योर X», bens com os nomes do glossário, séculos em romano como em pt («XIX सदी»); o «dia grande» é
+//    «मुख्य दिन» e «बड़ा दिन»/«बड़े दिन» (= Natal) são recusados em todos os textos.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-hi.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  GLOSSARIO=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -162,7 +163,7 @@ if (ativa === false) {
   ['## O código da língua: `hi`', '## Regras', '## Nomes que não se traduzem', '## Nomes portugueses: transcrição Devanagari', '## Lugares e recursos da Quinta', '## Vinho e destilação', '## Pessoas', '## Provas às cegas', '## Termos decididos na parte 1', '## Festas, Estrada e Caderno (parte 2)'].forEach(function (s) {
     ok(txt.indexOf(s) !== -1, 'o glossário devia ter a secção «' + s + '»');
   });
-  ok(/«आप»/.test(txt) && /hi-IN-u-nu-latn/.test(txt) && /nunca «grappa»/.test(txt) && /nunca «Fygmo 2»/.test(txt) && /danda «।»/.test(txt) && /Algarismos ocidentais/.test(txt) && /Aspas \(decidido\): «»/.test(txt), 'o glossário devia ter as regras: «आप», hi-IN-u-nu-latn, nunca «grappa», nunca «Fygmo 2», danda «।», algarismos ocidentais, aspas «»');
+  ok(/«आप»/.test(txt) && /hi-IN-u-nu-latn/.test(txt) && /nunca «grappa»/.test(txt) && /nunca «Fygmo 2»/.test(txt) && /danda «।»/.test(txt) && /Algarismos ocidentais/.test(txt) && /Aspas \(decidido\): «»/.test(txt) && /dia grande = मुख्य दिन \(nunca बड़ा दिन: significa Natal\)/.test(txt), 'o glossário devia ter as regras: «आप», hi-IN-u-nu-latn, nunca «grappa», nunca «Fygmo 2», danda «।», algarismos ocidentais, aspas «», «dia grande = मुख्य दिन (nunca बड़ा दिन: significa Natal)»');
   ok(/nukta sempre/.test(txt) && /anusvara/.test(txt) && /chandrabindu/.test(txt), 'o glossário devia fixar a ortografia (nukta, anusvara, chandrabindu)');
   const TRANSCRICAO = { 'Consoada': 'कोंसुआदा', 'Bolo-Rei': 'बोलु-रेइ', 'Folar': 'फ़ुलार', 'Manjerico': 'मंज़ेरिकु', 'Sardinhada': 'सार्दिन्यादा', 'Arraial': 'अराइयाल', 'Janeiras': 'ज़ानेइराश', 'Jeropiga': 'ज़ेरुपिगा', 'rabanadas': 'राबानादाश', 'filhós': 'फ़िल्योश', 'água-pé': 'आगुआ-पे', 'marnoto': 'मार्नोतु', 'redura': 'रेदुरा', 'desbóia': 'देज़बोया', 'entrecasco': 'एंत्रेकाश्कु', 'maquia': 'माकिया', 'Setúbal': 'सेतुबाल', 'Sado': 'सादु', 'Arrábida': 'अराबिदा', 'Moscatel': 'मुश्कातेल' };
   Object.keys(TRANSCRICAO).forEach(function (w) {
@@ -211,6 +212,7 @@ function grafia(rotulo, x, chave) {
   const semMarc = x.replace(/\{[^}]*\}/g, '');
   ok(!/Fygmo ?2\b|Fygmo ii|Fygmo Ii|फ़?िग्मो|योशी|चिज़ो|चीज़ो|Yoshi Cat|Yoshi_Cat/.test(x), rotulo + ' em hi: YoshiCat, Fygmo II e Chizo ficam em latim (e nunca «Fygmo 2»): ' + x);
   ok(!/grappa|ग्रैपा|ग्रप्पा|ग्रापा/i.test(x), rotulo + ' em hi: a aguardente nunca é «grappa»: ' + x);
+  ok(!/बड़[ाेी]?[\s-]*दिन|बड[ाेी]?[\s-]*दिन/.test(x), rotulo + ' em hi: «बड़ा दिन»/«बड़े दिन» quer dizer Natal; o «dia grande» das festas é «मुख्य दिन»: ' + x);
   ok(!/[\u0966-\u096F]/.test(x), rotulo + ' em hi tem algarismos devanagari (usa 0 a 9): ' + x);
   ok(!/[<>&]/.test(x.replace(/<[^>]*>/g, '')), rotulo + ' em hi tem < > ou & fora de tags');
   ok(!/["“”„‚‘’']/.test(x.replace(/<[^>]*>/g, '')), rotulo + ' em hi: as aspas são «» (sem " “ ” „ nem apóstrofos): ' + x);
@@ -390,6 +392,8 @@ function constDe(ficheiro, nome) {
     Object.keys(MANTER).forEach(function (w) {
       if (xpt.toLowerCase().indexOf(w) !== -1) ok(x.indexOf(MANTER[w]) !== -1, rotulo + ' em hi devia dizer «' + MANTER[w] + '» (transcrição de «' + w + '»): ' + x);
     });
+    // O «dia grande» das festas é «मुख्य दिन» (nunca «बड़ा दिन», que é o Natal).
+    if (/dias? grandes?/i.test(xpt)) ok(x.indexOf('मुख्य दिन') !== -1, rotulo + ' em hi: o «dia grande» diz-se «मुख्य दिन»: ' + x);
     // Os séculos em romano, como em pt: onde pt diz «século XIX», hi diz «XIX सदी».
     (xpt.match(/século (X[XVI]*)/g) || []).forEach(function (m) { ok(x.indexOf(m.split(' ')[1] + ' सदी') !== -1, rotulo + ' em hi devia dizer «' + m.split(' ')[1] + ' सदी»: ' + x); });
   };
