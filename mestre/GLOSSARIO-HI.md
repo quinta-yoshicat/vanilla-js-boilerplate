@@ -1,6 +1,6 @@
 # Glossário do hindi (हिन्दी)
 
-**Estado: parte 1 de 4 (língua DESLIGADA, `LINGUA_HI_ATIVA = false`, à espera de revisão por uma pessoa que fale hindi).** A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Faltam as festas, a Estrada, o Caderno, `dados/` e a Enciclopédia (partes 2 a 4); a língua liga-se só na parte 4. Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
+**Estado: partes 1 e 2 de 4 (língua DESLIGADA, `LINGUA_HI_ATIVA = false`, à espera de revisão por uma pessoa que fale hindi).** A parte 2 traduziu as 8 festas (`js/festas.js`), os textos da Estrada (`js/estrada-dados.js`) e as 15 páginas do Caderno (`js/caderno.js`); os termos novos estão na secção «Festas, Estrada e Caderno (parte 2)». A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Faltam `dados/` e a Enciclopédia (partes 3 e 4); a língua liga-se só na parte 4. Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
 
 ## O código da língua: `hi`
 No jogo a língua chama-se **`hi`**: `state.lang = 'hi'`, `TRANSLATIONS.hi`, textos `{ pt, en, es, ..., hi }`, botão `btn-lingua-hi` («🇮🇳 हिन्दी», com `data-i18n="lingua.hi"`, como os outros; o nome da língua escreve-se «हिन्दी», a grafia pedida para o botão, mesmo sendo exceção à regra do anusvara abaixo). `<html lang="hi">` (`HTML_LANG_DO_IDIOMA.hi`), datas em **`hi-IN-u-nu-latn`** (`LOCALE_DO_IDIOMA.hi`): algarismos ocidentais e calendário gregoriano, com os meses e os dias em hindi («शनिवार, 10 अक्टूबर 2026»; nas encomendas «शनिवार, 10/10»; meses जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`), e os nomes em letras latinas não se isolam (isso é só do árabe). A constante que liga e desliga a língua é `LINGUA_HI_ATIVA` (em `js/i18n.js`), hoje `false`: o botão fica escondido, o jogo recusa `hi` e um save com `hi` lê-se como português, sem ser reposto.
@@ -198,3 +198,103 @@ Numa descrição de prova:
 
 ## Termos decididos na parte 1 (resumo)
 फ़ार्म (Quinta) · अंगूर-बाग़ (Vinha) · वाइनरी (Adega) · तहख़ाना (Cave) · रिज़र्व (Reserva) · लागार (Lagar) · चखने का कमरा (Câmara) · बैंगनी बेल (Cepa Roxa) · भंडार (Despensa) · सड़क (Estrada) · खोज (Explorar) · रखवाली (Proteger) · प्रतिष्ठा (Reputação) · बूँदें (Gotas) · अंगूर (Uvas) · बोतलें (Garrafas) · ज्ञान (Conhecimento) · मुहरें (Selos) · स्तर (Nível) · ऑर्डर (Encomenda) · मेहमान (Visita) · त्योहार (Festa) · अंगूर-तुड़ाई (Vindima) · खोई (Bagaço) · बागासेइरा (Bagaceira) · ब्रांडी (Aguardente) · भभका (Alambique) · पनीर (Queijo) · मुश्कातेल / मुश्कातेल रोशु (Moscatel / Moscatel Roxo) · युवा, सुनहरा, एंबर, ताँबई (as 4 cores) · «आप» e imperativo «-इए» · danda «।» · aspas «» · algarismos 0 a 9.
+
+## Festas, Estrada e Caderno (parte 2)
+Regras de sempre (as de cima), mais estas:
+- **Opções das cenas** (o que o jogador pode fazer) escrevem-se com o **infinitivo em «-ना»** («अँगीठी को ढक्कन से ढकना», «Chizo को बुलाना»), que não marca o género de quem joga; os botões com o imperativo «-इए» («शाहबलूत भूनिए», «ज़ानेइराश गाइए»). «Já fizeste…» diz-se na passiva («आज ज़ेरुपिगा बन चुकी है।», «आज मेज़ सजाई जा चुकी है।»), «Volta amanhã» é «कल फिर आइए», «Junta mais» é «और जमा कीजिए».
+- **Os vizinhos da Estrada** tratam o jogador por «आप» e chamam-lhe «पड़ोसी जी» («लीजिए एक रोल केक, पड़ोसी जी!»); falam de si no masculino ou no feminino conforme quem fala («मैं … पकड़ता हूँ», a Marisa «लगाऊँगी»). Pedir alguma coisa ao jogador: conjuntivo sem «आप» («अगर सेन्योर ज़ुआकीं का नमक ला सकें, तो मेहरबानी होगी।»).
+- **Os séculos ficam em romano, como no português**: «XIX सदी», «XVI सदी», «XX सदी» (nunca «19वीं सदी», que traria algarismos que o pt não tem).
+- **O Caderno** é escrito pelo Fygmo e pelo Fygmo II (masculino, 1.ª pessoa) e fala entre os dois com o imperativo familiar («ध्यान दो», «मुझे तीन मिनट … दो»); o gato é «बिल्ली», o cão «कुत्ता». A carta assina «F. और F2।» (as iniciais em latim, como no pt) e «P.S.» é «पुनश्च:».
+- **No presépio** há um «बैल» e um «गधा» (o pt diz «um boi, uma vaca»): nada de vacas nos textos.
+- «3.ª tentativa» escreve-se «3री कोशिश», como «1ली बार».
+- **Transcrição** (a mesma regra de cima): «-es» átono final → «-इश» (Lurdes → लूर्दिश); «Maria» → मरीया; «Sant'Iago» → सांतियागु (sem apóstrofo).
+
+### Títulos e nomes
+| Português | Hindi | Nota |
+|---|---|---|
+| Dona | दोना | «दोना अमेलिया», «दोना लूर्दिश» |
+| Sr. | सेन्योर | «सेन्योर ज़ुआकीं», «सेन्योर आर्मिंदु» |
+| Amélia | अमेलिया | |
+| Joaquim | ज़ुआकीं | |
+| Tomás | तुमाश | sem título, como no pt |
+| Armindo | आर्मिंदु | |
+| Natália | नातालिया | |
+| Albano | आलबानु | |
+| Fernanda | फ़र्नांदा | |
+| Anselmo | आंसेलमु | |
+| Rosa | रोज़ा | |
+| Álvaro | आलवारु | |
+| Lurdes | लूर्दिश | |
+| Zeferino | ज़ेफ़रीनु | |
+| Maria | मरीया | |
+| Santo António / São João / São Pedro / São Tiago | सांतु अंतोनियु / साउँ ज़ुआउँ / साउँ पेद्रु / साउँ तियागु | |
+
+### Lugares da Estrada
+| Português | Hindi |
+|---|---|
+| Beira | बेइरा |
+| Mitrena / Pontal | मित्रेना / पोंताल |
+| Alcácer do Sal | आलकासेर दु साल |
+| Zimbramel | ज़िंब्रामेल |
+| Possanco | पुसांकु |
+| Tróia | त्रोया |
+| Comporta | कोंपोर्ता |
+| Tejo | तेज़ु |
+| Mercado do Livramento | लिव्रामेंतु बाज़ार |
+| Museu do Arroz | चावल संग्रहालय |
+| Parque Natural da Arrábida | अराबिदा प्राकृतिक उद्यान |
+| Convento da Arrábida | अराबिदा का मठ |
+| azulejos | अज़ुलेज़ुश |
+| séculos | XIX सदी, XVI सदी, XX सदी |
+
+### Os 13 bens da Estrada
+| Português | Hindi |
+|---|---|
+| Queijo de Azeitão | अज़ेइताउँ का पनीर |
+| Sal do Sado | सादु का नमक |
+| Mel de Sesimbra | सेज़िंब्रा का शहद |
+| Choco do Sado | सादु की कटलफ़िश |
+| Torta de Azeitão | अज़ेइताउँ का रोल केक |
+| Pinhão de Alcácer | आलकासेर के चिलगोज़े |
+| Arroz Carolino do Sado | सादु का कारोलिनु चावल |
+| Cortiça do Montado | मोंतादु का कॉर्क |
+| Ervas da Arrábida | अराबिदा की जड़ी-बूटियाँ |
+| Ostras do Sado | सादु की सीपें |
+| Castelão de Palmela | पालमेला की काश्तेलाउँ वाइन |
+| Peixe-espada preto de Sesimbra | सेज़िंब्रा की काली तलवार-मछली |
+| Peixe do Livramento | लिव्रामेंतु की मछली |
+
+### Festas
+| Português | Hindi | Nota |
+|---|---|---|
+| São Martinho | साउँ मार्तिन्यु | verão de São Martinho = साउँ मार्तिन्यु की गर्मी |
+| Natal | क्रिसमस | |
+| dia grande (das festas) | मुख्य दिन | dia grande = मुख्य दिन (nunca बड़ा दिन: significa Natal); «três dias grandes» = तीन मुख्य दिन |
+| Missa do Galo | आधी रात की मिस्सा | |
+| Carnaval | कार्निवल | terça-feira de Carnaval = कार्निवल का मंगलवार; Quarta-feira de Cinzas = राख बुधवार |
+| corso | झाँकियों की परेड | |
+| fantasias / mascarado | पोशाकें / नक़ाबपोश | |
+| Páscoa | ईस्टर | amêndoas = मीठे बादाम |
+| Dia de Reis | तीन राजाओं का दिन | «Reis e Janeiras» = तीन राजा और ज़ानेइराश |
+| fava (do bolo-rei) | फ़ावा | quem a encontra paga o próximo bolo-rei |
+| Santos Populares | संतों के लोक-त्योहार | quadra = कविता; fogueira = अलाव |
+| Feira de Sant'Iago | सांतियागु मेला | banca = स्टॉल; artesanato = हस्तशिल्प |
+| Festa das Vindimas | अंगूर-तुड़ाई त्योहार | cortejo = शोभायात्रा; Rainha das Vindimas = अंगूर-तुड़ाई की रानी |
+| mosto | अंगूर-रस | mosto novo = नया अंगूर-रस |
+| castanhas / assador | शाहबलूत / अँगीठी | |
+| bacalhau | बकाल्याउ | na 1.ª vez com a explicação «नमक में सुखाई कॉड मछली» |
+| bolotas | बलूत | |
+| fruta cristalizada | चाशनी वाले फल | |
+| Edição São Martinho | साउँ मार्तिन्यु संस्करण | |
+
+### Caderno
+| Português | Hindi |
+|---|---|
+| plano | योजना |
+| nota | नोट |
+| barril | पीपा |
+| monóculo | मोनोकल |
+| boina | टोपी |
+| nevoeiro / trovoada / trovão / relâmpago | कोहरा / गरज-तूफ़ान / गरज / बिजली |
+| P.S. | पुनश्च |
+
