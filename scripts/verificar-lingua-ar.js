@@ -5,7 +5,7 @@
 //    texto de js/estrada-dados.js) e Caderno (as 15 páginas), com as regras de cada texto; Consoada, Bolo-Rei… com a transcrição
 //    do glossário; nomes latinos do pt presentes no ar (textos alternativos incluídos); «Voltar» com ➡ e nunca ⬅ nos textos ar;
 //    a seta do balão de fala espelhada em RTL; fStr(), estradaTexto() e o Caderno isolam os nomes latinos só em árabe.
-// Parte 5 de 5 (j abaixo, e a/d): o árabe LIGADO (LINGUA_AR_ATIVA = true): o botão «العربية» aparece (10 botões de língua), 'ar'
+// Parte 5 de 5 (j abaixo, e a/d): o árabe LIGADO (LINGUA_AR_ATIVA = true): o botão «العربية» aparece (11 botões de língua, todos visíveis com o russo ligado), 'ar'
 //    escolhe-se (selecionarLingua/setLanguage), <html lang="ar" dir="rtl"> e de volta a ltr com o lang certo; um save com 'ar'
 //    lê-se em árabe; numa cópia com a constante a false volta a desligar-se. ENCYCLOPEDIA_ENTRIES.ar (34 entradas, mesmos ids e
 //    campos de pt) e dados/enciclopedia.js com ar, com as regras de cada texto, os números, séculos e transcrições; a Enciclopédia,
@@ -97,19 +97,19 @@ ok(ev('typeof TRANSLATIONS.ar') === 'object', 'há textos em árabe (TRANSLATION
   ok(botao !== null, 'o index.html devia ter o botão «العربية» (btn-lingua-ar) no ecrã Escolher Língua');
   ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('ar'\)/.test(botao[0]) && /lang="ar"/.test(botao[0]) && botao[1] === 'العربية', 'o botão do árabe nasce escondido no html, como os das outras línguas opcionais (o ecrã mostra-o), chama selecionarLingua(\'ar\'), tem lang="ar" e diz «العربية»');
   ok(botao && !/data-i18n=/.test(botao[0]), 'o botão do árabe não tem data-i18n (o nome da língua é igual em todas; sem chave, applyTranslations() não lhe mexe)');
-  ok((htmlBase.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua tem 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e o ru, escondido)');
+  ok((htmlBase.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua tem 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru)');
 })();
-// Ligado: o ecrã mostra os 10 botões; escolher «العربية» muda a língua (rtl); um save com 'ar' lê-se em árabe.
+// Ligado: o ecrã mostra os 11 botões; escolher «العربية» muda a língua (rtl); um save com 'ar' lê-se em árabe.
 (function () {
   const g = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
   g.ev('document.documentElement = { lang: "", dir: "" }');
   g.ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
-  const opcionais = ['ptbr', 'fr', 'de', 'it', 'uk', 'ind', 'ar'];
+  const opcionais = ['ptbr', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru'];
   opcionais.forEach(function (l) { g.ev('document.getElementById("btn-lingua-' + l + '").hidden = true'); });
   g.ev('renderLinguaScreen()');
   const escondidos = opcionais.filter(function (l) { return g.ev('document.getElementById("btn-lingua-' + l + '").hidden') !== false; });
   const fixos = (htmlBase.match(/<button[^>]*selecionarLingua\('[a-z]+'\)[^>]*>/g) || []).filter(function (b) { return !/\shidden[\s>=]/.test(b); }).length;
-  ok(escondidos.length === 0 && fixos + opcionais.length === 10, 'ligado: o ecrã Escolher Língua mostra os 10 botões (os 3 sempre visíveis e as 7 opcionais ligadas); escondidos: ' + escondidos.join(', '));
+  ok(escondidos.length === 0 && fixos + opcionais.length === 11, 'ligado: o ecrã Escolher Língua mostra os 11 botões (os 3 sempre visíveis e as 8 opcionais ligadas); escondidos: ' + escondidos.join(', '));
   g.ev('selecionarLingua("ar")');
   ok(g.ev('currentLang') === 'ar' && g.ev('state.lang') === 'ar' && g.ev('__irPara') === 'home', 'ligado: escolher «العربية» (selecionarLingua("ar")) muda a língua para ar, guarda-a e volta ao início');
   ok(g.ev('document.documentElement.lang') === 'ar' && g.ev('document.documentElement.dir') === 'rtl', 'ligado: <html lang="ar" dir="rtl">');

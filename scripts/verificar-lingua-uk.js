@@ -42,7 +42,7 @@ const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.uk"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Українська» (lingua.uk) no ecrã Escolher Língua');
 ok(botao && /selecionarLingua\('uk'\)/.test(botao[0]) && /id="btn-lingua-uk"/.test(botao[0]), 'o botão «Українська» devia ter id btn-lingua-uk e chamar selecionarLingua(\'uk\')');
-ok((html.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru), 10 visíveis (o do ru escondido enquanto LINGUA_RU_ATIVA = false)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru), todos visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk"].every(function (l) { return TRANSLATIONS[l]["lingua.uk"] === "🇺🇦 Українська"; })'), 'lingua.uk devia existir em pt, en, es, fr, de, it e uk');
 
 if (ativa === true) {
