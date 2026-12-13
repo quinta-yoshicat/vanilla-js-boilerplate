@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 // Árabe (ar). Parte 0: o LAYOUT RTL. Parte 1: a BASE, DESLIGADA (LINGUA_AR_ATIVA = false). Parte 2 de 5: os TEXTOS BASE
 // (TRANSLATIONS.ar, Proteger, capítulos, visitas, encomendas), ainda desligados.
+// Parte 3 de 5 (h abaixo): festas (FESTAS_STRINGS.*.ar com a forma do pt: chaves, listas, opção certa), Estrada (ar em cada
+//    texto de js/estrada-dados.js) e Caderno (as 15 páginas), com as regras de cada texto; Consoada, Bolo-Rei… com a transcrição
+//    do glossário; nomes latinos do pt presentes no ar (textos alternativos incluídos); «Voltar» com ➡ e nunca ⬅ nos textos ar;
+//    a seta do balão de fala espelhada em RTL; fStr(), estradaTexto() e o Caderno isolam os nomes latinos só em árabe.
 // Parte 2 (g abaixo): TRANSLATIONS.ar com as chaves todas do pt, pela mesma ordem; os mesmos {marcadores} e os mesmos símbolos e
-//    emojis do pt; sem «Fygmo 2», sem algarismos árabes-índicos (٠-٩, ۰-۹), sem «grappa», sem harakat nem tatweel, sem FSI/PDI
+//    emojis do pt; sem «Fygmo 2», sem algarismos árabes-índicos (\u0660-\u0669, \u06f0-\u06f9), sem «grappa», sem harakat nem tatweel, sem FSI/PDI
 //    escritos à mão, e com letras árabes. O mesmo para os dicionários ar do Proteger, dos capítulos, das visitas e das
 //    encomendas. Ao MOSTRAR em árabe (t(), textoNaLingua(), juntarComReserva(), falas das visitas e encomendas) os nomes
 //    latinos (YoshiCat, Fygmo II, Fygmos, Fygmo, Chizo) saem isolados com FSI/PDI; nas outras línguas os textos saem intactos.
@@ -73,7 +77,7 @@ ok(ev('LOCALE_DO_IDIOMA.ar') === 'ar-u-nu-latn', 'o locale do árabe devia ser a
 ok(ev('new Intl.DateTimeFormat(LOCALE_DO_IDIOMA.ar).resolvedOptions().calendar') === 'gregory', 'ar-u-nu-latn dá o calendário gregoriano');
 ok(ev('new Intl.DateTimeFormat(LOCALE_DO_IDIOMA.ar).resolvedOptions().numberingSystem') === 'latn', 'ar-u-nu-latn dá os algarismos ocidentais');
 ok(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(LOCALE_DO_IDIOMA.ar, { month: "long", timeZone: "UTC" })') === 'يناير', 'ar-u-nu-latn dá os meses em árabe («يناير»)');
-ok(/^[0-9\u200f\/]+$/.test(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(LOCALE_DO_IDIOMA.ar, { timeZone: "UTC" })')), 'as datas em ar-u-nu-latn só têm algarismos ocidentais (sem ٠١٢…)');
+ok(/^[0-9\u200f\/]+$/.test(ev('new Date(Date.UTC(2026, 0, 15)).toLocaleDateString(LOCALE_DO_IDIOMA.ar, { timeZone: "UTC" })')), 'as datas em ar-u-nu-latn só têm algarismos ocidentais (sem \u0660\u0661\u0662…)');
 fs.readdirSync(JS_DIR).filter(function (f) { return /\.js$/.test(f); }).forEach(function (f) {
   ok(!/['"`]ar-SA/.test(fs.readFileSync(path.join(JS_DIR, f), 'utf8')), 'js/' + f + ' não pode usar o locale ar-SA (calendário hijri)');
 });
@@ -158,17 +162,19 @@ ok(JSON.stringify(ev('NOMES_LATINOS_ISOLAR')) === '["YoshiCat","Fygmo II","Fygmo
 // Regras de cada texto árabe comparado com o português: os mesmos {marcadores}, os mesmos símbolos e emojis, letras árabes,
 // e nada do que o glossário proíbe.
 const MARCADORES = function (x) { return (String(x).match(/\{[A-Za-z0-9_]+\}/g) || []).sort().join(' '); };
-const SIMBOLOS = function (x) { return (String(x).match(/[—·×…+%«»]|\p{Extended_Pictographic}/gu) || []).sort().join(' '); };
+const SIMBOLOS = function (x) { return (String(x).replace(/⬅/g, '➡').match(/[—·×…+%«»➡]|\p{Extended_Pictographic}/gu) || []).sort().join(' '); }; // ⬅ do pt = ➡ em árabe (RTL)
 function regrasDoTexto(onde, pt, ar) {
   if (typeof ar !== 'string' || ar.trim() === '') { ok(false, onde + ': falta o texto em árabe'); return; }
   ok(MARCADORES(ar) === MARCADORES(pt), onde + ': os {marcadores} deviam ser os do português (' + MARCADORES(pt) + '), deu ' + MARCADORES(ar));
   ok(SIMBOLOS(ar) === SIMBOLOS(pt), onde + ': os símbolos e emojis deviam ser os do português (' + SIMBOLOS(pt) + '), deu ' + SIMBOLOS(ar));
   ok(!/Fygmo 2/.test(ar), onde + ': «Fygmo 2» (é «Fygmo II»)');
-  ok(!/[٠-٩۰-۹]/.test(ar), onde + ': algarismos árabes-índicos (usar 0-9)');
+  ok(!/[\u0660-\u0669\u06f0-\u06f9]/.test(ar), onde + ': algarismos árabes-índicos (usar 0-9)');
   ok(!/grappa|غراب[اب]|جراب[اب]/i.test(ar), onde + ': «grappa» (a aguardente é «العرق», a bagaceira «عرق التفل»)');
-  ok(!/[ً-ْٰـ]/.test(ar), onde + ': harakat ou tatweel');
-  ok(!/[⁦-⁩‪-‮‎‏]/.test(ar), onde + ': caracteres de direção escritos à mão (FSI/PDI/LRM/RLM…): o isolamento faz-se ao mostrar');
-  ok(!/[֐-׿]/.test(ar), onde + ': letras hebraicas');
+  ok(!/[\u064b-\u0652\u0670\u0640]/.test(ar), onde + ': harakat ou tatweel');
+  ok(!/[\u2066-\u2069\u202a-\u202e\u200e\u200f]/.test(ar), onde + ': caracteres de direção escritos à mão (FSI/PDI/LRM/RLM…): o isolamento faz-se ao mostrar');
+  ok(!/[\u0590-\u05ff]/.test(ar), onde + ': letras hebraicas');
+  // Os nomes latinos do português ficam no árabe (também nos textos alternativos das imagens: «YoshiCat»).
+  ['YoshiCat', 'Chizo', 'Fygmo II'].forEach(function (n) { if (pt.indexOf(n) !== -1) ok(ar.indexOf(n) !== -1, onde + ': o português diz «' + n + '», o árabe também devia dizer'); });
   // Com letras no português, o árabe tem letras árabes (só os nomes das línguas, com bandeira, ficam iguais ao português).
   if (/[A-Za-zÀ-ÿ]{2}/.test(String(pt).replace(/\{[A-Za-z0-9_]+\}/g, '')) && !(ar === pt && /^\p{Regional_Indicator}/u.test(pt))) ok(/[ء-ي]/.test(ar), onde + ': sem letras árabes');
 }
@@ -177,7 +183,7 @@ function compararDicionario(onde, pt, ar) {
   if (typeof pt === 'string') { regrasDoTexto(onde, pt, ar); return; }
   if (typeof pt === 'function') {
     ok(typeof ar === 'function' && ar.length === pt.length, onde + ': devia ser uma função com ' + pt.length + ' argumento(s), como no português');
-    if (typeof ar === 'function') { const arg = 'ـX'.slice(1); regrasDoTexto(onde + '(…)', pt.apply(null, [arg, arg, arg]), ar.apply(null, [arg, arg, arg])); }
+    if (typeof ar === 'function') { const arg = '\u0640X'.slice(1); regrasDoTexto(onde + '(…)', pt.apply(null, [arg, arg, arg]), ar.apply(null, [arg, arg, arg])); }
     return;
   }
   if (Array.isArray(pt)) {
@@ -205,7 +211,7 @@ function compararDicionario(onde, pt, ar) {
   ok(chavesPt.length >= 600, '(o teste devia ver as centenas de chaves do português; viu ' + chavesPt.length + ')');
   chavesPt.forEach(function (k) { if (k in ar) regrasDoTexto('TRANSLATIONS.ar[\'' + k + '\']', pt[k], ar[k]); });
   const fonte = fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8');
-  ok(!/[⁦-⁩]/.test(fonte), 'js/i18n.js não pode ter FSI/PDI escritos à mão (usar BIDI_FSI/BIDI_PDI)');
+  ok(!/[\u2066-\u2069]/.test(fonte), 'js/i18n.js não pode ter FSI/PDI escritos à mão (usar BIDI_FSI/BIDI_PDI)');
 
   // Os outros dicionários desta parte: Proteger, capítulos, visitas, encomendas.
   compararDicionario('PROTEGER_STRINGS.ar', g.ev('PROTEGER_STRINGS.pt'), g.ev('PROTEGER_STRINGS.ar'));
@@ -228,18 +234,18 @@ function compararDicionario(onde, pt, ar) {
     Object.keys(d).forEach(function (k) { compararDicionario(nome + '.' + k, d[k].pt, d[k].ar); });
   });
   ['proteger', 'capitulos', 'visitas', 'encomendas'].forEach(function (f) {
-    ok(!/[⁦-⁩]/.test(fs.readFileSync(path.join(JS_DIR, f + '.js'), 'utf8')), 'js/' + f + '.js não pode ter FSI/PDI escritos à mão');
+    ok(!/[\u2066-\u2069]/.test(fs.readFileSync(path.join(JS_DIR, f + '.js'), 'utf8')), 'js/' + f + '.js não pode ter FSI/PDI escritos à mão');
   });
 
   // Ao mostrar: em árabe os nomes latinos saem isolados; nas outras línguas os textos saem como estão no dicionário.
-  const F = '⁨', P = '⁩';
+  const F = '\u2068', P = '\u2069';
   g.ev('currentLang = "ar"');
   const comNome = chavesPt.filter(function (k) { return /YoshiCat|Fygmo|Chizo/.test(ar[k]); });
   ok(comNome.length > 0, '(o teste devia encontrar textos árabes com YoshiCat/Fygmo/Chizo)');
   comNome.forEach(function (k) {
     const mostrado = g.ev('t(' + JSON.stringify(k) + ')');
     ok(mostrado === g.ev('isolarNomesLatinos(TRANSLATIONS.ar[' + JSON.stringify(k) + '])') && mostrado.indexOf(F) !== -1, 't(\'' + k + '\') em árabe devia mostrar os nomes latinos isolados com FSI/PDI');
-    ok(mostrado.replace(/[⁨⁩]/g, '') === ar[k], 't(\'' + k + '\') em árabe: tirando o FSI/PDI, o texto é o de TRANSLATIONS.ar');
+    ok(mostrado.replace(/[\u2068\u2069]/g, '') === ar[k], 't(\'' + k + '\') em árabe: tirando o FSI/PDI, o texto é o de TRANSLATIONS.ar');
   });
   ok(g.ev('t("chave.que.nao.existe")') === 'chave.que.nao.existe', 't() em árabe com uma chave que não existe devolve a chave');
   ok(g.ev('textoNaLingua({ pt: "Fygmo", ar: "قال Fygmo II!" })') === 'قال ' + F + 'Fygmo II' + P + '!', 'textoNaLingua() em árabe isola os nomes latinos');
@@ -253,7 +259,7 @@ function compararDicionario(onde, pt, ar) {
   ['pt', 'ptbr', 'en', 'es', 'fr', 'de', 'it', 'uk', 'ind'].forEach(function (l) {
     g.ev('currentLang = "' + l + '"');
     const d = g.ev('TRANSLATIONS.' + l) || {};
-    const mudou = chavesPt.filter(function (k) { const v = g.ev('t(' + JSON.stringify(k) + ')'); return v !== (k in d ? d[k] : pt[k]) || /[⁨⁩]/.test(v); });
+    const mudou = chavesPt.filter(function (k) { const v = g.ev('t(' + JSON.stringify(k) + ')'); return v !== (k in d ? d[k] : pt[k]) || /[\u2068\u2069]/.test(v); });
     ok(mudou.length === 0, l + ': t() devia devolver os textos tal e qual (sem FSI/PDI): ' + mudou.slice(0, 5).join(', '));
     ok(g.ev('JSON.stringify(pStr())').indexOf(F) === -1 && g.ev('JSON.stringify(cStr("ui"))').indexOf(F) === -1, l + ': o Proteger e os capítulos sem FSI/PDI');
     ok(g.ev('textoNaLingua({ pt: "Fygmo II", ' + l + ': "Fygmo II" })') === 'Fygmo II', l + ': textoNaLingua() sem FSI/PDI');
@@ -266,6 +272,104 @@ function compararDicionario(onde, pt, ar) {
   const txt = fs.readFileSync(path.join(RAIZ, 'mestre', 'GLOSSARIO-AR.md'), 'utf8');
   ok(/Tratamento do jogador \(decidido\)/.test(txt) && /Plural e número \(decidido\)/.test(txt) && /Aguardente \(decidido\)/.test(txt) && /Nomes portugueses \(decidido\)/.test(txt), 'o glossário devia ter decididos: tratamento do jogador, plural com {n}, aguardente e nomes portugueses');
   ['Vinha', 'Adega', 'Cave', 'Lagar', 'Alambique', 'Reputação', 'Conhecimento', 'Garrafa', 'Encomenda', 'bagaceira', 'Sr. Valentim', 'Marisa', 'Dr. Henrique', 'Quinta do Moscatel', 'Chizo', 'Consoada', 'Jeropiga'].forEach(function (termo) {
+    const linha = txt.split('\n').filter(function (l) { return l.indexOf('| ' + termo + ' |') === 0; })[0];
+    ok(linha && !/a decidir/.test(linha), 'o glossário devia ter «' + termo + '» decidido');
+  });
+})();
+
+// ---------------------------------------------------------------- h) parte 3: festas, Estrada e Caderno
+// Os mesmos textos de cada ecrã em árabe, com as regras de regrasDoTexto(); as palavras portuguesas mantidas com a transcrição
+// do glossário; a seta de «Voltar» para a direita (➡) e o isolamento dos nomes latinos ao mostrar.
+const PALAVRAS_PT_AR = [
+  [/consoada/i, 'كونسوادا'], [/bolo-rei/i, 'بولو ري'], [/folar/i, 'فولار'], [/manjerico/i, 'مانجيريكو'], [/sardinhada/i, 'ساردينيادا'],
+  [/arraial/i, 'أرايال'], [/janeiras/i, 'جانيراس'], [/jeropiga/i, 'جيروبيغا'], [/rabanadas/i, 'رابانادا'], [/filhós/i, 'فيليوش'], [/água-pé/i, 'أغوا بي']
+];
+function palavrasPortuguesas(onde, pt, ar) {
+  PALAVRAS_PT_AR.forEach(function (par) {
+    if (par[0].test(pt)) ok(ar.indexOf(par[1]) !== -1, onde + ': a palavra portuguesa ' + par[0].source + ' escreve-se «' + par[1] + '» (glossário)');
+  });
+}
+(function () {
+  const g = abrirJogo({ jsDir: JS_DIR });
+  ['festas.js', 'estrada-dados.js', 'estrada.js', 'caderno.js'].forEach(function (f) { g.ev(fs.readFileSync(path.join(JS_DIR, f), 'utf8')); });
+  g.ev('function atualizarDialogo() {} function mostrarFalas() {}');
+  const ptT = g.ev('TRANSLATIONS.pt'), arT = g.ev('TRANSLATIONS.ar') || {};
+
+  // Setas: «Voltar» em RTL vai para a direita.
+  const comSeta = Object.keys(ptT).filter(function (k) { return /⬅/.test(ptT[k]); });
+  ok(comSeta.length >= 3, '(o teste devia ver as chaves de «Voltar» com ⬅: ' + comSeta.join(', ') + ')');
+  comSeta.forEach(function (k) { ok(/^➡ /.test(arT[k] || '') && !/⬅/.test(arT[k]), 'TRANSLATIONS.ar[\'' + k + '\']: «Voltar» em árabe começa por ➡ (não ⬅)'); });
+  Object.keys(arT).forEach(function (k) { ok(!/⬅/.test(arT[k]), 'TRANSLATIONS.ar[\'' + k + '\']: ⬅ num texto árabe (em RTL voltar é ➡)'); });
+  ok(/\[dir="rtl"\] \.dialogue-next \{ transform: scaleX\(-1\); \}/.test(fs.readFileSync(INDEX_HTML, 'utf8')), 'em RTL a seta do balão de fala («há mais») devia espelhar-se: [dir="rtl"] .dialogue-next { transform: scaleX(-1); }');
+
+  // Festas: as 8, com o bloco ar da mesma forma do pt (chaves, listas, opção certa).
+  const F = g.ev('FESTAS_STRINGS');
+  ok(Object.keys(F).length >= 8, '(o teste devia ver as 8 festas)');
+  Object.keys(F).forEach(function (f) {
+    compararDicionario('FESTAS_STRINGS.' + f + '.ar', F[f].pt, F[f].ar);
+    ok(F[f].ar && Object.keys(F[f].ar).join() === Object.keys(F[f].fr).join(), 'FESTAS_STRINGS.' + f + '.ar: as mesmas chaves do fr');
+    (function percorrer(pt, ar, onde) {
+      if (typeof pt === 'string') { if (typeof ar === 'string') { palavrasPortuguesas(onde, pt, ar); ok(!/⬅/.test(ar), onde + ': ⬅ em árabe'); } return; }
+      if (pt && typeof pt === 'object' && ar && typeof ar === 'object') Object.keys(pt).forEach(function (k) { percorrer(pt[k], ar[k], onde + '.' + k); });
+    })(F[f].pt, F[f].ar, 'FESTAS_STRINGS.' + f + '.ar');
+  });
+  ['pt', 'fr', 'ind', 'uk'].forEach(function (l) { /* as outras línguas continuam com os blocos delas */ ok(Object.keys(F).every(function (f) { return F[f][l]; }), 'as festas continuam com ' + l); });
+
+  // Estrada: cada texto { pt, ..., fr, ... } tem ar.
+  const nomesEstrada = fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8').match(/^const (ESTRADA_\w+)/gm).map(function (x) { return x.slice(6); });
+  const vistos = new Set();
+  let textosEstrada = 0;
+  (function walk(lista) {
+    lista.forEach(function (par) {
+      const v = par[0], onde = par[1];
+      if (!v || typeof v !== 'object' || vistos.has(v)) return;
+      vistos.add(v);
+      if (typeof v.pt === 'string' && ('fr' in v || 'ind' in v)) {
+        textosEstrada++;
+        if (v.pt === g.ev('ESTRADA_POR_ESCREVER')) ok(v.ar === v.pt, onde + '.ar: «por escrever» como no português');
+        else { regrasDoTexto(onde + '.ar', v.pt, v.ar); palavrasPortuguesas(onde + '.ar', v.pt, v.ar || ''); }
+        return;
+      }
+      walk(Object.keys(v).map(function (k) { return [v[k], onde + '.' + (v[k] && v[k].id ? v[k].id : k)]; }));
+    });
+  })(nomesEstrada.map(function (n) { return [g.ev(n), n]; }));
+  ok(textosEstrada >= 117, '(o teste devia ver os 117 textos da Estrada; viu ' + textosEstrada + ')');
+  ['estrada-dados', 'festas', 'caderno', 'estrada'].forEach(function (f) {
+    ok(!/[\u2066-\u2069]/.test(fs.readFileSync(path.join(JS_DIR, f + '.js'), 'utf8')), 'js/' + f + '.js não pode ter FSI/PDI escritos à mão');
+  });
+
+  // Caderno: as 15 páginas com ar { titulo, corpo }.
+  const paginas = g.ev('CADERNO_PAGINAS');
+  ok(paginas.length >= 15, '(o teste devia ver as 15 páginas do Caderno)');
+  paginas.forEach(function (p) { compararDicionario('CADERNO_PAGINAS ' + p.id + '.ar', p.pt, p.ar); });
+
+  // Ao mostrar em árabe: nomes latinos isolados nas festas, na Estrada e no Caderno; nas outras línguas, tal e qual.
+  const F_ = '\u2068', P_ = '\u2069';
+  g.ev('currentLang = "ar"');
+  ok(g.ev('fStr("natal").consoadaSubtitulo') === g.ev('isolarNomesLatinos(FESTAS_STRINGS.natal.ar.consoadaSubtitulo)') && g.ev('fStr("natal").consoadaSubtitulo').indexOf(F_ + 'Fygmo II' + P_) !== -1, 'as festas em árabe (fStr) mostram os nomes latinos isolados');
+  ok(g.ev('fStr("natal").consoadaCenas[0].correta') === F.natal.pt.consoadaCenas[0].correta, 'as festas em árabe: a opção certa é a do português');
+  ok(g.ev('fStr("natal") === fStr("natal")'), 'as festas em árabe devolvem sempre o mesmo objeto (sem refazer o isolamento)');
+  ok(g.ev('JSON.stringify(FESTAS_STRINGS.natal.ar)').indexOf(F_) === -1, 'o isolamento ao mostrar não altera FESTAS_STRINGS');
+  ok(g.ev('estradaTexto({ pt: "x", ar: "قال Chizo!" })') === 'قال ' + F_ + 'Chizo' + P_ + '!', 'a Estrada em árabe (estradaTexto) isola os nomes latinos');
+  g.ev('cadernoPaginasGanhas = function () { return CADERNO_PAGINAS.filter(function (p) { return p.id === "adega_rara"; }); }');
+  g.ev('renderCaderno()');
+  const cad = g.ev('document.getElementById("caderno-container").innerHTML');
+  ok(cad.indexOf(F_ + 'YoshiCat' + P_) !== -1 && cad.indexOf(F_ + 'Fygmo' + P_) !== -1, 'o Caderno em árabe mostra o texto e o autor com os nomes latinos isolados');
+  ok(cad.indexOf(paginas.filter(function (p) { return p.id === 'adega_rara'; })[0].ar.titulo) !== -1, 'o Caderno em árabe mostra o título árabe');
+  ['pt', 'en', 'fr', 'uk', 'ind', 'ptbr'].forEach(function (l) {
+    g.ev('currentLang = "' + l + '"');
+    ok(g.ev('JSON.stringify(fStr("natal"))').indexOf(F_) === -1 && g.ev('estradaTexto({ pt: "Chizo", ' + l + ': "Chizo" })') === 'Chizo', l + ': festas e Estrada sem FSI/PDI');
+    g.ev('renderCaderno()');
+    ok(g.ev('document.getElementById("caderno-container").innerHTML').indexOf(F_) === -1, l + ': o Caderno sem FSI/PDI');
+  });
+  g.ev('currentLang = "pt"');
+})();
+
+// O glossário da parte 3.
+(function () {
+  const txt = fs.readFileSync(path.join(RAIZ, 'mestre', 'GLOSSARIO-AR.md'), 'utf8');
+  ok(/## Regras da parte 3/.test(txt) && /➡/.test(txt), 'o glossário devia ter as regras da parte 3 (com a seta ➡ de «Voltar»)');
+  ['Natal / Missa do Galo', 'Dia de Reis', 'fogueira', 'fava (no Bolo-Rei)', 'Tomás', '«Leva lá …, vizinho!»', 'choco', 'Dona X (vizinhas)'].forEach(function (termo) {
     const linha = txt.split('\n').filter(function (l) { return l.indexOf('| ' + termo + ' |') === 0; })[0];
     ok(linha && !/a decidir/.test(linha), 'o glossário devia ter «' + termo + '» decidido');
   });

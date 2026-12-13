@@ -64,7 +64,9 @@ function estradaFalaDoDia(vizinho, diaLisboa) {
 }
 
 function estradaTexto(objeto) {
-  return objeto ? (objeto[currentLang] || objeto.pt || '') : '';
+  const texto = objeto ? (objeto[currentLang] || objeto.pt || '') : '';
+  // Em árabe, os nomes latinos (YoshiCat, Fygmo II...) isolados com FSI/PDI (ver textoParaMostrar em js/i18n.js).
+  return typeof textoParaMostrar === 'function' ? textoParaMostrar(texto) : texto;
 }
 
 // O que o cartão mostra, calculado SÓ A LER (nunca chama despensaTrocar nem altera o estado), pela mesma
