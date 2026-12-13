@@ -53,7 +53,7 @@ ok(ativa === true, 'o russo devia estar LIGADO (LINGUA_RU_ATIVA = true, parte 4)
 const botao = html.match(/<button[^>]*id="btn-lingua-ru"[^>]*>([^<]*)<\/button>/);
 ok(botao !== null, 'o index.html devia ter o botão do russo (btn-lingua-ru) no ecrã Escolher Língua');
 ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('ru'\)/.test(botao[0]) && /data-i18n="lingua\.ru"/.test(botao[0]) && botao[1] === '🇷🇺 Русский', 'o botão do russo nasce escondido no HTML (hidden, como os outros opcionais; o ecrã mostra-o), chama selecionarLingua(\'ru\'), tem data-i18n="lingua.ru" e diz «🇷🇺 Русский»');
-ok((html.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi; o do hi escondido até à parte 4 do hindi)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk", "ind", "ar", "ru"].every(function (l) { return TRANSLATIONS[l]["lingua.ru"] === "🇷🇺 Русский"; })'), 'lingua.ru devia existir, igual, em pt, en, es, fr, de, it, uk, ind, ar e ru');
 ok(ev('HTML_LANG_DO_IDIOMA.ru') === 'ru', 'HTML_LANG_DO_IDIOMA.ru devia ser «ru»');
 ok(ev('LOCALE_DO_IDIOMA.ru') === 'ru-RU', 'o locale das datas em russo devia ser ru-RU');
@@ -84,7 +84,7 @@ if (ativa === true) {
   g.ev('renderLinguaScreen()');
   const visiveisOpc = opcionais.filter(function (l) { return g.ev('document.getElementById("btn-lingua-' + l + '").hidden') === false; });
   const fixos = (html.match(/<button[^>]*selecionarLingua\('[a-z]+'\)[^>]*>/g) || []).filter(function (b) { return !/\shidden[\s>=]/.test(b); }).length;
-  ok(fixos + visiveisOpc.length === 11 && visiveisOpc.indexOf('ru') !== -1, 'o ecrã Escolher Língua devia mostrar 11 botões, com o do russo (visíveis: ' + (fixos + visiveisOpc.length) + ')');
+  ok(fixos + visiveisOpc.length === 11 && visiveisOpc.indexOf('ru') !== -1 && g.ev('document.getElementById("btn-lingua-hi").hidden') === true, 'o ecrã Escolher Língua devia mostrar 11 botões, com o do russo (visíveis: ' + (fixos + visiveisOpc.length) + ')');
 }
 // Numa cópia de js/ com a constante a false: o russo volta a esconder-se; sem TRANSLATIONS.ru também seria recusado.
 (function () {
@@ -239,7 +239,7 @@ if (ru) {
   const faltam = chavesPt.filter(function (k) { return ru[k] === undefined || String(ru[k]).trim() === ''; });
   ok(faltam.length === 0, 'TRANSLATIONS.ru devia ter todas as chaves de pt; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
   ok(Object.keys(ru).join() === chavesPt.join(), 'TRANSLATIONS.ru devia ter as chaves pela mesma ordem que pt');
-  const IGUAIS_A_PT = /^(colecao\.quantidade|caderno\.porGanhar|perfil\.diag\.nada|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind|ru))$/;
+  const IGUAIS_A_PT = /^(colecao\.quantidade|caderno\.porGanhar|perfil\.diag\.nada|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind|ru|hi))$/;
   Object.keys(ru).forEach(function (k) {
     if (pt[k] === undefined) return;
     ok(marc(ru[k]) === marc(pt[k]), 'a chave ' + k + ' em ru devia ter os mesmos {marcadores} que pt');

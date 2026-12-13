@@ -42,7 +42,7 @@ const html = fs.readFileSync(INDEX_HTML, 'utf8');
 const botao = html.match(/<button[^>]*data-i18n="lingua\.uk"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Українська» (lingua.uk) no ecrã Escolher Língua');
 ok(botao && /selecionarLingua\('uk'\)/.test(botao[0]) && /id="btn-lingua-uk"/.test(botao[0]), 'o botão «Українська» devia ter id btn-lingua-uk e chamar selecionarLingua(\'uk\')');
-ok((html.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru), todos visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi; o do hi escondido até à parte 4 do hindi), 11 visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk"].every(function (l) { return TRANSLATIONS[l]["lingua.uk"] === "🇺🇦 Українська"; })'), 'lingua.uk devia existir em pt, en, es, fr, de, it e uk');
 
 if (ativa === true) {
@@ -152,7 +152,7 @@ if (uk) {
   const faltam = chavesIt.filter(function (k) { return uk[k] === undefined || String(uk[k]).trim() === ''; });
   ok(faltam.length === 0, 'TRANSLATIONS.uk devia ter todas as chaves de it; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
   ok(Object.keys(uk).join() === chavesIt.join(), 'TRANSLATIONS.uk devia ter as chaves pela mesma ordem que it');
-  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|perfil\.diag\.nada|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind))$/;
+  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|perfil\.diag\.nada|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind|hi))$/;
   Object.keys(uk).forEach(function (k) {
     if (pt[k] === undefined) return;
     ok(marc(uk[k]) === marc(pt[k]), 'a chave ' + k + ' em uk devia ter os mesmos {marcadores} que pt');

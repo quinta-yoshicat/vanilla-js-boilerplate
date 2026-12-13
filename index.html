@@ -2444,6 +2444,42 @@
     :lang(ar) .lagar-info,
     :lang(ar) .camara-info,
     :lang(ar) .roxo-info { line-height: 1.6 !important; }
+    /* --- Hindi (hi, ainda DESLIGADO: ver LINGUA_HI_ATIVA em js/i18n.js) ---
+       Sem fonte Devanagari própria em assets/fontes/ (não se inventam fontes): a Nunito fica com as letras latinas
+       (YoshiCat, Fygmo II, números) e as letras Devanagari caem para as fontes do sistema (Noto Sans Devanagari no
+       Android/Linux, Nirmala UI e Mangal no Windows). Também nos títulos: a Fraunces não tem Devanagari. As letras
+       ligam-se pela linha de cima (shirorekha): letter-spacing a 0. As matras (sinais por cima e por baixo das letras)
+       sobem e descem mais do que as letras latinas: entrelinha maior (1.6) nos textos, e as caixas de uma linha com
+       overflow: hidden (o sinal do cartão da Quinta e o título do desbloqueio) ganham altura para não as cortar. */
+    :lang(hi) * { letter-spacing: 0 !important; }
+    :lang(hi) * { font-family: 'Nunito', 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif !important; }
+    :lang(hi) body { line-height: 1.6; }
+    :lang(hi) h1,
+    :lang(hi) h2,
+    :lang(hi) .info-text,
+    :lang(hi) .story-box,
+    :lang(hi) .phase-desc,
+    :lang(hi) .game-result,
+    :lang(hi) .dialogue-msg,
+    :lang(hi) .estrada-texto,
+    :lang(hi) .explorar-texto,
+    :lang(hi) .loja-info,
+    :lang(hi) .lagar-info,
+    :lang(hi) .camara-info,
+    :lang(hi) .roxo-info,
+    :lang(hi) .prova-bloco,
+    :lang(hi) .rima-bloco,
+    :lang(hi) .cartao-corpo,
+    :lang(hi) .nova-versao-texto,
+    :lang(hi) .definicoes-perigo-aviso,
+    :lang(hi) .proteger-garrafa-nome,
+    :lang(hi) .btn-choice,
+    :lang(hi) .profile-card .stat-value,
+    :lang(hi) .profile-card .stat-label,
+    :lang(hi) .unlock-titulo { line-height: 1.6 !important; }
+    /* As pastilhas (.btn-pill) partem em 2 linhas no telemóvel com entrelinha 1.2: 1.4 chega e não as faz crescer muito. */
+    :lang(hi) .btn-pill { line-height: 1.4 !important; }
+    :lang(hi) .quinta-sinal { height: 18px; line-height: 18px; }
   </style>
 </head>
 <body class="tela-home">
@@ -2717,6 +2753,8 @@
     <button id="btn-lingua-ar" class="btn btn-secondary" hidden onclick="selecionarLingua('ar')" lang="ar" dir="rtl">العربية</button>
     <!-- Russo: escondido (LINGUA_RU_ATIVA = false em js/i18n.js). -->
     <button id="btn-lingua-ru" class="btn btn-secondary" hidden onclick="selecionarLingua('ru')" data-i18n="lingua.ru">🇷🇺 Русский</button>
+    <!-- Hindi: escondido (LINGUA_HI_ATIVA = false em js/i18n.js). -->
+    <button id="btn-lingua-hi" class="btn btn-secondary" hidden onclick="selecionarLingua('hi')" data-i18n="lingua.hi">🇮🇳 हिन्दी</button>
     <button class="btn btn-secondary" onclick="goTo('home')" data-i18n="nav.voltar">⬅ Voltar</button>
   </div>
 
@@ -2731,7 +2769,7 @@
   <script src="js/state.js?v=83"></script>
   <script src="js/som.js?v=53"></script>
   <script src="js/nuvem.js?v=72"></script>
-  <script src="js/i18n.js?v=153"></script>
+  <script src="js/i18n.js?v=154"></script>
   <script src="js/estacoes.js?v=42"></script>
   <script src="js/tempo.js?v=55"></script>
   <script src="js/festas.js?v=83"></script>
@@ -2741,7 +2779,7 @@
   <script src="js/assaltos.js?v=5"></script>
   <script src="js/caderno.js?v=11"></script>
   <script src="js/barril.js?v=3"></script>
-  <script src="js/proteger.js?v=76"></script>
+  <script src="js/proteger.js?v=77"></script>
   <script src="js/alambique.js?v=1"></script>
   <script src="js/garrafa.js?v=73"></script>
   <script src="js/personagens.js?v=3"></script>
@@ -2753,11 +2791,11 @@
   <!-- ronda.js antes de objetivos.js: este chama rondaChizoReporDia() logo ao carregar -->
   <script src="js/ronda.js?v=7"></script>
   <script src="js/objetivos.js?v=72"></script>
-  <script src="js/capitulos.js?v=26"></script>
+  <script src="js/capitulos.js?v=27"></script>
   <script src="js/conquistas.js?v=7"></script>
-  <script src="js/visitas.js?v=19"></script>
+  <script src="js/visitas.js?v=20"></script>
   <!-- Encomendas (só regras, ainda invisíveis): DEPOIS de visitas.js (visitaPorId) e de garrafa.js -->
-  <script src="js/encomendas.js?v=10"></script>
+  <script src="js/encomendas.js?v=11"></script>
   <!-- Prova às cegas (só regras, ainda invisível): as listas PROVA_DESCRICOES / PROVA_ENSINO ANTES de dados.js, que as enche a partir de dados/provas.js -->
   <script src="js/prova.js?v=9"></script>
   <!-- Rima do dia (nível 20+): a lista RIMAS e as regras, ANTES de dados.js, que a enche a partir de dados/rimas.js (vazio por agora) -->
