@@ -44,15 +44,16 @@ const dia = function (n) { return '2026-' + String(1 + Math.floor(n / 28) % 12).
       const t = p[l];
       ok(t && typeof t.titulo === 'string' && t.titulo.trim() !== '' && typeof t.corpo === 'string' && t.corpo.trim() !== '', p.id + ' (' + l + '): titulo/corpo em falta ou vazios');
     });
-    // fr, de, it, uk, ru, ind e ar são opcionais (línguas escondidas até estar completa): se existir, tem de trazer titulo e corpo não vazios.
+    // fr, de, it, uk, ru, hi, ind e ar são opcionais (línguas escondidas até estar completa): se existir, tem de trazer titulo e corpo não vazios.
     if (p.fr !== undefined) ok(p.fr && typeof p.fr.titulo === 'string' && p.fr.titulo.trim() !== '' && typeof p.fr.corpo === 'string' && p.fr.corpo.trim() !== '', p.id + ' (fr): titulo/corpo vazios');
     if (p.de !== undefined) ok(p.de && typeof p.de.titulo === 'string' && p.de.titulo.trim() !== '' && typeof p.de.corpo === 'string' && p.de.corpo.trim() !== '', p.id + ' (de): titulo/corpo vazios');
     if (p.it !== undefined) ok(p.it && typeof p.it.titulo === 'string' && p.it.titulo.trim() !== '' && typeof p.it.corpo === 'string' && p.it.corpo.trim() !== '', p.id + ' (it): titulo/corpo vazios');
     if (p.uk !== undefined) ok(p.uk && typeof p.uk.titulo === 'string' && p.uk.titulo.trim() !== '' && typeof p.uk.corpo === 'string' && p.uk.corpo.trim() !== '', p.id + ' (uk): titulo/corpo vazios');
     if (p.ru !== undefined) ok(p.ru && typeof p.ru.titulo === 'string' && p.ru.titulo.trim() !== '' && typeof p.ru.corpo === 'string' && p.ru.corpo.trim() !== '', p.id + ' (ru): titulo/corpo vazios');
+    if (p.hi !== undefined) ok(p.hi && typeof p.hi.titulo === 'string' && p.hi.titulo.trim() !== '' && typeof p.hi.corpo === 'string' && p.hi.corpo.trim() !== '', p.id + ' (hi): titulo/corpo vazios');
     if (p.ind !== undefined) ok(p.ind && typeof p.ind.titulo === 'string' && p.ind.titulo.trim() !== '' && typeof p.ind.corpo === 'string' && p.ind.corpo.trim() !== '', p.id + ' (ind): titulo/corpo vazios');
     if (p.ar !== undefined) ok(p.ar && typeof p.ar.titulo === 'string' && p.ar.titulo.trim() !== '' && typeof p.ar.corpo === 'string' && p.ar.corpo.trim() !== '', p.id + ' (ar): titulo/corpo vazios');
-    ok(Object.keys(p).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it' && k !== 'uk' && k !== 'ru' && k !== 'ind' && k !== 'ar'; }).sort().join() === ['alvo', 'autor', 'en', 'es', 'id', 'pt', 'raridade'].sort().join(), p.id + ': campos inesperados: ' + Object.keys(p));
+    ok(Object.keys(p).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it' && k !== 'uk' && k !== 'ru' && k !== 'hi' && k !== 'ind' && k !== 'ar'; }).sort().join() === ['alvo', 'autor', 'en', 'es', 'id', 'pt', 'raridade'].sort().join(), p.id + ': campos inesperados: ' + Object.keys(p));
   });
   // Os alvos do Caderno são os mesmos da pista dos porcos.
   const assaltos = vm.createContext({ URLSearchParams: URLSearchParams, location: { search: '' } });

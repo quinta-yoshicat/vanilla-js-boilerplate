@@ -130,9 +130,10 @@ function textosEmTresLinguas(objeto, onde) {
   if (objeto && objeto.it !== undefined) ok(temTexto(objeto.it), onde + ' (it): texto vazio (it é opcional, mas se existir tem de ter texto)');
   if (objeto && objeto.uk !== undefined) ok(temTexto(objeto.uk), onde + ' (uk): texto vazio (uk é opcional, mas se existir tem de ter texto)');
   if (objeto && objeto.ru !== undefined) ok(temTexto(objeto.ru), onde + ' (ru): texto vazio (ru é opcional, mas se existir tem de ter texto)');
+  if (objeto && objeto.hi !== undefined) ok(temTexto(objeto.hi), onde + ' (hi): texto vazio (hi é opcional, mas se existir tem de ter texto)');
   if (objeto && objeto.ind !== undefined) ok(temTexto(objeto.ind), onde + ' (ind): texto vazio (ind é opcional, mas se existir tem de ter texto)');
   if (objeto && objeto.ar !== undefined) ok(temTexto(objeto.ar), onde + ' (ar): texto vazio (ar é opcional, mas se existir tem de ter texto)');
-  ok(Object.keys(objeto || {}).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it' && k !== 'uk' && k !== 'ru' && k !== 'ind' && k !== 'ar'; }).sort().join() === 'en,es,pt', onde + ': línguas inesperadas: ' + Object.keys(objeto || {}));
+  ok(Object.keys(objeto || {}).filter(function (k) { return k !== 'fr' && k !== 'de' && k !== 'it' && k !== 'uk' && k !== 'ru' && k !== 'hi' && k !== 'ind' && k !== 'ar'; }).sort().join() === 'en,es,pt', onde + ': línguas inesperadas: ' + Object.keys(objeto || {}));
 }
 
 // Uma fala (ou bem) com facto precisa de fonte; sem facto, "semFacto: true" e mais nada.
