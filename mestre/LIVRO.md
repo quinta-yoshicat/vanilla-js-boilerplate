@@ -92,6 +92,17 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Provas às cegas em ind: nada de números nem de «hari», «jam», «tahun», «bulan», «minggu», «pekan» (também com se-/ber- e -an: «sehari», «bertahun-tahun», «bulanan»), nem «Fygmo»; a descrição nunca diz o nome da cor («muda», «emas»/«keemasan», «ambar», «tembaga»; cuidado com «kuning muda» e «merah muda»); só a linha que ensina diz a sua.
 - Rimas em ind: rimas a sério (não traduções à letra), com o mesmo sentido do português; a certa rima com o fim da linha1, a errada do Fygmo faz graça e a normal faz sentido mas não rima; as 3 palavras são uma só palavra cada.
 
+5.6 ÁRABE (ar)
+- O árabe já está ligado no jogo (o botão «العربية» aparece na escolha da língua), à espera de revisão por uma pessoa que fale árabe. O Mestre ainda só escreve pt, en, es e fr: não escrevas `ar` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `ar` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-AR.md.
+- Escreve-se da direita para a esquerda (o jogo põe `<html lang="ar" dir="rtl">`); datas e números em `ar-u-nu-latn`: algarismos ocidentais (0-9, nunca ٠١٢٣), calendário gregoriano.
+- Árabe padrão moderno simples e claro, sem dialeto. Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português, e os séculos ficam em romano («القرن XVII»).
+- O jogador sem género: nunca o presente, o imperativo nem adjetivos de 2.ª pessoa («تجمع/تجمعين»، «اجمع/اجمعي»); usa o passado sem vogais («صنعت»), o «ـك» («لديك»), frases impessoais ou o nome de ação («جمع العنب»). Entre personagens o imperativo com o género certo está bem.
+- «YoshiCat», «Fygmo», «Fygmo II», «Fygmos» e «Chizo» ficam em letras latinas (o jogo isola-os ao mostrar; nunca escrevas FSI/PDI à mão). Os nomes portugueses (lugares, pessoas, castas, Consoada, Bolo-Rei, marnoto, maquia, pousada…) transcrevem-se em letras árabes, sempre com a grafia do glossário.
+- Termos fixos: الكرم (Vinha), دار النبيذ (Adega), القبو (Cave), المعصرة (Lagar), معصرة الزيت (lagar de azeite), الإنبيق (Alambique), العرق (aguardente), عرق النبيذ (aguardente vínica), التفل (bagaço), عرق التفل (bagaceira), العصير (mosto), الصنف (casta), الموسوعة (Enciclopédia), المنفحة (coalho). Nunca «grappa».
+- Pontuação árabe (، ؛ ؟), aspas «» só onde o português as tem; sem tatweel (ـ) nem harakat.
+- Provas às cegas em ar: nada de números nem de palavras de tempo (يوم، ساعة، سنة/عام، شهر، أسبوع, em todas as formas, com prefixos e sufixos), nem «Fygmo»; a descrição nunca diz o nome da cor (فتي، ذهب…، كهرمان، نحاس); só a linha que ensina diz a sua e começa por ele («فتي: …»).
+- Rimas em ar: escritas de raiz em árabe (não traduzidas), com a mesma letra final (a «rawiy») na certa e no fim da linha1; a errada do Fygmo faz graça e a normal faz sentido mas não rima; as 3 palavras são uma só palavra cada.
+
 6. TEMPO E CLIMA
 - Recebes a data (dia de Lisboa), a estação, a fase da videira e o tempo de Setúbal. Usa-os para escolher o tema: vindima em setembro, trabalho de inverno na vinha, um dia de chuva, e assim por diante.
 - Os textos ficam para sempre. Nunca escrevas «hoje» nem datas: escreve algo que sirva em qualquer dia daquela época.
