@@ -49,7 +49,7 @@ const botao = html.match(/<button[^>]*data-i18n="lingua\.ind"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Bahasa Indonesia» (lingua.ind) no ecrã Escolher Língua');
 ok(botao && /selecionarLingua\('ind'\)/.test(botao[0]) && /id="btn-lingua-ind"/.test(botao[0]), 'o botão «Bahasa Indonesia» devia ter id btn-lingua-ind e chamar selecionarLingua(\'ind\')');
 ok(!/selecionarLingua\('id'\)|data-i18n="lingua\.id"|btn-lingua-id"/.test(html), 'o código da língua no index.html é ind, nunca id');
-ok((html.match(/selecionarLingua\('/g) || []).length === 10, 'o ecrã Escolher Língua devia ter 10 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind e ar), os 10 visíveis com as línguas ligadas');
+ok((html.match(/selecionarLingua\('/g) || []).length === 11, 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar e ru), 10 visíveis (o do ru escondido enquanto LINGUA_RU_ATIVA = false)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk", "ind"].every(function (l) { return TRANSLATIONS[l]["lingua.ind"] === "🇮🇩 Bahasa Indonesia"; })'), 'lingua.ind devia existir em pt, en, es, fr, de, it, uk e ind');
 
 // a) desligada; e «id» nunca é uma língua (colidia com o campo id das entradas)
@@ -180,7 +180,7 @@ if (ind) {
   ok(faltam.length === 0, 'TRANSLATIONS.ind devia ter todas as chaves de it; faltam ' + faltam.length + ': ' + faltam.slice(0, 5).join(', '));
   ok(Object.keys(ind).join() === chavesIt.join(), 'TRANSLATIONS.ind devia ter as chaves pela mesma ordem que it');
   // Chaves que podem ficar iguais a pt (nomes próprios, símbolos, nomes das línguas).
-  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|nivel\.label|visita\.nome\.(marisa|henrique)|perfil\.diag\.(nada|o\.nuvem)|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind))$/;
+  const IGUAIS_A_PT = /^(nav\.quinta|hub\.title|nivel\.nome\.10|nivel\.label|visita\.nome\.(marisa|henrique)|perfil\.diag\.(nada|o\.nuvem)|colecao\.quantidade|caderno\.porGanhar|lingua\.(pt|ptbr|en|es|fr|de|it|uk|ind|ru))$/;
   Object.keys(ind).forEach(function (k) {
     if (pt[k] === undefined) return;
     ok(marc(ind[k]) === marc(pt[k]), 'a chave ' + k + ' em ind devia ter os mesmos {marcadores} que pt');
@@ -189,7 +189,7 @@ if (ind) {
     ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (termo) {
       if (pt[k].indexOf(termo) !== -1) ok(String(ind[k]).indexOf(termo) !== -1, 'a chave ' + k + ' em ind devia manter «' + termo + '»');
     });
-    if (!/^lingua\.(uk)$/.test(k)) grafia('a chave ' + k, ind[k]);
+    if (!/^lingua\.(uk|ru)$/.test(k)) grafia('a chave ' + k, ind[k]);
     if (!IGUAIS_A_PT.test(k) && /[a-zà-ÿ]{3}/i.test(pt[k])) ok(ind[k] !== pt[k] && ind[k] !== ev('TRANSLATIONS.en[' + JSON.stringify(k) + ']'), 'a chave ' + k + ' em ind ficou igual a pt ou en: ' + ind[k]);
   });
   ok(Object.keys(ind).some(function (k) { return /Fygmo II/.test(ind[k]); }), 'o indonésio devia dizer «Fygmo II»');
@@ -336,7 +336,7 @@ function constDe(ficheiro, nome) {
   });
   ok(faltasParte1.length === 0, 'textos das partes 1 a 3 com fr e sem ind: ' + faltasParte1.slice(0, 8).join('; '));
   ok(completo.faltas.length === 0 && faltasLidas.length === 0, 'textos com fr e sem ind (nada pode faltar): ' + completo.faltas.concat(faltasLidas).slice(0, 8).join('; '));
-  ok(chavesInd.size === 666 && chavesFr.length === 666, 'TRANSLATIONS.ind devia ter as 666 chaves de fr (tem ' + chavesInd.size + ' de ' + chavesFr.length + ')');
+  ok(chavesInd.size === 667 && chavesFr.length === 667, 'TRANSLATIONS.ind devia ter as 667 chaves de fr (tem ' + chavesInd.size + ' de ' + chavesFr.length + ')');
   if (process.env.ID_COMPLETO_VERBOSO) {
     console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ind: ' + chavesInd.size + '; sem ind: ' + completo.faltas.length);
     const grupos = {};

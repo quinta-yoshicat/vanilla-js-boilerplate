@@ -2715,6 +2715,8 @@
     <!-- Árabe: escondido (LINGUA_AR_ATIVA = false). O nome é o da própria língua, sem bandeira (o árabe é de muitos países), e não
          tem data-i18n: é igual em todas as línguas. -->
     <button id="btn-lingua-ar" class="btn btn-secondary" hidden onclick="selecionarLingua('ar')" lang="ar" dir="rtl">العربية</button>
+    <!-- Russo: escondido (LINGUA_RU_ATIVA = false em js/i18n.js). -->
+    <button id="btn-lingua-ru" class="btn btn-secondary" hidden onclick="selecionarLingua('ru')" data-i18n="lingua.ru">🇷🇺 Русский</button>
     <button class="btn btn-secondary" onclick="goTo('home')" data-i18n="nav.voltar">⬅ Voltar</button>
   </div>
 
@@ -2729,7 +2731,7 @@
   <script src="js/state.js?v=83"></script>
   <script src="js/som.js?v=53"></script>
   <script src="js/nuvem.js?v=72"></script>
-  <script src="js/i18n.js?v=151"></script>
+  <script src="js/i18n.js?v=152"></script>
   <script src="js/estacoes.js?v=42"></script>
   <script src="js/tempo.js?v=55"></script>
   <script src="js/festas.js?v=82"></script>
@@ -2739,7 +2741,7 @@
   <script src="js/assaltos.js?v=5"></script>
   <script src="js/caderno.js?v=10"></script>
   <script src="js/barril.js?v=3"></script>
-  <script src="js/proteger.js?v=75"></script>
+  <script src="js/proteger.js?v=76"></script>
   <script src="js/alambique.js?v=1"></script>
   <script src="js/garrafa.js?v=73"></script>
   <script src="js/personagens.js?v=3"></script>
@@ -2751,11 +2753,11 @@
   <!-- ronda.js antes de objetivos.js: este chama rondaChizoReporDia() logo ao carregar -->
   <script src="js/ronda.js?v=7"></script>
   <script src="js/objetivos.js?v=71"></script>
-  <script src="js/capitulos.js?v=25"></script>
+  <script src="js/capitulos.js?v=26"></script>
   <script src="js/conquistas.js?v=7"></script>
-  <script src="js/visitas.js?v=18"></script>
+  <script src="js/visitas.js?v=19"></script>
   <!-- Encomendas (só regras, ainda invisíveis): DEPOIS de visitas.js (visitaPorId) e de garrafa.js -->
-  <script src="js/encomendas.js?v=9"></script>
+  <script src="js/encomendas.js?v=10"></script>
   <!-- Prova às cegas (só regras, ainda invisível): as listas PROVA_DESCRICOES / PROVA_ENSINO ANTES de dados.js, que as enche a partir de dados/provas.js -->
   <script src="js/prova.js?v=8"></script>
   <!-- Rima do dia (nível 20+): a lista RIMAS e as regras, ANTES de dados.js, que a enche a partir de dados/rimas.js (vazio por agora) -->

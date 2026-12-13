@@ -68,8 +68,8 @@ if (ativa === true) {
   ev('selecionarLingua("fr")');
   ok(ev('localeAtual()') === 'fr-FR', 'em francês o locale das datas devia ser fr-FR');
   ok(ev('t("lingua.fr")') !== 'lingua.fr', 't() devia ter o nome da língua');
-  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["ar","de","en","es","fr","ind","it","pt","ptbr","uk"]', 'as línguas pt, en, es e fr (e o ptbr, o de, o it, o uk, o ind e o ar, este ainda desligado) devem existir');
-  ok((html.match(/selecionarLingua\('/g) || []).length === 10 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 10 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar; o do ptbr, o do de, o do it, o do uk, o do ind e o do ar nascem com hidden e o ecrã mostra-os conforme as constantes)');
+  ok(ev('JSON.stringify(Object.keys(TRANSLATIONS).sort())') === '["ar","de","en","es","fr","ind","it","pt","ptbr","ru","uk"]', 'as línguas pt, en, es e fr (e o ptbr, o de, o it, o uk, o ind, o ar e o ru, este ainda desligado) devem existir');
+  ok((html.match(/selecionarLingua\('/g) || []).length === 11 && /id="btn-lingua-ptbr"[^>]*\shidden[\s>=]/.test(html), 'o ecrã Escolher Língua devia ter 11 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru; o do ptbr, o do de, o do it, o do uk, o do ind, o do ar e o do ru nascem com hidden e o ecrã mostra-os conforme as constantes)');
 }
 
 // b) fr nunca tem chaves a mais
