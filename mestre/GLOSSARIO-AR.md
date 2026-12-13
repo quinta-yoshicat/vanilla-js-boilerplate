@@ -1,6 +1,6 @@
 # Glossário do árabe (العربية)
 
-**Estado: parte 2 de 5 (textos base: `TRANSLATIONS.ar`, Proteger, capítulos, visitas, encomendas).** O árabe continua desligado. Os termos destas partes estão decididos abaixo; os que só aparecem nas festas, na Estrada, no Caderno, nos dados e na Enciclopédia ficam *(a decidir)* para as partes 3 a 5, respeitando as regras e os termos já fixos. Quando um termo for decidido, escreve-se na coluna «Árabe» e passa a ser fixo: usa-se sempre, em todas as partes da tradução (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia).
+**Estado: parte 3 de 5 (textos base da parte 2; festas, Estrada e Caderno da parte 3).** O árabe continua desligado. Os termos destas partes estão decididos abaixo; os que só aparecem nos dados e na Enciclopédia ficam *(a decidir)* para as partes 4 e 5, respeitando as regras e os termos já fixos. Quando um termo for decidido, escreve-se na coluna «Árabe» e passa a ser fixo: usa-se sempre, em todas as partes da tradução (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia).
 
 ## O código da língua: `ar`
 No jogo a língua chama-se **`ar`**: `state.lang = 'ar'`, `TRANSLATIONS.ar`, textos `{ pt, en, es, ..., ar }`, botão `btn-lingua-ar` («العربية», sem bandeira porque o árabe é de muitos países, e sem `data-i18n`). `<html lang="ar" dir="rtl">` (`HTML_LANG_DO_IDIOMA.ar`, `RTL_LINGUAS`). Datas e números em `ar-u-nu-latn` (`LOCALE_DO_IDIOMA.ar`): algarismos ocidentais e calendário gregoriano; nunca `ar-SA` (calendário hijri). A constante que liga e desliga a língua é `LINGUA_AR_ATIVA` (em `js/i18n.js`), hoje `false`.
@@ -134,51 +134,51 @@ Os nomes inventados do jogo ficam **latinos e isolados**; os nomes portugueses d
 | «ao Sr. Valentim», «à Marisa», «ao Dr. Henrique» (oferta.a.*) | للسيد فالنتين، لماريزا، للدكتور هنريكي | |
 | enólogo / trabalhadora da vindima / provador | خبير النبيذ / عاملة القطاف / متذوق النبيذ | |
 | Sr. X (vizinhos) | السيد X (السيد جواكين…) | |
-| Dona X (vizinhas) | *(a decidir)* | |
+| Dona X (vizinhas) | السيدة X (السيدة أميليا…) | «Dona» = «السيدة», como «Sr.» = «السيد» |
 | vizinho / vizinhos | جار / الجيران | |
 
 ## Festas
 | Português | Árabe | Nota |
 |---|---|---|
 | São Martinho | ساو مارتينيو | |
-| Natal / Missa do Galo | *(a decidir)* | |
-| Carnaval / Quarta-feira de Cinzas | *(a decidir)* | |
-| Páscoa / amêndoas | *(a decidir)* | |
-| Dia de Reis | *(a decidir)* | |
-| Santos Populares (Santo António, São João, São Pedro) | *(a decidir)* | |
-| Festa das Vindimas | *(a decidir)* | |
-| castanhas | *(a decidir)* | |
-| bacalhau | *(a decidir)* | |
-| fogueira | *(a decidir)* | |
-| Feira de Sant'Iago / feira / dia de São Tiago | *(a decidir)* | |
-| Dona Lurdes, a vindimadora | *(a decidir)* | |
-| cortejo / corso | *(a decidir)* | |
-| carro enfeitado (alegórico) | *(a decidir)* | |
-| fantasias / máscara / mascarado | *(a decidir)* | |
-| fava (no Bolo-Rei) | *(a decidir)* | |
-| quadra (do Manjerico) | *(a decidir)* | |
-| bolota | *(a decidir)* | |
-| mosto novo | *(a decidir)* | |
-| banca (de feira) | *(a decidir)* | |
-| os prémios contam a dobrar | *(a decidir)* | |
-| já feita hoje | *(a decidir)* | |
-| (Modo de teste: nada ficou gravado.) | *(a decidir)* | |
+| Natal / Missa do Galo | عيد الميلاد / قداس منتصف الليل | |
+| Carnaval / Quarta-feira de Cinzas | الكرنفال / أربعاء الرماد | |
+| Páscoa / amêndoas | عيد الفصح (أحد الفصح) / حلوى اللوز | |
+| Dia de Reis | عيد الملوك | Bolo-Rei de Reis: «بولو ري عيد الملوك» |
+| Santos Populares (Santo António, São João, São Pedro) | أعياد القديسين الشعبية (سانتو أنطونيو، ساو جواو، ساو بيدرو) | nomes dos santos transcritos, como São Martinho |
+| Festa das Vindimas | عيد القطاف (عيد القطاف في بالميلا) | Rainha das Vindimas: «ملكة القطاف» |
+| castanhas | الكستناء | assador: «مشواة الكستناء» |
+| bacalhau | البكالاو | transcrito; «البكالاو المجفف» quando é preciso explicar |
+| fogueira | النار (نار الاحتفال no título) | |
+| Feira de Sant'Iago / feira / dia de São Tiago | سوق سانتياغو / السوق / عيد ساو تياغو | Parque Sant'Iago: «منتزه سانتياغو» |
+| Dona Lurdes, a vindimadora | السيدة لورديش، قاطفة العنب | |
+| cortejo / corso | الموكب | os dois |
+| carro enfeitado (alegórico) | عربة مزينة | |
+| fantasias / máscara / mascarado | الأزياء التنكرية / قناع / متنكر | |
+| fava (no Bolo-Rei) | حبة الفول | |
+| quadra (do Manjerico) | الرباعية | |
+| bolota | بلوطة (البلوط) | |
+| mosto novo | العصير الجديد | mosto = «العصير» (glossário da parte 2) |
+| banca (de feira) | كشك | |
+| os prémios contam a dobrar | الجوائز مضاعفة. | |
+| já feita hoje | تمت اليوم | |
+| (Modo de teste: nada ficou gravado.) | (وضع التجربة: لم يحفظ شيء.) | |
 
 ## Estrada e Caderno
 | Português | Árabe | Nota |
 |---|---|---|
-| Dona Amélia, Dona Natália, Dona Fernanda, Dona Rosa, Dona Lurdes, Dona Maria | *(a decidir)* | |
-| Sr. Joaquim, Sr. Armindo, Sr. Albano, Sr. Anselmo, Sr. Álvaro, Sr. Zeferino | *(a decidir)* | |
-| Tomás | *(a decidir)* | |
-| «Leva lá …, vizinho!» | *(a decidir)* | |
-| choco | *(a decidir)* | |
-| peixe-espada preto | *(a decidir)* | |
-| pinhão / pinha | *(a decidir)* | |
-| cortiça / tirar a cortiça | *(a decidir)* | |
-| salinas | *(a decidir)* | |
-| Mercado do Livramento, Museu do Arroz, montado, Comporta | *(a decidir)* | |
-| Caderno do Fygmo | *(a decidir)* | |
-| boina / monóculo | *(a decidir)* | |
+| Dona Amélia, Dona Natália, Dona Fernanda, Dona Rosa, Dona Lurdes, Dona Maria | السيدة أميليا، السيدة ناتاليا، السيدة فرناندا، السيدة روزا، السيدة لورديش، السيدة ماريا | |
+| Sr. Joaquim, Sr. Armindo, Sr. Albano, Sr. Anselmo, Sr. Álvaro, Sr. Zeferino | السيد جواكين، السيد أرميندو، السيد ألبانو، السيد أنسيلمو، السيد ألفارو، السيد زيفيرينو | |
+| Tomás | توماس | só o nome, como em pt |
+| «Leva lá …, vizinho!» | «هذه … لك، من جار إلى جار!» | sem «يا جار» (masculino) nem imperativo; «Bom dia, vizinho» = «صباح الخير.» |
+| choco | حبار | choco frito: «الحبار المقلي» |
+| peixe-espada preto | سمك السيف الأسود | |
+| pinhão / pinha | حب الصنوبر / كوز الصنوبر | pinheiro-manso: «الصنوبر الثمري» |
+| cortiça / tirar a cortiça | الفلين / نزع الفلين | sobreiro: «البلوط الفليني» |
+| salinas | الملاحات | salineiro: «عامل ملاحة» |
+| Mercado do Livramento, Museu do Arroz, montado, Comporta | سوق ليفرامينتو، متحف الأرز، المونتادو، كومبورتا | |
+| Caderno do Fygmo | دفتر Fygmos | como «Caderno dos Fygmos» (parte 2) |
+| boina / monóculo | القبعة / المونوكل | |
 
 ## Dados (níveis, capítulos, palavras, Enciclopédia, histórias)
 | Português | Árabe | Nota |
@@ -231,7 +231,18 @@ Os nomes inventados do jogo ficam **latinos e isolados**; os nomes portugueses d
 
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé; as castas e vinhos Moscatel Graúdo, Moscatel Roxo, Castelão; arroz carolino; e na Enciclopédia Curtimenta, Pintor, Torna-Viagem, Magusto, marchas, aletria, Enterro do Bacalhau, careto.
 
+## Regras da parte 3 (festas, Estrada, Caderno)
+- **Setas de «Voltar»**: em árabe (RTL) voltar é para a direita: os textos `ar` usam **➡**, nunca ⬅ (`hub.btnSair`, `nav.voltarQuinta`, `nav.voltar`). A seta do balão de fala («há mais») espelha-se em RTL (`[dir="rtl"] .dialogue-next`).
+- **Opções das cenas** (festas): nome de ação (مصدر), como os botões: «تغطية المشواة…»، «الطلب منه…».
+- **«Já fizeste… Volta amanhã»**: passado neutro e sem imperativo: «صنعت الجيروبيغا اليوم. المزيد غدا.» ou «… تبقى للغد.»
+- **Falta de recursos**: «ما زالت تنقص القطرات… يلزم جمع المزيد ثم العودة.»
+- **«Vizinho» a falar com o jogador**: sem vocativo com género; «من جار إلى جار».
+- **Entre personagens** (Fygmo a falar com o Fygmo II no Caderno) o imperativo masculino é correto: o género é conhecido.
+- **Os dois porcos** (Fygmo e Fygmo II): dual («الخنزيران»، «يريدان»).
+- **Séculos**: algarismos ocidentais, «القرن 19» (sem numeração romana).
+
 ## Termos a decidir (resumo)
 Decidido na parte 2: tratamento do jogador, forma dos textos com `{n}`, regra dos nomes portugueses (transcrição), aguardente e bagaceira, lugares, recursos, pessoas das visitas e os termos de vinho e destilação usados nos ecrãs. Fica para as partes 3 a 5:
-- cores das provas às cegas e palavras de tempo proibidas nelas (parte 3);
-- os termos das tabelas «Festas», «Estrada e Caderno» e «Dados» ainda marcados *(a decidir)*, sempre com a regra da transcrição para nomes portugueses.
+- (parte 3: festas, Estrada e Caderno decididos acima)
+- cores das provas às cegas e palavras de tempo proibidas nelas (partes 4 e 5);
+- os termos da tabela «Dados» ainda marcados *(a decidir)*, sempre com a regra da transcrição para nomes portugueses.
