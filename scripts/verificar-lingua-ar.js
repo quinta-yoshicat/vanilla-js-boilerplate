@@ -5,6 +5,11 @@
 //    texto de js/estrada-dados.js) e Caderno (as 15 páginas), com as regras de cada texto; Consoada, Bolo-Rei… com a transcrição
 //    do glossário; nomes latinos do pt presentes no ar (textos alternativos incluídos); «Voltar» com ➡ e nunca ⬅ nos textos ar;
 //    a seta do balão de fala espelhada em RTL; fStr(), estradaTexto() e o Caderno isolam os nomes latinos só em árabe.
+// Parte 4 de 5 (i abaixo): dados/ (visitas, níveis, histórias, capítulos, objetivos, palavras, provas; a Enciclopédia e as rimas
+//    são da parte 5): ar onde há ind, com as regras de cada texto; os números do pt; séculos em romano (também na Estrada); as
+//    palavras portuguesas transcritas como no glossário; níveis «موسكاتيل X»; objetivos com nome de ação e só o número do alvo;
+//    capítulos «اكتشاف 3 قصص عن X في الموسوعة.»; palavras sem repetir a palavra; provas sem números, tempo, Fygmo nem cor (só a
+//    linha que ensina diz a sua); o jogo guarda o ar (palavras, provas, objetivos), mostra-o isolado e recusa o ar mau.
 // Parte 2 (g abaixo): TRANSLATIONS.ar com as chaves todas do pt, pela mesma ordem; os mesmos {marcadores} e os mesmos símbolos e
 //    emojis do pt; sem «Fygmo 2», sem algarismos árabes-índicos (\u0660-\u0669, \u06f0-\u06f9), sem «grappa», sem harakat nem tatweel, sem FSI/PDI
 //    escritos à mão, e com letras árabes. O mesmo para os dicionários ar do Proteger, dos capítulos, das visitas e das
@@ -33,7 +38,7 @@
 //    negativo para o fim): as setas do princípio/fim aparecem nos sítios certos, a seta desliza para o lado certo, a posição
 //    guardada e reposta é a mesma, e em LTR fica tudo como antes.
 // Só lê; não altera nada. Uso: node scripts/verificar-lingua-ar.js
-// JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
+// JS_DIR=pasta  INDEX_HTML=ficheiro  DADOS_DIR=pasta  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -373,6 +378,124 @@ function palavrasPortuguesas(onde, pt, ar) {
     const linha = txt.split('\n').filter(function (l) { return l.indexOf('| ' + termo + ' |') === 0; })[0];
     ok(linha && !/a decidir/.test(linha), 'o glossário devia ter «' + termo + '» decidido');
   });
+})();
+
+// ---------------------------------------------------------------- i) parte 4: os dados
+// dados/ (menos a Enciclopédia e as rimas, que são da parte 5): onde há ind há ar, com as regras de cada texto; os números do pt;
+// os séculos em romano; as palavras portuguesas com a transcrição do glossário; regras de cada tipo; as provas às cegas; o jogo
+// aceita, guarda e mostra (isolado) o ar, e recusa uma prova ar com tempo ou cor.
+const DADOS_DIR = process.env.DADOS_DIR || path.join(RAIZ, 'dados');
+const LIMITE_AR = 'ء-ي';
+const TEMPO_AR = new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك]?(?:ال)?)(?:(?:يوم|يوما|يومي|يومية|يوميا|[أا]يام|[أا]ياما|يومين|يومان|ساعة|ساعات|ساعتين|ساعتان|سنة|سنوات|سنين|سنتين|سنتان|سنوي|سنوية|سنويا|عام|عاما|[أا]عوام|[أا]عواما|عامين|عامان|شهر|شهرا|[أا]شهر|[أا]شهرا|شهور|شهورا|شهرين|شهران|شهري|شهرية|شهريا|[أا]سبوع|[أا]سبوعا|[أا]سابيع|[أا]سبوعين|[أا]سبوعان|[أا]سبوعي|[أا]سبوعية|[أا]سبوعيا)(?:ه|ها|هم|هما|هن|نا|ك|كم|ي)?|(?:ساعت|سنت)(?:ه|ها|هم|هما|هن|نا|ك|كم|ي))(?![' + LIMITE_AR + '])');
+const COR_AR = { 1: new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك]?(?:ال)?)فتي(?:ة|ا)?(?![' + LIMITE_AR + '])'), 2: /ذهب/, 3: /كهرمان/, 4: /نحاس/ };
+(function () {
+  const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'objetivos', 'palavras', 'provas'];
+  const DADOS = {};
+  TIPOS.forEach(function (t) {
+    DADOS[t] = [];
+    vm.runInNewContext(fs.readFileSync(path.join(DADOS_DIR, t + '.js'), 'utf8'), { dadosAcrescentar: function (x, e) { if (x === t) DADOS[t].push(e); } });
+  });
+  ok(DADOS.niveis.length >= 13 && DADOS.capitulos.length >= 13 && DADOS.palavras.length >= 54 && DADOS.visitas.length >= 5 && DADOS.objetivos.length >= 2 && DADOS.historias.length >= 13 && DADOS.provas.length >= 24, '(i) os ficheiros de dados/ deviam estar lidos');
+  ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("ar") !== -1'), '(i) ar devia ser língua opcional dos dados (DADOS_LINGUAS_OPCIONAIS)');
+  TIPOS.forEach(function (t) {
+    const src = fs.readFileSync(path.join(DADOS_DIR, t + '.js'), 'utf8');
+    const a = (src.match(/\bind: '/g) || []).length, b = (src.match(/\bar: '/g) || []).length;
+    ok(a > 0 && a === b, '(i) dados/' + t + '.js devia ter ar onde tem ind (' + b + ' de ' + a + ')');
+    ok(!/[⁦-⁩]/.test(src), '(i) dados/' + t + '.js não pode ter FSI/PDI escritos à mão');
+  });
+  // Os números do pt («24 600» conta como 24600); os séculos em romano, como no pt.
+  const numeros = function (x) { return Array.from(new Set((String(x).match(/\d[\d  ]*\d|\d/g) || []).map(function (n) { return n.replace(/[  ]/g, ''); }))).sort().join(','); };
+  const MANTER_PT = PALAVRAS_PT_AR.concat([[/marnoto/i, 'مارنوتو'], [/redura/i, 'ريدورا'], [/desb[óo]ia/i, 'ديشبويا'], [/entrecasco/i, 'إنتريكاشكو'], [/maquia/i, 'ماكيا'], [/alvará régio/i, 'ألفارا ريجيو'], [/pousada/i, 'بوزادا'], [/Assobiador/, 'أسوبيادور']]);
+  const textos = [];
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.pt === 'string' && no.ind !== undefined) { textos.push([rotulo, no]); return; }
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  TIPOS.forEach(function (t) { DADOS[t].forEach(function (e) { andar(t + ' ' + e.id, e); }); });
+  ok(textos.length >= 189, '(o teste devia ver os 189 textos de dados/ com ind; viu ' + textos.length + ')');
+  textos.forEach(function (x) {
+    const r = x[0] + '.ar', o = x[1];
+    regrasDoTexto(r, o.pt, o.ar);
+    if (typeof o.ar !== 'string') return;
+    ok(numeros(o.ar) === numeros(o.pt), r + ': os números têm de ser os do pt (' + numeros(o.ar) + ' ≠ ' + numeros(o.pt) + ')');
+    MANTER_PT.forEach(function (par) { if (par[0].test(o.pt)) ok(o.ar.indexOf(par[1]) !== -1, r + ': ' + par[0].source + ' fica em português, transcrito «' + par[1] + '» (glossário)'); });
+    (o.ar.match(/\(([A-Z]{2,})\)/g) || []).forEach(function (s) { ok(o.pt.indexOf(s) !== -1, r + ': «' + s + '» entre parênteses só onde o pt o tem'); });
+    (o.pt.match(/s[ée]culos? [IVXL]+(?: e [IVXL]+)?/g) || []).forEach(function (s) { s.match(/[IVXL]+/g).forEach(function (rom) { ok(new RegExp('(^|[^A-Z])' + rom + '([^A-Z]|$)').test(o.ar), r + ': o século ' + rom + ' fica em romano, como no pt'); }); });
+    ok(!/القرن(?:ين)? \d/.test(o.ar), r + ': séculos em romano («القرن XVII»), nunca em algarismos');
+    ok(!/دار النبيذ/.test(o.ar) || /Adega/.test(o.pt), r + ': «دار النبيذ» é a Adega do jogo (uma casa de vinhos é «بيت نبيذ»)');
+  });
+  // Os séculos da Estrada (parte 3) também em romano.
+  ok(!/القرن(?:ين)? \d/.test(fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8')), '(i) os séculos da Estrada em árabe também em romano («القرن XIX»)');
+  // Regras de cada tipo.
+  DADOS.niveis.forEach(function (n) { if (n.nome) ok(/^موسكاتيل /.test(n.nome.ar || ''), 'nível ' + n.id + ': o nome em ar começa por «موسكاتيل» (glossário: «موسكاتيل X»)'); });
+  DADOS.objetivos.forEach(function (o) {
+    const nums = (o.texto.ar || '').match(/\d+/g) || [];
+    ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em ar devia trazer só o número do alvo (' + o.alvo + ')');
+    ok(/^(اكتشاف|تحضير|صنع|جمع|إعداد) /.test(o.texto.ar || ''), 'objetivo ' + o.id + ' em ar começa por um nome de ação (مصدر), sem 2.ª pessoa: ' + o.texto.ar);
+  });
+  DADOS.capitulos.forEach(function (c) { if (c.objetivo) ok(/^اكتشاف 3 قصص عن .+ في الموسوعة\.$/.test(c.objetivo.ar || ''), 'capítulo ' + c.id + ': o objetivo em ar é «اكتشاف 3 قصص عن X في الموسوعة.»: ' + (c.objetivo.ar || '')); });
+  // Palavras da Quinta: a explicação não repete a palavra que o ecrã mostra (nem o termo árabe do glossário), só se o pt a usar.
+  const TERMO_AR = { aguardente_vinica: 'عرق النبيذ', alambique: 'الإنبيق', alvara: 'ألفارا', apicultor: 'نحال', arrozal: 'حقل الأرز', bagaceira: 'عرق التفل', bagaco: 'التفل', casta: 'الصنف', choco: 'حبار', coalho: 'المخثر', colmeia: 'خلية', desboia: 'ديشبويا', entrecasco: 'إنتريكاشكو', estuario: 'مصب', jeropiga: 'جيروبيغا', lagar: 'المعصرة', magusto: 'ماغوشتو', maquia: 'ماكيا', marnoto: 'مارنوتو', montado: 'المونتادو', mosto: 'العصير', pinha: 'كوز الصنوبر', redura: 'ريدورا', roaz: 'قاروري', soro: 'مصل', torna_viagem: 'تورنا فياجيم', cardo: 'الشوك' };
+  const semAcento = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  DADOS.palavras.forEach(function (w) {
+    const e = w.explicacao || {};
+    if (typeof e.ar !== 'string') return;
+    if (semAcento(e.pt).indexOf(semAcento(w.palavra)) !== -1) return;
+    ok(semAcento(e.ar).indexOf(semAcento(w.palavra)) === -1 && (!TERMO_AR[w.id] || e.ar.indexOf(TERMO_AR[w.id]) === -1), 'palavra ' + w.id + ' em ar: a explicação não repete «' + w.palavra + '» nem «' + (TERMO_AR[w.id] || w.palavra) + '» (o pt não a diz): ' + e.ar);
+  });
+  ok(DADOS.palavras.every(function (w) { return !/[ء-ي]/.test(w.palavra); }), 'o campo palavra fica em português (é o que o ecrã mostra)');
+  // Provas às cegas.
+  const PRV = DADOS.provas, ensino = {};
+  PRV.forEach(function (p) {
+    const x = p.texto.ar;
+    if (typeof x !== 'string') return;
+    ok(!/\d|fygmo/i.test(x) && !TEMPO_AR.test(x), 'prova ' + p.id + ' em ar: tem números, palavras de tempo (يوم، ساعة، سنة/عام، شهر، أسبوع…) ou «Fygmo»: ' + x);
+    const nomes = [1, 2, 3, 4].filter(function (c) { return COR_AR[c].test(x); });
+    if (p.ensino === true) { ensino[p.cor] = x; ok(nomes.length === 1 && nomes[0] === p.cor, 'prova ' + p.id + ' em ar: a linha que ensina diz só o nome da sua cor: ' + x); }
+    else ok(nomes.length === 0, 'prova ' + p.id + ' em ar: a descrição diz o nome de uma cor (فتي، ذهب، كهرمان، نحاس): ' + x);
+    ok(x.indexOf('القبو') !== -1 || !/Cave/.test(p.texto.pt), 'prova ' + p.id + ' em ar: a Cave é «القبو»');
+  });
+  ok(Object.keys(ensino).length === 4 && /^فتي: /.test(ensino[1]) && /^ذهبي: /.test(ensino[2]) && /^كهرماني: /.test(ensino[3]) && /^نحاسي: /.test(ensino[4]), 'em ar há uma linha que ensina por cor, a começar por «فتي: »، «ذهبي: »، «كهرماني: »، «نحاسي: »');
+  ok(new Set(PRV.map(function (p) { return p.texto.ar; })).size === PRV.length, 'as provas em ar são todas diferentes');
+  [[3, /البرتقال المسكر|برتقال مسكر/], [4, new RegExp('(?:^|[^' + LIMITE_AR + '])[وب]?(?:ال)?تين(?![' + LIMITE_AR + '])')], [4, new RegExp('(?:^|[^' + LIMITE_AR + '])[وب]?(?:ال)?جوز(?![' + LIMITE_AR + '])')], [3, /مكسرات/]].forEach(function (c) {
+    const fora = PRV.filter(function (p) { return p.cor !== c[0] && c[1].test(p.texto.ar || ''); }).map(function (p) { return p.id; });
+    ok(fora.length === 0, 'em ar ' + c[1].source + ' só na cor ' + c[0] + ' (está em ' + fora.join(', ') + ')');
+    ok(PRV.some(function (p) { return p.cor === c[0] && c[1].test(p.texto.ar || ''); }), 'em ar ' + c[1].source + ' aparece na cor ' + c[0]);
+  });
+  // O jogo: carrega sem avisos, guarda o ar (palavras, provas, objetivos) e mostra-o com os nomes latinos isolados.
+  const avisos = [];
+  const g = abrirJogo({ jsDir: JS_DIR, dadosDir: DADOS_DIR, aoAvisar: function (m) { if (!/^\[dados\] enciclopedia .*ENCYCLOPEDIA_ENTRIES/.test(m)) avisos.push(m); } }); // a Enciclopédia precisa de js/explorar.js, que este ambiente não carrega
+  ok(avisos.length === 0, '(i) os dados com ar carregam sem avisos: ' + avisos.slice(0, 3).join(' | '));
+  ok(g.ev('PALAVRAS_DA_QUINTA.filter(function (p) { return typeof p.explicacao.ar === "string"; }).length') === DADOS.palavras.length, '(i) o jogo guarda a explicação ar de cada palavra (dadosInserirPalavra)');
+  ok(g.ev('PROVA_DESCRICOES.every(function (d) { return typeof d.texto.ar === "string"; }) && [1, 2, 3, 4].every(function (c) { return typeof PROVA_ENSINO[c].texto.ar === "string"; })'), '(i) o jogo guarda o ar das provas (dadosInserirProva)');
+  DADOS.objetivos.forEach(function (o) { ok(g.ev('(objetivoEntrada(' + JSON.stringify(o.id) + ') || {}).texto.ar') === o.texto.ar, '(i) o objetivo ' + o.id + ' guarda o ar (js/objetivos.js)'); });
+  g.ev('currentLang = "ar"');
+  const obj = DADOS.objetivos.filter(function (o) { return /YoshiCat/.test(o.texto.ar); })[0];
+  ok(obj && g.ev('textoNaLingua(objetivoEntrada(' + JSON.stringify(obj.id) + ').texto)').indexOf('⁨YoshiCat⁩') !== -1, '(i) em árabe um objetivo de dados mostra o YoshiCat isolado (textoNaLingua)');
+  g.ev('currentLang = "pt"');
+  // O validador recusa uma prova ar com tempo ou cor e aceita uma boa.
+  const v = abrirJogo({ jsDir: JS_DIR, dadosDir: null, aoAvisar: function () {} });
+  const prova = function (id, cor, x, ensinoSim) { const e = { id: id, cor: cor, texto: { pt: 'Nariz fresco.', en: 'Fresh nose.', es: 'Nariz fresca.', ar: x } }; if (ensinoSim) { e.ensino = true; e.texto.pt = 'Dourado: algum descanso.'; e.texto.en = 'Golden: some rest.'; e.texto.es = 'Dorado: algo de reposo.'; } return v.ev('dadosAcrescentar("provas", ' + JSON.stringify(e) + ')'); };
+  ok(prova('t_ar_1', 2, 'رائحة أزهار الربيع والعسل.') === true, '(i) uma descrição ar sem cor nem tempo entra');
+  [['بضعة أيام في البرميل.', '«أيام»'], ['ارتاح أياما قليلة.', '«أياما»'], ['وبشهورها.', '«وبشهورها»'], ['عسل اليوم.', '«اليوم»'], ['ارتاح سنتين.', '«سنتين»'], ['في سنته الأولى.', '«سنته»'], ['وبالأسابيع ارتاح.', '«وبالأسابيع»'], ['ارتاح عامين.', '«عامين»'], ['لون كهرماني.', 'a cor 3'], ['النبيذ الفتي.', 'a cor 1'], ['بريق ذهبي.', 'a cor 2'], ['قال Fygmo.', '«Fygmo»'], ['ارتاح 2 ليال.', 'um número']].forEach(function (c, i) {
+    ok(prova('t_ar_m' + i, 2, c[0]) === false, '(i) uma descrição ar com ' + c[1] + ' devia ser recusada');
+  });
+  ok(prova('t_ar_e1', 2, 'بعض الراحة، لون الشمس.', true) === false && prova('t_ar_e2', 2, 'ذهبي: بين الفتي والكهرماني.', true) === false && prova('t_ar_e3', 2, 'ذهبي: بعض الراحة.', true) === true, '(i) a linha ar que ensina diz a sua cor e só essa');
+  ok(v.ev('dadosAcrescentar("palavras", ' + JSON.stringify({ id: 't_ar_p', palavra: 'teste', explicacao: { pt: 'Um teste.', en: 'A test.', es: 'Una prueba.', ar: 'اختبار <b>.' } }) + ')') === false, '(i) uma explicação ar com < > & é recusada');
+})();
+
+// O glossário da parte 4.
+(function () {
+  const txt = fs.readFileSync(path.join(RAIZ, 'mestre', 'GLOSSARIO-AR.md'), 'utf8');
+  const secDados = txt.slice(txt.indexOf('## Dados ('), txt.indexOf('## Ficam em português'));
+  ok(secDados.length > 0 && !/a decidir/.test(secDados), 'o glossário devia ter a tabela «Dados» decidida (sem «a decidir»)');
+  ok(/## Provas às cegas: cores e palavras proibidas/.test(txt) && ['فتي', 'ذهبي', 'كهرماني', 'نحاسي'].every(function (c) { return txt.indexOf('**' + c + '**') !== -1; }), 'o glossário devia ter os 4 nomes de cor em árabe e as palavras de tempo proibidas');
+  ['يوم', 'ساعة', 'سنة', 'عام', 'شهر', 'أسبوع'].forEach(function (w) { ok(txt.indexOf(w) !== -1 && TEMPO_AR.test(' ' + w + ' '), 'a palavra de tempo «' + w + '» está no glossário e o teste recusa-a'); });
+  [['marnoto', 'مارنوتو'], ['redura', 'ريدورا'], ['desbóia', 'ديشبويا'], ['entrecasco', 'إنتريكاشكو'], ['maquia', 'ماكيا'], ['alvará régio', 'ألفارا ريجيو'], ['pousada', 'بوزادا']].forEach(function (p) {
+    ok(txt.indexOf('| ' + p[0] + ' | ' + p[1] + ' |') !== -1, 'o glossário devia ter «' + p[0] + '» transcrito «' + p[1] + '»');
+  });
+  ok(/algarismos romanos/.test(txt) && !/algarismos ocidentais, «القرن 19»/.test(txt), 'o glossário diz que os séculos ficam em romano');
 })();
 
 // ---------------------------------------------------------------- b) CSS lógico no index.html

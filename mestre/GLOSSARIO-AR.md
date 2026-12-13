@@ -1,6 +1,6 @@
 # Glossário do árabe (العربية)
 
-**Estado: parte 3 de 5 (textos base da parte 2; festas, Estrada e Caderno da parte 3).** O árabe continua desligado. Os termos destas partes estão decididos abaixo; os que só aparecem nos dados e na Enciclopédia ficam *(a decidir)* para as partes 4 e 5, respeitando as regras e os termos já fixos. Quando um termo for decidido, escreve-se na coluna «Árabe» e passa a ser fixo: usa-se sempre, em todas as partes da tradução (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia).
+**Estado: parte 4 de 5 (textos base da parte 2; festas, Estrada e Caderno da parte 3; dados da parte 4).** O árabe continua desligado. Os termos destas partes estão decididos abaixo; os que só aparecerem na Enciclopédia decidem-se na parte 5, respeitando as regras e os termos já fixos. Quando um termo for decidido, escreve-se na coluna «Árabe» e passa a ser fixo: usa-se sempre, em todas as partes da tradução (ecrãs, dados, festas, Estrada, Caderno, Enciclopédia).
 
 ## O código da língua: `ar`
 No jogo a língua chama-se **`ar`**: `state.lang = 'ar'`, `TRANSLATIONS.ar`, textos `{ pt, en, es, ..., ar }`, botão `btn-lingua-ar` («العربية», sem bandeira porque o árabe é de muitos países, e sem `data-i18n`). `<html lang="ar" dir="rtl">` (`HTML_LANG_DO_IDIOMA.ar`, `RTL_LINGUAS`). Datas e números em `ar-u-nu-latn` (`LOCALE_DO_IDIOMA.ar`): algarismos ocidentais e calendário gregoriano; nunca `ar-SA` (calendário hijri). A constante que liga e desliga a língua é `LINGUA_AR_ATIVA` (em `js/i18n.js`), hoje `false`.
@@ -27,7 +27,7 @@ No jogo a língua chama-se **`ar`**: `state.lang = 'ar'`, `TRANSLATIONS.ar`, tex
 - **Aguardente (decidido)**: «العرق» (aguardente), «عرق النبيذ» (aguardente vínica), «التفل» (bagaço), «عرق التفل» (bagaceira). **Nunca «grappa»** (é italiana) nem uma palavra de outra língua europeia.
 - **Vinho e aguardente**: o jogo fala deles sem rodeios, como nas outras línguas; usar o termo comum e neutro, sem eufemismos nem juízos.
 - **Horas e datas**: os nomes de dias e meses vêm do locale `ar-u-nu-latn` (meses gregorianos: «يناير»…).
-- **Provas às cegas**: sem números nem palavras de tempo (dia, hora, ano, mês, semana), nem «Fygmo»; a descrição nunca diz o nome da cor; só a linha que ensina diz a sua. *(As palavras de tempo e os nomes das cores em árabe decidem-se na parte 3.)*
+- **Provas às cegas**: sem números nem palavras de tempo (dia, hora, ano, mês, semana), nem «Fygmo»; a descrição nunca diz o nome da cor; só a linha que ensina diz a sua. *(As palavras de tempo e os nomes das cores em árabe: ver «Provas às cegas: cores e palavras proibidas», parte 4.)*
 - **Fonte**: Baloo Bhaijaan 2 (subconjunto árabe, `assets/fontes/`), com a Noto Sans Arabic do sistema como reserva; `letter-spacing: 0` em `:lang(ar)` (o espaçamento parte as ligações das letras).
 
 ## Nomes que não se traduzem
@@ -181,33 +181,61 @@ Os nomes inventados do jogo ficam **latinos e isolados**; os nomes portugueses d
 | boina / monóculo | القبعة / المونوكل | |
 
 ## Dados (níveis, capítulos, palavras, Enciclopédia, histórias)
+Decididos na parte 4 (fixos também para a Enciclopédia, na parte 5).
+
 | Português | Árabe | Nota |
 |---|---|---|
-| Moscatel de X / do X (nomes dos níveis) | *(a decidir)* | |
-| Enciclopédia / Descobre as 3 histórias de X na Enciclopédia. | *(a decidir)* | |
-| sobreiro / cortiça / tirada da cortiça | *(a decidir)* | |
-| lagar de azeite / azeitona / azeite | *(a decidir)* | |
-| salina / salineiro | *(a decidir)* | |
-| colmeia / apicultor | *(a decidir)* | |
-| golfinho-roaz | *(a decidir)* | |
-| estuário | *(a decidir)* | |
-| arrozal / arroz | *(a decidir)* | |
-| pinha / pinhão / pinheiro-manso | *(a decidir)* | |
-| castanheiro / ouriço | *(a decidir)* | |
-| coalho / soro / flor de cardo | *(a decidir)* | |
-| feira / feirante | *(a decidir)* | |
-| alvará régio, marnoto, redura, desbóia, entrecasco, maquia, pousada, Assobiador | *(a decidir)* | |
-| peixe-espada preto / espinhel | *(a decidir)* | |
-| castelo / forte / convento | *(a decidir)* | |
-| Ordem de Santiago / mouros | *(a decidir)* | |
-| Reserva da Biosfera / Reserva Natural / zona húmida | *(a decidir)* | |
-| Património Mundial | *(a decidir)* | |
-| barco rabelo / pipa (de vinho) / caves de Gaia | *(a decidir)* | |
-| miradouro | *(a decidir)* | |
-| casa (de vinhos) | *(a decidir)* | |
-| século XVII | *(a decidir)* | |
-| Provas: figo / noz / frutos secos / laranja cristalizada / passas | *(a decidir)* | |
-| Provas: linhas que ensinam | *(a decidir)* | |
+| Moscatel de X / do X (nomes dos níveis) | موسكاتيل X | sem «من»: «موسكاتيل سيتوبال»، «موسكاتيل بالميلا»; com artigo só os nomes comuns: «موسكاتيل الشاعر»، «موسكاتيل الرابيلو»، «موسكاتيل المونتادو». Todos os níveis começam por «موسكاتيل». |
+| Moscatel de Alexandria / Moscatel Galego Branco (castas) | موسكاتيل الإسكندرية / موسكاتيل غاليغو برانكو | |
+| Enciclopédia / Descobre as 3 histórias de X na Enciclopédia. | الموسوعة / «اكتشاف 3 قصص عن X في الموسوعة.» | nome de ação; o objetivo de um capítulo acaba sempre em «في الموسوعة.» |
+| sobreiro / cortiça / tirada da cortiça | البلوط الفليني / الفلين / نزع الفلين | |
+| lagar de azeite / azeitona / azeite | معصرة الزيت / الزيتون / الزيت (زيت الزيتون) | «المعصرة» sozinha é o Lagar do vinho |
+| salina / salineiro | ملاحة (الملاحات) / عامل ملاحة | |
+| colmeia / apicultor | خلية النحل / نحال | |
+| golfinho-roaz | الدلفين قاروري الأنف | no plural «الدلافين» |
+| estuário | مصب (مصب سادو) | |
+| arrozal / arroz | حقل الأرز (حقول الأرز) / الأرز | |
+| pinha / pinhão / pinheiro-manso | كوز الصنوبر / حب الصنوبر / الصنوبر الثمري | |
+| castanheiro / castanha | شجرة الكستناء / الكستناء | |
+| coalho / soro / flor de cardo | المخثر / مصل الجبن / زهرة الشوك | |
+| feira | السوق | |
+| alvará régio, marnoto, redura, desbóia, entrecasco, maquia, pousada, Assobiador | transcritos | ver «Ficam em português» |
+| peixe-espada preto / espinhel | سمك السيف الأسود / خيط الصيد الطويل | |
+| castelo / forte / convento / muralhas | القلعة / الحصن / الدير / الأسوار | |
+| Ordem de Santiago / mouros | رهبنة سانتياغو / المور | |
+| D. Sancho I / D. Afonso Henriques / Filipe II de Espanha | الملك سانشو الأول / الملك أفونسو هنريكيش / فيليبي الثاني ملك إسبانيا | reis com «الملك» e o número em palavra (الأول، الثاني) |
+| Reserva da Biosfera / Reserva Natural / zona húmida | محمية للمحيط الحيوي / محمية طبيعية / أرض رطبة | |
+| Património Mundial | التراث العالمي | |
+| barco rabelo / pipa (de vinho) / caves de Gaia | قارب رابيلو (الرابيلو) / برميل (براميل النبيذ) / أقبية غايا | |
+| miradouro | مطل | |
+| casa (de vinhos) | بيت نبيذ | nunca «دار النبيذ», que é a Adega do jogo |
+| adegas (as reais, de uma casa de vinhos) | أقبية | |
+| DOP | DOP | fica latino; a explicação diz «تسمية منشأ محمية» |
+| século XVII | القرن XVII | **séculos em algarismos romanos, como no pt**: «القرن XII»، «القرنين XVI وXVII» |
+| «Sabias que…» (visitas) | «معلومة لك: …» | sem pergunta com género |
+| Provas: figo / noz / frutos secos / laranja cristalizada / passas / tâmara / damasco / alperce | تين / جوز / مكسرات / البرتقال المسكر / زبيب / تمر / مشمش / مشمش مجفف | «مكسرات» e «البرتقال المسكر» só na cor 3 (âmbar); «تين» e «جوز» só na cor 4 (cobre) |
+| Palavras da Quinta (`dados/palavras.js`) | — | o ecrã mostra a palavra portuguesa; a explicação árabe não a repete nem repete o seu termo deste glossário (só se o pt também o usar) |
+| Provas: linhas que ensinam | «فتي: …»، «ذهبي: …»، «كهرماني: …»، «نحاسي: …» | começam pelo nome da cor, como no pt («Jovem: …») |
+
+## Provas às cegas: cores e palavras proibidas
+**Os 4 nomes de cor (fixos):** Jovem **فتي**, Dourado **ذهبي**, Âmbar **كهرماني**, Cobre **نحاسي**. O jogo e os testes reconhecem-nos assim (`DADOS_PROVA_CORES[c].ar` em `js/dados.js`):
+- cor 1: «فتي» como palavra (também «الفتي»، «فتية»، com و ف ب ل ك ال لل antes): não apanha «فتيل»;
+- cor 2: qualquer palavra com «ذهب» (ذهبي، الذهب، مذهب… e também o verbo «ذهب», por isso evita-se nas descrições);
+- cor 3: «كهرمان»; cor 4: «نحاس».
+
+Uma descrição não tem nenhum destes; a linha que ensina tem só o da sua cor. Para dizer «cor de ouro» numa descrição usa-se outra imagem («لون المعدن الثمين»، «لون الشمس»، «بريق حلية مصقولة»).
+
+**Palavras de tempo proibidas** (`DADOS_PROVA_PROIBIDO_POR_LINGUA.ar`), como palavra inteira (entre não-letras árabes), com os prefixos و ف ب ل ك ال لل e os sufixos ه ها هم هما هن نا ك كم ي:
+
+| Português | Árabe (singular, dual, plural e adjetivos) |
+|---|---|
+| dia | يوم، يوما، يومي، يومية، يوميا، يومين، يومان، أيام، أياما |
+| hora | ساعة، ساعات، ساعتين، ساعتان (e ساعت+sufixo: ساعته…) |
+| ano | سنة، سنوات، سنين، سنتين، سنتان، سنوي، سنوية، سنويا (e سنت+sufixo); عام، عاما، عامين، عامان، أعوام، أعواما |
+| mês | شهر، شهرا، شهرين، شهران، أشهر، أشهرا، شهور، شهورا، شهري، شهرية، شهريا |
+| semana | أسبوع، أسبوعا، أسبوعين، أسبوعان، أسابيع، أسبوعي، أسبوعية، أسبوعيا |
+
+Com e sem hamza (أ/ا). Também se recusam algarismos e «Fygmo». Atenção: «عام» também quer dizer «geral» e «اليوم» também é «hoje»: nas provas não se usam. Para «pouco tempo»/«mais tempo» diz-se «وقت قصير»/«وقت أطول» (وقت não é proibido); «fim de tarde» é «الغروب» (evita-se «النهار»).
 
 ## Ficam em português (sem tradução)
 **Decidido:** transcritas em letras árabes (a mesma regra dos topónimos), sempre iguais, com uma explicação curta à volta quando a frase o pedir («كعكة بولو ري»). A grafia fixa para as partes seguintes:
@@ -227,6 +255,14 @@ Os nomes inventados do jogo ficam **latinos e isolados**; os nomes portugueses d
 | água-pé | أغوا بي |
 | Magusto | ماغوشتو |
 | Torna-Viagem | تورنا فياجيم |
+| alvará régio | ألفارا ريجيو |
+| marnoto | مارنوتو |
+| redura | ريدورا |
+| desbóia | ديشبويا |
+| entrecasco | إنتريكاشكو |
+| maquia | ماكيا |
+| pousada | بوزادا |
+| Assobiador (o sobreiro) | أسوبيادور |
 
 
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé; as castas e vinhos Moscatel Graúdo, Moscatel Roxo, Castelão; arroz carolino; e na Enciclopédia Curtimenta, Pintor, Torna-Viagem, Magusto, marchas, aletria, Enterro do Bacalhau, careto.
@@ -239,10 +275,10 @@ Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, r
 - **«Vizinho» a falar com o jogador**: sem vocativo com género; «من جار إلى جار».
 - **Entre personagens** (Fygmo a falar com o Fygmo II no Caderno) o imperativo masculino é correto: o género é conhecido.
 - **Os dois porcos** (Fygmo e Fygmo II): dual («الخنزيران»، «يريدان»).
-- **Séculos**: algarismos ocidentais, «القرن 19» (sem numeração romana).
+- **Séculos**: em algarismos romanos, como no pt: «القرن XIX» (corrigido na parte 4; a parte 3 tinha «القرن 19» no Estrada).
 
 ## Termos a decidir (resumo)
 Decidido na parte 2: tratamento do jogador, forma dos textos com `{n}`, regra dos nomes portugueses (transcrição), aguardente e bagaceira, lugares, recursos, pessoas das visitas e os termos de vinho e destilação usados nos ecrãs. Fica para as partes 3 a 5:
 - (parte 3: festas, Estrada e Caderno decididos acima)
-- cores das provas às cegas e palavras de tempo proibidas nelas (partes 4 e 5);
-- os termos da tabela «Dados» ainda marcados *(a decidir)*, sempre com a regra da transcrição para nomes portugueses.
+- (parte 4: dados, cores das provas e palavras de tempo decididos acima)
+- parte 5: a Enciclopédia, as rimas e a Prova (js/prova.js), com os termos já fixos.

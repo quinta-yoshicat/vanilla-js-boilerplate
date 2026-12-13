@@ -433,7 +433,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'Diz-se que nasceu aqui, em Azeitão, numa família de pasteleiros, no fim do século XIX.',
           en: 'They say it was born right here in Azeitão, in a family of pastry makers, at the end of the 19th century.',
-          es: 'Dicen que nació aquí, en Azeitão, en una familia de pasteleros, a finales del siglo XIX.', fr: 'On dit qu’elle est née ici, à Azeitão, dans une famille de pâtissiers, à la fin du XIXe siècle.', de: 'Man sagt, sie sei hier in Azeitão entstanden, in einer Konditorfamilie, Ende des 19. Jahrhunderts.', it: 'Si dice che sia nata qui, ad Azeitão, in una famiglia di pasticceri, alla fine dell’Ottocento.', uk: 'Кажуть, він з’явився тут, в Azeitão, у родині кондитерів наприкінці XIX століття.', ind: 'Katanya kue ini lahir di sini, di Azeitão, dalam sebuah keluarga pembuat kue, pada akhir abad ke-19.', ar: 'يقال إنها ولدت هنا في أزيتاو، عند عائلة من صناع الحلويات، في أواخر القرن 19.'
+          es: 'Dicen que nació aquí, en Azeitão, en una familia de pasteleros, a finales del siglo XIX.', fr: 'On dit qu’elle est née ici, à Azeitão, dans une famille de pâtissiers, à la fin du XIXe siècle.', de: 'Man sagt, sie sei hier in Azeitão entstanden, in einer Konditorfamilie, Ende des 19. Jahrhunderts.', it: 'Si dice che sia nata qui, ad Azeitão, in una famiglia di pasticceri, alla fine dell’Ottocento.', uk: 'Кажуть, він з’явився тут, в Azeitão, у родині кондитерів наприкінці XIX століття.', ind: 'Katanya kue ini lahir di sini, di Azeitão, dalam sebuah keluarga pembuat kue, pada akhir abad ke-19.', ar: 'يقال إنها ولدت هنا في أزيتاو، عند عائلة من صناع الحلويات، في أواخر القرن XIX.'
         },
         fonte: ['e_konomista_torta', 'destination_eat_drink_torta']
       },
@@ -626,7 +626,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'O Convento da Arrábida é do século XVI, e os frades franciscanos viveram lá até ao século XIX.',
           en: 'The Arrábida Convent dates from the 16th century, and Franciscan friars lived there until the 19th century.',
-          es: 'El Convento de la Arrábida es del siglo XVI, y los frailes franciscanos vivieron allí hasta el siglo XIX.', fr: 'Le Couvent de l’Arrábida date du XVIe siècle, et les frères franciscains y ont vécu jusqu’au XIXe siècle.', de: 'Das Kloster der Arrábida stammt aus dem 16. Jahrhundert, und die Franziskanermönche lebten dort bis ins 19. Jahrhundert.', it: 'Il Convento dell’Arrábida è del Cinquecento, e i frati francescani vi vissero fino all’Ottocento.', uk: 'Монастир Arrábida походить із XVI століття, і ченці-францисканці жили там аж до XIX століття.', ind: 'Biara Arrábida berasal dari abad ke-16, dan para biarawan Fransiskan tinggal di sana sampai abad ke-19.', ar: 'دير أرابيدا من القرن 16، وعاش فيه الرهبان الفرنسيسكان حتى القرن 19.'
+          es: 'El Convento de la Arrábida es del siglo XVI, y los frailes franciscanos vivieron allí hasta el siglo XIX.', fr: 'Le Couvent de l’Arrábida date du XVIe siècle, et les frères franciscains y ont vécu jusqu’au XIXe siècle.', de: 'Das Kloster der Arrábida stammt aus dem 16. Jahrhundert, und die Franziskanermönche lebten dort bis ins 19. Jahrhundert.', it: 'Il Convento dell’Arrábida è del Cinquecento, e i frati francescani vi vissero fino all’Ottocento.', uk: 'Монастир Arrábida походить із XVI століття, і ченці-францисканці жили там аж до XIX століття.', ind: 'Biara Arrábida berasal dari abad ke-16, dan para biarawan Fransiskan tinggal di sana sampai abad ke-19.', ar: 'دير أرابيدا من القرن XVI، وعاش فيه الرهبان الفرنسيسكان حتى القرن XIX.'
         },
         fonte: ['visitportugal_arrabida', 'lifecooler_arrabida']
       }
@@ -663,7 +663,7 @@ const ESTRADA_VIZINHOS = [
         texto: {
           pt: 'No século XX, o Sado e o Tejo foram referências na produção de ostras em Portugal.',
           en: 'In the 20th century, the Sado and the Tagus were leading oyster producers in Portugal.',
-          es: 'En el siglo XX, el Sado y el Tajo fueron referencias en la producción de ostras en Portugal.', fr: 'Au XXe siècle, le Sado et le Tage ont été des références dans la production d’huîtres au Portugal.', de: 'Im 20. Jahrhundert waren der Sado und der Tejo in Portugal Vorbilder in der Austernzucht.', it: 'Nel Novecento, il Sado e il Tago sono stati un riferimento nella produzione di ostriche in Portogallo.', uk: 'У XX столітті Sado і Tejo були взірцями вирощування устриць у Португалії.', ind: 'Pada abad ke-20, Sado dan Tejo menjadi acuan dalam produksi tiram di Portugal.', ar: 'في القرن 20 كان سادو وتيجو مرجعين في إنتاج المحار في البرتغال.'
+          es: 'En el siglo XX, el Sado y el Tajo fueron referencias en la producción de ostras en Portugal.', fr: 'Au XXe siècle, le Sado et le Tage ont été des références dans la production d’huîtres au Portugal.', de: 'Im 20. Jahrhundert waren der Sado und der Tejo in Portugal Vorbilder in der Austernzucht.', it: 'Nel Novecento, il Sado e il Tago sono stati un riferimento nella produzione di ostriche in Portogallo.', uk: 'У XX столітті Sado і Tejo були взірцями вирощування устриць у Португалії.', ind: 'Pada abad ke-20, Sado dan Tejo menjadi acuan dalam produksi tiram di Portugal.', ar: 'في القرن XX كان سادو وتيجو مرجعين في إنتاج المحار في البرتغال.'
         },
         fonte: ['postal_ostras', 'uc_ostras_setubal']
       },

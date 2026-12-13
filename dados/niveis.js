@@ -5,77 +5,77 @@
 dadosAcrescentar('niveis', {
   id: 'nivel_11',
   min: 3650,
-  nome: { pt: 'Moscatel da Arrábida', en: 'Arrábida Moscatel', es: 'Moscatel de la Arrábida', fr: 'Moscatel de l’Arrábida', de: 'Moscatel der Arrábida', it: 'Moscatel dell’Arrábida', uk: 'Moscatel з Arrábida', ind: 'Moscatel dari Arrábida' }
+  nome: { pt: 'Moscatel da Arrábida', en: 'Arrábida Moscatel', es: 'Moscatel de la Arrábida', fr: 'Moscatel de l’Arrábida', de: 'Moscatel der Arrábida', it: 'Moscatel dell’Arrábida', uk: 'Moscatel з Arrábida', ind: 'Moscatel dari Arrábida', ar: 'موسكاتيل أرابيدا' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_12',
   min: 4550,
-  nome: { pt: 'Moscatel do Sado', en: 'Sado Moscatel', es: 'Moscatel del Sado', fr: 'Moscatel du Sado', de: 'Moscatel vom Sado', it: 'Moscatel del Sado', uk: 'Moscatel із Sado', ind: 'Moscatel dari Sado' }
+  nome: { pt: 'Moscatel do Sado', en: 'Sado Moscatel', es: 'Moscatel del Sado', fr: 'Moscatel du Sado', de: 'Moscatel vom Sado', it: 'Moscatel del Sado', uk: 'Moscatel із Sado', ind: 'Moscatel dari Sado', ar: 'موسكاتيل سادو' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_13',
   min: 5500,
-  nome: { pt: 'Moscatel de Palmela', en: 'Palmela Moscatel', es: 'Moscatel de Palmela', fr: 'Moscatel de Palmela', de: 'Moscatel aus Palmela', it: 'Moscatel di Palmela', uk: 'Moscatel з Palmela', ind: 'Moscatel dari Palmela' }
+  nome: { pt: 'Moscatel de Palmela', en: 'Palmela Moscatel', es: 'Moscatel de Palmela', fr: 'Moscatel de Palmela', de: 'Moscatel aus Palmela', it: 'Moscatel di Palmela', uk: 'Moscatel з Palmela', ind: 'Moscatel dari Palmela', ar: 'موسكاتيل بالميلا' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_14',
   min: 6500,
-  nome: { pt: 'Moscatel de Azeitão', en: 'Azeitão Moscatel', es: 'Moscatel de Azeitão', fr: 'Moscatel d’Azeitão', de: 'Moscatel aus Azeitão', it: 'Moscatel di Azeitão', uk: 'Moscatel з Azeitão', ind: 'Moscatel dari Azeitão' }
+  nome: { pt: 'Moscatel de Azeitão', en: 'Azeitão Moscatel', es: 'Moscatel de Azeitão', fr: 'Moscatel d’Azeitão', de: 'Moscatel aus Azeitão', it: 'Moscatel di Azeitão', uk: 'Moscatel з Azeitão', ind: 'Moscatel dari Azeitão', ar: 'موسكاتيل أزيتاو' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_15',
   min: 7550,
-  nome: { pt: 'Moscatel de Sesimbra', en: 'Sesimbra Moscatel', es: 'Moscatel de Sesimbra', fr: 'Moscatel de Sesimbra', de: 'Moscatel aus Sesimbra', it: 'Moscatel di Sesimbra', uk: 'Moscatel із Sesimbra', ind: 'Moscatel dari Sesimbra' }
+  nome: { pt: 'Moscatel de Sesimbra', en: 'Sesimbra Moscatel', es: 'Moscatel de Sesimbra', fr: 'Moscatel de Sesimbra', de: 'Moscatel aus Sesimbra', it: 'Moscatel di Sesimbra', uk: 'Moscatel із Sesimbra', ind: 'Moscatel dari Sesimbra', ar: 'موسكاتيل سيزيمبرا' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_16',
   min: 8650,
-  nome: { pt: 'Moscatel de Setúbal', en: 'Setúbal Moscatel', es: 'Moscatel de Setúbal', fr: 'Moscatel de Setúbal', de: 'Moscatel aus Setúbal', it: 'Moscatel di Setúbal', uk: 'Moscatel із Setúbal', ind: 'Moscatel dari Setúbal' }
+  nome: { pt: 'Moscatel de Setúbal', en: 'Setúbal Moscatel', es: 'Moscatel de Setúbal', fr: 'Moscatel de Setúbal', de: 'Moscatel aus Setúbal', it: 'Moscatel di Setúbal', uk: 'Moscatel із Setúbal', ind: 'Moscatel dari Setúbal', ar: 'موسكاتيل سيتوبال' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_17',
   min: 9850,
-  nome: { pt: 'Moscatel de Alcácer', en: 'Alcácer Moscatel', es: 'Moscatel de Alcácer', fr: 'Moscatel d’Alcácer', de: 'Moscatel aus Alcácer', it: 'Moscatel di Alcácer', uk: 'Moscatel з Alcácer', ind: 'Moscatel dari Alcácer' }
+  nome: { pt: 'Moscatel de Alcácer', en: 'Alcácer Moscatel', es: 'Moscatel de Alcácer', fr: 'Moscatel d’Alcácer', de: 'Moscatel aus Alcácer', it: 'Moscatel di Alcácer', uk: 'Moscatel з Alcácer', ind: 'Moscatel dari Alcácer', ar: 'موسكاتيل ألكاسر' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_18',
   min: 11050,
-  nome: { pt: 'Moscatel da Comporta', en: 'Comporta Moscatel', es: 'Moscatel de Comporta', fr: 'Moscatel de la Comporta', de: 'Moscatel aus Comporta', it: 'Moscatel della Comporta', uk: 'Moscatel з Comporta', ind: 'Moscatel dari Comporta' }
+  nome: { pt: 'Moscatel da Comporta', en: 'Comporta Moscatel', es: 'Moscatel de Comporta', fr: 'Moscatel de la Comporta', de: 'Moscatel aus Comporta', it: 'Moscatel della Comporta', uk: 'Moscatel з Comporta', ind: 'Moscatel dari Comporta', ar: 'موسكاتيل كومبورتا' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_19',
   min: 12350,
-  nome: { pt: 'Moscatel do Montado', en: 'Montado Moscatel', es: 'Moscatel del Montado', fr: 'Moscatel du Montado', de: 'Moscatel aus dem Montado', it: 'Moscatel del Montado', uk: 'Moscatel з Montado', ind: 'Moscatel dari Montado' }
+  nome: { pt: 'Moscatel do Montado', en: 'Montado Moscatel', es: 'Moscatel del Montado', fr: 'Moscatel du Montado', de: 'Moscatel aus dem Montado', it: 'Moscatel del Montado', uk: 'Moscatel з Montado', ind: 'Moscatel dari Montado', ar: 'موسكاتيل المونتادو' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_20',
   min: 13750,
-  nome: { pt: 'Moscatel do Poeta', en: "Poet's Moscatel", es: 'Moscatel del Poeta', fr: 'Moscatel du Poète', de: 'Moscatel des Dichters', it: 'Moscatel del Poeta', uk: 'Moscatel Поета', ind: 'Moscatel Sang Penyair' }
+  nome: { pt: 'Moscatel do Poeta', en: "Poet's Moscatel", es: 'Moscatel del Poeta', fr: 'Moscatel du Poète', de: 'Moscatel des Dichters', it: 'Moscatel del Poeta', uk: 'Moscatel Поета', ind: 'Moscatel Sang Penyair', ar: 'موسكاتيل الشاعر' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_21',
   min: 15150,
-  nome: { pt: 'Moscatel de Favaios', en: 'Favaios Moscatel', es: 'Moscatel de Favaios', fr: 'Moscatel de Favaios', de: 'Moscatel aus Favaios', it: 'Moscatel di Favaios', uk: 'Moscatel з Favaios', ind: 'Moscatel dari Favaios' }
+  nome: { pt: 'Moscatel de Favaios', en: 'Favaios Moscatel', es: 'Moscatel de Favaios', fr: 'Moscatel de Favaios', de: 'Moscatel aus Favaios', it: 'Moscatel di Favaios', uk: 'Moscatel з Favaios', ind: 'Moscatel dari Favaios', ar: 'موسكاتيل فافايوس' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_22',
   min: 16550,
-  nome: { pt: 'Moscatel do Alto Douro', en: 'Alto Douro Moscatel', es: 'Moscatel del Alto Duero', fr: 'Moscatel du Haut-Douro', de: 'Moscatel vom Alto Douro', it: 'Moscatel dell’Alto Douro', uk: 'Moscatel з Alto Douro', ind: 'Moscatel dari Alto Douro' }
+  nome: { pt: 'Moscatel do Alto Douro', en: 'Alto Douro Moscatel', es: 'Moscatel del Alto Duero', fr: 'Moscatel du Haut-Douro', de: 'Moscatel vom Alto Douro', it: 'Moscatel dell’Alto Douro', uk: 'Moscatel з Alto Douro', ind: 'Moscatel dari Alto Douro', ar: 'موسكاتيل ألتو دورو' }
 });
 
 dadosAcrescentar('niveis', {
   id: 'nivel_23',
   min: 17950,
-  nome: { pt: 'Moscatel do Rabelo', en: 'Rabelo Moscatel', es: 'Moscatel del Rabelo', fr: 'Moscatel du Rabelo', de: 'Moscatel vom Rabelo', it: 'Moscatel del Rabelo', uk: 'Moscatel човна rabelo', ind: 'Moscatel Rabelo' }
+  nome: { pt: 'Moscatel do Rabelo', en: 'Rabelo Moscatel', es: 'Moscatel del Rabelo', fr: 'Moscatel du Rabelo', de: 'Moscatel vom Rabelo', it: 'Moscatel del Rabelo', uk: 'Moscatel човна rabelo', ind: 'Moscatel Rabelo', ar: 'موسكاتيل الرابيلو' }
 });
