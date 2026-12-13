@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O russo (ru) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_RU_ATIVA = false, em js/i18n.js). Partes 1 e 2 de 4.
+// O russo (ru) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_RU_ATIVA = false, em js/i18n.js). Partes 1 a 3 de 4.
 // a) desligada: o botão «🇷🇺 Русский» (btn-lingua-ru, data-i18n="lingua.ru") nasce escondido e o ecrã esconde-o; o jogo recusa 'ru'
 //    (linguaDisponivel, setLanguage, selecionarLingua) e um save com 'ru' lê-se como português sem ser reposto; as outras línguas
 //    continuam a escolher-se e o ecrã Escolher Língua tem 11 botões, 10 visíveis. Numa cópia de js/ com a constante a true o russo
@@ -12,7 +12,7 @@
 //    com letras latinas e cirílicas misturadas, sem letras ucranianas, aspas só «», «ё» sempre, sem género dirigido ao jogador
 //    (passado ou adjetivo curto com «ты»), sem substantivo concordado com {n}; termos fixos do glossário.
 // e) Proteger, capítulos, visitas (personagens, visitas e falas da bagaceira) e encomendas em russo, com as chaves de pt.
-// f) Nada das partes 1 e 2 em falta onde há fr (o resto, partes 3 e 4, só com RU_COMPLETO_VERBOSO=1).
+// f) Nada das partes 1 a 3 em falta onde há fr: só a Enciclopédia e as rimas (parte 4) podem faltar (RU_COMPLETO_VERBOSO=1 conta-as).
 // g) Parte 2: as 8 festas (FESTAS_STRINGS.*.ru com a forma de pt: chaves, listas e opção certa), o Caderno (15 páginas) e a
 //    Estrada (todos os textos com fr têm ru): grafia, {marcadores}, algarismos e símbolos iguais a pt, palavras portuguesas das
 //    festas em cirílico (Консоада, Болу-Рей, Жеропига…), vizinhos «Сеньор/Сеньора X», bens com os nomes do glossário.
@@ -29,6 +29,7 @@ const { abrirJogo } = require('./_jogo-vm');
 const RAIZ = path.join(__dirname, '..');
 const JS_DIR = process.env.JS_DIR || path.join(RAIZ, 'js');
 const INDEX_HTML = process.env.INDEX_HTML || path.join(RAIZ, 'index.html');
+const DADOS_DIR = process.env.DADOS_DIR || path.join(RAIZ, 'dados');
 const GLOSSARIO = process.env.GLOSSARIO || path.join(RAIZ, 'mestre', 'GLOSSARIO-RU.md');
 const FONTE = process.env.FONTE_CIRILICA || path.join(RAIZ, 'assets', 'fontes', 'nunito-cyrillic-wght-normal.woff2');
 let falhas = 0;
@@ -162,15 +163,20 @@ function cmapWoff2(ficheiro) {
 (function () {
   ok(fs.existsSync(GLOSSARIO), 'devia existir mestre/GLOSSARIO-RU.md');
   const txt = fs.existsSync(GLOSSARIO) ? fs.readFileSync(GLOSSARIO, 'utf8') : '';
-  ['## O código da língua: `ru`', '## Regras', '## Nomes que não se traduzem', '## Nomes portugueses: transcrição cirílica', '## Lugares e recursos da Quinta', '## Vinho e destilação', '## Pessoas', '## Festas (parte 2)', '## Estrada (parte 2)', '## Caderno dos Fygmos (parte 2)', '## Provas às cegas'].forEach(function (s) {
+  ['## O código da língua: `ru`', '## Regras', '## Nomes que não se traduzem', '## Nomes portugueses: transcrição cirílica', '## Lugares e recursos da Quinta', '## Vinho e destilação', '## Pessoas', '## Festas (parte 2)', '## Estrada (parte 2)', '## Caderno dos Fygmos (parte 2)', '## Dados (parte 3)', '## Provas às cegas'].forEach(function (s) {
     ok(txt.indexOf(s) !== -1, 'o glossário devia ter a secção «' + s + '»');
   });
   ok(/«ты»/.test(txt) && /ru-RU/.test(txt) && /[Nn]unca «граппа»\/«grappa»/.test(txt) && /nunca «Fygmo 2»/.test(txt) && /«ё» sempre/.test(txt) && /Algarismos ocidentais/.test(txt), 'o glossário devia ter as regras: «ты», ru-RU, nunca «grappa», nunca «Fygmo 2», «ё» sempre, algarismos ocidentais');
   ['Консоада', 'Болу-Рей', 'Фолар', 'Манжерику', 'Сардиньяда', 'Арраял', 'Жанейраш', 'Жеропига', 'рабанадаш', 'фильош', 'агуа-пе', 'марноту', 'редура', 'дежбойя', 'энтрекашку', 'макия', 'Сетубал', 'Аррабида'].forEach(function (w) {
-    ok(txt.indexOf(w) !== -1, 'o glossário devia fixar a transcrição «' + w + '»');
+    const i = txt.indexOf('## Nomes portugueses'), j = txt.indexOf('\n## ', i + 5);
+    ok(i !== -1 && txt.slice(i, j === -1 ? undefined : j).indexOf(w) !== -1, 'o glossário devia fixar a transcrição «' + w + '» (na secção da transcrição)');
   });
   ['Рождество', 'Полуночная месса', 'День волхвов', 'Народные праздники святых', 'Ярмарка Сантьягу', 'Праздник сбора винограда в Палмеле', 'Сеньор Жоакин', 'Сеньора Амелия', 'Орешки пинии из Алкасера', 'Ничего не потеряно'].forEach(function (w) {
     ok(txt.indexOf(w) !== -1, 'o glossário devia fixar o termo da parte 2 «' + w + '»');
+  });
+  ok(/\| lagar de azeite[^|\n]*\| маслодавильня/.test(txt), 'o glossário devia fixar «lagar de azeite» = «маслодавильня»');
+  ['Мускат Аррабиды', 'Мускат Рабелу', 'поузада', 'Ассобиадор', 'алвара режиу', 'маслодавильня', 'Фаваюш', 'Открой 3 истории'].forEach(function (w) {
+    ok(txt.indexOf(w) !== -1, 'o glossário devia fixar o termo da parte 3 «' + w + '»');
   });
   ['Молодое', 'Золотистое', 'Янтарное', 'Медное', 'день', 'час', 'год', 'лет', 'месяц', 'неделя'].forEach(function (w) {
     ok(txt.indexOf(w) !== -1, 'o glossário devia ter, nas provas às cegas, «' + w + '»');
@@ -335,23 +341,22 @@ function constDe(ficheiro, nome) {
   fs.readdirSync(JS_DIR).forEach(function (f) { if (/\.js$/.test(f)) (fs.readFileSync(path.join(JS_DIR, f), 'utf8').match(/^(?:const|let|var) [A-Z][A-Z0-9_]+(?= =)/gm) || []).forEach(function (m) { nomesConst.push(m.split(' ')[1]); }); });
   const completo = JSON.parse(ev('(function (nomes) { const faltas = [], vistos = new Set(); let nos = 0; function achatar(o, p, r) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { achatar(o[k], p + "." + k, r); }); else r.push(p); return r; } function andar(o, p, d) { if (!o || typeof o !== "object" || vistos.has(o) || d > 12) return; vistos.add(o); if (Object.prototype.hasOwnProperty.call(o, "fr") && (typeof o.fr === "string" || typeof o.fr === "object")) { nos++; if (o.ru === undefined) faltas.push(p + " (sem ru)"); else { const a = achatar(o.fr, "", []), b = new Set(achatar(o.ru, "", [])); a.forEach(function (k) { if (!b.has(k)) faltas.push(p + k + " (ru não tem a chave)"); }); } } Object.keys(o).forEach(function (k) { if (k !== "ru") andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let v; try { v = eval(n); } catch (e) { return; } andar(v, n, 0); }); return JSON.stringify({ nos: nos, faltas: faltas }); })(' + JSON.stringify(nomesConst) + ')'));
   ok(completo.nos >= 200, 'a verificação de textos em falta devia percorrer pelo menos 200 textos com fr (percorreu ' + completo.nos + ')');
-  const PARTE1 = /^(TRANSLATIONS|PROTEGER_STRINGS|CAPITULOS_STRINGS|VISITAS_PERSONAGENS|VISITAS_TEXTO_POR_ESCREVER|VISITAS_BAGACEIRA_FALAS|ENCOMENDAS_FALAS_PEDIDO|ENCOMENDAS_FALAS_OBRIGADO|FESTAS_STRINGS|FESTAS_CONFIG|CADERNO_PAGINAS|ESTRADA_[A-Z_]+)\./;
-  const visitasDoCodigo = new Set(JSON.parse(ev('JSON.stringify(' + NOCODIGO + '.map(function (v) { return v.id; }))')));
-  const faltasParte1 = completo.faltas.filter(function (f) {
-    if (PARTE1.test(f)) return true;
-    const m = /^VISITAS\.(\d+)\./.exec(f);
-    return m !== null && visitasDoCodigo.has(ev('VISITAS[' + m[1] + '].id'));
-  });
-  // Os encomendas não correm no vm: confere-se à parte (já acima) que cada fala tem ru.
-  ok(faltasParte1.length === 0, 'textos das partes 1 e 2 com fr e sem ru: ' + faltasParte1.slice(0, 8).join('; '));
+  // Na parte 4 chegam a Enciclopédia (ENCYCLOPEDIA_ENTRIES.ru) e as rimas (RIMAS.*.ru): só essas podem ainda faltar.
+  const PARTE4 = /^(ENCYCLOPEDIA_ENTRIES|RIMAS)\b/;
+  const faltasAte3 = completo.faltas.filter(function (f) { return !PARTE4.test(f); });
+  ok(faltasAte3.length === 0, 'textos das partes 1 a 3 com fr e sem ru: ' + faltasAte3.slice(0, 8).join('; ') + (faltasAte3.length > 8 ? ' … (' + faltasAte3.length + ')' : ''));
   if (process.env.RU_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ru: ' + chavesRu.size + '; sem ru (partes 3 e 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', ru: ' + chavesRu.size + '; sem ru (parte 4): ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
   }
 })();
 
+// h) Parte 3: dados/ (visitas, níveis, histórias, capítulos, objetivos, palavras e provas; sem a Enciclopédia e as rimas): ru em
+//    todos os textos com fr, logo a seguir ao uk; grafia, números e símbolos de pt; palavras portuguesas em cirílico; Prova às cegas
+//    sem números, palavras de tempo, Fygmo nem nome de cor (a linha que ensina diz só a sua); o jogo aceita e guarda o ru e recusa
+//    o mesmo que este teste.
 // ---------------------------------------------------------------- g) parte 2: festas, Caderno e Estrada
 (function () {
   // As palavras portuguesas das festas ficam, transcritas em cirílico (glossário): onde pt tem a palavra, ru tem a transcrição
@@ -449,5 +454,114 @@ function constDe(ficheiro, nome) {
   if (ru) Object.keys(pt).filter(function (k) { return /Alt[A-Za-z]*$/.test(k) && /YoshiCat/.test(pt[k]); }).forEach(function (k) { ok(/YoshiCat/.test(ru[k]), 'o texto alternativo ' + k + ' em ru devia dizer «YoshiCat»'); });
 })();
 
+// ---------------------------------------------------------------- h) parte 3: dados/
+(function () {
+  const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'objetivos', 'palavras', 'provas'];
+  const DADOS = {};
+  TIPOS.forEach(function (tipo) {
+    const lista = [];
+    vm.runInNewContext(fs.readFileSync(path.join(DADOS_DIR, tipo + '.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === tipo) lista.push(e); } });
+    DADOS[tipo] = lista;
+  });
+  ok(DADOS.niveis.length >= 13 && DADOS.capitulos.length >= 13 && DADOS.palavras.length >= 54 && DADOS.visitas.length >= 5 && DADOS.objetivos.length >= 2 && DADOS.historias.length >= 13 && DADOS.provas.length >= 24, 'os ficheiros de dados/ deviam estar lidos');
+  ok(ev('DADOS_LINGUAS_OPCIONAIS.indexOf("ru") !== -1'), 'ru devia ser língua opcional dos dados (DADOS_LINGUAS_OPCIONAIS)');
+  // O jogo aceita e guarda o ru; recusa-o vazio ou com < >  &; o ru não substitui as 3 obrigatórias.
+  const palavra = function (id, expl) { return 'dadosAcrescentar("palavras", ' + JSON.stringify({ id: id, palavra: id.replace(/_/g, ''), explicacao: expl }) + ')'; };
+  ok(ev(palavra('teste_ru_a', { pt: 'a', en: 'b', es: 'c', ru: 'д' })) === true && ev('PALAVRAS_DA_QUINTA.filter(function (p) { return p.id === "teste_ru_a"; })[0].explicacao.ru') === 'д', 'uma palavra com ru devia entrar e guardar o ru');
+  ok(ev(palavra('teste_ru_b', { pt: 'a', en: 'b', es: 'c', ru: '' })) === false, 'um ru vazio devia ser ignorado');
+  ok(ev(palavra('teste_ru_c', { pt: 'a', en: 'b', es: 'c', ru: 'а<б' })) === false && ev(palavra('teste_ru_d', { pt: 'a', en: 'b', es: 'c', ru: 'а&б' })) === false && ev(palavra('teste_ru_e', { pt: 'a', en: 'b', es: 'c', ru: 'а>б' })) === false, 'um ru com < > ou & devia ser ignorado');
+  ok(ev(palavra('teste_ru_f', { pt: 'a', en: 'b', ru: 'д' })) === false, 'sem es continua a ser ignorada (ru não substitui as 3 obrigatórias)');
+  ok(ev('OBJETIVOS_POOL_A.concat(OBJETIVOS_POOL_B).filter(function (o) { return o.dados; }).every(function (o) { return typeof o.texto.ru === "string"; })'), 'os objetivos de dados/ guardam o ru (js/objetivos.js)');
+  ok(ev('PROVA_DESCRICOES.every(function (d) { return typeof d.texto.ru === "string"; }) && [1, 2, 3, 4].every(function (c) { return typeof PROVA_ENSINO[c].texto.ru === "string"; })'), 'as provas de dados/ guardam o ru (js/dados.js)');
+  // Todos os textos { pt, … }: onde há fr há ru, logo a seguir ao uk, com a grafia, os números e os símbolos de pt.
+  const TRANSCR = { 'marnoto': 'марноту', 'redura': 'редур', 'desb[óo]ia': 'дежбой', 'entrecasco': 'энтрекашку', 'maquia': 'маки[яиюей]', 'alvará régio': 'алвара режиу', 'pousada': 'поузад', 'Assobiador': 'Ассобиадор', 'Consoada': 'консоад', 'Bolo-Rei': 'болу-рей', 'Folar': 'фолар', 'Manjerico': 'манжерику', 'Janeiras': 'жанейраш', 'Jeropiga': 'жеропиг', 'rabanadas': 'рабанадаш', 'filhós': 'фильош', 'água-pé': 'агуа-пе' };
+  const simbPt = function (x) { return simb(String(x).replace(/"([^"]*)"/g, '«$1»')); };
+  const numeros = function (x) { return (String(x).match(/\d+/g) || []).sort().join(','); };
+  const semAcento = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
+  const textos = [];
+  const andar = function (rotulo, no) {
+    if (no === null || typeof no !== 'object') return;
+    if (typeof no.pt === 'string') { textos.push([rotulo, no]); return; }
+    Object.keys(no).forEach(function (k) { andar(rotulo + '.' + k, no[k]); });
+  };
+  TIPOS.forEach(function (t) { DADOS[t].forEach(function (e) { andar(t + ' ' + e.id, e); }); });
+  let nFr = 0, nRu = 0;
+  textos.forEach(function (x) {
+    const r = x[0], o = x[1];
+    if (o.fr !== undefined) { nFr++; ok(typeof o.ru === 'string', r + ' devia ter ru (tem fr)'); }
+    if (typeof o.ru !== 'string') return;
+    nRu++;
+    const ks = Object.keys(o);
+    ok(ks.indexOf('ru') === ks.indexOf('uk') + 1, r + ': o ru vem logo a seguir ao uk');
+    grafia(r, o.ru);
+    ok(new RegExp('[' + CIR + ']').test(o.ru), r + ' em ru devia estar em russo: ' + o.ru);
+    ok(numeros(o.ru) === numeros(o.pt), r + ' em ru: os números têm de ser os de pt (' + numeros(o.ru) + ' ≠ ' + numeros(o.pt) + ')');
+    ok(simb(o.ru) === simbPt(o.pt), r + ' em ru devia ter os mesmos símbolos que pt (— … « » % e emojis só onde pt os tem): ' + o.ru);
+    Object.keys(TRANSCR).forEach(function (w) { if (new RegExp(w, 'i').test(o.pt)) ok(new RegExp(TRANSCR[w], 'i').test(o.ru), r + ' em ru: «' + w + '» transcreve-se «' + TRANSCR[w] + '»: ' + o.ru); });
+    // Em latim só os nomes (YoshiCat, Fygmo, Chizo), a sigla DOP e os séculos em numeração romana, como em pt.
+    (o.ru.match(/[A-Za-zÀ-ÿ]+/g) || []).forEach(function (w) {
+      ok(['YoshiCat', 'Fygmo', 'Chizo', 'DOP'].indexOf(w) !== -1 || (/^[IVXLC]+$/.test(w) && o.pt.indexOf(w) !== -1), r + ' em ru: «' + w + '» em latim (só YoshiCat, Fygmo, Chizo, DOP e os números romanos de pt): ' + o.ru);
+    });
+    ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (w) { if (o.pt.indexOf(w) !== -1) ok(o.ru.indexOf(w) !== -1, r + ' em ru devia dizer «' + w + '»'); });
+  });
+  ok(nFr >= 189 && nFr === nRu, 'dados/ devia ter ru em todos os textos que têm fr (' + nRu + ' de ' + nFr + ')');
+  TIPOS.forEach(function (n) {
+    const src = fs.readFileSync(path.join(DADOS_DIR, n + '.js'), 'utf8');
+    const a = (src.match(/\bfr: /g) || []).length, b = (src.match(/\bru: /g) || []).length;
+    ok(a > 0 && a === b, 'dados/' + n + '.js devia ter ru onde tem fr (' + b + ' de ' + a + ')');
+  });
+  // Palavras da Quinta: a explicação não repete a palavra que o ecrã já mostra (nem em latim nem transcrita), salvo onde pt a repete.
+  DADOS.palavras.forEach(function (p) {
+    const x = p.explicacao.ru || '', w = semAcento(p.palavra);
+    ok(semAcento(x).indexOf(w) === -1, 'palavra ' + p.id + ' em ru: a explicação não repete «' + p.palavra + '»');
+    Object.keys(TRANSCR).forEach(function (k) {
+      if (new RegExp('^' + k + '$', 'i').test(p.palavra) && !new RegExp(k, 'i').test(p.explicacao.pt)) ok(!new RegExp(TRANSCR[k], 'i').test(x), 'palavra ' + p.id + ' em ru: a explicação não repete a palavra transcrita: ' + x);
+    });
+  });
+  // Regras de cada tipo.
+  ok(DADOS.niveis.every(function (n) { return /^Мускат [А-ЯЁ]/.test(n.nome.ru); }), 'os nomes dos níveis em ru começam por «Мускат …» (Мускат Аррабиды…)');
+  DADOS.objetivos.forEach(function (o) {
+    const nums = (o.texto.ru || '').match(/\d+/g) || [];
+    ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em ru devia trazer só o número do alvo (' + o.alvo + ') em algarismos');
+  });
+  DADOS.capitulos.forEach(function (c) { ok(/^Открой 3 истори/.test(c.objetivo.ru), 'capítulo ' + c.id + ' em ru: o objetivo diz «Открой 3 истории…»'); });
+  const tudo = JSON.stringify(textos.map(function (x) { return x[1].ru; }));
+  ok(/маслодавильн/.test(tudo), 'o lagar de azeite em ru é «маслодавильня» (a «Давильня» é a do vinho)');
+  ok(/Ассобиадор/.test(tudo) && /поузад/.test(tudo) && /алвара режиу/.test(tudo) && /редур/.test(tudo) && /макия/.test(tudo), 'transcrições: Ассобиадор, поузада, алвара режиу, редура, макия');
+  ok(/Энциклопеди/.test(tudo) && /Усадьб/.test(tudo) && /Погреб/.test(tudo), 'termos do glossário nos dados: Энциклопедия, Усадьба, Погреб');
+  // Provas às cegas, com as regras escritas aqui (independentes das do jogo).
+  const PROIBIDO_RU = new RegExp('\\d|fygmo|' + palavraRu('день|дн(?:я|ю|ём|ем|е|и|ей|ям|ями|ях)|час(?:а|у|ом|е|ы|ов|ам|ами|ах)?|часов[' + CIR + ']+|год(?:а|у|ом|е|ы|ов|ам|ами|ах)?|годов[' + CIR + ']+|лет|месяц(?:а|у|ем|е|ы|ев|ам|ами|ах)?|недел(?:я|и|е|ю|ей|ею|ь|ям|ями|ях)|сут(?:ки|ок|кам|ками|ках)|(?:пол-?|полу|еже|одно|двух|трёх|трех|четырёх|четырех|пяти|шести|семи|восьми|девяти|десяти|много|несколько|сто)(?:дн|час|год|лет|месяц|месяч|недел|сут)[' + CIR + ']*').source, 'i');
+  const COR_RU = { 1: /молод/i, 2: /золот/i, 3: /янтар/i, 4: new RegExp('медн|' + palavraRu('мед(?:ь|и|ью)').source, 'i') };
+  const PRV = DADOS.provas, ensino = {};
+  PRV.forEach(function (p) {
+    const x = p.texto.ru;
+    if (typeof x !== 'string') return;
+    ok(x.trim().length >= 20, 'prova ' + p.id + ' em ru: texto curto de mais');
+    ok(!PROIBIDO_RU.test(x), 'prova ' + p.id + ' em ru: tem números, palavras de tempo ou «Fygmo»: ' + x);
+    const nomes = [1, 2, 3, 4].filter(function (c) { return COR_RU[c].test(x); });
+    if (p.ensino === true) { ensino[p.cor] = x; ok(nomes.length === 1 && nomes[0] === p.cor && x.indexOf(['', 'Молодое', 'Золотистое', 'Янтарное', 'Медное'][p.cor] + ':') === 0, 'prova ' + p.id + ' em ru: a linha que ensina começa pelo nome da sua cor («Молодое:», «Золотистое:»…) e não diz outra: ' + x); }
+    else ok(nomes.length === 0, 'prova ' + p.id + ' em ru: a descrição diz o nome de uma cor: ' + x);
+  });
+  ok(Object.keys(ensino).length === 4, 'em ru há uma linha que ensina por cor');
+  ok(new Set(PRV.map(function (p) { return p.texto.ru; })).size === PRV.length, 'as provas em ru são todas diferentes');
+  ok(PRV.some(function (p) { return /мёд/.test(p.texto.ru); }), 'as provas em ru falam de «мёд» (com «ё», que o separa de «медь»)');
+  [[3, /засахаренн\S* апельсин/i], [4, /инжир/i], [4, /орех/i], [3, /сухофрукт/i]].forEach(function (c) {
+    const fora = PRV.filter(function (p) { return p.cor !== c[0] && c[1].test(p.texto.ru); }).map(function (p) { return p.id; });
+    ok(fora.length === 0, 'em ru ' + c[1] + ' só na cor ' + c[0] + ' (está em ' + fora.join(', ') + ')');
+    ok(PRV.some(function (p) { return p.cor === c[0] && c[1].test(p.texto.ru); }), 'em ru ' + c[1] + ' aparece na cor ' + c[0]);
+  });
+  // O validador do jogo (js/dados.js) recusa o mesmo em ru, e só em ru.
+  let nTeste = 0;
+  const provaTeste = function (cor, x, l) { const t = { pt: 'Nariz fresco.', en: 'Fresh nose.', es: 'Nariz fresca.' }; t[l || 'ru'] = x; return ev('dadosAcrescentar("provas", ' + JSON.stringify({ id: 'teste_ru_p' + (nTeste++), cor: cor, texto: t }) + ')'); };
+  ok(provaTeste(2, 'Аромат весенних цветов и мёда.') === true, 'uma descrição da prova em ru sem cor nem tempo devia entrar');
+  ok(provaTeste(2, 'Летний аромат, сейчас и сегодня, мёд.') === true, 'em ru «летний», «сейчас» e «сегодня» não são palavras de tempo proibidas');
+  ok(provaTeste(4, 'Медовый аромат и мёд, медленно.') === true, 'em ru «мёд», «медовый» e «медленно» não são o nome da cor «Медное»');
+  [['Несколько недель в бочке.', 'недель'], ['Мёд и апельсин на дне бокала.', 'на дне'], ['Отдыхало полгода.', 'полгода'], ['Многолетний покой и мёд.', 'многолетний'], ['Пробуют ежедневно, мёд.', 'ежедневно'], ['Отдыхало около часа.', 'часа'], ['Терпение многих лет.', 'лет'], ['Отдыхало сутки.', 'сутки'], ['Fygmo нравится мёд.', 'Fygmo'], ['Мёд и 2 апельсина.', 'números']].forEach(function (c) {
+    ok(provaTeste(2, c[0]) === false, 'uma descrição da prova em ru com «' + c[1] + '» devia ser recusada');
+  });
+  ok(provaTeste(1, 'Отблески меди, пахнет инжиром.') === false && provaTeste(1, 'Янтарный блеск и мёд.') === false && provaTeste(3, 'Молодое и свежее вино.') === false && provaTeste(1, 'Блеск, как янтарь, и мёд.') === false && provaTeste(1, 'Блеск, как золото.') === false && provaTeste(2, 'Блестит, как медь.') === false, 'uma descrição da prova em ru com o nome de uma cor (меди, янтарный, янтарь, золото, медь, молодое) devia ser recusada');
+  ok(provaTeste(2, 'Отдыхало сутки, мёд.', 'en') === true, 'as palavras de tempo russas só se recusam em ru (o en não é afetado)');
+})();
+
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
-console.log('OK: o russo (partes 1 e 2) está traduzido e ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_RU_ATIVA = ' + ativa + ').');
+console.log('OK: o russo (partes 1 a 3) está traduzido e ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_RU_ATIVA = ' + ativa + ').');
