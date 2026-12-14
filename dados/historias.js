@@ -594,3 +594,72 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+dadosAcrescentar('historias', {
+  id: 'historia_24',
+  nivel: 24,
+  falas: [
+    {
+      foto: 'assets/ecras/ribeira_do_porto.jpg',
+      texto: {
+        pt: 'Seguimos o rio com os rabelos e, de repente, o Douro abriu-se numa cidade inteira, a subir pela colina. Eu e o Chizo chegámos à Ribeira, no Porto, mesmo à beira da água.',
+        en: 'We followed the river with the rabelos and, all of a sudden, the Douro opened onto a whole city climbing up the hill. Chizo and I reached the Ribeira, in Porto, right beside the water.',
+        es: 'Seguimos el río con los rabelos y, de repente, el Duero se abrió a una ciudad entera, que sube por la colina. Chizo y yo llegamos a la Ribeira, en Oporto, justo a orillas del agua.',
+        fr: 'Nous avons suivi le fleuve avec les rabelos et, tout à coup, le Douro s’est ouvert sur une ville entière, qui monte à flanc de colline. Chizo et moi sommes arrivés à la Ribeira, à Porto, tout au bord de l’eau.',
+        de: 'Wir sind dem Fluss mit den Rabelos gefolgt, und plötzlich öffnete sich der Douro zu einer ganzen Stadt, die den Hügel hinaufsteigt. Chizo und ich kamen an der Ribeira in Porto an, direkt am Wasser.',
+        it: 'Abbiamo seguito il fiume con i rabelo e, all’improvviso, il Douro si è aperto su una città intera, che sale lungo la collina. Io e Chizo siamo arrivati alla Ribeira, a Porto, proprio in riva all’acqua.',
+        uk: 'Ми йшли за рікою разом із човнами rabelo, і раптом річка Douro розкрилася цілим містом, що здіймається схилом пагорба. Ми з Chizo дійшли до Ribeira, у Porto, просто біля води.',
+        ru: 'Мы шли вдоль реки за лодками рабелу, и вдруг Дору раскрылась целым городом, который поднимается по холму. Мы с Chizo добрались до Рибейры, в Порту, у самой воды.',
+        hi: 'हम नदी के साथ-साथ राबेलु नावों के पीछे चले और अचानक दोरु एक पूरे शहर में खुल गई, जो पहाड़ी पर ऊपर चढ़ता जाता है। मैं और Chizo रिबेइरा पहुँचे, पोर्टो में, ठीक पानी के किनारे।',
+        ind: 'Kami mengikuti sungai bersama perahu-perahu rabelo dan tiba-tiba Douro terbuka menjadi sebuah kota utuh, yang naik menyusuri bukit. Aku dan Chizo sampai di Ribeira, di Porto, tepat di tepi air.',
+        ar: 'تتبعنا النهر مع قوارب الرابيلو، وفجأة انفتح دورو على مدينة كاملة تصعد التل. وصلت أنا وChizo إلى ريبيرا في بورتو، عند حافة الماء مباشرة.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Chizo, foi aqui que o rio encontrou o mar, e foi daqui que o nome do Porto nasceu: os romanos chamavam-lhe Portus, que quer dizer porto.',
+        en: 'Chizo, this is where the river met the sea, and this is where the name of Porto was born: the Romans called it Portus, which means port.',
+        es: 'Chizo, aquí fue donde el río se encontró con el mar, y de aquí nació el nombre de Oporto: los romanos la llamaban Portus, que quiere decir puerto.',
+        fr: 'Chizo, c’est ici que le fleuve a rencontré la mer , et c’est d’ici que le nom de Porto est né : les Romains l’appelaient Portus, ce qui veut dire port.',
+        de: 'Chizo, hier hat der Fluss das Meer getroffen, und von hier stammt der Name Porto: Die Römer nannten den Ort Portus, das bedeutet Hafen.',
+        it: 'Chizo, è qui che il fiume ha incontrato il mare, ed è da qui che è nato il nome di Porto: i Romani la chiamavano Portus, che vuol dire porto.',
+        uk: 'Chizo, саме тут річка зустріла море, і саме звідси пішла назва Porto: римляни називали це місце Portus, що означає порт.',
+        ru: 'Chizo, здесь река встретила море, и отсюда пошло название Порту: римляне называли это место Портус, что значит порт.',
+        hi: 'Chizo, नदी यहीं समुद्र से मिली थी, और पोर्टो का नाम यहीं से पड़ा: रोमन लोग इसे पोर्तुस कहते थे, जिसका मतलब है बंदरगाह।',
+        ind: 'Chizo, di sinilah sungai bertemu laut, dan dari sinilah nama Porto lahir: bangsa Romawi menyebutnya Portus, yang berarti pelabuhan.',
+        ar: 'يا Chizo، هنا التقى النهر بالبحر، ومن هنا نشأ اسم بورتو: كان الرومان يسمونها بورتوس، أي ميناء.'
+      }
+    },
+    {
+      foto: 'assets/ecras/ponte_luis_porto.jpg',
+      texto: {
+        pt: 'Olha lá para cima, Chizo! Uma ponte de ferro com dois andares, um por cima do outro, a ligar o Porto a Gaia. O Chizo ladrou de contente e eu segurei o chapéu por causa do vento.',
+        en: 'Look up there, Chizo! An iron bridge with two levels, one above the other, linking Porto to Gaia. Chizo barked happily and I held on to my hat because of the wind.',
+        es: '¡Mira hacia arriba, Chizo! Un puente de hierro con dos pisos, uno encima del otro, que une Oporto con Gaia. Chizo ladró contento y yo sujeté el sombrero por el viento.',
+        fr: 'Regarde là-haut, Chizo ! Un pont de fer à deux étages, l’un au-dessus de l’autre, qui relie Porto à Gaia. Chizo a aboyé de joie et j’ai tenu mon chapeau à cause du vent.',
+        de: 'Schau da hinauf, Chizo! Eine Eisenbrücke mit zwei Ebenen, eine über der anderen, die Porto mit Gaia verbindet. Chizo hat fröhlich gebellt, und ich habe meinen Hut wegen des Windes festgehalten.',
+        it: 'Guarda lassù, Chizo! Un ponte di ferro a due piani, uno sopra l’altro, che collega Porto a Gaia. Chizo ha abbaiato contento e io ho tenuto il cappello per il vento.',
+        uk: 'Глянь угору, Chizo! Залізний міст на два поверхи, один над одним, що з’єднує Porto з Gaia. Chizo радісно загавкав, а я притримав капелюха через вітер.',
+        ru: 'Посмотри вверх, Chizo! Железный мост в два этажа, один над другим, соединяет Порту и Гаю. Chizo радостно залаял, а я придержал шляпу из-за ветра.',
+        hi: 'ऊपर देखो, Chizo! लोहे का एक पुल, दो मंज़िलों वाला, एक के ऊपर एक, जो पोर्टो को गाइया से जोड़ता है। Chizo ख़ुशी से भौंका और मैंने हवा की वजह से अपनी टोपी पकड़ ली।',
+        ind: 'Lihat ke atas sana, Chizo! Jembatan besi dua tingkat, satu di atas yang lain, yang menghubungkan Porto dengan Gaia. Chizo menggonggong gembira dan aku memegangi topiku karena angin.',
+        ar: 'انظر إلى الأعلى يا Chizo! جسر من حديد بطابقين، أحدهما فوق الآخر، يربط بورتو بغايا. نبح Chizo فرحا، وأمسكت قبعتي بسبب الريح.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Daqui já se vê o armazém do vinho do outro lado. Vamos à Enciclopédia descobrir o que o Porto tem a ver com o nosso Moscatel?',
+        en: 'From here I can already see the wine warehouse on the other side. Shall we go to the Encyclopedia and find out what Porto has to do with our Moscatel?',
+        es: 'Desde aquí ya se ve el almacén del vino al otro lado. ¿Vamos a la Enciclopedia a descubrir qué tiene que ver Oporto con nuestro Moscatel?',
+        fr: 'D’ici, on voit déjà l’entrepôt du vin de l’autre côté. On va dans l’Encyclopédie découvrir ce que Porto a à voir avec notre Moscatel ?',
+        de: 'Von hier sieht man schon das Weinlager auf der anderen Seite. Gehen wir in die Enzyklopädie und finden heraus, was Porto mit unserem Moscatel zu tun hat?',
+        it: 'Da qui si vede già il magazzino del vino dall’altra parte. Andiamo nell’Enciclopedia a scoprire cosa c’entra Porto con il nostro Moscatel?',
+        uk: 'Звідси вже видно винний склад по той бік. Ходімо в Енциклопедію дізнатися, що спільного має Porto з нашим Moscatel?',
+        ru: 'Отсюда уже виден винный склад на другом берегу. Пойдём в Энциклопедию узнать, что общего у Порту с нашим мускатом?',
+        hi: 'यहाँ से दूसरी तरफ़ वाइन का गोदाम दिख रहा है। चलें, विश्वकोश में जानें कि पोर्टो का हमारे मुश्कातेल से क्या संबंध है?',
+        ind: 'Dari sini sudah kelihatan gudang anggur di seberang. Mau kita ke Ensiklopedia untuk mencari tahu apa hubungan Porto dengan Moscatel kita?',
+        ar: 'من هنا نرى مخزن النبيذ على الضفة الأخرى. هل نذهب إلى الموسوعة لنكتشف ما علاقة بورتو بموسكاتيلنا؟'
+      }
+    }
+  ]
+});

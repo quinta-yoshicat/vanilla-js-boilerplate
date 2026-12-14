@@ -1,0 +1,46 @@
+{
+  "id": "moscatel_porto",
+  "nome": "Moscatel do Porto (nível 24)",
+  "estado": "em PR",
+  "fontes": [
+    "https://whc.unesco.org/en/list/755",
+    "https://pt.wikipedia.org/wiki/Ponte_de_D._Lu%C3%ADs_(Porto)",
+    "https://www.ivdp.pt/pt/vinhos/vinhos-do-porto/introducao/",
+    "https://www.ivdp.pt/pt/comunicacao/noticias/as-aguardentes-destinadas-a-elaboracao-de-vinho-do-porto/"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "porto_centro",
+      "porto_ponte",
+      "porto_aguardente"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_24"
+    ],
+    "historias": [
+      "historia_24"
+    ],
+    "capitulos": [
+      "cap24"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/ribeira_do_porto.jpg",
+      "uso": "História do nível 24 (fala 1, campo foto)",
+      "descricao": "O YoshiCat e o Chizo no cais da Ribeira, no Porto, ao pôr do sol, com um barco rabelo amarrado e as casas de cores quentes em degraus pela colina.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/ponte_luis_porto.jpg",
+      "uso": "História do nível 24 (fala 3, campo foto) e entrada da Enciclopédia «porto_ponte» (campo imagem)",
+      "descricao": "O YoshiCat e o Chizo na margem do Douro, de manhã, com a Ponte Luís I, de ferro e dois andares, por cima e as casas do Porto e de Gaia nas colinas.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": []
+}
