@@ -49,7 +49,7 @@ const botao = html.match(/<button[^>]*data-i18n="lingua\.ind"[^>]*>/);
 ok(botao !== null, 'o index.html devia ter o botão «Bahasa Indonesia» (lingua.ind) no ecrã Escolher Língua');
 ok(botao && /selecionarLingua\('ind'\)/.test(botao[0]) && /id="btn-lingua-ind"/.test(botao[0]), 'o botão «Bahasa Indonesia» devia ter id btn-lingua-ind e chamar selecionarLingua(\'ind\')');
 ok(!/selecionarLingua\('id'\)|data-i18n="lingua\.id"|btn-lingua-id"/.test(html), 'o código da língua no index.html é ind, nunca id');
-ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi; o do hi escondido até à parte 4 do hindi), 11 visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi), 11 visíveis com as línguas ligadas (LINGUA_RU_ATIVA = true)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk", "ind"].every(function (l) { return TRANSLATIONS[l]["lingua.ind"] === "🇮🇩 Bahasa Indonesia"; })'), 'lingua.ind devia existir em pt, en, es, fr, de, it, uk e ind');
 
 // a) desligada; e «id» nunca é uma língua (colidia com o campo id das entradas)

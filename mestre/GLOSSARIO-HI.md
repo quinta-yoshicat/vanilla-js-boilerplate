@@ -1,9 +1,9 @@
 # Glossário do hindi (हिन्दी)
 
-**Estado: partes 1 a 3 de 4 (língua DESLIGADA, `LINGUA_HI_ATIVA = false`, à espera de revisão por uma pessoa que fale hindi).** A parte 3 traduziu os textos de `dados/` (visitas, níveis, histórias, capítulos, objetivos, Palavras da Quinta e Prova às cegas); os termos novos e o registo dos termos ambíguos estão na secção «Dados (parte 3)». A parte 2 traduziu as 8 festas (`js/festas.js`), os textos da Estrada (`js/estrada-dados.js`) e as 15 páginas do Caderno (`js/caderno.js`); os termos novos estão na secção «Festas, Estrada e Caderno (parte 2)». A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Faltam a Enciclopédia e as rimas (parte 4); a língua liga-se só na parte 4. Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
+**Estado: partes 1 a 4 de 4 (língua LIGADA, `LINGUA_HI_ATIVA = true`, à espera de revisão por uma pessoa que fale hindi).** A parte 4 traduziu a Enciclopédia (as 34 entradas de `js/explorar.js` e as 60 de `dados/enciclopedia.js`), escreveu de raiz as 12 rimas em hindi, pôs o `hi` nas provas do ecrã (`js/prova.js`) e ligou a língua; os termos novos estão nas secções «Enciclopédia (parte 4)» e «Rimas em hindi». A parte 3 traduziu os textos de `dados/` (visitas, níveis, histórias, capítulos, objetivos, Palavras da Quinta e Prova às cegas); os termos novos e o registo dos termos ambíguos estão na secção «Dados (parte 3)». A parte 2 traduziu as 8 festas (`js/festas.js`), os textos da Estrada (`js/estrada-dados.js`) e as 15 páginas do Caderno (`js/caderno.js`); os termos novos estão na secção «Festas, Estrada e Caderno (parte 2)». A parte 1 traduziu `TRANSLATIONS.hi` (todas as chaves de `js/i18n.js`, pela ordem do português, e `lingua.hi` em todos os blocos), o Proteger (`js/proteger.js`), os capítulos (`js/capitulos.js`), as visitas de `js/visitas.js` (personagens, textos e falas da bagaceira) e as falas das encomendas (`js/encomendas.js`). Os termos abaixo foram escritos de raiz para o hindi (não são adaptados de outra língua), estão decididos e são fixos: usam-se sempre, em todas as partes. Um termo novo decide-se aqui primeiro, respeitando estas regras.
 
 ## O código da língua: `hi`
-No jogo a língua chama-se **`hi`**: `state.lang = 'hi'`, `TRANSLATIONS.hi`, textos `{ pt, en, es, ..., hi }`, botão `btn-lingua-hi` («🇮🇳 हिन्दी», com `data-i18n="lingua.hi"`, como os outros; o nome da língua escreve-se «हिन्दी», a grafia pedida para o botão, mesmo sendo exceção à regra do anusvara abaixo). `<html lang="hi">` (`HTML_LANG_DO_IDIOMA.hi`), datas em **`hi-IN-u-nu-latn`** (`LOCALE_DO_IDIOMA.hi`): algarismos ocidentais e calendário gregoriano, com os meses e os dias em hindi («शनिवार, 10 अक्टूबर 2026»; nas encomendas «शनिवार, 10/10»; meses जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`), e os nomes em letras latinas não se isolam (isso é só do árabe). A constante que liga e desliga a língua é `LINGUA_HI_ATIVA` (em `js/i18n.js`), hoje `false`: o botão fica escondido, o jogo recusa `hi` e um save com `hi` lê-se como português, sem ser reposto.
+No jogo a língua chama-se **`hi`**: `state.lang = 'hi'`, `TRANSLATIONS.hi`, textos `{ pt, en, es, ..., hi }`, botão `btn-lingua-hi` («🇮🇳 हिन्दी», com `data-i18n="lingua.hi"`, como os outros; o nome da língua escreve-se «हिन्दी», a grafia pedida para o botão, mesmo sendo exceção à regra do anusvara abaixo). `<html lang="hi">` (`HTML_LANG_DO_IDIOMA.hi`), datas em **`hi-IN-u-nu-latn`** (`LOCALE_DO_IDIOMA.hi`): algarismos ocidentais e calendário gregoriano, com os meses e os dias em hindi («शनिवार, 10 अक्टूबर 2026»; nas encomendas «शनिवार, 10/10»; meses जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर). Escreve-se da esquerda para a direita (não está em `RTL_LINGUAS`), e os nomes em letras latinas não se isolam (isso é só do árabe). A constante que liga e desliga a língua é `LINGUA_HI_ATIVA` (em `js/i18n.js`), hoje `true`: o botão aparece na escolha da língua (12 botões). Com ela a `false` o botão esconde-se, o jogo recusa `hi` e um save com `hi` lê-se como português, sem ser reposto.
 
 **Fonte**: não há fonte Devanagari em `assets/fontes/` e nesta parte não se descarregou nenhuma (não se inventam fontes). O `:lang(hi)` do `index.html` usa a Nunito para as letras latinas (YoshiCat, Fygmo II, números) e as fontes Devanagari do sistema: 'Noto Sans Devanagari' (Android, Linux), 'Nirmala UI' e 'Mangal' (Windows), sans-serif. `letter-spacing: 0` (as letras ligam-se pela linha de cima, a shirorekha) e entrelinha 1.6 nos textos, porque as matras (sinais por cima e por baixo das letras) ficam cortadas com entrelinha curta. O teste avisa (não falha) enquanto faltar uma fonte Devanagari própria.
 
@@ -353,3 +353,62 @@ Palavras hindis que, ditas de certa maneira, querem dizer outra coisa. Usa-se se
 | colmeia | छत्ता | apicultor = मधुमक्खी पालक |
 | maquia | माकिया | |
 | vales (de pagamento) | उधार की पर्चियाँ | |
+
+## Enciclopédia (parte 4)
+As 94 entradas: 34 de `js/explorar.js` (em `ENCYCLOPEDIA_ENTRIES.hi`, pela ordem e com os campos de `pt`) e 60 de `dados/enciclopedia.js` (com o `hi` logo a seguir ao `ru` no título e no texto). Imagens, meses, estações e níveis iguais ao `pt`. Texto informativo na 3.ª pessoa, com as regras de sempre (danda, nukta, «», algarismos e números do `pt`, séculos em romano: «XVII सदी»). Os ordinais com algarismo: «13वाँ», «40वीं». Em latim só YoshiCat, Fygmo, Chizo, as siglas DOP e DOC e os séculos em romano; o latim «consolata» da Consoada transcreve-se (कोंसोलाता).
+
+| Português | Hindi | Nota |
+|---|---|---|
+| Torna-Viagem | तोर्ना-वियाज़ाइँ | com a explicação «यानी लौटकर आई वाइन» |
+| vinhos generosos / Porto, Madeira, Carcavelos | फ़ोर्टिफ़ाइड वाइन / पोर्ट, मदेइरा, कारकावेलुश | vinho do Porto = पोर्ट वाइन |
+| aguardente vínica | अंगूरी ब्रांडी | nunca «grappa»/«ग्रैपा» |
+| Região Demarcada / demarcação | सीमांकित क्षेत्र / सीमांकन | |
+| pintor (o pintor da uva) | पिंतोर | entre aspas, como no pt |
+| curtimenta | कुर्तिमेंता | |
+| eutipiose | यूटिपियोसिस | |
+| magusto | मागुश्तु | |
+| estufa (armazém do Moscatel) | एश्तूफ़ा | entre aspas, como no pt |
+| Entrudo / caretos / Podence / Trás-os-Montes | एंत्रुदु / कारेतुश / पुदेंस / त्राज़-उश-मोंतिश | |
+| Quaresma / Páscoa | लेंट / ईस्टर | os nomes correntes em hindi |
+| Reis Magos / Menino Jesus | तीन ज्ञानी राजा / बाल यीशु | |
+| Missa do Galo | आधी रात की मिस्सा | (já na parte 2) |
+| consolata / aletria | कोंसोलाता / आलेत्रिया (मीठी सेवइयाँ) | |
+| Confeitaria Nacional | कोंफ़ेइतारिया नासियोनाल | |
+| Olhão / Açores / Ponta Delgada | ओल्याउँ / अज़ोरेस / पोंता देलगादा | |
+| Ricardo II de Inglaterra | इंग्लैंड के राजा रिचर्ड द्वितीय | os reis como na parte 3 |
+| ICNF | पुर्तगाल का प्रकृति और वन संरक्षण संस्थान | sem a sigla |
+| m² | वर्ग मीटर | |
+| Teares Velhos / O Cego | तेआरिश वेल्युश / सेगु | |
+| Manteigadas | मंतेइगादाश | |
+| Herdade da Mourisca / Câmara Municipal | मोरिश्का एस्टेट / नगरपालिका | |
+| José Maria da Fonseca / Venâncio da Costa Lima | ज़ुज़े मरीया दा फ़ोंसेका / वेनांसियु दा कोश्ता लीमा | |
+| Salacia / garum | सालासिया / गारुम | |
+| Alijó / Baixo Corgo / Cima Corgo / Douro Superior | आलिज़ो / बाइशु कोर्गु / सीमा कोर्गु / दोरु सुपेरियोर | |
+| Vila Nova de Gaia | वीला नोवा दि गाइया | |
+| Moscatel Clássico | मुश्कातेल क्लासिकु | |
+| Cabo Espichel / Senhora do Cabo | काबु एशपिशेल / अंतरीप की माता | |
+| souto / ouriços | सोतु / ओरीसुश (काँटेदार खोल) | |
+| Terra Fria | तेर्रा फ़्रिया | com «र्र» (ver «Termos ambíguos») |
+| Longal, Martaínha, Judia, Colarinha | लोंगाल, मार्ताइन्या, ज़ुदिया, कोलारिन्या | |
+| rosmaninho | रुज़्मानिन्यु | |
+| covos | कोवुश | |
+| golfinho-roaz | बॉटलनोज़ डॉल्फ़िन | |
+| flor de sal | फ़्लोर दि साल | |
+| seiras / galga | सेइराश / गाल्गा | |
+| Carta Régia | राजकीय आदेश-पत्र | |
+| arroz carolino | कारोलिनु | |
+| marchas (Santos Populares) | मार्शाश (लोक-जुलूस) | |
+
+### Termos ambíguos da Enciclopédia
+Acrescentam-se aos da secção «Dados (parte 3)», que valem também aqui (Reserva Natural, Ordem, miradouro, lagar de azeite, «बड़ा दिन»).
+
+| Português | Hindi | Nunca | Porquê |
+|---|---|---|---|
+| Terra Fria (DOP da castanha) | तेर्रा फ़्रिया | तेरा फ़्रिया | «तेरा» é «teu» (o «तू» que o jogo nunca usa) |
+| Quaresma | लेंट | उपवास (sozinho) | «उपवास» é qualquer jejum (também hindu): só «लेंट के उपवास» (o jejum da Quaresma) |
+| Reis Magos | तीन ज्ञानी राजा | — | «मागी» não se entende em hindi |
+| consolata (latim) | कोंसोलाता | — | transcreve-se; nada em latim além dos nomes e das siglas |
+| vinho generoso | फ़ोर्टिफ़ाइड वाइन | उदार वाइन | «उदार» é a generosidade de uma pessoa |
+
+## Rimas em hindi
+As 12 rimas de `dados/rimas.js` têm `hi` (logo a seguir ao `ru`), **escritas de raiz em hindi**, não traduzidas: o tema de cada uma é o do `pt` (o Chizo de ronda, os Fygmo de noite, o Moscatel no तहख़ाना, os golfinhos do Sado…), mas o verso e a rima são outros. A certa rima com a última palavra da linha1 pelo fim (a última sílaba e a vogal antes dela): «लगाया / उठाया», «आते / पाते», «बोले / खोले», «ज़ोर / शोर», «भोर / ओर», «बेहाल / जाल», «किसान / ज्ञान». A errada do Fygmo faz graça para crianças («समोसा», «पकौड़ा», «सैंडविच», «तरबूज़», «रॉकेट») e a normal faz sentido na frase mas não rima. Cada palavra é uma só palavra, com nukta. Na linha2 não há «तुम»: os versos falam das personagens na 3.ª pessoa. O teste confere a rima de forma aproximada (os 2 últimos sinais, sem nukta, com «ँ» = «ं» e as vogais iniciais = as matras: «ओर» rima com «भोर»); o ouvido confere-o quem escreve.

@@ -2,7 +2,7 @@
 // O russo (ru) é uma língua OPCIONAL e está LIGADA (constante única LINGUA_RU_ATIVA = true, em js/i18n.js). Partes 1 a 4 de 4.
 // a) ligada: o botão «🇷🇺 Русский» (btn-lingua-ru, data-i18n="lingua.ru") nasce escondido no HTML e o ecrã mostra-o; o jogo aceita
 //    'ru' (linguaDisponivel, setLanguage, selecionarLingua), um save com 'ru' lê-se em russo, <html lang="ru" dir="ltr">, datas ru-RU;
-//    trocar para o árabe e voltar repõe dir="ltr"; as outras línguas continuam a escolher-se; o ecrã Escolher Língua tem 11 botões,
+//    trocar para o árabe e voltar repõe dir="ltr"; as outras línguas continuam a escolher-se; o ecrã Escolher Língua tem 12 botões,
 //    todos visíveis. Numa cópia de js/ com a constante a false o russo volta a esconder-se (save lido como português, botão escondido);
 //    sem TRANSLATIONS.ru continuaria recusado.
 // b) fonte: a Nunito cirílica de assets/fontes/ cobre as 66 letras russas (lido na tabela cmap do woff2) e o @font-face dela tem
@@ -53,7 +53,7 @@ ok(ativa === true, 'o russo devia estar LIGADO (LINGUA_RU_ATIVA = true, parte 4)
 const botao = html.match(/<button[^>]*id="btn-lingua-ru"[^>]*>([^<]*)<\/button>/);
 ok(botao !== null, 'o index.html devia ter o botão do russo (btn-lingua-ru) no ecrã Escolher Língua');
 ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('ru'\)/.test(botao[0]) && /data-i18n="lingua\.ru"/.test(botao[0]) && botao[1] === '🇷🇺 Русский', 'o botão do russo nasce escondido no HTML (hidden, como os outros opcionais; o ecrã mostra-o), chama selecionarLingua(\'ru\'), tem data-i18n="lingua.ru" e diz «🇷🇺 Русский»');
-ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi; o do hi escondido até à parte 4 do hindi)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi)');
 ok(ev('["pt", "en", "es", "fr", "de", "it", "uk", "ind", "ar", "ru"].every(function (l) { return TRANSLATIONS[l]["lingua.ru"] === "🇷🇺 Русский"; })'), 'lingua.ru devia existir, igual, em pt, en, es, fr, de, it, uk, ind, ar e ru');
 ok(ev('HTML_LANG_DO_IDIOMA.ru') === 'ru', 'HTML_LANG_DO_IDIOMA.ru devia ser «ru»');
 ok(ev('LOCALE_DO_IDIOMA.ru') === 'ru-RU', 'o locale das datas em russo devia ser ru-RU');
@@ -77,14 +77,14 @@ if (ativa === true) {
     ok(ev('currentLang') === l && ev('document.documentElement.dir') === (l === 'ar' ? 'rtl' : 'ltr'), 'a língua ' + l + ' escolhe-se, com a direção certa');
   });
   ok(ev('document.documentElement.lang') === 'ru', 'de volta ao russo: <html lang="ru">');
-  // Com as constantes de agora o ecrã mostra os 11 botões.
+  // Com as constantes de agora o ecrã mostra os 12 botões (com o do hindi, ligado na parte 4 do hindi).
   const g = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
-  const opcionais = ['ptbr', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru'];
+  const opcionais = ['ptbr', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru', 'hi'];
   opcionais.forEach(function (l) { g.ev('document.getElementById("btn-lingua-' + l + '").hidden = true'); });
   g.ev('renderLinguaScreen()');
   const visiveisOpc = opcionais.filter(function (l) { return g.ev('document.getElementById("btn-lingua-' + l + '").hidden') === false; });
   const fixos = (html.match(/<button[^>]*selecionarLingua\('[a-z]+'\)[^>]*>/g) || []).filter(function (b) { return !/\shidden[\s>=]/.test(b); }).length;
-  ok(fixos + visiveisOpc.length === 11 && visiveisOpc.indexOf('ru') !== -1 && g.ev('document.getElementById("btn-lingua-hi").hidden') === true, 'o ecrã Escolher Língua devia mostrar 11 botões, com o do russo (visíveis: ' + (fixos + visiveisOpc.length) + ')');
+  ok(fixos + visiveisOpc.length === 12 && visiveisOpc.indexOf('ru') !== -1 && visiveisOpc.indexOf('hi') !== -1, 'o ecrã Escolher Língua devia mostrar 12 botões, com o do russo e o do hindi (visíveis: ' + (fixos + visiveisOpc.length) + ')');
 }
 // Numa cópia de js/ com a constante a false: o russo volta a esconder-se; sem TRANSLATIONS.ru também seria recusado.
 (function () {
@@ -638,7 +638,7 @@ function constDe(ficheiro, nome) {
   const sec = (/\n5\.7 RUSSO \(ru\)\n([\s\S]*?)\n\n/.exec(livro) || [])[1] || '';
   ok(/já está ligado/.test(sec) && /não escrevas `ru` nas entradas novas/.test(sec) && /GLOSSARIO-RU\.md/.test(sec) && /«ты»/.test(sec) && /«ё» sempre/.test(sec) && /граппа/.test(sec) && /Fygmo 2/.test(sec) && /Rimas em ru/.test(sec) && /Provas às cegas em ru/.test(sec), 'mestre/LIVRO.md devia ter a secção 5.7 RUSSO (ru): ligado, o Mestre não escreve ru, glossário, «ты», «ё», nunca «граппа» nem «Fygmo 2», provas e rimas');
   const leiame = fs.readFileSync(path.join(DADOS_DIR, 'LEIAME.md'), 'utf8');
-  ok(/\*\*ru \(russo\) é opcional e está LIGADO\*\* \(`LINGUA_RU_ATIVA = true`/.test(leiame) && /\*\*12 rimas originais\*\* \(`rima_ronda_vinha`[^)]*`ru`\)/.test(leiame), 'dados/LEIAME.md devia dizer que o ru está LIGADO e que as 12 rimas têm ru');
+  ok(/\*\*ru \(russo\) é opcional e está LIGADO\*\* \(`LINGUA_RU_ATIVA = true`/.test(leiame) && /\*\*12 rimas originais\*\* \(`rima_ronda_vinha`[^)]*`ru`[^)]*\)/.test(leiame), 'dados/LEIAME.md devia dizer que o ru está LIGADO e que as 12 rimas têm ru');
   const glos = fs.readFileSync(GLOSSARIO, 'utf8');
   ok(/## Enciclopédia \(parte 4\)/.test(glos) && /## Rimas em russo/.test(glos), 'o glossário devia ter as secções «Enciclopédia (parte 4)» e «Rimas em russo»');
   ['перегонный куб', 'вино, вернувшееся из плавания', 'Траз-уш-Монтеш', 'Каретуш', 'Энтруду', 'Магушту', 'Куртимента', 'эутипоз', 'Народные праздники святых', 'DOC'].forEach(function (w) { ok(glos.indexOf(w) !== -1, 'o glossário devia fixar o termo da parte 4 «' + w + '»'); });
