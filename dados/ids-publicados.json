@@ -19,7 +19,8 @@
     "nivel_20",
     "nivel_21",
     "nivel_22",
-    "nivel_23"
+    "nivel_23",
+    "nivel_24"
   ],
   "historias": [
     "historia_11",
@@ -34,7 +35,8 @@
     "historia_20",
     "historia_21",
     "historia_22",
-    "historia_23"
+    "historia_23",
+    "historia_24"
   ],
   "capitulos": [
     "cap11",
@@ -49,7 +51,8 @@
     "cap20",
     "cap21",
     "cap22",
-    "cap23"
+    "cap23",
+    "cap24"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -111,7 +114,10 @@
     "douro_vales",
     "rabelo_barco",
     "rabelo_gaia",
-    "rabelo_regata"
+    "rabelo_regata",
+    "porto_centro",
+    "porto_ponte",
+    "porto_aguardente"
   ],
   "palavras": [
     "agua_ruca",

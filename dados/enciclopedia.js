@@ -869,3 +869,67 @@ dadosAcrescentar('enciclopedia', {
     de: 'Jedes Jahr am 24. Juni veranstalten die Rabelos eine Regatta beim Johannisfest in Porto. 2024 war es die 40., mit gesetzten Segeln und dem Namen jeder Weinmarke.', it: 'Ogni anno, il 24 giugno, i rabelo fanno una regata durante le feste di San Giovanni di Porto. Nel 2024 è stata la 40.ª, con le vele spiegate e il nome di ogni marchio di vino.', uk: 'Щороку 24 червня човни rabelo влаштовують регату на святі São João у Porto. У 2024 році вона була 40-ю, з піднятими вітрилами й назвою кожної винної марки.', ru: 'Каждый год, 24 июня, лодки рабелу устраивают регату на празднике святого Иоанна в Порту. В 2024 году прошла 40-я регата, с поднятыми парусами и названием каждой винной марки.', hi: 'हर साल 24 जून को, पोर्टो के साउँ ज़ुआउँ त्योहार में राबेलु नावों की दौड़ होती है। 2024 में यह 40वीं दौड़ थी, पाल ऊपर उठाए और हर वाइन-ब्रांड के नाम के साथ।', ind: 'Setiap tahun, pada 24 Juni, perahu-perahu rabelo mengadakan lomba layar dalam pesta Santo Yohanes di Porto. Pada 2024 lomba itu yang ke-40, dengan layar terkembang bertuliskan nama setiap merek anggur.', ar: 'كل سنة، في 24 يونيو، تقيم قوارب الرابيلو سباقا في أعياد ساو جواو في بورتو. وفي 2024 كان السباق رقم 40، بالأشرعة المرفوعة واسم كل علامة نبيذ.'
   }
 });
+
+// Nível 24, «Moscatel do Porto» (o Douro chega ao Porto, a seguir ao 23): as 3 histórias que o capítulo 24 (dados/capitulos.js) pede. Só a segunda leva imagem.
+// Fontes: UNESCO, Historic Centre of Oporto, Luiz I Bridge and Monastery of Serra do Pilar (https://whc.unesco.org/en/list/755).
+dadosAcrescentar('enciclopedia', {
+  id: 'porto_centro',
+  nivelMinimo: 24,
+  titulo: { pt: 'O centro histórico do Porto', en: 'The Historic Centre of Porto', es: 'El centro histórico de Oporto', fr: 'Le centre historique de Porto', de: 'Das historische Zentrum von Porto', it: 'Il centro storico di Porto', uk: 'Історичний центр Porto', ru: 'Исторический центр Порту', hi: 'पोर्टो का ऐतिहासिक केंद्र', ind: 'Pusat Bersejarah Porto', ar: 'مركز بورتو التاريخي' },
+  texto: {
+    pt: 'O centro histórico do Porto é Património Mundial da UNESCO desde 1996. Fica nas colinas sobre a foz do Douro e tem 2000 anos: os romanos chamaram-lhe Portus, o nome do «porto».',
+    en: 'The historic centre of Porto has been a UNESCO World Heritage Site since 1996. It stands on the hills above the mouth of the Douro and is 2000 years old: the Romans called it Portus, the name for a “port”.',
+    es: 'El centro histórico de Oporto es Patrimonio Mundial de la UNESCO desde 1996. Está en las colinas sobre la desembocadura del Duero y tiene 2000 años: los romanos lo llamaron Portus, el nombre del «puerto».',
+    fr: 'Le centre historique de Porto est classé au patrimoine mondial de l’UNESCO depuis 1996. Il s’étend sur les collines au-dessus de l’embouchure du Douro et a 2000 ans : les Romains l’ont appelé Portus, le nom du « port ».',
+    de: 'Das historische Zentrum von Porto gehört seit 1996 zum UNESCO-Welterbe. Es liegt auf den Hügeln über der Mündung des Douro und ist 2000 Jahre alt: Die Römer nannten es Portus, den Namen für «Hafen».',
+    it: 'Il centro storico di Porto è Patrimonio dell’Umanità dell’UNESCO dal 1996. Sorge sulle colline sopra la foce del Douro e ha 2000 anni: i Romani lo chiamarono Portus, il nome del «porto».',
+    uk: 'Історичний центр Porto — Світова спадщина ЮНЕСКО з 1996 року. Він розкинувся на пагорбах над гирлом Douro і має 2000 років: римляни назвали його Portus, тобто «порт».',
+    ru: 'Исторический центр Порту входит в список Всемирного наследия ЮНЕСКО с 1996 года. Он стоит на холмах над устьем Дору, ему 2000 лет: римляне назвали его Портус, то есть «порт».',
+    hi: 'पोर्टो का ऐतिहासिक केंद्र 1996 से यूनेस्को की विश्व धरोहर है। यह दोरु के मुहाने के ऊपर पहाड़ियों पर बसा है और 2000 साल पुराना है: रोमनों ने इसे पोर्तुस कहा, यानी «बंदरगाह»।',
+    ind: 'Pusat bersejarah Porto adalah Warisan Dunia UNESCO sejak 1996. Letaknya di perbukitan di atas muara Douro dan umurnya 2000 tahun: bangsa Romawi menamainya Portus, nama untuk «pelabuhan».',
+    ar: 'مركز بورتو التاريخي من التراث العالمي لليونسكو منذ 1996. يقع على التلال المطلة على مصب دورو، وعمره 2000 سنة: سماه الرومان بورتوس، أي «الميناء».'
+  }
+});
+
+// Fontes: Wikipédia, Ponte de D. Luís (Porto) (https://pt.wikipedia.org/wiki/Ponte_de_D._Lu%C3%ADs_(Porto));
+// UNESCO, Historic Centre of Oporto, Luiz I Bridge and Monastery of Serra do Pilar (https://whc.unesco.org/en/list/755).
+dadosAcrescentar('enciclopedia', {
+  id: 'porto_ponte',
+  imagem: 'assets/ecras/ponte_luis_porto.jpg',
+  nivelMinimo: 24,
+  titulo: { pt: 'A ponte de dois andares', en: 'The Two-Level Bridge', es: 'El puente de dos pisos', fr: 'Le pont à deux étages', de: 'Die Brücke mit zwei Ebenen', it: 'Il ponte a due piani', uk: 'Міст на два яруси', ru: 'Мост в два яруса', hi: 'दो मंज़िलों वाला पुल', ind: 'Jembatan Dua Tingkat', ar: 'الجسر ذو الطابقين' },
+  texto: {
+    pt: 'A Ponte Luís I liga o Porto a Vila Nova de Gaia por cima do Douro. É de ferro, tem dois tabuleiros, um por cima do outro, e foi construída entre 1881 e 1886.',
+    en: 'The Luís I Bridge links Porto to Vila Nova de Gaia above the Douro. It is made of iron, has two decks, one above the other, and was built between 1881 and 1886.',
+    es: 'El Puente Luís I une Oporto con Vila Nova de Gaia por encima del Duero. Es de hierro, tiene dos tableros, uno encima del otro, y se construyó entre 1881 y 1886.',
+    fr: 'Le pont Luís I relie Porto à Vila Nova de Gaia au-dessus du Douro. Il est en fer, a deux tabliers, l’un au-dessus de l’autre, et a été construit entre 1881 et 1886.',
+    de: 'Die Luís-I.-Brücke verbindet Porto über den Douro hinweg mit Vila Nova de Gaia. Sie ist aus Eisen, hat zwei Ebenen, eine über der anderen, und wurde zwischen 1881 und 1886 gebaut.',
+    it: 'Il Ponte Luís I collega Porto a Vila Nova de Gaia sopra il Douro. È di ferro, ha due impalcati, uno sopra l’altro, ed è stato costruito tra il 1881 e il 1886.',
+    uk: 'Міст Luís I з’єднує Porto з Vila Nova de Gaia над Douro. Він залізний, має два настили, один над одним, і його збудували між 1881 і 1886 роками.',
+    ru: 'Мост Луиша I соединяет Порту с Вила-Нова-ди-Гаей над Дору. Он железный, у него два настила, один над другим, и построили его между 1881 и 1886 годами.',
+    hi: 'लुइश प्रथम पुल पोर्टो को वीला नोवा दि गाइया से दोरु के ऊपर जोड़ता है। यह लोहे का है, इसके दो तल हैं, एक के ऊपर एक, और यह 1881 से 1886 के बीच बना।',
+    ind: 'Jembatan Luís I menghubungkan Porto dengan Vila Nova de Gaia di atas Douro. Jembatan ini terbuat dari besi, punya dua dek, satu di atas yang lain, dan dibangun antara 1881 dan 1886.',
+    ar: 'يربط جسر لويش الأول بورتو بفيلا نوفا دي غايا فوق دورو. وهو من حديد وله طابقان، أحدهما فوق الآخر، وقد بني بين 1881 و1886.'
+  }
+});
+
+// Fontes: IVDP, Vinhos do Porto, Introdução (https://www.ivdp.pt/pt/vinhos/vinhos-do-porto/introducao/);
+// IVDP, As aguardentes destinadas à elaboração de vinho do Porto (https://www.ivdp.pt/pt/comunicacao/noticias/as-aguardentes-destinadas-a-elaboracao-de-vinho-do-porto/).
+dadosAcrescentar('enciclopedia', {
+  id: 'porto_aguardente',
+  nivelMinimo: 24,
+  titulo: { pt: 'O Porto e o Moscatel do Douro', en: 'Port and the Douro Moscatel', es: 'El Oporto y el Moscatel del Duero', fr: 'Le Porto et le Moscatel du Douro', de: 'Der Portwein und der Moscatel vom Douro', it: 'Porto e il Moscatel del Douro', uk: 'Porto і Moscatel з Douro', ru: 'Порту и мускат из Дору', hi: 'पोर्ट वाइन और दोरु का मुश्कातेल', ind: 'Porto dan Moscatel Douro', ar: 'بورتو وموسكاتيل دورو' },
+  texto: {
+    pt: 'O vinho do Porto faz-se parando a fermentação do mosto com aguardente de uva. A aguardente do Porto e a do Moscatel do Douro são certificadas pelo mesmo instituto, o IVDP.',
+    en: 'Port wine is made by stopping the fermentation of the must with grape spirit. The spirit for Port and for the Douro Moscatel is certified by the same institute, the IVDP.',
+    es: 'El vino de Oporto se hace parando la fermentación del mosto con aguardiente de uva. El aguardiente del Oporto y el del Moscatel del Duero los certifica el mismo instituto, el IVDP.',
+    fr: 'Le vin de Porto se fait en arrêtant la fermentation du moût avec de l’eau-de-vie de raisin. L’eau-de-vie du Porto et celle du Moscatel du Douro sont certifiées par le même institut, l’IVDP.',
+    de: 'Portwein entsteht, indem man die Gärung des Mostes mit Traubenbranntwein stoppt. Der Branntwein für den Portwein und für den Moscatel vom Douro wird vom selben Institut zertifiziert, dem IVDP.',
+    it: 'Il vino di Porto si fa fermando la fermentazione del mosto con acquavite di vino. L’acquavite del Porto e quella del Moscatel del Douro sono certificate dallo stesso istituto, l’IVDP.',
+    uk: 'Портвейн роблять, зупиняючи бродіння сусла винним спиртом. Спирт для портвейну й для Moscatel з Douro сертифікує той самий інститут, IVDP.',
+    ru: 'Портвейн делают, останавливая брожение сусла винным спиртом. Спирт для портвейна и для муската из Дору сертифицирует один и тот же институт, ИВДП.',
+    hi: 'पोर्ट वाइन तब बनती है जब अंगूर-रस के किण्वन को अंगूरी ब्रांडी से रोक दिया जाता है। पोर्ट की ब्रांडी और दोरु के मुश्कातेल की ब्रांडी, दोनों को एक ही संस्थान, आईवीडीपी, प्रमाणित करता है।',
+    ind: 'Anggur Porto dibuat dengan menghentikan fermentasi sari anggur memakai brendi anggur. Brendi untuk Porto dan untuk Moscatel Douro disertifikasi oleh lembaga yang sama, IVDP.',
+    ar: 'يصنع نبيذ بورتو بإيقاف تخمر العصير بعرق النبيذ. وعرق بورتو وعرق موسكاتيل دورو يصدق عليهما المعهد نفسه، IVDP.'
+  }
+});

@@ -250,3 +250,36 @@ dadosAcrescentar('capitulos', {
     de: 'Der Fluss hat noch viel zu erzählen, und unser Weg geht weiter.', it: 'Il fiume ha ancora molto da raccontare, e il nostro cammino continua.', uk: 'Річці ще є що розповісти, а наша дорога триває.', ru: 'Реке ещё есть что рассказать, и наш путь продолжается.', hi: 'नदी के पास अभी बहुत कुछ कहने को है, और हमारा रास्ता आगे जारी है।', ind: 'Sungai itu masih punya banyak cerita, dan perjalanan kita berlanjut.', ar: 'ما زال عند النهر الكثير ليحكيه، وطريقنا مستمر.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap24',
+  nivel: 24,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['porto_centro', 'porto_ponte', 'porto_aguardente'] }],
+  titulo: { pt: 'O Porto à beira-rio', en: 'Porto by the River', es: 'Oporto junto al río', fr: 'Porto au bord du fleuve', de: 'Porto am Fluss', it: 'Porto in riva al fiume', uk: 'Porto біля річки', ru: 'Порту у реки', hi: 'नदी किनारे पोर्टो', ind: 'Porto di Tepi Sungai', ar: 'بورتو على ضفة النهر' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias do Porto na Enciclopédia.',
+    en: 'Discover the 3 stories about Porto in the Encyclopedia.',
+    es: 'Descubre las 3 historias de Oporto en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires de Porto dans l’Encyclopédie.',
+    de: 'Entdecke die 3 Geschichten über Porto in der Enzyklopädie.',
+    it: 'Scopri le 3 storie di Porto nell’Enciclopedia.',
+    uk: 'Відкрий 3 історії про Porto в Енциклопедії.',
+    ru: 'Открой 3 истории Порту в Энциклопедии.',
+    hi: 'विश्वकोश में पोर्टो की 3 कहानियाँ खोजिए।',
+    ind: 'Temukan 3 kisah tentang Porto di Ensiklopedia.',
+    ar: 'اكتشاف 3 قصص عن بورتو في الموسوعة.'
+  },
+  conclusao: {
+    pt: 'O Porto tem ruas e pontes para contar, e o nosso caminho continua.',
+    en: 'Porto has streets and bridges with stories to tell, and our road goes on.',
+    es: 'Oporto tiene calles y puentes que contar, y nuestro camino continúa.',
+    fr: 'Porto a des rues et des ponts à raconter, et notre chemin continue.',
+    de: 'Porto hat Straßen und Brücken, die viel zu erzählen haben, und unser Weg geht weiter.',
+    it: 'Porto ha strade e ponti da raccontare, e il nostro cammino continua.',
+    uk: 'Porto має вулиці та мости, про які є що розповісти, а наша дорога триває.',
+    ru: 'У Порту есть улицы и мосты, о которых можно рассказать, и наш путь продолжается.',
+    hi: 'पोर्टो के पास सुनाने को गलियाँ और पुल हैं, और हमारा रास्ता आगे जारी है।',
+    ind: 'Porto punya jalan dan jembatan yang bisa bercerita, dan perjalanan kita berlanjut.',
+    ar: 'في بورتو شوارع وجسور تحكي، وطريقنا مستمر.'
+  }
+});

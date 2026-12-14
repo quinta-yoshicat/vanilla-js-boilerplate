@@ -79,3 +79,9 @@ dadosAcrescentar('niveis', {
   min: 17950,
   nome: { pt: 'Moscatel do Rabelo', en: 'Rabelo Moscatel', es: 'Moscatel del Rabelo', fr: 'Moscatel du Rabelo', de: 'Moscatel vom Rabelo', it: 'Moscatel del Rabelo', uk: 'Moscatel човна rabelo', ru: 'Мускат Рабелу', hi: 'राबेलु का मुश्कातेल', ind: 'Moscatel Rabelo', ar: 'موسكاتيل الرابيلو' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_24',
+  min: 19350,
+  nome: { pt: 'Moscatel do Porto', en: 'Porto Moscatel', es: 'Moscatel de Oporto', fr: 'Moscatel de Porto', de: 'Moscatel aus Porto', it: 'Moscatel di Porto', uk: 'Moscatel з Porto', ru: 'Мускат Порту', hi: 'पोर्टो का मुश्कातेल', ind: 'Moscatel dari Porto', ar: 'موسكاتيل بورتو' }
+});
