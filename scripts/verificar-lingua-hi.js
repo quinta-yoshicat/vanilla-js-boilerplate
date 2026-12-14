@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// O hindi (hi) é uma língua OPCIONAL e está DESLIGADA (constante única LINGUA_HI_ATIVA = false, em js/i18n.js). Partes 1 a 3 de 4.
-// a) desligada: o botão «🇮🇳 हिन्दी» (btn-lingua-hi, data-i18n="lingua.hi") nasce escondido e o ecrã esconde-o; o jogo recusa 'hi'
-//    (linguaDisponivel, setLanguage, selecionarLingua) e um save com 'hi' lê-se como português sem ser reposto; as outras línguas
-//    continuam a escolher-se e o ecrã Escolher Língua tem 12 botões, 11 visíveis. Numa cópia de js/ com a constante a true o hindi
-//    escolhe-se: <html lang="hi" dir="ltr">, localeAtual() hi-IN-u-nu-latn, datas com os dias e os meses em hindi, algarismos
-//    ocidentais e calendário gregoriano; t() devolve o texto tal como está (os nomes latinos não se isolam: o hindi é LTR).
+// O hindi (hi) é uma língua OPCIONAL e está LIGADA (constante única LINGUA_HI_ATIVA = true, em js/i18n.js). Partes 1 a 4 de 4.
+// a) ligada: o botão «🇮🇳 हिन्दी» (btn-lingua-hi, data-i18n="lingua.hi") nasce escondido no HTML e o ecrã mostra-o; o jogo aceita
+//    'hi' (linguaDisponivel, setLanguage, selecionarLingua), um save com 'hi' lê-se em hindi, <html lang="hi" dir="ltr">,
+//    localeAtual() hi-IN-u-nu-latn (dias e meses em hindi, algarismos ocidentais), t() devolve o texto tal como está (os nomes
+//    latinos não se isolam: o hindi é LTR); trocar para o árabe e voltar repõe dir="ltr"; as outras línguas continuam a escolher-se;
+//    o ecrã Escolher Língua tem 12 botões, todos visíveis. Numa cópia de js/ com a constante a false o hindi volta a esconder-se;
+//    sem TRANSLATIONS.hi continuaria recusado.
 // b) fonte: sem fonte Devanagari inventada (nenhum @font-face aponta para um ficheiro que não existe); :lang(hi) com a Nunito
 //    primeiro (letras latinas) e as fontes Devanagari do sistema ('Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif),
 //    letter-spacing 0 e entrelinha 1.6; as caixas de uma linha com overflow: hidden que mostram texto (o sinal do cartão da Quinta
@@ -16,7 +17,8 @@
 //    letra Devanagari), aspas só «», ortografia fixa (nukta, anusvara, chandrabindu), «आप» sem verbo com género, sem substantivo
 //    ou verbo concordado com {n}; termos fixos do glossário.
 // e) Proteger, capítulos, visitas (personagens, visitas e falas da bagaceira) e encomendas em hindi, com as chaves de pt.
-// f) Nada das partes 1 a 3 em falta onde há fr: só a Enciclopédia e as rimas (parte 4) ficam sem hi (HI_COMPLETO_VERBOSO=1 conta-as).
+// f) Nada em falta: todos os textos do jogo com fr (chaves, dados, festas, Estrada, Caderno, Enciclopédia, provas, rimas) e todos os
+//    objetos com pt e en têm hi (HI_COMPLETO_VERBOSO=1 conta-os).
 // g) Parte 2: as 8 festas (FESTAS_STRINGS.*.hi com a forma de pt: chaves, listas e opção certa, logo a seguir ao ru), o Caderno
 //    (15 páginas) e a Estrada (todos os textos com fr têm hi, logo a seguir ao ru): grafia, {marcadores}, algarismos e símbolos
 //    iguais a pt, danda onde pt acaba em ponto, palavras portuguesas das festas em Devanagari (कोंसुआदा, बोलु-रेइ, ज़ेरुपिगा…),
@@ -26,8 +28,12 @@
 //    hi em todos os textos com fr, logo a seguir ao ru; grafia, números e símbolos de pt, danda; palavras portuguesas em Devanagari
 //    (transcrição do glossário); termos ambíguos (reserva natural, Ordem, miradouro, lagar de azeite); níveis «X का मुश्कातेल»;
 //    Prova às cegas sem números, palavras de tempo, Fygmo nem nome de cor; o validador do jogo recusa o mesmo, e só em hi.
+// i) Parte 4: ENCYCLOPEDIA_ENTRIES.hi (34 entradas com os campos de pt; no jogo, as 94 em hindi, com as imagens de pt) e as 60 de
+//    dados/enciclopedia.js (grafia, números, símbolos, danda, transcrições e termos ambíguos do glossário); as 12 rimas escritas de
+//    raiz (forma de pt, 3 palavras hindis, a certa rima com o fim da linha1 e as erradas não); js/prova.js copia o hi; a secção
+//    5.8 do mestre/LIVRO.md, dados/LEIAME.md (LIGADO) e o glossário (Enciclopédia e rimas).
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-hi.js
-// JS_DIR=pasta  DADOS_DIR=pasta  INDEX_HTML=ficheiro  GLOSSARIO=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
+// JS_DIR=pasta  DADOS_DIR=pasta  INDEX_HTML=ficheiro  GLOSSARIO=ficheiro  LIVRO=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -39,6 +45,7 @@ const JS_DIR = process.env.JS_DIR || path.join(RAIZ, 'js');
 const DADOS_DIR = process.env.DADOS_DIR || path.join(RAIZ, 'dados');
 const INDEX_HTML = process.env.INDEX_HTML || path.join(RAIZ, 'index.html');
 const GLOSSARIO = process.env.GLOSSARIO || path.join(RAIZ, 'mestre', 'GLOSSARIO-HI.md');
+const LIVRO = process.env.LIVRO || path.join(RAIZ, 'mestre', 'LIVRO.md');
 let falhas = 0;
 function ok(cond, msg) { if (!cond) { falhas++; console.log('FALHA: ' + msg); } }
 
@@ -47,15 +54,15 @@ const jogo = abrirJogo({ jsDir: JS_DIR, dadosDir: DADOS_DIR, explorar: true, est
 const ev = jogo.ev;
 const TODAS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru', 'hi'];
 
-// ---------------------------------------------------------------- a) desligada
+// ---------------------------------------------------------------- a) ligada
 const ativa = ev('typeof LINGUA_HI_ATIVA === "undefined" ? undefined : LINGUA_HI_ATIVA');
 ok(typeof ativa === 'boolean', 'LINGUA_HI_ATIVA devia ser uma constante true/false');
-ok(ativa === false, 'o hindi tem de continuar DESLIGADO (LINGUA_HI_ATIVA = false): liga-se só na parte 4');
+ok(ativa === true, 'o hindi devia estar LIGADO (LINGUA_HI_ATIVA = true, parte 4)');
 const botao = html.match(/<button[^>]*id="btn-lingua-hi"[^>]*>([^<]*)<\/button>/);
 ok(botao !== null, 'o index.html devia ter o botão do hindi (btn-lingua-hi) no ecrã Escolher Língua');
-ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('hi'\)/.test(botao[0]) && /data-i18n="lingua\.hi"/.test(botao[0]) && botao[1] === '🇮🇳 हिन्दी', 'o botão do hindi nasce escondido (hidden), chama selecionarLingua(\'hi\'), tem data-i18n="lingua.hi" e diz «🇮🇳 हिन्दी», como os outros');
+ok(botao && /\shidden[\s>=]/.test(botao[0]) && /selecionarLingua\('hi'\)/.test(botao[0]) && /data-i18n="lingua\.hi"/.test(botao[0]) && botao[1] === '🇮🇳 हिन्दी', 'o botão do hindi nasce escondido no HTML (hidden, como os outros opcionais; o ecrã mostra-o), chama selecionarLingua(\'hi\'), tem data-i18n="lingua.hi" e diz «🇮🇳 हिन्दी», como os outros');
 ok(botao && !/\sdir=/.test(botao[0]), 'o botão do hindi não leva dir (o hindi é LTR)');
-ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e o hi, escondido)');
+ok((html.match(/selecionarLingua\('/g) || []).length === 12, 'o ecrã Escolher Língua devia ter 12 botões de língua (pt, ptbr, en, es, fr, de, it, uk, ind, ar, ru e hi)');
 ok(ev(JSON.stringify(TODAS) + '.every(function (l) { return TRANSLATIONS[l]["lingua.hi"] === "🇮🇳 हिन्दी"; })'), 'lingua.hi devia existir, igual, em todos os blocos completos (' + TODAS.join(', ') + ')');
 ok(ev('HTML_LANG_DO_IDIOMA.hi') === 'hi', 'HTML_LANG_DO_IDIOMA.hi devia ser «hi»');
 ok(ev('LOCALE_DO_IDIOMA.hi') === 'hi-IN-u-nu-latn', 'o locale das datas em hindi devia ser hi-IN-u-nu-latn (algarismos ocidentais, calendário gregoriano)');
@@ -75,62 +82,61 @@ ok(ev('RTL_LINGUAS.indexOf("hi")') === -1 && ev('direcaoDaLingua("hi")') === 'lt
   ok(r.meses && r.meses.join(' ') === 'जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर', 'os 12 meses deviam sair em hindi, pela ordem: ' + (r.meses || []).join(' '));
   ok(r.curta === 'शनिवार, 10/10', 'o prazo das encomendas (dia da semana e dia/mês) devia sair «शनिवार, 10/10» (saiu ' + r.curta + ')');
 })();
-if (ativa === false) {
-  ok(ev('linguaDisponivel("hi")') === false, 'com LINGUA_HI_ATIVA a false o hindi não devia estar disponível');
-  ok(ev('currentLang') === 'pt', 'um save com lang "hi" devia ler-se como português enquanto o hindi está desligado');
-  ok(ev('state.lang') === 'hi', 'o save com "hi" não devia ser reposto (state.lang continua "hi")');
-  ev('document.getElementById("btn-lingua-hi").hidden = false; renderLinguaScreen()');
-  ok(ev('document.getElementById("btn-lingua-hi").hidden') === true, 'o ecrã Escolher Língua devia esconder o botão do hindi');
-  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
-  ev('setLanguage("hi")');
-  ok(ev('currentLang') === 'pt' && ev('state.lang') === 'hi', 'setLanguage("hi") devia ser ignorado com o hindi desligado');
-  ev('selecionarLingua("hi")');
-  ok(ev('currentLang') === 'pt' && ev('__irPara') === null, 'selecionarLingua("hi") (também por parâmetro de endereço) devia ser ignorado');
-  ['en', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru', 'pt'].forEach(function (l) {
-    ev('setLanguage("' + l + '")');
-    ok(ev('currentLang') === l, 'a língua ' + l + ' continua a escolher-se');
+if (ativa === true) {
+  ok(ev('linguaDisponivel("hi")') === true, 'com LINGUA_HI_ATIVA a true o hindi devia estar disponível');
+  ok(ev('currentLang') === 'hi' && ev('state.lang') === 'hi', 'um save com lang "hi" devia ler-se em hindi');
+  ev('document.documentElement = { lang: "", dir: "" }; applyTranslations()');
+  ok(ev('document.documentElement.lang') === 'hi' && ev('document.documentElement.dir') === 'ltr', 'em hindi: <html lang="hi" dir="ltr">');
+  ok(ev('localeAtual()') === 'hi-IN-u-nu-latn' && /शनिवार/.test(new Intl.DateTimeFormat(ev('localeAtual()'), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 9, 10)))), 'em hindi: localeAtual() é hi-IN-u-nu-latn e as datas saem em hindi («शनिवार»)');
+  // encomendas.js não corre no vm: corre-se a função do prazo, tal como está no ficheiro.
+  const fnDia = /function encomendaDiaTexto\(dia\) \{[\s\S]*?\n\}/.exec(fs.readFileSync(path.join(JS_DIR, 'encomendas.js'), 'utf8'));
+  const prazo = fnDia ? ev('(function () { ' + fnDia[0] + ' return encomendaDiaTexto("2026-10-10"); })()') : null;
+  ok(prazo === 'शनिवार, 10/10', 'em hindi: o prazo de uma encomenda sai «शनिवार, 10/10» (saiu ' + prazo + ')');
+  ['home.title', 'proteger.fala.fygmo2Ganha', 'lagar.assaltoDesc'].forEach(function (k) {
+    ok(ev('t(' + JSON.stringify(k) + ')') === ev('TRANSLATIONS.hi[' + JSON.stringify(k) + ']'), 'em hindi: t("' + k + '") dá o texto hindi sem mexer em nada (os nomes latinos só se isolam em árabe)');
   });
-  // Com as constantes de agora o ecrã mostra 11 botões (o do hindi escondido).
+  ok(!/[⁦-⁩]/.test(ev('t("proteger.fala.fygmo2Ganha")')), 'em hindi não se metem FSI/PDI à volta de YoshiCat/Fygmo II');
+  ev('document.getElementById("btn-lingua-hi").hidden = true; renderLinguaScreen()');
+  ok(ev('document.getElementById("btn-lingua-hi").hidden') === false, 'o ecrã Escolher Língua devia mostrar o botão do hindi');
+  ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
+  ev('setLanguage("ar"); applyTranslations()');
+  ok(ev('currentLang') === 'ar' && ev('document.documentElement.dir') === 'rtl', 'do hindi para o árabe: dir="rtl"');
+  ev('selecionarLingua("hi"); applyTranslations()');
+  ok(ev('currentLang') === 'hi' && ev('state.lang') === 'hi' && ev('document.documentElement.lang') === 'hi' && ev('document.documentElement.dir') === 'ltr' && ev('__irPara') !== null, 'selecionarLingua("hi") escolhe o hindi e volta a pôr <html lang="hi" dir="ltr">');
+  ['en', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru', 'ptbr', 'pt', 'hi'].forEach(function (l) {
+    ev('setLanguage("' + l + '"); applyTranslations()');
+    ok(ev('currentLang') === l && ev('document.documentElement.dir') === (l === 'ar' ? 'rtl' : 'ltr'), 'a língua ' + l + ' escolhe-se, com a direção certa');
+  });
+  ok(ev('document.documentElement.lang') === 'hi', 'de volta ao hindi: <html lang="hi">');
+  // Com as constantes de agora o ecrã mostra os 12 botões.
   const g = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
   const opcionais = ['ptbr', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru', 'hi'];
   opcionais.forEach(function (l) { g.ev('document.getElementById("btn-lingua-' + l + '").hidden = true'); });
   g.ev('renderLinguaScreen()');
   const visiveisOpc = opcionais.filter(function (l) { return g.ev('document.getElementById("btn-lingua-' + l + '").hidden') === false; });
   const fixos = (html.match(/<button[^>]*selecionarLingua\('[a-z]+'\)[^>]*>/g) || []).filter(function (b) { return !/\shidden[\s>=]/.test(b); }).length;
-  ok(fixos + visiveisOpc.length === 11 && visiveisOpc.indexOf('hi') === -1, 'o ecrã Escolher Língua devia mostrar 11 botões, sem o do hindi (visíveis: ' + (fixos + visiveisOpc.length) + ')');
+  ok(fixos + visiveisOpc.length === 12 && visiveisOpc.length === opcionais.length, 'o ecrã Escolher Língua devia mostrar os 12 botões, com o do hindi (visíveis: ' + (fixos + visiveisOpc.length) + ')');
 }
-// Numa cópia de js/ com a constante a true: o hindi escolhe-se (lang hi, ltr, hi-IN-u-nu-latn); sem TRANSLATIONS.hi continuaria recusado.
+// Numa cópia de js/ com a constante a false: o hindi volta a esconder-se; sem TRANSLATIONS.hi também seria recusado.
 (function () {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hi-js-'));
   try {
     fs.readdirSync(JS_DIR).forEach(function (f) {
       if (!/\.js$/.test(f)) return;
       let s = fs.readFileSync(path.join(JS_DIR, f), 'utf8');
-      if (f === 'i18n.js') s = s.replace(/const LINGUA_HI_ATIVA = (false|true);/, 'const LINGUA_HI_ATIVA = true;');
+      if (f === 'i18n.js') s = s.replace(/const LINGUA_HI_ATIVA = (false|true);/, 'const LINGUA_HI_ATIVA = false;');
       fs.writeFileSync(path.join(dir, f), s);
     });
     const g = abrirJogo({ jsDir: dir, estadoGuardado: JSON.stringify({ lang: 'hi' }) });
-    g.ev('document.documentElement = { lang: "", dir: "" }; applyTranslations()');
-    ok(g.ev('currentLang') === 'hi' && g.ev('document.documentElement.lang') === 'hi' && g.ev('document.documentElement.dir') === 'ltr', 'ligado (cópia): um save com «hi» lê-se em hindi, com <html lang="hi" dir="ltr">');
-    ok(g.ev('localeAtual()') === 'hi-IN-u-nu-latn', 'ligado (cópia): localeAtual() é hi-IN-u-nu-latn');
-    ok(/शनिवार/.test(new Intl.DateTimeFormat(g.ev('localeAtual()'), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 9, 10)))), 'ligado (cópia): as datas saem em hindi («शनिवार»)');
-    // encomendas.js não corre no vm: corre-se a função do prazo, tal como está no ficheiro, com o jogo ligado.
-    const fnDia = /function encomendaDiaTexto\(dia\) \{[\s\S]*?\n\}/.exec(fs.readFileSync(path.join(dir, 'encomendas.js'), 'utf8'));
-    const prazo = fnDia ? g.ev('(function () { ' + fnDia[0] + ' return encomendaDiaTexto("2026-10-10"); })()') : null;
-    ok(prazo === 'शनिवार, 10/10', 'ligado (cópia): o prazo de uma encomenda sai «शनिवार, 10/10» (saiu ' + prazo + ')');
-    ['home.title', 'proteger.fala.fygmo2Ganha', 'lagar.assaltoDesc'].forEach(function (k) {
-      ok(g.ev('t(' + JSON.stringify(k) + ')') === g.ev('TRANSLATIONS.hi[' + JSON.stringify(k) + ']'), 'ligado (cópia): t("' + k + '") dá o texto hindi sem mexer em nada (os nomes latinos só se isolam em árabe)');
-    });
-    ok(!/[⁦-⁩]/.test(g.ev('t("proteger.fala.fygmo2Ganha")')), 'ligado (cópia): em hindi não se metem FSI/PDI à volta de YoshiCat/Fygmo II');
+    ok(g.ev('linguaDisponivel("hi")') === false && g.ev('currentLang') === 'pt' && g.ev('state.lang') === 'hi', 'desligado (cópia): um save com «hi» lê-se como português, sem ser reposto');
+    g.ev('document.getElementById("btn-lingua-hi").hidden = false; renderLinguaScreen()');
+    ok(g.ev('document.getElementById("btn-lingua-hi").hidden') === true, 'desligado (cópia): o ecrã esconde o botão do hindi');
     g.ev('var __irPara = null; function showMessage() {} function goTo(s) { __irPara = s; }');
-    g.ev('document.getElementById("btn-lingua-hi").hidden = true; renderLinguaScreen()');
-    ok(g.ev('document.getElementById("btn-lingua-hi").hidden') === false, 'ligado (cópia): o ecrã Escolher Língua mostra o botão do hindi');
-    g.ev('selecionarLingua("en")');
-    ok(g.ev('currentLang') === 'en', 'ligado (cópia): troca-se do hindi para outra língua');
     g.ev('selecionarLingua("hi")');
-    ok(g.ev('currentLang') === 'hi' && g.ev('__irPara') === 'home', 'ligado (cópia): escolher «हिन्दी» muda a língua e volta ao início');
-    g.ev('delete TRANSLATIONS.hi');
-    ok(g.ev('linguaDisponivel("hi")') === false, 'ligado mas sem TRANSLATIONS.hi: o hindi continuaria recusado');
+    ok(g.ev('currentLang') === 'pt' && g.ev('__irPara') === null, 'desligado (cópia): selecionarLingua("hi") é ignorado');
+    const h = abrirJogo({ jsDir: JS_DIR, estadoGuardado: JSON.stringify({ lang: 'pt' }) });
+    h.ev('delete TRANSLATIONS.hi');
+    ok(h.ev('linguaDisponivel("hi")') === false, 'ligado mas sem TRANSLATIONS.hi: o hindi seria recusado');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -201,7 +207,7 @@ const DEV = '\\u0900-\\u0963\\u0966-\\u097F'; // as letras e os sinais, sem o da
 const palavraHi = function (re) { return new RegExp('(?:^|[^' + DEV + '])(?:' + re + ')(?![' + DEV + '])'); };
 // Latim permitido: os nomes que ficam em letras latinas e os poucos termos técnicos (Telegram, state.js, yc_state_*, /apagar).
 // (Parte 2: os séculos em romano, como em pt, e a assinatura «F. और F2» da carta do Caderno. Parte 3: mais séculos e a sigla DOP.)
-const LATIM_OK = ['YoshiCat', 'Fygmo', 'II', 'Chizo', 'Telegram', 'state.js', 'yc_state_', 'apagar', 'XVI', 'XIX', 'XX', 'F', 'XII', 'XV', 'XVII', 'DOP'];
+const LATIM_OK = ['YoshiCat', 'Fygmo', 'II', 'Chizo', 'Telegram', 'state.js', 'yc_state_', 'apagar', 'XVI', 'XIX', 'XX', 'F', 'XII', 'XV', 'XVII', 'DOP', 'VI', 'XIII', 'XIV', 'DOC'];
 // Género dirigido ao jogador: «आप» (sozinho, sem pospositiva colada) seguido, na mesma oração, de um verbo que concorda com o sujeito.
 const VERBO_COM_GENERO = new RegExp('(?:[' + DEV + ']*(?:ते|ती|ता)\\s+(?:हैं|थे|थीं|हो)|[' + DEV + ']*(?:ेंगे|ेंगी|ँगे|ँगी|ोगे|ोगी|ेगा|ेगी)|(?:रहे|रही|चुके|चुकी|सकते|सकती|गए|गई|गये|गयी|आए|आई|हुए|हुई|पाए|पाई|लिए|ली|दिए|दी))(?![' + DEV + '])');
 function generoComAap(x) {
@@ -210,12 +216,12 @@ function generoComAap(x) {
   const partes = String(x).split(/[।?!,:;—]/);
   return partes.some(function (p) { const m = re.exec(p); return m !== null && VERBO_COM_GENERO.test(p.slice(m.index + m[0].length)); });
 }
-const TU = palavraHi('तुम|तुम्हारा|तुम्हारी|तुम्हारे|तुम्हें|तुमसे|तू|तेरा|तेरी|तेरे|तुझे');
+const TU = palavraHi('तुम|तुमने|तुमको|तुम्हारा|तुम्हारी|तुम्हारे|तुम्हें|तुमसे|तू|तूने|तेरा|तेरी|तेरे|तुझे|तुझसे');
 const TU_PERMITIDO = /^(ronda\.pedido|ronda\.saiu)$/; // o YoshiCat fala com o Chizo
 // Substantivos e verbos concordados com {n}: recusados colados a um {marcador} de número (os de nome, cor, dia, tempo… não contam).
 const CONCORDADO = new RegExp('\\{(?!nome\\}|bem\\}|bens\\}|cor\\}|dia\\}|tempo\\}|lista\\}|ficha\\}|hora\\}|palavra\\}|pedido\\})[a-z]+\\}\\s+(?:(?:बोतल|बूँद|मुहर|प्रविष्टि|कहानी|पंक्ति|पन्ना|पन्ने|दिन|घंट|बार|ऑर्डर)[' + DEV + ']*|[' + DEV + ']*(?:ों|ें|ियाँ|ाएँ|एँ|ियों))(?![' + DEV + '])');
 // Ortografia fixa: as grafias que o glossário recusa.
-const GRAFIA_ERRADA = palavraHi('फार्म|ज्यादा|खास|खाली|खर्च|इंतजार|दरवाजा|दरवाजे|दरवाजों|फसल|कदम|कदमों|किला|गलत|बाग|जरूरत|ताकत|कीमती|पहुंच[' + DEV + ']*|बूंद[' + DEV + ']*|तांबई|ताम्बई|सूंघ[' + DEV + ']*|यहां|वहां|कहां|हां|आंगन|अंगूर-बाग|गये|गयी|लिये|दिये|चाहिये|कम्पोस्ट|डॉ\\.|मोस्कातेल|मस्कट|मस्कटेल|मुस्कातेल');
+const GRAFIA_ERRADA = palavraHi('फार्म|ज्यादा|खास|खाली|खर्च|इंतजार|दरवाजा|दरवाजे|दरवाजों|फसल|कदम|कदमों|किला|गलत|बाग|जरूरत|ताकत|कीमती|पहुंच[' + DEV + ']*|बूंद[' + DEV + ']*|तांबई|ताम्बई|सूंघ[' + DEV + ']*|यहां|वहां|कहां|हां|आंगन|अंगूर-बाग|गये|गयी|लिये|दिये|चाहिये|कम्पोस्ट|डॉ\\.|मोस्कातेल|मस्कट|मस्कटेल|मुस्कातेल|खुशबू|खुश|कटलफिश|डॉल्फिन|तहखाना|तहखाने|गुजर[' + DEV + ']*|नजर|जोर|जमीन|बाजार|तरबूज|पकौडा|फ़िर');
 const MEIA_NASAL = /[ङञ]्|ण्[टठडढ]|न्[तथदध]|म्[पफबभ]/;
 function grafia(rotulo, x, chave) {
   ok(typeof x === 'string' && x.trim() !== '', rotulo + ' em hi devia ser um texto não vazio');
@@ -356,7 +362,7 @@ function constDe(ficheiro, nome) {
   const fnProva = /function provaNomeHenrique\(\) \{[\s\S]*?\n\}/.exec(srcProva);
   if (fnProva && hi) ok(vm.runInNewContext(fnProva[0] + '; provaNomeHenrique()', { t: function (k) { return hi[k]; } }) === 'डॉक्टर एनरीक', 'na prova o nome do Dr. Henrique em hi é «डॉक्टर एनरीक»');
 
-  // ---------------------------------------------------------------- f) nada das partes 1 a 3 em falta onde há fr
+  // ---------------------------------------------------------------- f) nada em falta onde há fr
   const chavesFr = ev('Object.keys(TRANSLATIONS.fr)'), chavesHi = new Set(ev('Object.keys(TRANSLATIONS.hi || {})'));
   const semHi = chavesFr.filter(function (k) { return !chavesHi.has(k); });
   ok(semHi.length === 0, 'chaves de i18n com fr e sem hi: ' + semHi.slice(0, 8).join(', ') + (semHi.length > 8 ? ' … (' + semHi.length + ')' : ''));
@@ -364,12 +370,13 @@ function constDe(ficheiro, nome) {
   fs.readdirSync(JS_DIR).forEach(function (f) { if (/\.js$/.test(f)) (fs.readFileSync(path.join(JS_DIR, f), 'utf8').match(/^(?:const|let|var) [A-Z][A-Z0-9_]+(?= =)/gm) || []).forEach(function (m) { nomesConst.push(m.split(' ')[1]); }); });
   const completo = JSON.parse(ev('(function (nomes) { const faltas = [], vistos = new Set(); let nos = 0; function achatar(o, p, r) { if (o && typeof o === "object") Object.keys(o).forEach(function (k) { achatar(o[k], p + "." + k, r); }); else r.push(p); return r; } function andar(o, p, d) { if (!o || typeof o !== "object" || vistos.has(o) || d > 12) return; vistos.add(o); if (Object.prototype.hasOwnProperty.call(o, "fr") && (typeof o.fr === "string" || typeof o.fr === "object")) { nos++; if (o.hi === undefined) faltas.push(p + " (sem hi)"); else { const a = achatar(o.fr, "", []), b = new Set(achatar(o.hi, "", [])); a.forEach(function (k) { if (!b.has(k)) faltas.push(p + k + " (hi não tem a chave)"); }); } } Object.keys(o).forEach(function (k) { if (k !== "hi") andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let v; try { v = eval(n); } catch (e) { return; } andar(v, n, 0); }); return JSON.stringify({ nos: nos, faltas: faltas }); })(' + JSON.stringify(nomesConst) + ')'));
   ok(completo.nos >= 200, 'a verificação de textos em falta devia percorrer pelo menos 200 textos com fr (percorreu ' + completo.nos + ')');
-  // Partes 1 a 3: tudo o que tem fr tem hi, menos a Enciclopédia e as rimas (parte 4).
-  const faltasParte1 = completo.faltas.filter(function (f) { return !/^(ENCYCLOPEDIA_ENTRIES|RIMAS)[. ]/.test(f); });
-  // As encomendas não correm no vm: confere-se à parte (já acima) que cada fala tem hi.
-  ok(faltasParte1.length === 0, 'textos das partes 1 a 3 com fr e sem hi: ' + faltasParte1.slice(0, 8).join('; '));
+  // Tudo o que tem fr tem hi (também a Enciclopédia e as rimas). As encomendas não correm no vm: confere-se à parte (já acima).
+  ok(completo.faltas.length === 0, 'textos com fr e sem hi: ' + completo.faltas.slice(0, 8).join('; '));
+  // E todos os objetos com pt e en (os textos que nem o fr tem) têm hi.
+  const semHiPtEn = JSON.parse(ev('(function (nomes) { const f = [], v = new Set(); function andar(o, p, d) { if (!o || typeof o !== "object" || v.has(o) || d > 12) return; v.add(o); if (o.pt !== undefined && o.en !== undefined && o.hi === undefined) f.push(p); Object.keys(o).forEach(function (k) { andar(o[k], p + "." + k, d + 1); }); } nomes.forEach(function (n) { let x; try { x = eval(n); } catch (e) { return; } andar(x, n, 0); }); return JSON.stringify(f); })(' + JSON.stringify(nomesConst) + ')'));
+  ok(semHiPtEn.length === 0, 'objetos com pt e en e sem hi: ' + semHiPtEn.slice(0, 8).join('; '));
   if (process.env.HI_COMPLETO_VERBOSO) {
-    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', hi: ' + chavesHi.size + '; sem hi (parte 4): ' + completo.faltas.length);
+    console.log('Textos com fr verificados: ' + completo.nos + '; chaves de i18n fr: ' + chavesFr.length + ', hi: ' + chavesHi.size + '; sem hi: ' + completo.faltas.length);
     const grupos = {};
     completo.faltas.forEach(function (f) { const g = f.split('.')[0]; grupos[g] = (grupos[g] || 0) + 1; });
     console.log(JSON.stringify(grupos));
@@ -481,7 +488,7 @@ function constDe(ficheiro, nome) {
 
 // ---------------------------------------------------------------- h) parte 3: dados/ (sem a Enciclopédia nem as rimas, que são a parte 4)
 (function () {
-  const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'objetivos', 'palavras', 'provas'];
+  const TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'objetivos', 'palavras', 'provas', 'enciclopedia']; // a Enciclopédia de dados/ é da parte 4
   const DADOS = {};
   TIPOS.forEach(function (tipo) {
     const lista = [];
@@ -503,6 +510,8 @@ function constDe(ficheiro, nome) {
   const TRANSCR = { 'marnoto': 'मार्नोतु', 'redura': 'रेदुरा', 'desb[óo]ia': 'देज़बोया', 'entrecasco': 'एंत्रेकाश्कु', 'maquia': 'माकिया', 'alvará régio': 'आलवारा रेज़िउ', 'pousada': 'पोज़ादा', 'Assobiador': 'असुबियादोर', 'Águas de Moura': 'आगुआश दि मोरा', 'Bocage': 'बुकाज़', 'Favaios': 'फ़ावाइउश', 'Douro': 'दोरु', 'rabelo': 'राबेलु', 'Arrábida': 'अराबिदा', 'Sado': 'सादु', 'Setúbal': 'सेतुबाल', 'Azeitão': 'अज़ेइताउँ', 'Sesimbra': 'सेज़िंब्रा', 'Palmela': 'पालमेला', 'Comporta': 'कोंपोर्ता', 'Tróia': 'त्रोया', 'Moscatel Roxo': 'मुश्कातेल रोशु', 'Moscatel de Alexandria': 'मुश्कातेल दि अलेशांद्रिया', 'Moscatel Galego Branco': 'मुश्कातेल गालेगु ब्रांकु', 'Castelão': 'काश्तेलाउँ', 'São Martinho': 'साउँ मार्तिन्यु', 'Moscatel': 'मुश्कातेल', 'Hermenegildo Capelo': 'एरमेनेज़िल्दु कापेलु', 'Roberto Ivens': 'रोबर्तु ईवेंश', 'Manuel Maria Barbosa du Bocage': 'मानुएल मरीया बारबोज़ा दु बुकाज़' };
   const simbPt = function (x) { return simb(String(x).replace(/"([^"]*)"/g, '«$1»')); };
   const numeros = function (x) { return (String(x).match(/\d+/g) || []).sort().join(','); };
+  // Uma palavra portuguesa inteira (não «usado» por «Sado»); com maiúscula é um nome e só conta com maiúscula («Comporta», não a comporta).
+  const palavraPt = function (w) { return new RegExp('(?<![A-Za-zÀ-ÿ])(?:' + w + ')(?![A-Za-zÀ-ÿ])', /^[A-ZÁÉ]/.test(w) ? '' : 'i'); };
   const semAcento = function (x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   const textos = [];
   const andar = function (rotulo, no) {
@@ -525,13 +534,13 @@ function constDe(ficheiro, nome) {
     ok(simb(o.hi) === simbPt(o.pt), r + ' em hi devia ter os mesmos símbolos que pt (— … « » % e emojis só onde pt os tem): ' + o.hi);
     if (/[^.]\.$/.test(o.pt.trim())) ok(/।$/.test(o.hi), r + ' em hi devia acabar com o danda «।» (pt acaba em ponto final): ' + o.hi);
     if (/\?$/.test(o.pt.trim())) ok(/\?$/.test(o.hi), r + ' em hi devia acabar com «?», como pt: ' + o.hi);
-    Object.keys(TRANSCR).forEach(function (w) { if (new RegExp(w, 'i').test(o.pt)) ok(o.hi.indexOf(TRANSCR[w]) !== -1, r + ' em hi: «' + w + '» transcreve-se «' + TRANSCR[w] + '»: ' + o.hi); });
+    Object.keys(TRANSCR).forEach(function (w) { if (palavraPt(w).test(o.pt)) ok(o.hi.indexOf(TRANSCR[w]) !== -1, r + ' em hi: «' + w + '» transcreve-se «' + TRANSCR[w] + '»: ' + o.hi); });
     // Em latim só os nomes (YoshiCat, Fygmo, Chizo), a sigla DOP e os séculos em numeração romana, como em pt («XII सदी»).
     (o.hi.match(/[A-Za-zÀ-ÿ]+/g) || []).forEach(function (w) {
-      ok(['YoshiCat', 'Fygmo', 'Chizo', 'DOP'].indexOf(w) !== -1 || (/^[IVXLC]+$/.test(w) && o.pt.indexOf(w) !== -1), r + ' em hi: «' + w + '» em latim (só YoshiCat, Fygmo, Chizo, DOP e os números romanos de pt): ' + o.hi);
+      ok(['YoshiCat', 'Fygmo', 'Chizo', 'DOP', 'DOC'].indexOf(w) !== -1 && o.pt.indexOf(w) !== -1 || (/^[IVXLC]+$/.test(w) && o.pt.indexOf(w) !== -1), r + ' em hi: «' + w + '» em latim (só YoshiCat, Fygmo, Chizo, DOP/DOC e os números romanos de pt): ' + o.hi);
     });
     (o.pt.match(/s[ée]culos? (X[XVI]*)/g) || []).forEach(function (m) { const n = m.split(' ')[1]; ok(o.hi.indexOf(n + ' ') !== -1 && /सदी/.test(o.hi), r + ' em hi devia dizer «' + n + ' सदी»: ' + o.hi); });
-    ['YoshiCat', 'Fygmo II', 'Chizo', 'DOP'].forEach(function (w) { if (o.pt.indexOf(w) !== -1) ok(o.hi.indexOf(w) !== -1, r + ' em hi devia dizer «' + w + '» (em latim, como pt)'); });
+    ['YoshiCat', 'Fygmo II', 'Chizo', 'DOP', 'DOC'].forEach(function (w) { if (o.pt.indexOf(w) !== -1) ok(o.hi.indexOf(w) !== -1, r + ' em hi devia dizer «' + w + '» (em latim, como pt)'); });
     // Termos ambíguos (glossário): «रिज़र्व» é a Reserva da Cave, a reserva natural é «संरक्षित क्षेत्र»; «ऑर्डर» é a encomenda, a Ordem
     // de Santiago é «धर्मसंघ»; o miradouro é «व्यूपॉइंट» («दर्शन» é o olhar para o sagrado); o lagar de azeite é «तेल-घानी» («लागार» é o do vinho).
     if (/Reserva (?:Natural|da Biosfera)/.test(o.pt)) ok(/संरक्षित क्षेत्र/.test(o.hi) && !/रिज़र्व/.test(o.hi), r + ' em hi: a reserva natural é «संरक्षित क्षेत्र» (nunca «रिज़र्व», que é a Reserva da Cave): ' + o.hi);
@@ -603,5 +612,98 @@ function constDe(ficheiro, nome) {
   ok(provaTeste(2, 'Fresh honey, साल.', 'en') === true, 'as palavras de tempo hindis só se recusam em hi (o en não é afetado)');
 })();
 
+// ---------------------------------------------------------------- i) parte 4: Enciclopédia, rimas, provas no ecrã, livro e glossário
+(function () {
+  // (As 60 entradas de dados/enciclopedia.js já passaram em h), com as regras dos dados; aqui as 34 de js/explorar.js e o jogo.)
+  const TRANSCR = { 'marnoto': 'मार्नोतु', 'maquia': 'माकिया', 'Sado': 'सादु', 'Setúbal': 'सेतुबाल', 'Azeitão': 'अज़ेइताउँ', 'Arrábida': 'अराबिदा', 'Palmela': 'पालमेला', 'Moscatel': 'मुश्कातेल', 'Castelão': 'काश्तेलाउँ', 'Douro': 'दोरु', 'Bocage': 'बुकाज़', 'São Martinho': 'साउँ मार्तिन्यु', 'Consoada': 'कोंसुआदा', 'Bolo-Rei': 'बोलु-रेइ', 'Jeropiga': 'ज़ेरुपिगा', 'Torna-Viagem': 'तोर्ना-वियाज़ाइँ', 'magusto': 'मागुश्तु', 'Entrudo': 'एंत्रुदु', 'caretos': 'कारेतुश', 'curtimenta': 'कुर्तिमेंता', 'eutipiose': 'यूटिपियोसिस', 'Trás-os-Montes': 'त्राज़-उश-मोंतिश' };
+  const palavraPt = function (w) { return new RegExp('(?<![A-Za-zÀ-ÿ])(?:' + w + ')(?![A-Za-zÀ-ÿ])', /^[A-ZÁÉ]/.test(w) ? '' : 'i'); };
+  const simbPt = function (x) { return simb(String(x).replace(/"([^"]*)"/g, '«$1»')); };
+  const numeros = function (x) { return (String(x).match(/\d+/g) || []).sort().join(','); };
+  const temDev = function (x) { return new RegExp('[' + DEV + ']').test(x); };
+  // A Enciclopédia de js/explorar.js: ENCYCLOPEDIA_ENTRIES.hi com as 34 entradas de pt, pela mesma ordem e com os mesmos campos.
+  const src = fs.readFileSync(path.join(JS_DIR, 'explorar.js'), 'utf8');
+  const lista = function (l) { const m = new RegExp('\n  ' + l + ': \\[\n([\\s\\S]*?)\n  \\]').exec(src); return m ? vm.runInNewContext('[' + m[1] + ']') : null; };
+  const encPt = lista('pt'), encHi = lista('hi');
+  ok(Array.isArray(encHi) && encHi.length === 34 && encPt.length === 34, 'js/explorar.js devia ter ENCYCLOPEDIA_ENTRIES.hi com as 34 entradas de pt');
+  ok(/\n  ru: \[[\s\S]*?\n  \],\n  hi: \[/.test(src), 'em js/explorar.js a lista hi vem logo a seguir à ru');
+  ok(/lingua === 'hi'/.test((/function encyclopediaMostrar[\s\S]*?\n\}/.exec(src) || [''])[0]) || /lingua === 'hi'/.test(src), 'js/explorar.js devia juntar a lista hi com a reserva em pt, como as outras línguas opcionais');
+  (encHi || []).forEach(function (e, i) {
+    const p = encPt[i] || {};
+    const campos = function (x) { const c = Object.assign({}, x); delete c.titulo; delete c.texto; return JSON.stringify(c); };
+    ok(campos(e) === campos(p), 'Enciclopédia ' + e.id + ' em hi: id, imagem, meses, estacao e manual iguais a pt (e pela mesma ordem)');
+    ['titulo', 'texto'].forEach(function (k) {
+      const x = e[k], xpt = p[k], r = 'Enciclopédia ' + e.id + '.' + k;
+      ok(typeof x === 'string' && x.trim() !== '' && x !== xpt && temDev(x), r + ' devia estar em hindi');
+      if (typeof x !== 'string') return;
+      grafia(r, x);
+      ok(numeros(x) === numeros(xpt), r + ' em hi: os números têm de ser os de pt (' + numeros(x) + ' ≠ ' + numeros(xpt) + ')');
+      ok(simb(x) === simbPt(xpt), r + ' em hi devia ter os mesmos símbolos que pt (— … « » % só onde pt os tem): ' + x);
+      if (/[^.]\.$/.test(xpt.trim())) ok(/।$/.test(x), r + ' em hi devia acabar com o danda «।» (pt acaba em ponto final): ' + x);
+      Object.keys(TRANSCR).forEach(function (w) { if (palavraPt(w).test(xpt)) ok(x.indexOf(TRANSCR[w]) !== -1, r + ' em hi: «' + w + '» diz-se «' + TRANSCR[w] + '»: ' + x); });
+      (x.match(/[A-Za-zÀ-ÿ]+/g) || []).forEach(function (w) {
+        ok(['YoshiCat', 'Fygmo', 'Chizo', 'DOP', 'DOC'].indexOf(w) !== -1 && xpt.indexOf(w) !== -1 || (/^[IVXLC]+$/.test(w) && xpt.indexOf(w) !== -1), r + ' em hi: «' + w + '» em latim (só YoshiCat, Fygmo, Chizo, DOP/DOC e os números romanos de pt): ' + x);
+      });
+      ['YoshiCat', 'Fygmo II', 'Chizo', 'DOP', 'DOC'].forEach(function (w) { if (xpt.indexOf(w) !== -1) ok(x.indexOf(w) !== -1, r + ' em hi devia dizer «' + w + '»'); });
+      // Termos ambíguos (glossário): os mesmos dos dados.
+      if (/Reserva (?:Natural|da Biosfera)/.test(xpt)) ok(/संरक्षित क्षेत्र/.test(x) && !/रिज़र्व/.test(x), r + ' em hi: a reserva natural é «संरक्षित क्षेत्र»: ' + x);
+      if (/Ordem de/.test(xpt)) ok(/धर्मसंघ/.test(x) && !/ऑर्डर/.test(x), r + ' em hi: a Ordem é «धर्मसंघ»: ' + x);
+      if (/lagar/i.test(xpt) && /azeit/i.test(xpt)) ok(/तेल-घानी/.test(x), r + ' em hi: o lagar de azeite é «तेल-घानी»: ' + x);
+      if (/aguardente/i.test(xpt)) ok(/ब्रांडी/.test(x), r + ' em hi: a aguardente é «ब्रांडी»: ' + x);
+    });
+  });
+  // No jogo: a Enciclopédia em hindi tem todas as entradas (as 94: as 34 do código e as 60 de dados/), sempre em hindi, com as imagens de pt.
+  const jogoEnc = JSON.parse(ev('JSON.stringify({ pt: ENCYCLOPEDIA_ENTRIES.pt, hi: ENCYCLOPEDIA_ENTRIES.hi || [] })'));
+  ok(jogoEnc.pt.length >= 94 && jogoEnc.hi.length === jogoEnc.pt.length && jogoEnc.hi.every(function (e, i) { return e.id === jogoEnc.pt[i].id && e.imagem === jogoEnc.pt[i].imagem && e.nivelMinimo === jogoEnc.pt[i].nivelMinimo; }), 'no jogo, ENCYCLOPEDIA_ENTRIES.hi devia ter as ' + jogoEnc.pt.length + ' entradas de pt, pela mesma ordem, com as mesmas imagens e níveis (tem ' + jogoEnc.hi.length + ')');
+  const emPt = jogoEnc.hi.filter(function (e) { return !temDev(e.titulo) || !temDev(e.texto); }).map(function (e) { return e.id; });
+  ok(emPt.length === 0, 'entradas da Enciclopédia em hi sem texto hindi: ' + emPt.join(', '));
+  ok(ev('encyclopediaEntriesDe("hi").length') === ev('encyclopediaEntriesDe("pt").length') && ev('encyclopediaEntriesDe("hi").every(function (e) { return /[\\u0900-\\u097F]/.test(e.texto); })'), 'encyclopediaEntriesDe("hi") devia dar as entradas de pt, em hindi');
+  // Rimas: as 12 com hi escrito de raiz, na forma de pt; a certa rima com o fim da linha1 e as erradas não.
+  const rimas = [];
+  vm.runInNewContext(fs.readFileSync(path.join(DADOS_DIR, 'rimas.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === 'rimas') rimas.push(e); } });
+  ok(rimas.length === 12 && rimas.every(function (r) { return r.hi && Object.keys(r).indexOf('hi') === Object.keys(r).indexOf('ru') + 1; }), 'as 12 rimas de dados/rimas.js devem ter hi, logo a seguir ao ru');
+  // Rima (aproximada): sem nukta, «ँ» = «ं», as vogais iniciais = as matras («ओर» rima com «भोर»); os 2 últimos sinais iguais.
+  const MATRA = { 'आ': 'ा', 'इ': 'ि', 'ई': 'ी', 'उ': 'ु', 'ऊ': 'ू', 'ए': 'े', 'ऐ': 'ै', 'ओ': 'ो', 'औ': 'ौ', 'ऑ': 'ॉ' };
+  const som = function (w) { return String(w).replace(/[^\u0900-\u0963\u0966-\u097F]/g, '').replace(/\u093C/g, '').replace(/ँ/g, 'ं').replace(/[आइईउऊएऐओऔऑ]/g, function (c) { return MATRA[c]; }).replace(/^अ/, '').slice(-2); };
+  const ultima = function (l) { const p = l.replace(new RegExp('[^' + DEV + ' ]', 'g'), ' ').trim().split(/\s+/); return p[p.length - 1]; };
+  rimas.forEach(function (r) {
+    const x = r.hi;
+    if (!x) return;
+    const rot = 'rima ' + r.id + ' em hi';
+    ok(typeof x.linha1 === 'string' && typeof x.linha2 === 'string' && x.linha1.indexOf('___') === -1 && x.linha2.split('___').length === 2 && /___$/.test(x.linha2), rot + ': linha1 sem «___» e linha2 a acabar no único «___»');
+    const pal = [x.certa].concat(x.erradas || []);
+    ok(Array.isArray(x.erradas) && x.erradas.length === 2 && pal.every(function (w) { return typeof w === 'string' && new RegExp('^[' + DEV + ']+$').test(w); }) && new Set(pal).size === 3, rot + ': 3 palavras hindis diferentes, uma só palavra cada');
+    grafia(rot + ' (linha1)', x.linha1);
+    grafia(rot + ' (linha2)', x.linha2.replace('___', x.certa));
+    pal.forEach(function (w) { grafia(rot + ' (palavra)', w); });
+    ok(temDev(x.linha1) && temDev(x.linha2), rot + ': as linhas deviam estar em hindi');
+    const fim = ultima(x.linha1);
+    ok(som(x.certa) === som(fim), rot + ': «' + x.certa + '» devia rimar com «' + fim + '»');
+    (x.erradas || []).forEach(function (w) { ok(som(w) !== som(fim), rot + ': a errada «' + w + '» não devia rimar com «' + fim + '»'); });
+    ok(!r.ru || x.linha1 !== r.ru.linha1, rot + ': escrita de raiz');
+    ['YoshiCat', 'Fygmo II', 'Chizo'].forEach(function (w) { if (r.pt.linha1.indexOf(w) !== -1 || r.pt.linha2.indexOf(w) !== -1) ok((x.linha1 + x.linha2).indexOf(w) !== -1, rot + ' devia dizer «' + w + '», como pt'); });
+  });
+  ok(ev('RIMAS.length === 12 && RIMAS.every(function (r) { return r.hi && r.hi.linha2.indexOf("___") !== -1; })'), 'no jogo, as 12 rimas (RIMAS) têm hi');
+  // A Prova às cegas mostra-se em hindi: js/prova.js copia o hi das descrições e das linhas de ensino.
+  ok(ev('provaTextoDaDescricao({ pt: "a", en: "b", es: "c", hi: "क" }).hi') === 'क', 'js/prova.js (provaTextoDaDescricao) devia copiar o hi');
+  ok(ev('(function () { const r = provaRondasDoDia("2026-10-10"); return r.length === 3 && r.every(function (x) { return /[\\u0900-\\u097F]/.test(x.descricao.texto.hi); }); })()'), 'as rondas da Prova às cegas de um dia trazem o texto em hi');
+  ok(ev('[1, 2, 3, 4].every(function (c) { return /^(युवा|सुनहरा|एंबर|ताँबई):/.test(PROVA_ENSINO[c].texto.hi); })'), 'as linhas que ensinam cada cor estão em hi no jogo («युवा:», «सुनहरा:», «एंबर:», «ताँबई:»)');
+  // Livro do Mestre, LEIAME e glossário.
+  const livro = fs.readFileSync(LIVRO, 'utf8');
+  const sec = (/\n5\.8 HINDI \(hi\)\n([\s\S]*?)\n\n/.exec(livro) || [])[1] || '';
+  ok(/já está ligado/.test(sec) && /não escrevas `hi` nas entradas novas/.test(sec) && /GLOSSARIO-HI\.md/.test(sec) && /«आप»/.test(sec) && /-इए/.test(sec) && /danda/.test(sec) && /nukta/.test(sec) && /ग्रैपा/.test(sec) && /Fygmo 2/.test(sec) && /बड़ा दिन/.test(sec) && /Rimas em hi/.test(sec) && /Provas às cegas em hi/.test(sec), 'mestre/LIVRO.md devia ter a secção 5.8 HINDI (hi): ligado, o Mestre não escreve hi, glossário, «आप» e «-इए», danda, nukta, nunca «ग्रैपा», «Fygmo 2» nem «बड़ा दिन», provas e rimas');
+  const leiame = fs.readFileSync(path.join(DADOS_DIR, 'LEIAME.md'), 'utf8');
+  ok(/\*\*hi \(hindi\) é opcional e está LIGADO\*\* \(`LINGUA_HI_ATIVA = true`/.test(leiame) && /\*\*12 rimas originais\*\* \(`rima_ronda_vinha`[^)]*`hi`\)/.test(leiame), 'dados/LEIAME.md devia dizer que o hi está LIGADO e que as 12 rimas têm hi');
+  const glos = fs.readFileSync(GLOSSARIO, 'utf8');
+  ok(/partes 1 a 4 de 4 \(língua LIGADA, `LINGUA_HI_ATIVA = true`/.test(glos), 'o glossário devia dizer que o hindi está nas partes 1 a 4 e LIGADO');
+  ok(/## Enciclopédia \(parte 4\)/.test(glos) && /## Rimas em hindi/.test(glos) && /### Termos ambíguos da Enciclopédia/.test(glos), 'o glossário devia ter as secções «Enciclopédia (parte 4)», «Termos ambíguos da Enciclopédia» e «Rimas em hindi»');
+  ['तोर्ना-वियाज़ाइँ', 'फ़ोर्टिफ़ाइड वाइन', 'अंगूरी ब्रांडी', 'त्राज़-उश-मोंतिश', 'कारेतुश', 'एंत्रुदु', 'मागुश्तु', 'कुर्तिमेंता', 'यूटिपियोसिस', 'तेर्रा फ़्रिया', 'लेंट', 'DOC'].forEach(function (w) { ok(glos.indexOf(w) !== -1, 'o glossário devia fixar o termo da parte 4 «' + w + '»'); });
+  // Os termos do glossário usados na Enciclopédia (código e dados) e o que nunca se diz.
+  const encDados = [];
+  vm.runInNewContext(fs.readFileSync(path.join(DADOS_DIR, 'enciclopedia.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === 'enciclopedia') encDados.push(e); } });
+  const tudo = JSON.stringify((encHi || []).concat(encDados.map(function (e) { return { titulo: e.titulo.hi, texto: e.texto.hi }; })));
+  ok(/तोर्ना-वियाज़ाइँ/.test(tudo) && /फ़ोर्टिफ़ाइड वाइन/.test(tudo) && /अंगूरी ब्रांडी/.test(tudo) && /तेर्रा फ़्रिया/.test(tudo), 'na Enciclopédia em hi: तोर्ना-वियाज़ाइँ, फ़ोर्टिफ़ाइड वाइन, अंगूरी ब्रांडी, तेर्रा फ़्रिया');
+  ok(!palavraHi('तेरा|उदार|मागी').test(tudo) && (tudo.match(/उपवास/g) || []).length === (tudo.match(/लेंट के उपवास/g) || []).length, 'na Enciclopédia em hi nunca «तेरा» (= teu), «उदार» nem «मागी», e «उपवास» só como «लेंट के उपवास» (glossário, termos ambíguos)');
+})();
+
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
-console.log('OK: o hindi (partes 1 a 3) está traduzido e ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_HI_ATIVA = ' + ativa + ').');
+console.log('OK: o hindi (partes 1 a 4) está traduzido e ' + (ativa ? 'ligado' : 'escondido') + ' (LINGUA_HI_ATIVA = ' + ativa + ').');

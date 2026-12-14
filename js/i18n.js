@@ -6929,7 +6929,7 @@ const TRANSLATIONS = {
     'lingua.confirmado': 'Язык изменён.'
   },
   hi: {
-    // Hindi (DESLIGADO: ver LINGUA_HI_ATIVA). Mesmas chaves e mesma ordem que pt; tratamento por «आप», sem formas com género
+    // Hindi (ligado: ver LINGUA_HI_ATIVA). Mesmas chaves e mesma ordem que pt; tratamento por «आप», sem formas com género
     // dirigidas ao jogador (passado com «ने», imperativo «-इए», impessoal). Glossário: mestre/GLOSSARIO-HI.md.
     'home.title': 'YoshiCat और मुश्कातेल फ़ार्म',
     'home.subtitle': 'अंगूर-बाग़ की रखवाली कीजिए। सबसे अच्छा मुश्कातेल बनाइए।',
@@ -7685,14 +7685,14 @@ const LINGUA_AR_ATIVA = true;
 // todas as letras russas, ё, ъ, ы e э incluídas).
 const LINGUA_RU_ATIVA = true;
 
-// Hindi (hi): língua OPCIONAL, ainda DESLIGADA (parte 1 de 4; liga-se só na parte 4). Com esta constante a false o botão
+// Hindi (hi): língua OPCIONAL, já ligada (à espera de revisão por quem fale hindi). Com esta constante a false o botão
 // «🇮🇳 हिन्दी» fica escondido e o jogo não aceita 'hi', nem por parâmetro de endereço (um save com state.lang = 'hi' lê-se como
 // português, sem ser reposto). Sem TRANSLATIONS.hi também não se aceitaria, mesmo com a constante a true. A reserva é sempre o
 // português (pt), chave a chave, nunca o inglês. TRANSLATIONS.hi tem as chaves de pt, pela mesma ordem; tratamento por «आप».
 // Escreve-se da esquerda para a direita (não está em RTL_LINGUAS) e os nomes latinos não se isolam. Datas em 'hi-IN-u-nu-latn'
 // (algarismos ocidentais, calendário gregoriano). Glossário: mestre/GLOSSARIO-HI.md. Ainda sem fonte Devanagari própria em
 // assets/fontes/: o :lang(hi) do index.html usa a Nunito nas letras latinas e as fontes Devanagari do sistema.
-const LINGUA_HI_ATIVA = false;
+const LINGUA_HI_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR, e ind (indonésio), que é id.
 const HTML_LANG_DO_IDIOMA = { ptbr: 'pt-BR', ind: 'id', ar: 'ar', ru: 'ru', hi: 'hi' };
