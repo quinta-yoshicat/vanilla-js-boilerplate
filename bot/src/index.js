@@ -6,7 +6,19 @@
 
 const MSG_ERRO = "Tive um problema, tenta daqui a pouco.";
 const MSG_AJUDA =
-  "Olá, guardião! 🐱🍇\nUsa /ligar para receber um aviso diário da Quinta e /parar para o desligar. /estado mostra como estão os avisos. /apagar remove o teu registo.";
+  "Olá, guardião! 🐱🍇\nUsa /ligar para receber um aviso diário da Quinta e /parar para o desligar. /estado mostra como estão os avisos. /apagar remove o teu registo. /privacidade explica o que guardo.";
+
+// Aviso de privacidade (/privacidade): só texto, não lê nem grava nada na base de dados.
+const MSG_PRIVACIDADE = [
+  "O que guardo: só o número desta conversa e o dia do último aviso, para te enviar um aviso por dia, por volta das 10h. Não guardo o teu nome nem as tuas mensagens.",
+  "Para quê: só para enviar os avisos que pediste.",
+  "Onde: numa base de dados da Cloudflare.",
+  "Quanto tempo: até escreveres /parar ou /apagar (ou bloqueares o bot); pode ficar numa cópia de segurança até 7 dias.",
+  "O progresso do jogo fica no teu telemóvel e na tua conta do Telegram, não no meu servidor.",
+  "Tens de ter 13 anos ou mais.",
+  "Dúvidas: yoshicatquintadomoscatel@gmail.com",
+  "Responsável: Yoshi_Cat.",
+].join("\n");
 
 // Textos do aviso diário: segunda-feira = 1.º ... domingo = 7.º.
 const TEXTOS_AVISO = [
@@ -234,7 +246,7 @@ async function tratarMensagem(env, mensagem) {
         .bind(chatId)
         .run();
       resposta =
-        "Feito! Os avisos ficaram ligados. Vais receber um aviso por dia, por volta das 10h. Para os desligar, usa /parar.";
+        "Feito! Os avisos ficaram ligados. Vais receber um aviso por dia, por volta das 10h. Para os desligar, usa /parar. Para saber o que guardo, escreve /privacidade.";
     } else if (comando === "/parar") {
       await env.DB.prepare("DELETE FROM utilizadores WHERE chat_id = ?").bind(chatId).run();
       resposta =
@@ -243,6 +255,9 @@ async function tratarMensagem(env, mensagem) {
       await env.DB.prepare("DELETE FROM utilizadores WHERE chat_id = ?").bind(chatId).run();
       resposta =
         "Feito! Apaguei o teu registo do nosso servidor. O progresso do jogo fica só no teu telemóvel e na tua conta do Telegram. Para receber avisos outra vez, usa /ligar.";
+    } else if (comando === "/privacidade") {
+      // Só texto: não lê nem grava nada.
+      resposta = MSG_PRIVACIDADE;
     } else if (comando === "/estado") {
       // Só lê; não grava nada.
       const linha = await env.DB.prepare(
