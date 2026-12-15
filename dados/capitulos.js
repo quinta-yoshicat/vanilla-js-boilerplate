@@ -283,3 +283,24 @@ dadosAcrescentar('capitulos', {
     ar: 'في بورتو شوارع وجسور تحكي، وطريقنا مستمر.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap25',
+  nivel: 25,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['verde_1908', 'verde_ramada', 'verde_alvarinho'] }],
+  titulo: { pt: 'O Minho Verde', en: 'The Green Minho', es: 'El Minho verde', fr: 'Le Minho vert', de: 'Das grüne Minho' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias do Vinho Verde na Enciclopédia.',
+    en: 'Discover the 3 stories about Vinho Verde in the Encyclopedia.',
+    es: 'Descubre las 3 historias del Vinho Verde en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires du Vinho Verde dans l’Encyclopédie.',
+    de: 'Entdecke die 3 Geschichten über den Vinho Verde in der Enzyklopädie.'
+  },
+  conclusao: {
+    pt: 'O verde do Minho ainda tem muito para contar, e o nosso caminho continua.',
+    en: 'The green of the Minho still has a lot to tell, and our road goes on.',
+    es: 'El verde del Minho todavía tiene mucho que contar, y nuestro camino continúa.',
+    fr: 'Le vert du Minho a encore beaucoup à raconter, et notre chemin continue.',
+    de: 'Das Grün des Minho hat noch viel zu erzählen, und unser Weg geht weiter.'
+  }
+});

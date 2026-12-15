@@ -85,3 +85,9 @@ dadosAcrescentar('niveis', {
   min: 19350,
   nome: { pt: 'Moscatel do Porto', en: 'Porto Moscatel', es: 'Moscatel de Oporto', fr: 'Moscatel de Porto', de: 'Moscatel aus Porto', it: 'Moscatel di Porto', uk: 'Moscatel з Porto', ru: 'Мускат Порту', hi: 'पोर्टो का मुश्कातेल', ind: 'Moscatel dari Porto', ar: 'موسكاتيل بورتو' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_25',
+  min: 20750,
+  nome: { pt: 'Moscatel do Vinho Verde', en: 'Vinho Verde Moscatel', es: 'Moscatel del Vinho Verde', fr: 'Moscatel du Vinho Verde', de: 'Moscatel vom Vinho Verde' }
+});

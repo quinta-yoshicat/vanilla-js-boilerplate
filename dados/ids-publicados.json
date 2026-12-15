@@ -20,7 +20,8 @@
     "nivel_21",
     "nivel_22",
     "nivel_23",
-    "nivel_24"
+    "nivel_24",
+    "nivel_25"
   ],
   "historias": [
     "historia_11",
@@ -36,7 +37,8 @@
     "historia_21",
     "historia_22",
     "historia_23",
-    "historia_24"
+    "historia_24",
+    "historia_25"
   ],
   "capitulos": [
     "cap11",
@@ -52,7 +54,8 @@
     "cap21",
     "cap22",
     "cap23",
-    "cap24"
+    "cap24",
+    "cap25"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -117,7 +120,10 @@
     "rabelo_regata",
     "porto_centro",
     "porto_ponte",
-    "porto_aguardente"
+    "porto_aguardente",
+    "verde_1908",
+    "verde_ramada",
+    "verde_alvarinho"
   ],
   "palavras": [
     "agua_ruca",
