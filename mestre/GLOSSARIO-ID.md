@@ -190,6 +190,18 @@ Nas provas às cegas nenhuma descrição diz o nome da cor: nem «muda» (cuidad
 
 Nas Palavras da Quinta a explicação não repete a palavra que o ecrã já mostra (só se o pt a disser), nem acrescenta «Dalam bahasa Indonesia: …» ou siglas entre parênteses que o pt não tem.
 
+### Nível 25 (Minho, Vinho Verde)
+Os termos do nível 25 («Moscatel do Minho»: `dados/niveis.js`, a `historia_25`, o `cap25` e as entradas `verde_1908`, `verde_ramada` e `verde_alvarinho`), tal como lá estão escritos.
+
+| Português | Indonésio | Nota |
+|---|---|---|
+| Minho | Minho | «Minho yang Hijau», «Hijaunya Minho» |
+| Vinho Verde / Vinhos Verdes | Vinho Verde / Vinhos Verdes | o vinho «Vinho Verde»; a região «Wilayah Vinhos Verdes», «subwilayah Vinhos Verdes» |
+| Monção e Melgaço | Monção e Melgaço | uma das «sembilan subwilayah» |
+| Alvarinho | Alvarinho | «tanah asal Alvarinho» |
+| ramada | ramada | «di sebuah ramada», «memanjat pohon dan ramada» |
+| Moscatel do Minho (nível 25) | Moscatel dari Minho | como «Moscatel dari Porto» (nível 24) |
+
 ## Ficam em português (sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
 Com a grafia de origem (maiúscula onde o português a usa; «jeropiga» em minúscula a meio da frase). Ficam também como estão as castas e vinhos: Moscatel Graúdo, Moscatel Roxo, Castelão, arroz carolino («beras carolino»). Podem levar uma explicação curta à volta («kue Bolo-Rei», «minuman jeropiga») quando a frase o pedir.

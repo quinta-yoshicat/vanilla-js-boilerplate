@@ -126,6 +126,18 @@ Tratamento do jogador por «ти». Aspas «». Apóstrofo ucraniano «’» (п
 | Santo António, São João, São Pedro | святий Антоній, святий Іван, святий Петро |
 | Magusto, Entrudo, caretos, curtimenta, pintor, Torna-Viagem, Santos Populares | ficam em latino (o pt usa-os) |
 
+### Nível 25 (Minho, Vinho Verde)
+Os termos do nível 25 («Moscatel do Minho»: `dados/niveis.js`, a `historia_25`, o `cap25` e as entradas `verde_1908`, `verde_ramada` e `verde_alvarinho`), tal como lá estão escritos.
+
+| Português | Ucraniano | Nota |
+|---|---|---|
+| Minho | Minho | em latino, sem declinação («Зелений Minho», «Зелень Minho») |
+| Vinho Verde / Vinhos Verdes | Vinho Verde / Vinhos Verdes | em latino, sem declinação: o vinho «Vinho Verde»; a região «Регіон Vinhos Verdes», «субрегіонів Vinhos Verdes» |
+| Monção e Melgaço | Monção e Melgaço | em latino; субрегіон, masculino («є одним із дев’яти субрегіонів», «Оточений горами») |
+| Alvarinho | Alvarinho | em latino («батьківщина Alvarinho») |
+| ramada / ramadas | ramada / ramadas | em latino, sem declinação («на ramada», «на ramadas») |
+| Moscatel do Minho (nível 25) | Moscatel з Minho | como «Moscatel з Porto» (nível 24) |
+
 ## Ficam em português (escritos em latino, sem tradução)
 Consoada, Bolo-Rei, Folar, Manjerico, Sardinhada, Arraial, Janeiras, Jeropiga, rabanadas, filhós, água-pé.
 Nos dados (Enciclopédia, palavras, visitas): marnoto, redura, desbóia, entrecasco, maquia, alvará régio, pousada, Assobiador, só onde o texto pt também os tem. Nas Palavras da Quinta o ecrã já mostra a palavra: a explicação uk não a repete no fim (nem «Українською: …»).

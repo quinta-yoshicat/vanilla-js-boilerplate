@@ -217,6 +217,18 @@ Decididos na parte 4 (fixos também para a Enciclopédia, na parte 5).
 | Palavras da Quinta (`dados/palavras.js`) | — | o ecrã mostra a palavra portuguesa; a explicação árabe não a repete nem repete o seu termo deste glossário (só se o pt também o usar) |
 | Provas: linhas que ensinam | «فتي: …»، «ذهبي: …»، «كهرماني: …»، «نحاسي: …» | começam pelo nome da cor, como no pt («Jovem: …») |
 
+### Nível 25 (Minho, Vinho Verde)
+Os termos do nível 25 («Moscatel do Minho»: `dados/niveis.js`, a `historia_25`, o `cap25` e as entradas `verde_1908`, `verde_ramada` e `verde_alvarinho`), tal como lá estão escritos.
+
+| Português | Árabe | Nota |
+|---|---|---|
+| Minho | مينيو | «مينيو الأخضر»، «خضرة مينيو» |
+| Vinho Verde / Vinhos Verdes | فينيو فيردي | o vinho e a região: «منطقة فينيو فيردي»، «لفينيو فيردي» |
+| Monção e Melgaço | مونساو إي ميلغاسو | feminino («واحدة من المناطق الفرعية التسع») |
+| Alvarinho | ألفارينيو | com artigo na frase: «أرض الألفارينيو» |
+| ramada / ramadas | رامادا / الرامادات | «على رامادا»، «والرامادات» |
+| Moscatel do Minho (nível 25) | موسكاتيل مينيو | sem «من», como «موسكاتيل بورتو» (nível 24) |
+
 ## Provas às cegas: cores e palavras proibidas
 **Os 4 nomes de cor (fixos):** Jovem **فتي**, Dourado **ذهبي**, Âmbar **كهرماني**, Cobre **نحاسي**. O jogo e os testes reconhecem-nos assim (`DADOS_PROVA_CORES[c].ar` em `js/dados.js`):
 - cor 1: «فتي» como palavra (também «الفتي»، «فتية»، com و ف ب ل ك ال لل antes): não apanha «فتيل»;
