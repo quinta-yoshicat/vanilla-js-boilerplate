@@ -51,7 +51,7 @@ Forma de cada tipo (os textos são sempre `{ pt, en, es }`):
 
 ## Rimas (`dados/rimas.js`)
 
-A «Rima do dia» (nível 20+, Casa Bocage): uma ronda por dia com 3 versos. Cada verso mostra 2 linhas; a segunda acaba num espaço em branco e o jogador escolhe uma de 3 palavras. **12 rimas originais** (`rima_ronda_vinha` a `rima_valentim_poda`, em `pt`, `en`, `es`, `fr`, `it`, `uk`, `ind`, `ar`, `ru` e `hi`); o código não confere a rima, quem escreve confere. Com menos de 3 rimas o mini-jogo ficava escondido e o objetivo `rima_jogar` não entrava no sorteio; com as 12, aparece a partir do nível 20.
+A «Rima do dia» (nível 20+, Casa Bocage): uma ronda por dia com 3 versos. Cada verso mostra 2 linhas; a segunda acaba num espaço em branco e o jogador escolhe uma de 3 palavras. **12 rimas originais** (`rima_ronda_vinha` a `rima_valentim_poda`, em `pt`, `en`, `es`, `fr`, `de`, `it`, `uk`, `ind`, `ar`, `ru` e `hi`); o código não confere a rima, quem escreve confere. Com menos de 3 rimas o mini-jogo ficava escondido e o objetivo `rima_jogar` não entrava no sorteio; com as 12, aparece a partir do nível 20.
 
 ```js
 dadosAcrescentar('rimas', {
