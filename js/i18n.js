@@ -7690,8 +7690,9 @@ const LINGUA_RU_ATIVA = true;
 // português, sem ser reposto). Sem TRANSLATIONS.hi também não se aceitaria, mesmo com a constante a true. A reserva é sempre o
 // português (pt), chave a chave, nunca o inglês. TRANSLATIONS.hi tem as chaves de pt, pela mesma ordem; tratamento por «आप».
 // Escreve-se da esquerda para a direita (não está em RTL_LINGUAS) e os nomes latinos não se isolam. Datas em 'hi-IN-u-nu-latn'
-// (algarismos ocidentais, calendário gregoriano). Glossário: mestre/GLOSSARIO-HI.md. Ainda sem fonte Devanagari própria em
-// assets/fontes/: o :lang(hi) do index.html usa a Nunito nas letras latinas e as fontes Devanagari do sistema.
+// (algarismos ocidentais, calendário gregoriano). Glossário: mestre/GLOSSARIO-HI.md. Fonte: Noto Sans Devanagari
+// (assets/fontes/noto-sans-devanagari-wght-normal.woff2, licença OFL, @font-face no index.html); o :lang(hi) usa a Nunito nas
+// letras latinas e a Noto Sans Devanagari nas Devanagari, com Nirmala UI e Mangal do sistema como reserva.
 const LINGUA_HI_ATIVA = true;
 
 // O que se escreve em <html lang> (código BCP 47): igual ao do jogo, menos ptbr, que é pt-BR, e ind (indonésio), que é id.
