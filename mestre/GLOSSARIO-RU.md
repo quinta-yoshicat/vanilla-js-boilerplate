@@ -315,6 +315,18 @@ Os textos de `dados/` levam o campo `ru` logo a seguir ao `uk`. O jogo aceita-o 
 | bacelo / pousio / souto / pinhal / regadio | саженец / пар / каштановая роща / сосновый лес / орошаемая земля |
 | vinho generoso / torna-viagem | крепкое вино / вино, вернувшееся из плавания |
 
+### Nível 25 (Minho, Vinho Verde)
+Os termos do nível 25 («Moscatel do Minho»: `dados/niveis.js`, a `historia_25`, o `cap25` e as entradas `verde_1908`, `verde_ramada` e `verde_alvarinho`), tal como lá estão escritos.
+
+| Português | Russo | Nota |
+|---|---|---|
+| Minho | Минью | invariável («Зелёный край Минью», «Зелени Минью») |
+| Vinho Verde / Vinhos Verdes | Винью-Верде | o vinho e a região, invariável («о Винью-Верде», «Регион Винью-Верде») |
+| Monção e Melgaço | Монсан-и-Мелгасу | masculino («Его окружают горы») |
+| Alvarinho | Алваринью | «родина сорта Алваринью» |
+| ramada / ramadas | рамада / рамады | declina-se: «на рамаде», «на рамады» |
+| Moscatel do Minho (nível 25) | Мускат Минью | como «Мускат Порту» (nível 24) |
+
 ## Enciclopédia (parte 4)
 As 94 entradas (34 de `js/explorar.js`, em `ENCYCLOPEDIA_ENTRIES.ru`, pela ordem e com os campos de `pt`; 60 de `dados/enciclopedia.js`, com o `ru` logo a seguir ao `uk` no título e no texto). Imagens, meses, estações e níveis iguais ao `pt` (entradas sem imagem continuam sem imagem). Texto informativo na 3.ª pessoa; onde o `pt` fala ao jogador no passado («Aprendeste com os antigos vinhateiros…») o russo diz-o no presente («Старые виноградари учат: …»). Os números são os do `pt` («13-й», «40-я» para 13.ª e 40.ª; «60-х годов» para «anos 60»; os séculos em romano). Os símbolos (— « » %) só onde o `pt` os tem: onde o russo pediria «X — Y», escreve-se «X: …», «X называют …» ou «Это …». Em latim só YoshiCat, Fygmo, Chizo, as siglas DOP e DOC (como no ecrã das Palavras) e o latim «consolata» citado na Consoada.
 

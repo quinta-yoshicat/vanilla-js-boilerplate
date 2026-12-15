@@ -354,6 +354,18 @@ Palavras hindis que, ditas de certa maneira, querem dizer outra coisa. Usa-se se
 | maquia | माकिया | |
 | vales (de pagamento) | उधार की पर्चियाँ | |
 
+### Nível 25 (Minho, Vinho Verde)
+Os termos do nível 25 («Moscatel do Minho»: `dados/niveis.js`, a `historia_25`, o `cap25` e as entradas `verde_1908`, `verde_ramada` e `verde_alvarinho`), tal como lá estão escritos.
+
+| Português | Hindi | Nota |
+|---|---|---|
+| Minho | मिन्यु | «हरा-भरा मिन्यु», «मिन्यु की हरियाली» |
+| Vinho Verde / Vinhos Verdes | विन्यु वेर्द | o vinho e a região («विन्यु वेर्द का क्षेत्र», «विन्यु वेर्द की 3 कहानियाँ») |
+| Monção e Melgaço | मोंसाउँ इ मेलगासु | |
+| Alvarinho | आल्वारिन्यु | «आल्वारिन्यु की धरती» |
+| ramada / ramadas | रामादा / रामादाओं | «एक रामादा पर», «रामादाओं पर» |
+| Moscatel do Minho (nível 25) | मिन्यु का मुश्कातेल | como «पोर्टो का मुश्कातेल» (nível 24) |
+
 ## Enciclopédia (parte 4)
 As 94 entradas: 34 de `js/explorar.js` (em `ENCYCLOPEDIA_ENTRIES.hi`, pela ordem e com os campos de `pt`) e 60 de `dados/enciclopedia.js` (com o `hi` logo a seguir ao `ru` no título e no texto). Imagens, meses, estações e níveis iguais ao `pt`. Texto informativo na 3.ª pessoa, com as regras de sempre (danda, nukta, «», algarismos e números do `pt`, séculos em romano: «XVII सदी»). Os ordinais com algarismo: «13वाँ», «40वीं». Em latim só YoshiCat, Fygmo, Chizo, as siglas DOP e DOC e os séculos em romano; o latim «consolata» da Consoada transcreve-se (कोंसोलाता).
 
