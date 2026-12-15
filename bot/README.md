@@ -12,12 +12,28 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 
 ## Comandos
 
-- `/ligar` — regista a pessoa e liga os avisos (um por dia, por volta das 10h).
+- `/ligar` — regista a pessoa e liga os avisos (um por dia, por volta das 10h). A resposta acaba com «Para saber o que guardo, escreve /privacidade.».
 - `/parar` — desliga os avisos e apaga o registo.
 - `/apagar` — apaga o registo do nosso servidor (o progresso do jogo fica só no telemóvel e na conta do Telegram).
 - `/estado` — diz se os avisos estão ligados ou desligados (só lê, não grava nada).
+- `/privacidade` — mostra o aviso de privacidade (ver abaixo). É só texto: não lê nem grava nada na base de dados e não regista ninguém.
 - `/publicar` (na legenda de uma foto ou de um ficheiro PNG/JPEG) — publica a imagem no canal, só para o dono ou administradores do canal (ver abaixo).
-- Qualquer outra mensagem (incluindo `/start`) — responde "Olá, guardião! 🐱🍇" com uma explicação curta dos comandos. Não regista ninguém.
+- Qualquer outra mensagem (incluindo `/start`) — responde "Olá, guardião! 🐱🍇" com uma explicação curta dos comandos (também do `/privacidade`). Não regista ninguém.
+
+## Aviso de privacidade (`/privacidade`)
+
+O texto (8 linhas, em `MSG_PRIVACIDADE` no `src/index.js`):
+
+> O que guardo: só o número desta conversa e o dia do último aviso, para te enviar um aviso por dia, por volta das 10h. Não guardo o teu nome nem as tuas mensagens.
+> Para quê: só para enviar os avisos que pediste.
+> Onde: numa base de dados da Cloudflare.
+> Quanto tempo: até escreveres /parar ou /apagar (ou bloqueares o bot); pode ficar numa cópia de segurança até 7 dias.
+> O progresso do jogo fica no teu telemóvel e na tua conta do Telegram, não no meu servidor.
+> Tens de ter 13 anos ou mais.
+> Dúvidas: yoshicatquintadomoscatel@gmail.com
+> Responsável: Yoshi_Cat.
+
+Se mudar o que a tabela `utilizadores` guarda (ver «Base de dados»), este texto tem de mudar também.
 
 ## Webhook (verificação e reparação)
 
