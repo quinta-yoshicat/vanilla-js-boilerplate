@@ -22,7 +22,7 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 
 ## Aviso de privacidade (`/privacidade`)
 
-O texto (8 linhas, em `MSG_PRIVACIDADE` no `src/index.js`):
+O texto (9 linhas, em `MSG_PRIVACIDADE` no `src/index.js`; a última leva à página completa, `privacidade.html` na raiz do repositório, servida em https://yoshicat.app/privacidade.html):
 
 > O que guardo: o número desta conversa, se os avisos estão ligados e as datas em que te registaste, em que mudaste algo e do último aviso, para te enviar um aviso por dia, por volta das 10h. Não guardo o teu nome nem as tuas mensagens.
 > Para quê: só para enviar os avisos que pediste.
@@ -32,6 +32,7 @@ O texto (8 linhas, em `MSG_PRIVACIDADE` no `src/index.js`):
 > Tens de ter 13 anos ou mais.
 > Dúvidas: yoshicatquintadomoscatel@gmail.com
 > Responsável: Yoshi_Cat.
+> Texto completo: https://yoshicat.app/privacidade.html
 
 Se mudar o que a tabela `utilizadores` guarda (ver «Base de dados»), este texto tem de mudar também.
 

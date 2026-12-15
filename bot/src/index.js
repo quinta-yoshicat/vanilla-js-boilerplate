@@ -18,6 +18,7 @@ const MSG_PRIVACIDADE = [
   "Tens de ter 13 anos ou mais.",
   "Dúvidas: yoshicatquintadomoscatel@gmail.com",
   "Responsável: Yoshi_Cat.",
+  "Texto completo: https://yoshicat.app/privacidade.html",
 ].join("\n");
 
 // Textos do aviso diário: segunda-feira = 1.º ... domingo = 7.º.
