@@ -7670,7 +7670,7 @@ const LINGUA_ID_ATIVA = true;
 // RTL_LINGUAS, abaixo: <html dir="rtl">). Com esta constante a false o botão «العربية» fica escondido e o jogo não aceita 'ar', nem
 // por parâmetro de endereço (um save com state.lang = 'ar' lê-se como português, sem ser reposto). Sem TRANSLATIONS.ar também não
 // se aceitaria, mesmo com a constante a true. A reserva é sempre o português (pt), chave a chave, nunca o inglês.
-// Sem o woff2 da Baloo Bhaijaan 2 em assets/fontes/, o árabe usa a Noto Sans Arabic do sistema (a reserva do :lang(ar)).
+// A fonte do árabe é a Baloo Bhaijaan 2 (assets/fontes/baloo-bhaijaan-2-arabic-wght-normal.woff2, licença OFL); a Noto Sans Arabic do sistema fica só como reserva do :lang(ar).
 // Datas e números em 'ar-u-nu-latn' (algarismos ocidentais, calendário gregoriano; nunca ar-SA, que dá o calendário hijri).
 // Glossário: mestre/GLOSSARIO-AR.md. Fonte: Baloo Bhaijaan 2 (subconjunto árabe, @font-face no index.html), com a Noto Sans Arabic
 // do sistema como reserva. Os nomes latinos (YoshiCat, Fygmo II) isolam-se com isolarNomesLatinos() (abaixo).

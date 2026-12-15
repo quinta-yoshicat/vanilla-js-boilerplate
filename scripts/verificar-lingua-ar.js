@@ -30,7 +30,7 @@
 // e) a fonte: @font-face 'Baloo Bhaijaan 2' com unicode-range árabe (cobre as letras árabes, não as latinas), ficheiro em
 //    assets/fontes/; :lang(ar) com a Baloo Bhaijaan 2 primeiro e a Noto Sans Arabic do sistema como reserva, e letter-spacing 0;
 //    sem pré-carregamento (as outras fontes também não o têm). O woff2 e a licença (LICENSE-BalooBhaijaan2-OFL.txt) andam
-//    juntos: ou estão os dois, ou nenhum. Enquanto faltarem, o teste AVISA (não falha); com FONTE_AR_OBRIGATORIA = true falha.
+//    juntos: ou estão os dois, ou nenhum. Já estão lá (FONTE_AR_OBRIGATORIA = true): se faltarem, o teste falha.
 // f) isolarBidi() e isolarNomesLatinos() (js/i18n.js): FSI/PDI à volta de YoshiCat, Fygmo II, Fygmos, Fygmo, só nomes inteiros,
 //    sem isolar duas vezes; ainda não aplicadas a nenhum texto.
 // a) js/i18n.js: RTL_LINGUAS = ['ar']; applyTranslations() põe <html dir="rtl"> com uma língua de RTL_LINGUAS e dir="ltr" com
@@ -78,7 +78,7 @@ ev('setLanguage("pt")');
 
 // ---------------------------------------------------------------- d) a base do árabe, LIGADA (parte 5)
 const os = require('os');
-const FONTE_AR_OBRIGATORIA = false; // passa a true quando o woff2 e a licença da Baloo Bhaijaan 2 estiverem em assets/fontes/
+const FONTE_AR_OBRIGATORIA = true; // o woff2 e a licença da Baloo Bhaijaan 2 já estão em assets/fontes/: se faltarem, o teste falha
 const htmlBase = fs.readFileSync(INDEX_HTML, 'utf8');
 ok(ev('typeof LINGUA_AR_ATIVA') === 'boolean' && ev('LINGUA_AR_ATIVA') === true, 'LINGUA_AR_ATIVA devia ser uma constante true (parte 5: o árabe está LIGADO)');
 ok(/\nconst LINGUA_AR_ATIVA = true;\n/.test(fs.readFileSync(path.join(JS_DIR, 'i18n.js'), 'utf8')), 'js/i18n.js devia ter a linha «const LINGUA_AR_ATIVA = true;»');
