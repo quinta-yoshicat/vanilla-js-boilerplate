@@ -1,0 +1,51 @@
+{
+  "id": "moscatel_vinho_verde",
+  "nome": "Moscatel do Minho (nível 25)",
+  "estado": "em PR",
+  "fontes": [
+    "https://www.cvrvv.pt/pt/regiao/historia-da-regiao/",
+    "https://www.cvrvv.pt/pt/regiao/denominacao-de-origem-vinho-verde/",
+    "https://www.cvrvv.pt/pt/vinhos/",
+    "https://www.cvrvv.pt/pt/os-vinhos/vinha/",
+    "https://www.cvrvv.pt/pt/os-vinhos/solos-e-climas/",
+    "https://pt.wikipedia.org/wiki/Alvarinho"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "verde_1908",
+      "verde_ramada",
+      "verde_alvarinho"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_25"
+    ],
+    "historias": [
+      "historia_25"
+    ],
+    "capitulos": [
+      "cap25"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/minho_vinhas_verdes.jpg",
+      "uso": "História do nível 25 (fala 1, campo foto)",
+      "descricao": "O YoshiCat e o Chizo num caminho do Minho, de manhã, com campos pequenos e verdes, muros de granito e videiras a trepar pelas árvores, e um vale com um rio ao fundo.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/ramada_vinho_verde.jpg",
+      "uso": "História do nível 25 (fala 3, campo foto) e entrada da Enciclopédia «verde_ramada» (campo imagem)",
+      "descricao": "O YoshiCat e o Chizo debaixo de uma ramada de vinho verde, ao fim da tarde, com as videiras sobre pilares de granito e os cachos a pender por cima do caminho.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": [
+    "enciclopedia:verde_1908:titulo",
+    "enciclopedia:verde_alvarinho:titulo"
+  ]
+}

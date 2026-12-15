@@ -283,3 +283,36 @@ dadosAcrescentar('capitulos', {
     ar: 'في بورتو شوارع وجسور تحكي، وطريقنا مستمر.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap25',
+  nivel: 25,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['verde_1908', 'verde_ramada', 'verde_alvarinho'] }],
+  titulo: { pt: 'O Minho Verde', en: 'The Green Minho', es: 'El Minho verde', fr: 'Le Minho vert', de: 'Das grüne Minho', it: 'Il Minho verde', uk: 'Зелений Minho', ru: 'Зелёный край Минью', hi: 'हरा-भरा मिन्यु', ind: 'Minho yang Hijau', ar: 'مينيو الأخضر' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias do Vinho Verde na Enciclopédia.',
+    en: 'Discover the 3 stories about Vinho Verde in the Encyclopedia.',
+    es: 'Descubre las 3 historias del Vinho Verde en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires du Vinho Verde dans l’Encyclopédie.',
+    de: 'Entdecke die 3 Geschichten über den Vinho Verde in der Enzyklopädie.',
+    it: 'Scopri le 3 storie del Vinho Verde nell’Enciclopedia.',
+    uk: 'Відкрий 3 історії про Vinho Verde в Енциклопедії.',
+    ru: 'Открой 3 истории о Винью-Верде в Энциклопедии.',
+    hi: 'विश्वकोश में विन्यु वेर्द की 3 कहानियाँ खोजिए।',
+    ind: 'Temukan 3 kisah tentang Vinho Verde di Ensiklopedia.',
+    ar: 'اكتشاف 3 قصص عن فينيو فيردي في الموسوعة.'
+  },
+  conclusao: {
+    pt: 'O verde do Minho ainda tem muito para contar, e o nosso caminho continua.',
+    en: 'The green of the Minho still has a lot to tell, and our road goes on.',
+    es: 'El verde del Minho todavía tiene mucho que contar, y nuestro camino continúa.',
+    fr: 'Le vert du Minho a encore beaucoup à raconter, et notre chemin continue.',
+    de: 'Das Grün des Minho hat noch viel zu erzählen, und unser Weg geht weiter.',
+    it: 'Il verde del Minho ha ancora molto da raccontare, e il nostro cammino continua.',
+    uk: 'Зелень Minho ще має багато що розповісти, а наша дорога триває.',
+    ru: 'Зелени Минью ещё есть о чём рассказать, и наш путь продолжается.',
+    hi: 'मिन्यु की हरियाली के पास अभी बहुत कुछ सुनाने को है, और हमारा रास्ता आगे जारी है।',
+    ind: 'Hijaunya Minho masih punya banyak cerita, dan perjalanan kita berlanjut.',
+    ar: 'ما زال لخضرة مينيو الكثير لتحكيه، وطريقنا مستمر.'
+  }
+});

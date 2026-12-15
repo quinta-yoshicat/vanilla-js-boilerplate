@@ -933,3 +933,69 @@ dadosAcrescentar('enciclopedia', {
     ar: 'يصنع نبيذ بورتو بإيقاف تخمر العصير بعرق النبيذ. وعرق بورتو وعرق موسكاتيل دورو يصدق عليهما المعهد نفسه، IVDP.'
   }
 });
+
+// Nível 25, «Moscatel do Minho» (Parte 3, O País, o Minho, a seguir ao Porto do 24): as 3 histórias que o capítulo 25 (dados/capitulos.js) pede. Só a segunda leva imagem.
+// Fontes: CVRVV, História da Região (https://www.cvrvv.pt/pt/regiao/historia-da-regiao/);
+// CVRVV, Perfis do Vinho Verde (https://www.cvrvv.pt/pt/vinhos/);
+// CVRVV, Denominação de Origem Vinho Verde (https://www.cvrvv.pt/pt/regiao/denominacao-de-origem-vinho-verde/).
+dadosAcrescentar('enciclopedia', {
+  id: 'verde_1908',
+  nivelMinimo: 25,
+  titulo: { pt: 'Verde desde 1908', en: 'Green Since 1908', es: 'Verde desde 1908', fr: 'Vert depuis 1908', de: 'Grün seit 1908', it: 'Verde dal 1908', uk: 'Зелене з 1908 року', ru: 'Зелёное с 1908 года', hi: '1908 से हरा', ind: 'Hijau sejak 1908', ar: 'أخضر منذ 1908' },
+  texto: {
+    pt: 'A região dos Vinhos Verdes foi demarcada a 18 de setembro de 1908, no noroeste de Portugal. Tem nove sub-regiões e é a maior denominação de origem do país.',
+    en: 'The Vinho Verde region was demarcated on 18 September 1908, in the northwest of Portugal. It has nine sub-regions and is the largest appellation of origin in the country.',
+    es: 'La región de los Vinhos Verdes se delimitó el 18 de septiembre de 1908, en el noroeste de Portugal. Tiene nueve subregiones y es la mayor denominación de origen del país.',
+    fr: 'La région des Vinhos Verdes a été délimitée le 18 septembre 1908, dans le nord-ouest du Portugal. Elle compte neuf sous-régions et c’est la plus grande appellation d’origine du pays.',
+    de: 'Die Region der Vinhos Verdes wurde am 18. September 1908 im Nordwesten Portugals abgegrenzt. Sie hat neun Unterregionen und ist das größte Herkunftsgebiet des Landes.',
+    it: 'La regione dei Vinhos Verdes è stata delimitata il 18 settembre 1908, nel nord-ovest del Portogallo. Ha nove sottoregioni ed è la più grande denominazione di origine del Paese.',
+    uk: 'Регіон Vinhos Verdes демаркували 18 вересня 1908 року, на північному заході Португалії. Він має дев’ять субрегіонів і є найбільшим найменуванням за походженням у країні.',
+    ru: 'Регион Винью-Верде демаркировали 18 сентября 1908 года, на северо-западе Португалии. В нём девять субрегионов, и это самое большое наименование по происхождению в стране.',
+    hi: 'विन्यु वेर्द का क्षेत्र 18 सितंबर 1908 को पुर्तगाल के उत्तर-पश्चिम में सीमांकित किया गया। इसके नौ उप-क्षेत्र हैं और यह देश का सबसे बड़ा उत्पत्ति पदनाम है।',
+    ind: 'Wilayah Vinhos Verdes ditetapkan batasnya pada 18 September 1908, di barat laut Portugal. Wilayah ini punya sembilan subwilayah dan merupakan denominasi asal terbesar di negara itu.',
+    ar: 'رسمت حدود منطقة فينيو فيردي في 18 سبتمبر 1908، في شمال غرب البرتغال. ولها تسع مناطق فرعية، وهي أكبر تسمية منشأ في البلاد.'
+  }
+});
+
+// Fontes: CVRVV, A Vinha (https://www.cvrvv.pt/pt/os-vinhos/vinha/).
+dadosAcrescentar('enciclopedia', {
+  id: 'verde_ramada',
+  imagem: 'assets/ecras/ramada_vinho_verde.jpg',
+  nivelMinimo: 25,
+  titulo: { pt: 'A vinha lá no alto', en: 'The Vineyard Up High', es: 'La viña allá arriba', fr: 'La vigne là-haut', de: 'Der Weinberg ganz oben', it: 'La vigna lassù', uk: 'Виноградник угорі', ru: 'Виноградник наверху', hi: 'ऊँचाई पर अंगूर-बाग़', ind: 'Kebun Anggur di Atas Sana', ar: 'الكرم في الأعلى' },
+  texto: {
+    pt: 'No século XVII chegou o milho e as videiras foram para a beira dos campos. Subiram às árvores e às ramadas, sobre pilares de granito, para não roubarem terra à comida.',
+    en: 'In the 17th century maize arrived and the vines were moved to the edges of the fields. They climbed up trees and onto ramadas, on granite pillars, so as not to take land from food crops.',
+    es: 'En el siglo XVII llegó el maíz y las vides pasaron al borde de los campos. Subieron a los árboles y a las ramadas, sobre pilares de granito, para no quitarle tierra a la comida.',
+    fr: 'Au XVIIe siècle, le maïs est arrivé et les vignes ont été reléguées au bord des champs. Elles sont montées dans les arbres et sur des ramadas, sur des piliers de granit, pour ne pas prendre la place des cultures qui nourrissent.',
+    de: 'Im 17. Jahrhundert kam der Mais, und die Reben zogen an den Rand der Felder. Sie kletterten auf Bäume und auf Ramadas, gestützt auf Granitpfeiler, um den Nahrungspflanzen kein Ackerland wegzunehmen.',
+    it: 'Nel XVII secolo arrivò il mais e le viti furono spostate ai margini dei campi. Salirono sugli alberi e sulle ramadas, su pilastri di granito, per non rubare terra al cibo.',
+    uk: 'У XVII столітті прийшла кукурудза, і лози перенесли на край полів. Вони піднялися на дерева й на ramadas, на гранітних стовпах, щоб не забирати землю в їжі.',
+    ru: 'В XVII веке пришла кукуруза, и лозы перенесли на край полей. Они поднялись на деревья и на рамады, на гранитных столбах, чтобы не отнимать землю у еды.',
+    hi: 'XVII सदी में मक्का आया और अंगूर की बेलें खेतों के किनारे चली गईं। वे पेड़ों पर और रामादाओं पर चढ़ गईं, ग्रेनाइट के खंभों के ऊपर, ताकि खाने की फ़सलों से ज़मीन न छीनें।',
+    ind: 'Pada abad XVII jagung datang dan pohon anggur dipindahkan ke tepi ladang. Tanaman itu memanjat pohon dan ramada, di atas tiang granit, supaya tidak merebut tanah dari bahan pangan.',
+    ar: 'في القرن XVII وصلت الذرة، فانتقلت الكروم إلى حواف الحقول. وتسلقت الأشجار والرامادات، فوق أعمدة من الغرانيت، كي لا تأخذ الأرض من الطعام.'
+  }
+});
+
+// Fontes: CVRVV, Solos e Climas (https://www.cvrvv.pt/pt/os-vinhos/solos-e-climas/);
+// CVRVV, Denominação de Origem Vinho Verde (https://www.cvrvv.pt/pt/regiao/denominacao-de-origem-vinho-verde/);
+// Wikipédia, Alvarinho (https://pt.wikipedia.org/wiki/Alvarinho).
+dadosAcrescentar('enciclopedia', {
+  id: 'verde_alvarinho',
+  nivelMinimo: 25,
+  titulo: { pt: 'Monção e Melgaço', en: 'Monção e Melgaço', es: 'Monção e Melgaço', fr: 'Monção e Melgaço', de: 'Monção e Melgaço', it: 'Monção e Melgaço', uk: 'Monção e Melgaço', ru: 'Монсан-и-Мелгасу', hi: 'मोंसाउँ इ मेलगासु', ind: 'Monção e Melgaço', ar: 'مونساو إي ميلغاسو' },
+  texto: {
+    pt: 'Monção e Melgaço é uma das nove sub-regiões dos Vinhos Verdes. Rodeada de montanhas, que a protegem dos ventos do mar, tem invernos mais frios e verões mais quentes, e é a terra do Alvarinho.',
+    en: 'Monção e Melgaço is one of the nine sub-regions of Vinho Verde. Surrounded by mountains that shield it from the sea winds, it has colder winters and hotter summers, and it is the home of Alvarinho.',
+    es: 'Monção e Melgaço es una de las nueve subregiones de los Vinhos Verdes. Rodeada de montañas que la protegen de los vientos del mar, tiene inviernos más fríos y veranos más cálidos, y es la tierra del Alvarinho.',
+    fr: 'Monção e Melgaço est l’une des neuf sous-régions des Vinhos Verdes. Entourée de montagnes qui la protègent des vents de la mer, elle a des hivers plus froids et des étés plus chauds, et c’est la terre de l’Alvarinho.',
+    de: 'Monção e Melgaço ist eine der neun Unterregionen der Vinhos Verdes. Von Bergen umgeben, die sie vor den Meerwinden schützen, hat sie kältere Winter und heißere Sommer und ist die Heimat des Alvarinho.',
+    it: 'Monção e Melgaço è una delle nove sottoregioni dei Vinhos Verdes. Circondata da montagne che la proteggono dai venti del mare, ha inverni più freddi ed estati più calde, ed è la terra dell’Alvarinho.',
+    uk: 'Monção e Melgaço є одним із дев’яти субрегіонів Vinhos Verdes. Оточений горами, які захищають його від морських вітрів, він має холодніші зими й спекотніші літа, і це батьківщина Alvarinho.',
+    ru: 'Монсан-и-Мелгасу входит в число девяти субрегионов Винью-Верде. Его окружают горы, которые защищают его от морских ветров; зимы здесь холоднее, лето жарче, и это родина сорта Алваринью.',
+    hi: 'मोंसाउँ इ मेलगासु विन्यु वेर्द के नौ उप-क्षेत्रों में से एक है। यह पहाड़ों से घिरा है, जो इसे समुद्री हवाओं से बचाते हैं; यहाँ सर्दियाँ ज़्यादा ठंडी और गर्मियाँ ज़्यादा गरम होती हैं, और यह आल्वारिन्यु की धरती है।',
+    ind: 'Monção e Melgaço adalah salah satu dari sembilan subwilayah Vinhos Verdes. Dikelilingi pegunungan yang melindunginya dari angin laut, wilayah ini punya musim dingin yang lebih dingin dan musim panas yang lebih panas, dan merupakan tanah asal Alvarinho.',
+    ar: 'مونساو إي ميلغاسو واحدة من المناطق الفرعية التسع لفينيو فيردي. تحيط بها الجبال التي تحميها من رياح البحر، وشتاؤها أبرد وصيفها أحر، وهي أرض الألفارينيو.'
+  }
+});
