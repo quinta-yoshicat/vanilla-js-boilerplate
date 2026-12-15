@@ -56,6 +56,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - «Lagar» escreve-se sempre com maiúscula (plural «Lagares»). Plurais à alemã, nunca à portuguesa: «Moscatels» (não «Moscatéis»).
 - Frases dirigidas ao jogador neutras quanto ao género: nunca «Du bist angekommen» com «Winzer»/«Winzerin»; usa uma forma sem género («Du hast gelernt…», «Bravo!»).
 - Aspas «», como em português. Sem espaço antes de : ; ? !
+- Rimas em de: escritas de raiz em alemão (não traduzidas à letra), com o tema do português; a certa rima com o fim da linha1 desde a vogal tónica («Runde / Stunde», «Tor / Ohr», «munter / hinunter»), a errada do Fygmo faz graça («Gurke», «Kaktus», «Astronaut») e a normal faz sentido mas não rima; cada opção é uma só palavra; os nomes sem artigo nem declinação.
 - Provas às cegas em de: nada de números nem de «Tag(e)», «Stunde(n)», «Jahr(e)», «Monat(e)», «Woche(n)», nem «Fygmo»; e a descrição nunca diz o nome da cor (Jung, Gold, Bernstein, Kupfer); só a linha que ensina diz a sua cor.
 
 5.3 ITALIANO (it)

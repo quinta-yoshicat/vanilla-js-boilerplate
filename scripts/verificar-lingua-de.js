@@ -6,6 +6,8 @@
 // c) js/dados.js: de é opcional (aceite se vier, nunca exigido; vazio ou com < > & é recusado); pt, en e es continuam obrigatórias;
 // d) o francês e o português do Brasil não mudaram.
 // Parte 2: TRANSLATIONS.de com todas as chaves de fr (mesmos marcadores, tags e símbolos; YoshiCat e Fygmo II sem erros).
+// Rimas: as 12 rimas de dados/rimas.js têm de, escritas de raiz (forma que o validador do jogo pede, uma só palavra em cada opção, a
+// certa rima com o fim da linha1 e as erradas não, palavras certas diferentes, os nomes do pt sem declinar) e o jogo mostra-as em alemão.
 // Só lê; corre o jogo real num ambiente simulado (módulo vm). Uso: node scripts/verificar-lingua-de.js
 // JS_DIR=pasta  INDEX_HTML=ficheiro  corre sobre outra versão (para provar que o teste apanha o que se estraga).
 const fs = require('fs');
@@ -352,6 +354,48 @@ const NOCODIGO = 'VISITAS.filter(function (v) { return !DADOS_ACRESCENTADOS.visi
   ok(/«Du»/.test(livro) && /Herr Valentim/.test(livro) && /Moscatels/.test(livro) && /Jung, Gold, Bernstein, Kupfer/.test(livro) && /Tag\(e\)/.test(livro) && /já está ligado/.test(livro) && !/DESLIGADO/.test(livro), 'a secção do alemão do livro devia falar do «Du», do Herr Valentim, dos Moscatels, das cores, do tempo e de estar ligado');
   ok(/\nNota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas\.\n$/.test(livro), 'mestre/LIVRO.md devia continuar a acabar com a nota da versão 2');
   ok(['pt', 'en', 'es', 'fr', 'de', 'ptbr'].indexOf(ev('currentLang')) !== -1, 'a língua atual é uma das disponíveis');
+})();
+
+// As 12 rimas do dia em alemão (dados/rimas.js), escritas de raiz como nas outras línguas.
+(function () {
+  const RIM = [];
+  vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'dados', 'rimas.js'), 'utf8'), { dadosAcrescentar: function (t, e) { if (t === 'rimas') RIM.push(e); } });
+  ok(RIM.length === 12 && RIM.every(function (r) { return r.de && r.fr; }), 'as 12 rimas de dados/rimas.js deviam ter de (e fr)');
+  ok(ev('RIMAS.length === 12 && RIMAS.every(function (r) { return r.de && r.de.linha1; })'), 'as 12 rimas no jogo deviam ter o verso de');
+  ok(ev('rimaTextoDaRima(RIMAS[0], "de").linha1') === RIM[0].de.linha1, 'com o alemão, a Rima do dia dá o verso de');
+  // A rima alemã: da última vogal tónica até ao fim. Numa palavra que acaba em sílaba átona (-e, -en, -er, -el, -es, -et) conta
+  // desde a vogal anterior («Runde/Stunde» → «unde», «munter/hinunter» → «unter»). O «h» depois de vogal não se ouve («Ohr» = «or»),
+  // «ä» soa «e», «ck» é «k» e as consoantes dobradas contam uma vez («fest/lässt» → «est»).
+  const rimaDe = function (w) {
+    let s = String(w).toLowerCase().replace(/[^a-zäöüß]/g, '').replace(/ß/g, 's').replace(/ä/g, 'e').replace(/ck/g, 'k').replace(/([aeiouöüy])h/g, '$1').replace(/([^aeiouöüy])\1/g, '$1');
+    const grupos = [];
+    const re = /[aeiouöüy]+/g;
+    let m;
+    while ((m = re.exec(s)) !== null) grupos.push(m.index);
+    if (!grupos.length) return '';
+    const atona = grupos.length > 1 && /e[nlrst]?$/.test(s) && s.slice(grupos[grupos.length - 1]).replace(/[^aeiouöüy]/g, '') === 'e';
+    return s.slice(grupos[atona ? grupos.length - 2 : grupos.length - 1]);
+  };
+  ok(rimaDe('Runde') === rimaDe('Stunde') && rimaDe('Tor') === rimaDe('Ohr') && rimaDe('fest') === rimaDe('lässt') && rimaDe('munter') === rimaDe('hinunter') && rimaDe('Gurke') !== rimaDe('Runde') && rimaDe('Haus') !== rimaDe('Hand'), 'o comparador de rimas alemãs devia juntar Runde/Stunde, Tor/Ohr, fest/lässt, munter/hinunter e separar Gurke/Runde e Haus/Hand');
+  const certas = new Set();
+  RIM.forEach(function (e) {
+    const r = e.de, rot = 'rima ' + e.id + ' de';
+    if (!r) return;
+    ok(ev('dadosMotivoRimaLingua(' + JSON.stringify(r) + ', "de")') === null, rot + ': o validador do jogo devia aceitá-la (2 linhas, um «___», 3 palavras)');
+    [r.certa].concat(r.erradas).forEach(function (w) { ok(typeof w === 'string' && /^[A-Za-zÄÖÜäöüß]+$/.test(w), rot + ': cada opção é uma só palavra alemã, sem espaços: ' + w); });
+    const fim = r.linha1.replace(/[^A-Za-zÄÖÜäöüßÀ-ÿ\s]/g, ' ').trim().split(/\s+/).pop();
+    ok(rimaDe(r.certa) !== '' && rimaDe(r.certa) === rimaDe(fim), rot + ': a certa («' + r.certa + '») devia rimar com o fim da linha1 («' + fim + '»)');
+    r.erradas.forEach(function (w) { ok(rimaDe(w) !== rimaDe(fim) && rimaDe(w) !== rimaDe(r.certa), rot + ': a errada «' + w + '» não pode rimar com «' + fim + '»'); });
+    ok(r.certa.toLowerCase() !== fim.toLowerCase(), rot + ': a certa não pode ser a mesma palavra do fim da linha1');
+    ok(r.linha1 !== e.pt.linha1 && r.linha1 !== e.en.linha1 && r.linha2 !== e.en.linha2, rot + ': escrita em alemão (não é a de pt nem a de en)');
+    const ptTudo = e.pt.linha1 + ' ' + e.pt.linha2, deTudo = r.linha1 + ' ' + r.linha2;
+    ['YoshiCat', 'Fygmo II', 'Fygmos', 'Chizo', 'Marisa', 'Valentim', 'Setúbal', 'Sado'].forEach(function (w) { if (ptTudo.indexOf(w) !== -1) ok(deTudo.indexOf(w) !== -1, rot + ': devia falar de «' + w + '», como o pt (sem declinar)'); });
+    ok(!/\b(Sie|Ihr|Ihnen)\b/.test(deTudo) && !/Fygmo 2|Fygmos'|Chizos|YoshiCats|der Chizo|der YoshiCat/.test(deTudo), rot + ': sem «Sie» e com os nomes sem artigo nem declinação');
+    ok(!/['"]/.test(deTudo + r.certa + r.erradas.join('')), rot + ': sem apóstrofos nem aspas retas');
+    certas.add(r.certa.toLowerCase());
+  });
+  ok(certas.size === 12, 'as 12 rimas em de têm palavras certas diferentes');
+  ok(ev('dadosMotivoRimaLingua({ linha1: "A,", linha2: "B ___", certa: "zwei Wörter", erradas: ["x", "y"] }, "de")') !== null && ev('dadosMotivoRimaLingua({ linha1: "A,", linha2: "B", certa: "a", erradas: ["x", "y"] }, "de")') !== null, 'o validador do jogo recusa uma rima de com palavra de duas palavras ou sem «___»');
 })();
 
 if (falhas > 0) { console.log('\n' + falhas + ' falha(s).'); process.exit(1); }
