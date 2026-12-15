@@ -24,7 +24,7 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 
 O texto (8 linhas, em `MSG_PRIVACIDADE` no `src/index.js`):
 
-> O que guardo: só o número desta conversa e o dia do último aviso, para te enviar um aviso por dia, por volta das 10h. Não guardo o teu nome nem as tuas mensagens.
+> O que guardo: o número desta conversa, se os avisos estão ligados e as datas em que te registaste, em que mudaste algo e do último aviso, para te enviar um aviso por dia, por volta das 10h. Não guardo o teu nome nem as tuas mensagens.
 > Para quê: só para enviar os avisos que pediste.
 > Onde: numa base de dados da Cloudflare.
 > Quanto tempo: até escreveres /parar ou /apagar (ou bloqueares o bot); pode ficar numa cópia de segurança até 7 dias.
