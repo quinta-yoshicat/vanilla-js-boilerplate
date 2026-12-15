@@ -19,7 +19,6 @@ const TEMPO_MAX_MIN = { A: 30, B: 55 };
 const FONTES_FIAVEIS = [
   'pt.wikipedia.org',
   'en.wikipedia.org',
-  'www.britannica.com',
   'whc.unesco.org',
   'www.visitportugal.com',
   'www.ivdp.pt',
