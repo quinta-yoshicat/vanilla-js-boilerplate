@@ -6,10 +6,13 @@
 //    latinos não se isolam: o hindi é LTR); trocar para o árabe e voltar repõe dir="ltr"; as outras línguas continuam a escolher-se;
 //    o ecrã Escolher Língua tem 12 botões, todos visíveis. Numa cópia de js/ com a constante a false o hindi volta a esconder-se;
 //    sem TRANSLATIONS.hi continuaria recusado.
-// b) fonte: sem fonte Devanagari inventada (nenhum @font-face aponta para um ficheiro que não existe); :lang(hi) com a Nunito
-//    primeiro (letras latinas) e as fontes Devanagari do sistema ('Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif),
-//    letter-spacing 0 e entrelinha 1.6; as caixas de uma linha com overflow: hidden que mostram texto (o sinal do cartão da Quinta
-//    e o título do desbloqueio) ganham altura em hindi. Enquanto faltar uma fonte Devanagari própria em assets/fontes/, AVISA.
+// b) fonte: sem fonte Devanagari inventada (nenhum @font-face aponta para um ficheiro que não existe); um @font-face
+//    'Noto Sans Devanagari' (assets/fontes/noto-sans-devanagari-wght-normal.woff2, variável 100 900, font-display swap,
+//    unicode-range que cobre as letras Devanagari e nenhuma latina, sem pré-carregamento); :lang(hi) com a Nunito primeiro
+//    (letras latinas) e depois 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif; letter-spacing 0 e entrelinha 1.6; as
+//    caixas de uma linha com overflow: hidden que mostram texto (o sinal do cartão da Quinta e o título do desbloqueio) ganham
+//    altura em hindi. O woff2 e a licença (LICENSE-NotoSansDevanagari-OFL.txt) andam juntos e, com FONTE_HI_OBRIGATORIA = true,
+//    o teste falha se faltarem.
 // c) mestre/GLOSSARIO-HI.md existe, com as regras, os nomes, a transcrição, os termos e as regras das provas às cegas.
 // d) TRANSLATIONS.hi: as chaves de pt pela mesma ordem, os mesmos {marcadores}, tags, símbolos e algarismos que pt; reserva em pt;
 //    grafia: Devanagari + latim só nos nomes (YoshiCat, Fygmo II, Chizo…), nunca «Fygmo 2», nunca «grappa», nunca algarismos
@@ -163,8 +166,38 @@ if (ativa === true) {
   const sinal = /:lang\(hi\) \.quinta-sinal \{ height: (\d+)px; line-height: (\d+)px; \}/.exec(css);
   ok(sinal && +sinal[1] >= 18 && +sinal[2] >= 18, 'o sinal do cartão da Quinta (height 14px, overflow hidden) devia ter pelo menos 18 px de altura e de entrelinha em hindi');
   ok(!/:lang\(hi\)[^{]*\{[^}]*line-height: (?:1(?:\.[0-3]\d*)?|0\.\d+|\d+px)\s*(?:!important)?;/.test(css.replace(/:lang\(hi\) \.quinta-sinal \{[^}]*\}/, '')), 'nenhuma regra :lang(hi) baixa a entrelinha abaixo de 1.4');
-  const devanagari = fs.existsSync(pasta) && fs.readdirSync(pasta).some(function (f) { return /devanagari/i.test(f) && /\.woff2$/.test(f); });
-  if (!devanagari) console.log('AVISO: falta uma fonte Devanagari própria em assets/fontes/ (woff2 com o subconjunto devanagari e a licença); até lá o hindi usa as fontes Devanagari do sistema (Noto Sans Devanagari, Nirmala UI, Mangal).');
+  // A fonte Devanagari própria: Noto Sans Devanagari, só o subconjunto Devanagari.
+  const FONTE_HI_OBRIGATORIA = true; // o woff2 e a licença da Noto Sans Devanagari estão em assets/fontes/: se faltarem, o teste falha
+  const faces = (css.match(/@font-face \{[^}]*\}/g) || []).filter(function (f) { return /font-family: 'Noto Sans Devanagari';/.test(f); });
+  ok(faces.length === 1, 'devia haver um @font-face da Noto Sans Devanagari (subconjunto Devanagari)');
+  const f = faces[0] || '';
+  const src = (/url\('([^']+)'\) format\('woff2'\)/.exec(f) || [])[1];
+  ok(src === 'assets/fontes/noto-sans-devanagari-wght-normal.woff2', 'o @font-face Devanagari aponta para assets/fontes/noto-sans-devanagari-wght-normal.woff2 (woff2, servido do próprio domínio)');
+  ok(/font-weight: 100 900;/.test(f) && /font-display: swap;/.test(f), 'o @font-face Devanagari é variável (100 900) e com font-display: swap');
+  const faixa = (/unicode-range: ([^;]+);/.exec(f) || [])[1] || '';
+  const cobre = function (ch) {
+    const c = ch.codePointAt(0);
+    return faixa.split(',').some(function (r) { const q = r.trim().replace('U+', '').split('-'); const a = parseInt(q[0], 16), b = parseInt(q[1] || q[0], 16); return c >= a && c <= b; });
+  };
+  const falta = Array.from('हिन्दी अआइईउऊएऐओऔ कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह ािीुूृेैोौंःँ़्। क़ख़ग़ज़ड़ढ़फ़ ₹').filter(function (ch) { return ch !== ' ' && !cobre(ch); });
+  ok(faixa !== '' && falta.length === 0, 'o unicode-range da fonte Devanagari devia cobrir as letras, as matras, o danda e o ₹ (falta: ' + falta.join('') + ')');
+  ok(!Array.from('AZaz09«»!?.').some(cobre), 'o unicode-range da fonte Devanagari não pode apanhar letras latinas nem algarismos (essas ficam na Nunito)');
+  ok(!/<link[^>]*rel="preload"[^>]*font/i.test(html) && !/<link[^>]*as="font"/i.test(html), 'sem pré-carregamento de fontes (as outras línguas também não o têm)');
+  const temWoff = fs.existsSync(path.join(path.dirname(INDEX_HTML), src || 'x'));
+  const temLic = fs.existsSync(path.join(pasta, 'LICENSE-NotoSansDevanagari-OFL.txt'));
+  ok(temWoff === temLic, 'o woff2 da Noto Sans Devanagari e a licença LICENSE-NotoSansDevanagari-OFL.txt andam juntos (woff2: ' + temWoff + ', licença: ' + temLic + ')');
+  if (temLic) {
+    const lic = fs.readFileSync(path.join(pasta, 'LICENSE-NotoSansDevanagari-OFL.txt'), 'utf8');
+    ok(/SIL OPEN FONT LICENSE Version 1\.1/.test(lic) && /Noto Project Authors/.test(lic), 'a licença da Noto Sans Devanagari devia ser a OFL 1.1 com o aviso de copyright do Noto');
+  }
+  if (temWoff) {
+    const b = fs.readFileSync(path.join(path.dirname(INDEX_HTML), src));
+    ok(b.slice(0, 4).toString('latin1') === 'wOF2', 'o ficheiro da fonte Devanagari devia ser um woff2 a sério (começa por wOF2)');
+  }
+  if (!temWoff || !temLic) {
+    if (FONTE_HI_OBRIGATORIA) ok(false, 'falta a fonte Devanagari em assets/fontes/ (noto-sans-devanagari-wght-normal.woff2 e LICENSE-NotoSansDevanagari-OFL.txt)');
+    else console.log('AVISO: falta a fonte Devanagari em assets/fontes/ (noto-sans-devanagari-wght-normal.woff2 e LICENSE-NotoSansDevanagari-OFL.txt); até lá o hindi usa as fontes Devanagari do sistema.');
+  }
 })();
 
 // ---------------------------------------------------------------- c) glossário

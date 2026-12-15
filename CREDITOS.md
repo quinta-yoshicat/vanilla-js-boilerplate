@@ -14,7 +14,7 @@ Os sons de São Martinho (a fogueira a crepitar e o assobio para chamar o Chizo)
 O passo "Escutar à porta" da Cave usa os passos e o ranger de uma porta, também do BigSoundBank (CC0): a porta tem autoria de Joseph Sardin & Axeline T.; para os passos, origem confirmada pelo Yoshi_Cat a 13/10/2026. Foram cortados, convertidos para mono e normalizados.
 
 ## Tipos de letra
-Fraunces, Nunito e Baloo Bhaijaan 2 (esta só para o árabe: The Baloo 2 Project Authors, https://github.com/EkType/Baloo2), com a licença SIL Open Font License 1.1 (OFL). As licenças estão em assets/fontes/ (a da Baloo Bhaijaan 2 em `assets/fontes/LICENSE-BalooBhaijaan2-OFL.txt`).
+Fraunces, Nunito, Baloo Bhaijaan 2 (esta só para o árabe: The Baloo 2 Project Authors, https://github.com/EkType/Baloo2) e Noto Sans Devanagari (esta só para o hindi: The Noto Project Authors, https://github.com/notofonts/devanagari), com a licença SIL Open Font License 1.1 (OFL). As licenças estão em assets/fontes/ (a da Baloo Bhaijaan 2 em `assets/fontes/LICENSE-BalooBhaijaan2-OFL.txt` e a da Noto Sans Devanagari em `assets/fontes/LICENSE-NotoSansDevanagari-OFL.txt`).
 
 ## Imagens
 As imagens do jogo foram geradas com ferramentas de IA (Gemini, Grok e ChatGPT), usadas pelo Yoshi_Cat. Segundo os termos dessas ferramentas, o utilizador fica com os direitos sobre o que gera, mas as imagens podem ser parecidas com as de outros utilizadores e, sendo geradas por IA, podem não ter proteção de direitos de autor. Os termos deverão ser revistos se o jogo vier a ter fins comerciais.
@@ -327,7 +327,7 @@ Podem ser sobras ou podem ter outro uso; confirmar antes de apagar. Origem: as i
 Os efeitos curtos de `js/som.js` (toques, avisos, prémios) são gerados no próprio jogo com a Web Audio API: não há ficheiros nem créditos para eles.
 
 ### Letras
-`assets/fontes/` (Fraunces, Nunito e Baloo Bhaijaan 2): ver a secção "Tipos de letra" acima.
+`assets/fontes/` (Fraunces, Nunito, Baloo Bhaijaan 2 e Noto Sans Devanagari): ver a secção "Tipos de letra" acima.
 
 ### Logo do modelo
 `assets/tapps.png` é o logo do modelo original (ver "Base do projeto"); o `README.md` do jogo já não o usa. Origem: a confirmar pelo Yoshi_Cat.
