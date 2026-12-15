@@ -34,7 +34,7 @@ Trabalha a **Vinha**, faz vinho na **Adega**, protege a quinta no **Proteger** e
 | 22 | Moscatel do Alto Douro | 16550 |
 | 23 | Moscatel do Rabelo | 17950 |
 | 24 | Moscatel do Porto | 19350 |
-| 25 | Moscatel do Vinho Verde | 20750 |
+| 25 | Moscatel do Minho | 20750 |
 
 Cada nível tem a sua história, um capítulo e (do 7 em diante) um ecrã próprio: A Estrada (7), O Lagar (8), A Câmara (9) e A Cepa Roxa (10). Os limiares e os nomes dos níveis 1 a 10 estão em `js/niveis.js` e em `js/i18n.js`; os dos níveis 11 a 25 (cada um com a sua história, os seus capítulos e as suas entradas da Enciclopédia) estão em `dados/` (ver `dados/LEIAME.md`). O jogo continua a crescer.
 

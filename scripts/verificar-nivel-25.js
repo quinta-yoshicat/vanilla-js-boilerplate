@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O NÍVEL 25 REAL, «Moscatel do Vinho Verde» (Parte 3, O País, continua o Porto do nível 24: do rio para o Minho e os Vinhos Verdes), que vive só como dados (dados/niveis.js, historias.js,
+// O NÍVEL 25 REAL, «Moscatel do Minho» (Parte 3, O País, continua o Porto do nível 24: do rio para o Minho e os Vinhos Verdes), que vive só como dados (dados/niveis.js, historias.js,
 // enciclopedia.js e capitulos.js): o nível (20750 de Reputação), a história de 4 falas (a 1.ª com a foto assets/ecras/minho_vinhas_verdes.jpg e a 3.ª com assets/ecras/ramada_vinho_verde.jpg, SEM som), as 3
 // histórias do Vinho Verde na Enciclopédia (nível mínimo 25; só a segunda leva imagem) e o capítulo 25 «O Minho Verde» (critério temIds nessas 3).
 // Só traz os textos e números do nível: a prova em si está no auxiliar scripts/_pacote-nivel.js. Textos escritos aqui, à parte (não lidos de dados/).
@@ -13,7 +13,7 @@ correr({
   nivel: 25,
   imagens: { verde_ramada: 'assets/ecras/ramada_vinho_verde.jpg' },
   limiares: [0, 15, 50, 120, 300, 600, 1000, 1500, 2100, 2800, 3650, 4550, 5500, 6500, 7550, 8650, 9850, 11050, 12350, 13750, 15150, 16550, 17950, 19350, 20750],
-  nome: { pt: 'Moscatel do Vinho Verde', en: 'Vinho Verde Moscatel', es: 'Moscatel del Vinho Verde' },
+  nome: { pt: 'Moscatel do Minho', en: 'Minho Moscatel', es: 'Moscatel del Miño' },
   nomeAnt: { pt: 'Moscatel do Porto', en: 'Porto Moscatel', es: 'Moscatel de Oporto' },
   foto: 'assets/ecras/minho_vinhas_verdes.jpg',
   fotoRaiz: 'minho_vinhas_verdes.jpg',

@@ -32,7 +32,7 @@ Limiares em `js/niveis.js` (1 a 10) e `dados/niveis.js` (11 em diante). Capítul
 | 22 | Moscatel do Alto Douro | 16550 | cap22: O Alto Douro | `temIds:encyclopedia.unlocked` | `1:assets/ecras/vale_do_douro.jpg`; `3:assets/ecras/marco_do_douro.jpg` |
 | 23 | Moscatel do Rabelo | 17950 | cap23: O Rabelo do Douro | `temIds:encyclopedia.unlocked` | `1:assets/ecras/rio_douro_margem.jpg`; `3:assets/ecras/barco_rabelo_pipas.jpg` |
 | 24 | Moscatel do Porto | 19350 | cap24: O Porto à beira-rio | `temIds:encyclopedia.unlocked` | `1:assets/ecras/ribeira_do_porto.jpg`; `3:assets/ecras/ponte_luis_porto.jpg` |
-| 25 | Moscatel do Vinho Verde | 20750 | cap25: O Minho Verde | `temIds:encyclopedia.unlocked` | `1:assets/ecras/minho_vinhas_verdes.jpg`; `3:assets/ecras/ramada_vinho_verde.jpg` |
+| 25 | Moscatel do Minho | 20750 | cap25: O Minho Verde | `temIds:encyclopedia.unlocked` | `1:assets/ecras/minho_vinhas_verdes.jpg`; `3:assets/ecras/ramada_vinho_verde.jpg` |
 
 Partes (só existem nos comentários dos `scripts/verificar-nivel-NN.js`, não no código): níveis 12 a 20 = «Parte 2, A Terra» (o 11, Arrábida, não traz etiqueta; a ordem é Arrábida, Sado, Palmela, Azeitão, Sesimbra, Setúbal, Alcácer, Comporta, Montado, Bocage); níveis 21 a 25 = «Parte 3, O País» (o Douro: Favaios, o Alto Douro, o rio com o barco rabelo e o Porto; e o Minho, com os Vinhos Verdes). O fio: o YoshiCat, o Chizo e o Moscatel; a viagem sai de Setúbal e vai por Portugal. O poeta Bocage fecha a Parte 2 («O poeta que partiu») e o nível 21 abre a Parte 3 («outro Moscatel, muito longe, no Douro»). Os níveis 21 a 25 contam a viagem **na 1.ª pessoa** do YoshiCat com o Chizo (sem personagens novas).
 

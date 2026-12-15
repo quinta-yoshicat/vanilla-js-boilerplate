@@ -89,5 +89,5 @@ dadosAcrescentar('niveis', {
 dadosAcrescentar('niveis', {
   id: 'nivel_25',
   min: 20750,
-  nome: { pt: 'Moscatel do Vinho Verde', en: 'Vinho Verde Moscatel', es: 'Moscatel del Vinho Verde', fr: 'Moscatel du Vinho Verde', de: 'Moscatel vom Vinho Verde' }
+  nome: { pt: 'Moscatel do Minho', en: 'Minho Moscatel', es: 'Moscatel del Miño', fr: 'Moscatel du Minho', de: 'Moscatel aus dem Minho', it: 'Moscatel del Minho', uk: 'Moscatel з Minho', ru: 'Мускат Минью', hi: 'मिन्यु का मुश्कातेल', ind: 'Moscatel dari Minho', ar: 'موسكاتيل مينيو' }
 });

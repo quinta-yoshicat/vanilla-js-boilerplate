@@ -675,7 +675,13 @@ dadosAcrescentar('historias', {
         en: 'We left Porto and headed north, Chizo and I. Everything here is green: tiny fields, stone walls and vines climbing up the trees.',
         es: 'Dejamos Oporto y seguimos hacia el norte, Chizo y yo. Aquí todo es verde: campos pequeñitos, muros de piedra y vides trepando por los árboles.',
         fr: 'Nous avons quitté Porto et nous sommes partis vers le nord, Chizo et moi. Ici, tout est vert : de minuscules champs, des murs de pierre et des vignes qui grimpent dans les arbres.',
-        de: 'Wir haben Porto verlassen und sind nach Norden gezogen, Chizo und ich. Hier ist alles grün: winzige Felder, Steinmauern und Reben, die an den Bäumen hochklettern.'
+        de: 'Wir haben Porto verlassen und sind nach Norden gezogen, Chizo und ich. Hier ist alles grün: winzige Felder, Steinmauern und Reben, die an den Bäumen hochklettern.',
+        it: 'Abbiamo lasciato Porto e siamo andati verso nord, io e Chizo. Qui tutto è verde: campi piccolini, muri di pietra e viti che si arrampicano sugli alberi.',
+        uk: 'Ми залишили Porto й рушили на північ, я і Chizo. Тут усе зелене: крихітні поля, кам’яні мури й лози, що в’ються по деревах.',
+        ru: 'Мы оставили Порту и двинулись на север, я и Chizo. Здесь всё зелёное: крошечные поля, каменные стены и лозы, что вьются по деревьям.',
+        hi: 'हम पोर्टो छोड़कर उत्तर की ओर चल पड़े, मैं और Chizo। यहाँ सब कुछ हरा है: छोटे-छोटे खेत, पत्थर की दीवारें और पेड़ों पर चढ़ती अंगूर की बेलें।',
+        ind: 'Kami meninggalkan Porto dan berjalan ke utara, aku dan Chizo. Di sini semuanya hijau: ladang-ladang mungil, tembok batu, dan pohon anggur yang memanjat pepohonan.',
+        ar: 'تركنا بورتو واتجهنا شمالا، أنا وChizo. كل شيء هنا أخضر: حقول صغيرة جدا، وأسوار من حجر، وكروم تتسلق الأشجار.'
       }
     },
     {
@@ -684,7 +690,13 @@ dadosAcrescentar('historias', {
         en: 'Chizo, there is wine here too, but it is different from our Moscatel: it is Vinho Verde, light and fresh. It rains a lot and the sea air comes in through the river valleys.',
         es: 'Chizo, aquí también hay vino, pero es distinto de nuestro Moscatel: es el Vinho Verde, ligero y fresco. Llueve mucho y el aire del mar entra por los valles de los ríos.',
         fr: 'Chizo, ici aussi il y a du vin, mais il est différent de notre Moscatel : c’est le Vinho Verde, léger et frais. Il pleut beaucoup et l’air de la mer entre par les vallées des fleuves.',
-        de: 'Chizo, auch hier gibt es Wein, aber er ist anders als unser Moscatel: der Vinho Verde, leicht und frisch. Es regnet viel, und die Meeresluft zieht durch die Flusstäler herein.'
+        de: 'Chizo, auch hier gibt es Wein, aber er ist anders als unser Moscatel: der Vinho Verde, leicht und frisch. Es regnet viel, und die Meeresluft zieht durch die Flusstäler herein.',
+        it: 'Chizo, anche qui c’è il vino, ma è diverso dal nostro Moscatel: è il Vinho Verde, leggero e fresco. Piove molto e l’aria del mare entra dalle valli dei fiumi.',
+        uk: 'Chizo, тут теж є вино, але воно не таке, як наш Moscatel: це Vinho Verde, легке й свіже. Тут багато дощів, і морське повітря заходить долинами річок.',
+        ru: 'Chizo, здесь тоже есть вино, но оно не такое, как наш мускат: это Винью-Верде, лёгкое и свежее. Здесь много дождей, и морской воздух входит по долинам рек.',
+        hi: 'Chizo, यहाँ भी वाइन है, पर वह हमारे मुश्कातेल से अलग है: यह विन्यु वेर्द है, हल्की और ताज़ा। यहाँ बहुत बारिश होती है और समुद्र की हवा नदियों की घाटियों से अंदर आती है।',
+        ind: 'Chizo, di sini juga ada anggur, tapi beda dengan Moscatel kita: ini Vinho Verde, ringan dan segar. Di sini sering hujan dan udara laut masuk lewat lembah-lembah sungai.',
+        ar: 'يا Chizo، هنا أيضا نبيذ، لكنه مختلف عن موسكاتيلنا: إنه فينيو فيردي، خفيف ومنعش. المطر هنا كثير، وهواء البحر يدخل من أودية الأنهار.'
       }
     },
     {
@@ -694,7 +706,13 @@ dadosAcrescentar('historias', {
         en: 'Look, Chizo! The vines grow way up high, on a ramada, resting on granite pillars, and the grapes hang above the path. Chizo walked underneath wagging his tail and I stood peeking at the leaves, hat in hand.',
         es: '¡Mira, Chizo! Las vides crecen allá arriba, en una ramada, apoyadas en pilares de granito, y las uvas quedan por encima del camino. Chizo pasó por debajo moviendo la cola y yo me quedé mirando las hojas, con el sombrero en la mano.',
         fr: 'Regarde, Chizo ! Les vignes poussent là-haut, sur une ramada, appuyées sur des piliers de granit, et les raisins pendent au-dessus du chemin. Chizo est passé dessous en remuant la queue et moi, je suis resté à guetter les feuilles, le chapeau à la main.',
-        de: 'Schau, Chizo! Die Reben wachsen dort oben auf einer Ramada, gestützt von Granitpfeilern, und die Trauben hängen über dem Weg. Chizo lief mit wedelndem Schwanz darunter hindurch, und ich blieb stehen und spähte zu den Blättern hinauf, den Hut in der Hand.'
+        de: 'Schau, Chizo! Die Reben wachsen dort oben auf einer Ramada, gestützt von Granitpfeilern, und die Trauben hängen über dem Weg. Chizo lief mit wedelndem Schwanz darunter hindurch, und ich blieb stehen und spähte zu den Blättern hinauf, den Hut in der Hand.',
+        it: 'Guarda, Chizo! Le viti crescono lassù, su una ramada, appoggiate a pilastri di granito, e l’uva resta sopra il sentiero. Chizo ci passò sotto scodinzolando e io rimasi a sbirciare le foglie, con il cappello in mano.',
+        uk: 'Глянь, Chizo! Лози ростуть угорі, на ramada, спираючись на гранітні стовпи, а грона висять над стежкою. Chizo пройшов під ними, махаючи хвостом, а я лишився роздивлятися листя, з капелюхом у руці.',
+        ru: 'Смотри, Chizo! Лозы растут наверху, на рамаде, опираясь на гранитные столбы, а гроздья висят над дорожкой. Chizo прошёл под ними, виляя хвостом, а я остался разглядывать листья, со шляпой в руке.',
+        hi: 'देखो, Chizo! अंगूर की बेलें ऊपर ऊँचाई पर, एक रामादा पर, ग्रेनाइट के खंभों के सहारे बढ़ती हैं, और अंगूर रास्ते के ऊपर लटकते हैं। Chizo पूँछ हिलाता हुआ नीचे से निकल गया और मैं हाथ में टोपी लिए पत्तों को निहारता रहा।',
+        ind: 'Lihat, Chizo! Pohon anggur tumbuh tinggi di atas sana, di sebuah ramada, bertumpu pada tiang-tiang granit, dan buah anggurnya menggantung di atas jalan setapak. Chizo lewat di bawahnya sambil mengibaskan ekor dan aku diam mengintip dedaunan, dengan topi di tangan.',
+        ar: 'انظر يا Chizo! الكروم تنمو في الأعلى، على رامادا، مستندة إلى أعمدة من الغرانيت، والعنب معلق فوق الطريق. مر Chizo تحتها وهو يهز ذيله، وبقيت أتأمل الأوراق والقبعة في يدي.'
       }
     },
     {
@@ -703,7 +721,13 @@ dadosAcrescentar('historias', {
         en: 'Why do you think the vines climbed up so high? Shall we go to the Encyclopedia and find out, Chizo?',
         es: '¿Por qué habrán subido así las viñas, hacia lo alto? ¿Vamos a la Enciclopedia a descubrirlo, Chizo?',
         fr: 'Pourquoi les vignes sont-elles montées ainsi, tout en haut ? Allons à l’Encyclopédie le découvrir, Chizo ?',
-        de: 'Warum sind die Reben wohl so hoch hinaufgeklettert? Wollen wir in der Enzyklopädie nachschauen, Chizo?'
+        de: 'Warum sind die Reben wohl so hoch hinaufgeklettert? Wollen wir in der Enzyklopädie nachschauen, Chizo?',
+        it: 'Chissà perché le vigne sono salite così, verso l’alto? Andiamo a scoprirlo nell’Enciclopedia, Chizo?',
+        uk: 'Цікаво, чому виноградники так піднялися вгору? Ходімо в Енциклопедію дізнатися, Chizo?',
+        ru: 'Интересно, почему виноградники так поднялись вверх? Пойдём в Энциклопедию узнать, Chizo?',
+        hi: 'अंगूर-बाग़ इस तरह ऊपर की ओर क्यों चढ़ गए होंगे? चलें, विश्वकोश में जानें, Chizo?',
+        ind: 'Kenapa ya kebun anggur naik ke atas seperti itu? Mau kita cari tahu di Ensiklopedia, Chizo?',
+        ar: 'لماذا يا ترى صعدت الكروم هكذا إلى الأعلى؟ هل نذهب إلى الموسوعة لنكتشف يا Chizo؟'
       }
     }
   ]
