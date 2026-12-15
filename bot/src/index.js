@@ -3,6 +3,9 @@
 // Só fica registado quem escrever /ligar (chat_id + avisos_ligados na D1).
 // /parar e /apagar apagam o registo. O despertador (Cron) envia um aviso diário às 10h de Lisboa,
 // em lotes de até 25 pessoas por execução, e nunca duas vezes no mesmo dia (ultimo_aviso_dia).
+// Em dias alternados o aviso é uma curiosidade da Enciclopédia (curiosidades.js, gerado por scripts/gerar-curiosidades.js).
+
+import { CURIOSIDADES } from "./curiosidades.js";
 
 const MSG_ERRO = "Tive um problema, tenta daqui a pouco.";
 const MSG_AJUDA =
@@ -35,12 +38,16 @@ const TEXTOS_AVISO = [
 // Publicação no canal (/publicar): canal, legenda e botões (só ligações).
 const CANAL = "@YoshiCatQuintaCanal";
 const LEGENDA_CANAL = "YoshiCat e a Quinta do Moscatel. Toca em «Jogar» para entrar na Quinta.";
+const URL_JOGAR = "https://t.me/YoshiCatQuintaBot";
 const BOTOES_CANAL = [
   [
-    { text: "Jogar", url: "https://t.me/YoshiCatQuintaBot" },
+    { text: "Jogar", url: URL_JOGAR },
     { text: "GitHub", url: "https://github.com/quinta-yoshicat" },
   ],
 ];
+
+// Botão do aviso com curiosidade: uma ligação, como os de BOTOES_CANAL.
+const BOTOES_CURIOSIDADE = [[{ text: "▶️ Jogar", url: URL_JOGAR }]];
 
 const DIAS_SEMANA = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
 
@@ -70,6 +77,28 @@ function textoDoDia(diaSemana) {
   return TEXTOS_AVISO[diaSemana - 1] ?? TEXTOS_AVISO[0];
 }
 
+// Número do dia (dias desde 1970-01-01) da data de Lisboa "AAAA-MM-DD". Só depende da data: nada é guardado.
+function numeroDoDia(hoje) {
+  const [ano, mes, dia] = hoje.split("-").map(Number);
+  return Math.floor(Date.UTC(ano, mes - 1, dia) / 86400000);
+}
+
+// Aviso de hoje: nos dias pares, a frase fixa do dia da semana; nos ímpares, uma curiosidade da Enciclopédia.
+// A curiosidade avança uma por cada dia ímpar (dias 1, 3, 5... → 0, 1, 2...), por isso só se repete depois
+// de saírem todas. Devolve { texto, imagem (endereço ou null), botoes (ou null) }.
+function avisoDoDia(diaSemana, hoje) {
+  const numero = numeroDoDia(hoje);
+  if (numero % 2 === 0 || CURIOSIDADES.length === 0) {
+    return { texto: textoDoDia(diaSemana), imagem: null, botoes: null };
+  }
+  const curiosidade = CURIOSIDADES[((numero - 1) / 2) % CURIOSIDADES.length];
+  return {
+    texto: `🍇 Sabias que…\n${curiosidade.texto}\nPara parar: /parar`,
+    imagem: curiosidade.imagem || null,
+    botoes: BOTOES_CURIOSIDADE,
+  };
+}
+
 // Compara o segredo recebido com o esperado em tempo constante:
 // faz o hash SHA-256 de ambos (tamanho fixo) e compara com timingSafeEqual.
 async function segredoValido(recebido, esperado) {
@@ -81,26 +110,45 @@ async function segredoValido(recebido, esperado) {
   return crypto.subtle.timingSafeEqual(a, b);
 }
 
-// Envia um aviso e verifica a resposta do Telegram. Faz 1 pedido externo.
+// Um pedido do aviso ao Telegram (sendMessage ou sendPhoto). Faz 1 pedido externo.
 // Devolve "enviado" (o Telegram aceitou), "bloqueado" (403: a pessoa bloqueou o bot, o registo
-// vai ser apagado) ou "falhou" (qualquer outro erro: a pessoa volta a ser tentada na execução seguinte).
-async function enviarAviso(env, chatId, texto) {
+// vai ser apagado) ou "falhou" (qualquer outro erro).
+async function pedidoDoAviso(env, metodo, corpo) {
   try {
-    const resposta = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+    const resposta = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${metodo}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text: texto }),
+      body: JSON.stringify(corpo),
     });
     if (resposta.status === 403) return "bloqueado";
     if (!resposta.ok) {
-      console.error("O Telegram recusou um aviso");
+      console.error(`O Telegram recusou um aviso (${metodo})`);
       return "falhou";
     }
     return "enviado";
   } catch {
-    console.error("Falha ao enviar um aviso");
+    console.error(`Falha ao enviar um aviso (${metodo})`);
     return "falhou";
   }
+}
+
+// Envia o aviso a uma pessoa. Com imagem: sendPhoto, com o texto como legenda. Se a imagem falhar (sem ser 403),
+// envia logo só o texto, para o aviso não se perder, e o resto desta execução (lote.semImagem) já vai só com texto:
+// assim cada pessoa gasta no máximo 1 pedido, mais 1 só na primeira falha.
+// Devolve "enviado", "bloqueado" ou "falhou" ("falhou": a pessoa volta a ser tentada na execução seguinte).
+async function enviarAviso(env, chatId, aviso, lote) {
+  const teclado = aviso.botoes ? { reply_markup: { inline_keyboard: aviso.botoes } } : {};
+  if (aviso.imagem && !lote.semImagem) {
+    const estado = await pedidoDoAviso(env, "sendPhoto", {
+      chat_id: chatId,
+      photo: aviso.imagem,
+      caption: aviso.texto,
+      ...teclado,
+    });
+    if (estado !== "falhou") return estado;
+    lote.semImagem = true;
+  }
+  return pedidoDoAviso(env, "sendMessage", { chat_id: chatId, text: aviso.texto, ...teclado });
 }
 
 async function enviarMensagem(env, chatId, texto) {
@@ -285,7 +333,8 @@ async function tratarMensagem(env, mensagem) {
 export default {
   // Despertador: corre de 5 em 5 minutos (ver "triggers" no wrangler.jsonc).
   // Só envia quando são 10h em Lisboa; em cada execução avisa até TAMANHO_LOTE pessoas que ainda não
-  // foram avisadas hoje. Pedidos externos por execução: 1 (procurar) + até 25 (Telegram) + 1 (batch, +1 se for repetido) = no máximo 28.
+  // foram avisadas hoje. Pedidos externos por execução: 1 (procurar) + até 25 (Telegram, +1 se a imagem falhar)
+  // + 1 (batch, +1 se for repetido) = no máximo 29.
   async scheduled(event, env, ctx) {
     const { hora, diaSemana, hoje } = horaELisboa(new Date());
     if (hora !== 10) return;
@@ -304,10 +353,11 @@ export default {
     }
     if (!destinatarios || destinatarios.length === 0) return;
 
-    const texto = textoDoDia(diaSemana);
+    const aviso = avisoDoDia(diaSemana, hoje);
+    const lote = { semImagem: false };
     const alteracoes = [];
     for (const { chat_id } of destinatarios) {
-      const estado = await enviarAviso(env, chat_id, texto);
+      const estado = await enviarAviso(env, chat_id, aviso, lote);
       if (estado === "enviado") {
         alteracoes.push(
           env.DB.prepare("UPDATE utilizadores SET ultimo_aviso_dia = ? WHERE chat_id = ?").bind(hoje, chat_id)
