@@ -321,7 +321,7 @@ dadosAcrescentar('capitulos', {
   id: 'cap26',
   nivel: 26,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['talha_romana', 'talha_frades', 'talha_cucufate'] }],
-  titulo: { pt: 'O Alentejo das Talhas', en: 'The Alentejo of the Talhas', es: 'El Alentejo de las tinajas', fr: 'L’Alentejo des talhas', de: 'Der Alentejo der Talhas', it: 'L’Alentejo delle giare', uk: 'Alentejo і talha', ru: 'Алентежу и сосуды талья', hi: 'आलेंतेज़ु की ताल्याएँ', ind: 'Alentejo dan Talha', ar: 'ألنتيجو والتاليا' },
+  titulo: { pt: 'O Alentejo das Talhas', en: 'The Alentejo of the Clay Jars', es: 'El Alentejo de las tinajas', fr: 'L’Alentejo des jarres', de: 'Der Alentejo der Tonkrüge', it: 'L’Alentejo delle giare', uk: 'Alentejo і глиняні посудини', ru: 'Алентежу и глиняные сосуды', hi: 'आलेंतेज़ु के मटके', ind: 'Alentejo dan Guci Tanah Liat', ar: 'ألنتيجو والجرار الطينية' },
   objetivo: {
     pt: 'Descobre as 3 histórias do vinho de talha na Enciclopédia.',
     en: 'Discover the 3 stories about talha wine in the Encyclopedia.',
@@ -337,15 +337,15 @@ dadosAcrescentar('capitulos', {
   },
   conclusao: {
     pt: 'Já sabes como as talhas de barro guardam o vinho no Alentejo. O YoshiCat e o Chizo seguem caminho, com a planície inteira por descobrir.',
-    en: 'Now you know how the clay talhas keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.',
-    es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.',
-    fr: 'Tu sais maintenant comment les talhas de terre gardent le vin dans l’Alentejo. YoshiCat et Chizo poursuivent leur route, avec toute la plaine encore à découvrir.',
-    de: 'Jetzt weißt du, wie die Talhas aus Ton den Wein im Alentejo aufbewahren. YoshiCat und Chizo ziehen weiter, und die ganze Ebene wartet noch darauf, entdeckt zu werden.',
+    en: 'Now you know how the clay jars keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.',
+    es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. El YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.',
+    fr: 'Tu sais maintenant comment les jarres de terre gardent le vin dans l’Alentejo. YoshiCat et Chizo poursuivent leur route, avec toute la plaine encore à découvrir.',
+    de: 'Jetzt weißt du, wie die Tonkrüge den Wein im Alentejo aufbewahren. YoshiCat und Chizo ziehen weiter, und die ganze Ebene wartet noch darauf, entdeckt zu werden.',
     it: 'Ora sai come le giare di terracotta custodiscono il vino nell’Alentejo. YoshiCat e Chizo proseguono il cammino, con tutta la pianura ancora da scoprire.',
-    uk: 'Тепер ти знаєш, як глиняні посудини talha зберігають вино в Alentejo. YoshiCat і Chizo рушають далі, а вся рівнина ще чекає на відкриття.',
-    ru: 'Теперь ты знаешь, как глиняные сосуды талья хранят вино в Алентежу. YoshiCat и Chizo идут дальше, а вся равнина ещё ждёт открытий.',
-    hi: 'आलेंतेज़ु में मिट्टी की ताल्याएँ वाइन को कैसे सँभालती हैं, यह अब आपको मालूम है। YoshiCat और Chizo आगे बढ़ते हैं, और पूरा मैदान अभी खोजना बाक़ी है।',
-    ind: 'Sekarang kamu tahu bagaimana talha dari tanah liat menyimpan anggur di Alentejo. YoshiCat dan Chizo melanjutkan perjalanan, dengan seluruh dataran yang masih menunggu untuk ditemukan.',
-    ar: 'صار معروفا لديك كيف تحفظ جرار التاليا الطينية النبيذ في ألنتيجو. ويتابع YoshiCat وChizo طريقهما، وما زال السهل كله في انتظار الاكتشاف.'
+    uk: 'Тепер ти знаєш, як глиняні посудини зберігають вино в Alentejo. YoshiCat і Chizo рушають далі, а вся рівнина ще чекає на відкриття.',
+    ru: 'Теперь ты знаешь, как глиняные сосуды хранят вино в Алентежу. YoshiCat и Chizo идут дальше, а вся равнина ещё ждёт открытий.',
+    hi: 'आलेंतेज़ु में मिट्टी के मटके वाइन को कैसे सँभालते हैं, यह अब आपको मालूम है। YoshiCat और Chizo आगे बढ़ते हैं, और पूरा मैदान अभी खोजना बाक़ी है।',
+    ind: 'Sekarang kamu tahu bagaimana guci tanah liat menyimpan anggur di Alentejo. YoshiCat dan Chizo melanjutkan perjalanan, dengan seluruh dataran yang masih menunggu untuk ditemukan.',
+    ar: 'صار معروفا لديك كيف تحفظ الجرار الطينية النبيذ في ألنتيجو. ويتابع YoshiCat وChizo طريقهما، وما زال السهل كله في انتظار الاكتشاف.'
   }
 });

@@ -4,7 +4,8 @@
 #      em falta (com o texto para o Yoshi_Cat as gerar). Não escreve ficheiros.
 #   B: com as 2 imagens já em imagens_JOGO_TELEGRAM/, escreve o nível completo no ramo agente/nivel-N, nas 11 línguas do jogo (pt, en, es,
 #      fr, de, it, uk, ru, hi, ind e ar; o ptbr só se mudar), depois de ler mestre/LIVRO.md e os mestre/GLOSSARIO-*.md, corre os 9
-#      scripts/verificar-lingua-*.js, e este workflow abre a PR (antes confere as 11 línguas com mestre/linguas-nivel.js).
+#      scripts/verificar-lingua-*.js, e este workflow abre a PR (antes confere as 11 línguas com mestre/linguas-nivel.js e gera
+#      bot/src/curiosidades.js no ramo com o scripts/gerar-curiosidades.js, via mestre/curiosidades-ramo.js: o agente não mexe em bot/).
 # NUNCA mescla e nunca escreve na master (o programa confere que a master não mudou e só abre a PR se o ramo tocar em ficheiros permitidos).
 # Só arranca à mão (Actions → Agente (propor nível) → Run workflow); não tem agendamento. Corre primeiro em ENSAIO (por defeito):
 # não chama a API da Anthropic, só confirma os segredos, o próximo nível e (fase B) a Issue e as imagens.

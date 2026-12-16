@@ -1010,16 +1010,16 @@ dadosAcrescentar('enciclopedia', {
   titulo: { pt: 'O vinho de talha', en: 'Talha Wine', es: 'El vino de tinaja', fr: 'Le vin de talha', de: 'Der Talha-Wein', it: 'Il vino di talha', uk: 'Вино talha', ru: 'Вино талья', hi: 'ताल्या वाइन', ind: 'Anggur Talha', ar: 'نبيذ التاليا' },
   texto: {
     pt: 'O vinho de talha é uma maneira romana de fazer vinho, ainda viva no Alentejo. As uvas fermentam sozinhas dentro de uma grande talha de barro, e o vinho fica a descansar na mesma talha.',
-    en: 'Talha wine is a Roman way of making wine, still alive in the Alentejo. The grapes ferment on their own inside a large clay talha, and the wine is left to rest in the same talha.',
+    en: 'Talha wine is a Roman way of making wine, still alive in the Alentejo. The grapes ferment on their own inside a large clay jar, and the wine is left to rest in the same jar.',
     es: 'El vino de tinaja es una manera romana de hacer vino, aún viva en el Alentejo. Las uvas fermentan solas dentro de una gran tinaja de barro, y el vino queda reposando en la misma tinaja.',
-    fr: 'Le vin de talha est une manière romaine de faire le vin, encore vivante dans l’Alentejo. Les raisins fermentent tout seuls dans une grande talha de terre, et le vin reste à reposer dans la même talha.',
-    de: 'Der Talha-Wein ist eine römische Art, Wein zu machen, die im Alentejo noch lebendig ist. Die Trauben gären von allein in einem großen Tongefäß, der Talha, und der Wein ruht in derselben Talha.',
-    it: 'Il vino di talha è un modo romano di fare il vino, ancora vivo nell’Alentejo. Le uve fermentano da sole dentro una grande giara di terracotta, la talha, e il vino riposa nella stessa giara.',
-    uk: 'Вино talha є римським способом робити вино, який ще живий в Alentejo. Виноград бродить сам у великій глиняній посудині talha, а вино залишається відпочивати в тій самій посудині.',
-    ru: 'Вино талья делают по римскому способу, который ещё жив в Алентежу. Виноград бродит сам в большом глиняном сосуде талья, а вино остаётся отдыхать в том же сосуде.',
-    hi: 'वाइन बनाने का एक रोमन तरीक़ा है ताल्या वाइन, जो आलेंतेज़ु में आज भी जीवित है। अंगूर मिट्टी की एक बड़ी ताल्या के अंदर अपने आप किण्वित होते हैं, और वाइन उसी ताल्या में आराम करती रहती है।',
-    ind: 'Anggur talha adalah cara Romawi membuat anggur, yang masih hidup di Alentejo. Buah anggur berfermentasi sendiri di dalam talha tanah liat yang besar, dan anggur dibiarkan beristirahat di talha yang sama.',
-    ar: 'نبيذ التاليا طريقة رومانية لصنع النبيذ، ما زالت حية في ألنتيجو. يتخمر العنب من تلقاء نفسه داخل جرة تاليا طينية كبيرة، ثم يبقى النبيذ يرتاح في الجرة نفسها.'
+    fr: 'Le vin de talha est une manière romaine de faire le vin, encore vivante dans l’Alentejo. Les raisins fermentent tout seuls dans une grande jarre de terre, et le vin reste à reposer dans la même jarre.',
+    de: 'Der Talha-Wein ist eine römische Art, Wein zu machen, die im Alentejo noch lebendig ist. Die Trauben gären von allein in einem großen Tongefäß, und der Wein ruht in demselben Gefäß.',
+    it: 'Il vino di talha è un modo romano di fare il vino, ancora vivo nell’Alentejo. Le uve fermentano da sole dentro una grande giara di terracotta, e il vino riposa nella stessa giara.',
+    uk: 'Вино talha є римським способом робити вино, який ще живий в Alentejo. Виноград бродить сам у великій глиняній посудині, а вино залишається відпочивати в тій самій посудині.',
+    ru: 'Вино талья делают по римскому способу, который ещё жив в Алентежу. Виноград бродит сам в большом глиняном сосуде, а вино остаётся отдыхать в том же сосуде.',
+    hi: 'वाइन बनाने का एक रोमन तरीक़ा है ताल्या वाइन, जो आलेंतेज़ु में आज भी जीवित है। अंगूर मिट्टी के एक बड़े मटके के अंदर अपने आप किण्वित होते हैं, और वाइन उसी मटके में आराम करती रहती है।',
+    ind: 'Anggur talha adalah cara Romawi membuat anggur, yang masih hidup di Alentejo. Buah anggur berfermentasi sendiri di dalam guci tanah liat yang besar, dan anggur dibiarkan beristirahat di guci yang sama.',
+    ar: 'نبيذ التاليا طريقة رومانية لصنع النبيذ، ما زالت حية في ألنتيجو. يتخمر العنب من تلقاء نفسه داخل جرة طينية كبيرة، ثم يبقى النبيذ يرتاح في الجرة نفسها.'
   }
 });
 

@@ -26,17 +26,17 @@ correr({
     },
     {
       pt: 'Chizo, aqui o vinho faz-se à moda dos romanos: dentro de talhas de barro, enormes! Em vez de barris, como na nossa adega, é na mesma talha que o vinho se faz e fica a descansar. E o essencial quase não mudou em mais de dois mil anos.',
-      en: 'Chizo, here wine is made the Roman way: inside huge clay jars called talhas! Instead of barrels, like in our winery, the wine is made and left to rest in the very same talha. And the essentials have barely changed in more than two thousand years.',
+      en: 'Chizo, here wine is made the Roman way: inside huge clay jars! Instead of barrels, like in our winery, the wine is made and left to rest in the very same jar. And the essentials have barely changed in more than two thousand years.',
       es: 'Chizo, aquí el vino se hace a la manera de los romanos: ¡dentro de tinajas de barro, enormes! En vez de barriles, como en nuestra bodega, el vino se hace y reposa en la misma tinaja. Y lo esencial casi no ha cambiado en más de dos mil años.'
     },
     {
       pt: 'Olha, Chizo! Uma adega cheia de talhas de barro, alinhadas ao longo da parede. O Chizo cheirou uma talha de cima a baixo e eu espreitei lá para dentro, de chapéu na mão.',
-      en: 'Look, Chizo! A winery full of clay talhas, lined up along the wall. Chizo sniffed one talha from top to bottom and I peeked inside, hat in hand.',
+      en: 'Look, Chizo! A winery full of clay jars, lined up along the wall. Chizo sniffed one jar from top to bottom and I peeked inside, hat in hand.',
       es: '¡Mira, Chizo! Una bodega llena de tinajas de barro, alineadas a lo largo de la pared. Chizo olfateó una tinaja de arriba abajo y yo me asomé al interior, con el sombrero en la mano.'
     },
     {
       pt: 'Como é que um vinho se faz e se guarda dentro de uma talha só? Vamos à Enciclopédia descobrir, Chizo?',
-      en: 'How can a wine be made and kept inside one single talha? Shall we go to the Encyclopedia and find out, Chizo?',
+      en: 'How can a wine be made and kept inside one single jar? Shall we go to the Encyclopedia and find out, Chizo?',
       es: '¿Cómo se hace y se guarda un vino dentro de una sola tinaja? ¿Vamos a la Enciclopedia a descubrirlo, Chizo?'
     }
   ],
@@ -46,7 +46,7 @@ correr({
       titulo: { pt: 'O vinho de talha', en: 'Talha Wine', es: 'El vino de tinaja' },
       texto: {
         pt: 'O vinho de talha é uma maneira romana de fazer vinho, ainda viva no Alentejo. As uvas fermentam sozinhas dentro de uma grande talha de barro, e o vinho fica a descansar na mesma talha.',
-        en: 'Talha wine is a Roman way of making wine, still alive in the Alentejo. The grapes ferment on their own inside a large clay talha, and the wine is left to rest in the same talha.',
+        en: 'Talha wine is a Roman way of making wine, still alive in the Alentejo. The grapes ferment on their own inside a large clay jar, and the wine is left to rest in the same jar.',
         es: 'El vino de tinaja es una manera romana de hacer vino, aún viva en el Alentejo. Las uvas fermentan solas dentro de una gran tinaja de barro, y el vino queda reposando en la misma tinaja.'
       }
     },
@@ -68,9 +68,9 @@ correr({
     }
   },
   cap: {
-    titulo: { pt: 'O Alentejo das Talhas', en: 'The Alentejo of the Talhas', es: 'El Alentejo de las tinajas' },
+    titulo: { pt: 'O Alentejo das Talhas', en: 'The Alentejo of the Clay Jars', es: 'El Alentejo de las tinajas' },
     objetivo: { pt: 'Descobre as 3 histórias do vinho de talha na Enciclopédia.', en: 'Discover the 3 stories about talha wine in the Encyclopedia.', es: 'Descubre las 3 historias del vino de tinaja en la Enciclopedia.' },
-    conclusao: { pt: 'Já sabes como as talhas de barro guardam o vinho no Alentejo. O YoshiCat e o Chizo seguem caminho, com a planície inteira por descobrir.', en: 'Now you know how the clay talhas keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.', es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.' }
+    conclusao: { pt: 'Já sabes como as talhas de barro guardam o vinho no Alentejo. O YoshiCat e o Chizo seguem caminho, com a planície inteira por descobrir.', en: 'Now you know how the clay jars keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.', es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. El YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.' }
   },
   // As entradas dos pacotes anteriores, por grupo de nivelMinimo (11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25).
   grupos: [
