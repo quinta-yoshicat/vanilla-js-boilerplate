@@ -1,0 +1,46 @@
+{
+  "id": "moscatel_madeira",
+  "nome": "Moscatel da Madeira (nível 28)",
+  "estado": "em PR",
+  "fontes": [
+    "https://whc.unesco.org/en/list/934/",
+    "https://en.wikipedia.org/wiki/Levada_(Madeira)",
+    "https://en.wikipedia.org/wiki/Madeira_wine",
+    "https://pt.wikipedia.org/wiki/Vinho_da_Madeira"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "madeira_levadas",
+      "madeira_roda",
+      "madeira_estufa"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_28"
+    ],
+    "historias": [
+      "historia_28"
+    ],
+    "capitulos": [
+      "cap28"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/ilha_da_madeira.jpg",
+      "uso": "História do nível 28 (fala 1, campo foto)",
+      "descricao": "O YoshiCat e o Chizo, de costas, num caminho de terra no alto de uma encosta da ilha da Madeira, a olhar para o mar: vinhas e hortênsias azuis em primeiro plano, casas brancas de telhado de telha entre os socalcos, a baía com a cidade ao longo da costa, montanhas verdes e escarpadas a descer até ao Atlântico azul, sob uma luz dourada de fim de tarde com nuvens baixas nos cumes.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/levada_da_madeira.jpg",
+      "uso": "História do nível 28 (fala 3, campo foto) e entrada da Enciclopédia «madeira_levadas» (campo imagem)",
+      "descricao": "O YoshiCat e o Chizo a caminhar ao lado de uma levada da Madeira, um pequeno canal de pedra coberto de musgo com água clara a correr, num caminho estreito aberto na encosta; à volta, floresta verde e densa de loureiros e fetos, neblina leve num vale fundo e luz suave da manhã a filtrar-se pela folhagem.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": []
+}

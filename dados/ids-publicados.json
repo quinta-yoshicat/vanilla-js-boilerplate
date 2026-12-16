@@ -23,7 +23,8 @@
     "nivel_24",
     "nivel_25",
     "nivel_26",
-    "nivel_27"
+    "nivel_27",
+    "nivel_28"
   ],
   "historias": [
     "historia_11",
@@ -42,7 +43,8 @@
     "historia_24",
     "historia_25",
     "historia_26",
-    "historia_27"
+    "historia_27",
+    "historia_28"
   ],
   "capitulos": [
     "cap11",
@@ -61,7 +63,8 @@
     "cap24",
     "cap25",
     "cap26",
-    "cap27"
+    "cap27",
+    "cap28"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -135,7 +138,10 @@
     "talha_cucufate",
     "pico_currais",
     "pico_verdelho",
-    "pico_museu"
+    "pico_museu",
+    "madeira_levadas",
+    "madeira_roda",
+    "madeira_estufa"
   ],
   "palavras": [
     "agua_ruca",
