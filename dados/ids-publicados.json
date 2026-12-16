@@ -22,7 +22,8 @@
     "nivel_23",
     "nivel_24",
     "nivel_25",
-    "nivel_26"
+    "nivel_26",
+    "nivel_27"
   ],
   "historias": [
     "historia_11",
@@ -40,7 +41,8 @@
     "historia_23",
     "historia_24",
     "historia_25",
-    "historia_26"
+    "historia_26",
+    "historia_27"
   ],
   "capitulos": [
     "cap11",
@@ -58,7 +60,8 @@
     "cap23",
     "cap24",
     "cap25",
-    "cap26"
+    "cap26",
+    "cap27"
   ],
   "enciclopedia": [
     "cave_idade_rotulo",
@@ -129,7 +132,10 @@
     "verde_alvarinho",
     "talha_romana",
     "talha_frades",
-    "talha_cucufate"
+    "talha_cucufate",
+    "pico_currais",
+    "pico_verdelho",
+    "pico_museu"
   ],
   "palavras": [
     "agua_ruca",

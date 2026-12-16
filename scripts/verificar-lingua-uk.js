@@ -431,7 +431,7 @@ function constDe(ficheiro, nome) {
     ok(a > 0 && a === b, 'dados/' + n + '.js devia ter uk onde tem fr (' + b + ' de ' + a + ')');
   });
   // Regras próprias de cada tipo.
-  ok(DADOS.niveis.every(function (n) { return !n.nome || /^Moscatel /.test(n.nome.uk); }), 'os nomes dos níveis em uk começam por «Moscatel»');
+  ok(DADOS.niveis.every(function (n) { return !n.nome || /^(Moscatel|Verdelho) /.test(n.nome.uk); }), 'os nomes dos níveis em uk começam por «Moscatel» (ou «Verdelho», a casta do Pico)');
   DADOS.objetivos.forEach(function (o) {
     const nums = (o.texto.uk || '').match(/\d+/g) || [];
     ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em uk devia trazer só o número do alvo (' + o.alvo + ') em algarismos');

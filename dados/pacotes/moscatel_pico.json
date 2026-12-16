@@ -1,0 +1,48 @@
+{
+  "id": "moscatel_pico",
+  "nome": "Verdelho do Pico (nível 27)",
+  "estado": "em PR",
+  "fontes": [
+    "https://whc.unesco.org/en/list/1117/",
+    "https://en.wikipedia.org/wiki/Landscape_of_the_Pico_Island_Vineyard_Culture",
+    "https://en.wikipedia.org/wiki/Pico_IPR",
+    "https://en.wikipedia.org/wiki/A%C3%A7ores_VR",
+    "https://pt.wikipedia.org/wiki/Museu_do_Vinho_(Madalena)",
+    "https://pt.wikipedia.org/wiki/Madalena_(A%C3%A7ores)"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "pico_currais",
+      "pico_verdelho",
+      "pico_museu"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_27"
+    ],
+    "historias": [
+      "historia_27"
+    ],
+    "capitulos": [
+      "cap27"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/ilha_do_pico.jpg",
+      "uso": "História do nível 27 (fala 1, campo foto)",
+      "descricao": "O YoshiCat e o Chizo num caminho de terra escura, junto a um muro baixo de pedra de basalto, nas vinhas da ilha do Pico: ao fundo a montanha vulcânica com o cume entre nuvens, o Atlântico azul à direita, hortênsias, casas brancas de telhado de telha e muros de pedra preta com videiras verdes, sob um céu azul com nuvens brancas.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/curral_de_pedra_pico.jpg",
+      "uso": "História do nível 27 (fala 3, campo foto) e entrada da Enciclopédia «pico_currais» (campo imagem)",
+      "descricao": "O YoshiCat e o Chizo ao lado de um curral do Pico, um pequeno quadrado de muros baixos de basalto negro com videiras verdes e cachos de uvas, chão de rocha vulcânica escura e o mar com ondas na costa ao fundo, à luz dourada do pôr do sol.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": []
+}

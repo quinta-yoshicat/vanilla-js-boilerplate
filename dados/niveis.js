@@ -97,3 +97,9 @@ dadosAcrescentar('niveis', {
   min: 22150,
   nome: { pt: 'Moscatel do Alentejo', en: 'Alentejo Moscatel', es: 'Moscatel del Alentejo', fr: 'Moscatel de l’Alentejo', de: 'Moscatel aus dem Alentejo', it: 'Moscatel dell’Alentejo', uk: 'Moscatel з Alentejo', ru: 'Мускат Алентежу', hi: 'आलेंतेज़ु का मुश्कातेल', ind: 'Moscatel dari Alentejo', ar: 'موسكاتيل ألنتيجو' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_27',
+  min: 23550,
+  nome: { pt: 'Verdelho do Pico', en: 'Pico Verdelho', es: 'Verdelho del Pico', fr: 'Verdelho de Pico', de: 'Verdelho aus Pico', it: 'Verdelho di Pico', uk: 'Verdelho з Pico', ru: 'Верделью Пику', hi: 'पिकु का वेर्देल्यु', ind: 'Verdelho dari Pico', ar: 'فيرديليو بيكو' }
+});

@@ -596,7 +596,7 @@ function constDe(ficheiro, nome) {
     });
   });
   // Regras de cada tipo.
-  ok(DADOS.niveis.every(function (n) { return new RegExp('^[' + DEV + '][' + DEV + ' ]* का मुश्कातेल$').test(n.nome.hi); }), 'os nomes dos níveis em hi são «X का मुश्कातेल» (अराबिदा का मुश्कातेल…): ' + DADOS.niveis.map(function (n) { return n.nome.hi; }).join(', '));
+  ok(DADOS.niveis.every(function (n) { return new RegExp('^[' + DEV + '][' + DEV + ' ]* का (?:मुश्कातेल|वेर्देल्यु)$').test(n.nome.hi); }), 'os nomes dos níveis em hi são «X का मुश्कातेल» (ou «X का वेर्देल्यु», a casta do Pico) (अराबिदा का मुश्कातेल…): ' + DADOS.niveis.map(function (n) { return n.nome.hi; }).join(', '));
   ok(new Set(DADOS.niveis.map(function (n) { return n.nome.hi; })).size === DADOS.niveis.length, 'os nomes dos níveis em hi são todos diferentes');
   DADOS.objetivos.forEach(function (o) {
     const nums = (o.texto.hi || '').match(/\d+/g) || [];

@@ -801,3 +801,72 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+dadosAcrescentar('historias', {
+  id: 'historia_27',
+  nivel: 27,
+  falas: [
+    {
+      foto: 'assets/ecras/ilha_do_pico.jpg',
+      texto: {
+        pt: 'Deixámos o Alentejo e atravessámos o mar, eu e o Chizo, até à ilha do Pico, nos Açores. Ao fundo ergue-se uma montanha vulcânica e, à volta dela, a terra escura está cheia de pequenos muros de pedra.',
+        en: 'We left the Alentejo and crossed the sea, Chizo and I, all the way to the island of Pico, in the Azores. In the distance a volcanic mountain rises, and all around it the dark land is full of little stone walls.',
+        es: 'Dejamos el Alentejo y cruzamos el mar, Chizo y yo, hasta la isla del Pico, en las Azores. Al fondo se alza una montaña volcánica y, a su alrededor, la tierra oscura está llena de pequeños muros de piedra.',
+        fr: 'Nous avons quitté l’Alentejo et traversé la mer, Chizo et moi, jusqu’à l’île de Pico, aux Açores. Au loin se dresse une montagne volcanique et, tout autour, la terre sombre est couverte de petits murs de pierre.',
+        de: 'Wir haben den Alentejo verlassen und das Meer überquert, Chizo und ich, bis zur Insel Pico auf den Azoren. In der Ferne erhebt sich ein Vulkanberg, und rundherum ist die dunkle Erde voller kleiner Steinmauern.',
+        it: 'Abbiamo lasciato l’Alentejo e attraversato il mare, io e Chizo, fino all’isola di Pico, nelle Azzorre. In fondo si erge una montagna vulcanica e, tutt’intorno, la terra scura è piena di piccoli muri di pietra.',
+        uk: 'Ми залишили Alentejo і перетнули море, я і Chizo, аж до острова Pico на Азорських островах. Удалині здіймається вулканічна гора, а довкола неї темна земля вся вкрита маленькими кам’яними мурами.',
+        ru: 'Мы оставили Алентежу и пересекли море, я и Chizo, до самого острова Пику на Азорских островах. Вдали поднимается вулканическая гора, а вокруг неё тёмная земля вся покрыта маленькими каменными стенами.',
+        hi: 'हमने आलेंतेज़ु छोड़ा और समुद्र पार किया, मैं और Chizo, अज़ोरेस के पिकु द्वीप तक। दूर एक ज्वालामुखी पर्वत उठा हुआ है, और उसके चारों ओर की गहरे रंग की धरती पत्थर की छोटी-छोटी दीवारों से भरी है।',
+        ind: 'Kami meninggalkan Alentejo dan menyeberangi laut, aku dan Chizo, sampai ke Pulau Pico di Kepulauan Azores. Di kejauhan menjulang gunung berapi, dan di sekelilingnya tanah yang gelap penuh dengan dinding batu kecil.',
+        ar: 'تركنا ألنتيجو وعبرنا البحر، أنا وChizo، حتى جزيرة بيكو في جزر الأزور. وفي البعيد يرتفع جبل بركاني، وحوله الأرض الداكنة مليئة بجدران حجرية صغيرة.'
+      }
+    },
+    {
+      texto: {
+        pt: 'O Chizo cheira as pedras pretas. São de basalto, a rocha do vulcão. Aqui quase não há terra para as vinhas, por isso juntaram pedra sobre pedra e fizeram pequenos currais.',
+        en: 'Chizo sniffs the black stones. They are basalt, the volcano’s rock. There is hardly any soil here for vines, so people piled stone upon stone and built little walled plots called currais.',
+        es: 'Chizo huele las piedras negras. Son de basalto, la roca del volcán. Aquí casi no hay tierra para las viñas, así que juntaron piedra sobre piedra e hicieron pequeños recintos llamados currais.',
+        fr: 'Chizo renifle les pierres noires. Ce sont des pierres de basalte, la roche du volcan. Ici, il n’y a presque pas de terre pour les vignes, alors on a empilé pierre sur pierre et fait de petits enclos, les currais.',
+        de: 'Chizo schnuppert an den schwarzen Steinen. Sie sind aus Basalt, dem Gestein des Vulkans. Hier gibt es kaum Erde für die Reben, deshalb haben die Menschen Stein auf Stein geschichtet und kleine Gehege aus Stein gebaut, die currais.',
+        it: 'Chizo annusa le pietre nere. Sono di basalto, la roccia del vulcano. Qui non c’è quasi terra per le viti, così hanno messo pietra su pietra e hanno costruito piccoli recinti, i currais.',
+        uk: 'Chizo обнюхує чорні камені. Це базальт, порода вулкана. Тут майже немає землі для виноградників, тому люди клали камінь на камінь і збудували маленькі загони, які називають currais.',
+        ru: 'Chizo обнюхивает чёрные камни. Это базальт, порода вулкана. Земли для виноградников здесь почти нет, поэтому люди клали камень на камень и построили маленькие каменные загоны.',
+        hi: 'Chizo काले पत्थर सूँघ रहा है। ये बेसाल्ट के हैं, ज्वालामुखी की चट्टान। यहाँ अंगूर-बाग़ों के लिए मिट्टी लगभग नहीं है, इसलिए लोगों ने पत्थर पर पत्थर जोड़कर छोटे-छोटे बाड़े बना दिए।',
+        ind: 'Chizo mengendus batu-batu hitam. Itu basal, batuan gunung berapi. Di sini hampir tidak ada tanah untuk kebun anggur, jadi orang-orang menumpuk batu di atas batu dan membuat petak-petak kecil bernama currais.',
+        ar: 'يشم Chizo الحجارة السوداء. إنها من البازلت، صخر البركان. لا تكاد توجد هنا تربة للكروم، فكدس الناس الحجر فوق الحجر وبنوا حظائر صغيرة.'
+      }
+    },
+    {
+      foto: 'assets/ecras/curral_de_pedra_pico.jpg',
+      texto: {
+        pt: 'Cada curral é um quadrado de muros baixos, com videiras lá dentro. Os muros guardam as uvas do vento e do sal do mar. É uma vinha feita à mão, pedra a pedra, ao longo de mais de quinhentos anos.',
+        en: 'Each curral is a square of low walls with vines inside. The walls shield the grapes from the wind and the sea salt. It is a vineyard made by hand, stone by stone, over more than five hundred years.',
+        es: 'Cada curral es un cuadrado de muros bajos, con vides dentro. Los muros protegen las uvas del viento y de la sal del mar. Es una viña hecha a mano, piedra a piedra, a lo largo de más de quinientos años.',
+        fr: 'Chaque curral est un carré de murs bas, avec des vignes à l’intérieur. Les murs protègent les raisins du vent et du sel de la mer. C’est un vignoble fait à la main, pierre après pierre, depuis plus de cinq cents ans.',
+        de: 'Jedes dieser Gehege ist ein Quadrat aus niedrigen Mauern, mit Reben darin. Die Mauern schützen die Trauben vor Wind und Meersalz. Es ist ein Weinberg, von Hand gebaut, Stein für Stein, über mehr als fünfhundert Jahre.',
+        it: 'Ogni curral è un quadrato di muri bassi, con le viti all’interno. I muri proteggono l’uva dal vento e dal sale del mare. È una vigna fatta a mano, pietra dopo pietra, in più di cinquecento anni.',
+        uk: 'Кожен curral є квадратом із низьких мурів, а всередині росте лоза. Мури захищають виноград від вітру і морської солі. Це виноградник, зроблений вручну, камінь за каменем, протягом понад п’ятисот років.',
+        ru: 'Каждый загон представляет собой квадрат из низких стен, а внутри растёт лоза. Стены защищают виноград от ветра и морской соли. Это виноградник, сделанный вручную, камень за камнем, за пятьсот с лишним лет.',
+        hi: 'हर बाड़ा नीची दीवारों का एक वर्ग है, जिसके अंदर बेलें लगी हैं। दीवारें अंगूरों को हवा और समुद्र के नमक से बचाती हैं। यह हाथ से बनाया गया अंगूर-बाग़ है, पत्थर-पत्थर करके, पाँच सौ से ज़्यादा सालों में।',
+        ind: 'Setiap curral berupa persegi dinding rendah, dengan pohon anggur di dalamnya. Dinding itu melindungi buah anggur dari angin dan garam laut. Ini kebun anggur buatan tangan, batu demi batu, selama lebih dari lima ratus tahun.',
+        ar: 'كل حظيرة مربع من جدران منخفضة، وفي داخلها كروم. تحمي الجدران العنب من الريح ومن ملح البحر. إنه كرم صنع باليد، حجرا بعد حجر، على مدى أكثر من خمسمئة عام.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Dizem que os frades trouxeram para cá a casta Verdelho e que o vinho viajou até ao norte da Europa. Vem à Enciclopédia ver as histórias das vinhas de pedra do Pico, enquanto eu e o Chizo seguimos viagem.',
+        en: 'They say the friars brought the Verdelho grape variety here and that the wine travelled all the way to northern Europe. Come to the Encyclopedia to see the stories of the stone vineyards of Pico, while Chizo and I carry on with our journey.',
+        es: 'Dicen que los frailes trajeron aquí la casta Verdelho y que el vino viajó hasta el norte de Europa. Ven a la Enciclopedia a ver las historias de las viñas de piedra del Pico, mientras Chizo y yo seguimos el viaje.',
+        fr: 'On dit que les moines ont apporté ici le cépage Verdelho et que le vin a voyagé jusqu’au nord de l’Europe. Viens à l’Encyclopédie voir les histoires des vignes de pierre de Pico, pendant que Chizo et moi poursuivons notre route.',
+        de: 'Man erzählt sich, die Mönche hätten die Rebsorte Verdelho hierher gebracht und der Wein sei bis nach Nordeuropa gereist. Komm in die Enzyklopädie und sieh dir die Geschichten der Steinweinberge von Pico an, während Chizo und ich weiterziehen.',
+        it: 'Si dice che i frati abbiano portato qui il vitigno Verdelho e che il vino sia arrivato fino al nord dell’Europa. Vieni nell’Enciclopedia a scoprire le storie delle vigne di pietra di Pico, mentre io e Chizo proseguiamo il viaggio.',
+        uk: 'Кажуть, що ченці привезли сюди сорт Verdelho і що вино доїхало аж до півночі Європи. Зазирни в Енциклопедію, щоб почути історії кам’яних виноградників Pico, а ми з Chizo рушимо далі.',
+        ru: 'Говорят, что монахи привезли сюда сорт Верделью и что вино добралось до севера Европы. Загляни в Энциклопедию, чтобы узнать истории каменных виноградников Пику, а мы с Chizo отправимся дальше.',
+        hi: 'कहते हैं कि भिक्षुओं ने यहाँ वेर्देल्यु क़िस्म लाई थी और वाइन उत्तरी यूरोप तक पहुँची। विश्वकोश में पिकु के पत्थर के अंगूर-बाग़ों की कहानियाँ देखिए, जबकि मैं और Chizo आगे का सफ़र जारी रखते हैं।',
+        ind: 'Konon para biarawan membawa varietas anggur Verdelho ke sini dan anggurnya menempuh perjalanan sampai ke Eropa utara. Datanglah ke Ensiklopedia untuk melihat kisah-kisah kebun anggur batu di Pico, sementara aku dan Chizo melanjutkan perjalanan.',
+        ar: 'يقال إن الرهبان جلبوا إلى هنا صنف الفيردليو، وإن النبيذ سافر حتى شمال أوروبا. وفي الموسوعة حكايات كروم الحجر في بيكو تنتظر من يقرؤها، بينما نتابع أنا وChizo رحلتنا.'
+      }
+    }
+  ]
+});

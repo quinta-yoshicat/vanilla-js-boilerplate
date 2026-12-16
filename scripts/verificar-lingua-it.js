@@ -276,7 +276,7 @@ function constDe(ficheiro, nome) {
   });
   ok(textosDados.niveis.length >= 13 && textosDados.palavras.length >= 54 && textosDados.visitas.length >= 5 && textosDados.objetivos.length >= 2 && textosDados.caps.length >= 13, 'os dados de dados/ deviam estar carregados (níveis, capítulos, palavras, visitas, objetivos)');
   ok(textosDados.palavras.filter(function (x) { return !/^teste_/.test(x[0]); }).every(function (x) { return x[1].it && x[1].it.trim().length > 10; }), 'todas as palavras da Quinta precisam de explicação em it');
-  ok(textosDados.niveis.every(function (x) { return /^Moscatel /.test(x[1].it); }), 'os nomes dos níveis em it começam por «Moscatel»');
+  ok(textosDados.niveis.every(function (x) { return /^(Moscatel|Verdelho) /.test(x[1].it); }), 'os nomes dos níveis em it começam por «Moscatel» (ou «Verdelho», a casta do Pico)');
   ok(textosDados.caps.every(function (x) { return !/\b(sei|ti sei|sarai) (arrivat|stat|pront|content)[oa]\b/.test(x[2].it + ' ' + x[3].it); }), 'os capítulos em it não dependem do género do jogador');
   ok(textosDados.visitas.every(function (x) { return !/\b(sei|sarai) (arrivat|stat|pront|content|solo|sol)[oa]?\b/.test(x[1].it); }), 'as visitas em it não dependem do género do jogador');
   // A validação das provas às cegas aceita it e continua a recusar números, tempo e nomes de cores nesta língua.
