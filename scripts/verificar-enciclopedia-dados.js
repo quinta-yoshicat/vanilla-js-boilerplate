@@ -152,7 +152,8 @@ function estadoDasListas(g) { return g.ev('JSON.stringify(ENCYCLOPEDIA_ENTRIES)'
     { nome: 'Porto', nivel: 24, ids: ['porto_centro', 'porto_ponte', 'porto_aguardente'], imagens: { porto_ponte: 'assets/ecras/ponte_luis_porto.jpg' } },
     { nome: 'Vinho Verde', nivel: 25, ids: ['verde_1908', 'verde_ramada', 'verde_alvarinho'], imagens: { verde_ramada: 'assets/ecras/ramada_vinho_verde.jpg' } },
     { nome: 'Vinho de talha', nivel: 26, ids: ['talha_romana', 'talha_frades', 'talha_cucufate'], imagens: { talha_romana: 'assets/ecras/adega_de_talhas.jpg' } },
-    { nome: 'Pico', nivel: 27, ids: ['pico_currais', 'pico_verdelho', 'pico_museu'], imagens: { pico_currais: 'assets/ecras/curral_de_pedra_pico.jpg' } }
+    { nome: 'Pico', nivel: 27, ids: ['pico_currais', 'pico_verdelho', 'pico_museu'], imagens: { pico_currais: 'assets/ecras/curral_de_pedra_pico.jpg' } },
+    { nome: 'Madeira', nivel: 28, ids: ['madeira_levadas', 'madeira_roda', 'madeira_estufa'], imagens: { madeira_levadas: 'assets/ecras/levada_da_madeira.jpg' } }
   ];
   // GRUPOS são as entradas já publicadas, com o conteúdo fixo (não mudam). Uma entrada nova de dados/ não precisa de entrar aqui: basta estar
   // no instantâneo de ids e cumprir a forma de uma entrada (NOVAS, mais abaixo).

@@ -870,3 +870,74 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+// Nível 28, «Moscatel da Madeira» (Parte 3, O País): do Pico, nos Açores, por mar até à ilha da Madeira, às levadas e ao vinho que viajou.
+// Fontes: as das 3 entradas da Enciclopédia deste nível (madeira_levadas, madeira_roda, madeira_estufa, em dados/enciclopedia.js).
+dadosAcrescentar('historias', {
+  id: 'historia_28',
+  nivel: 28,
+  falas: [
+    {
+      foto: 'assets/ecras/ilha_da_madeira.jpg',
+      texto: {
+        pt: 'Deixámos os Açores e voltámos a atravessar o mar, eu e o Chizo, até à ilha da Madeira. As montanhas verdes descem a pique até ao Atlântico e há vinhas nas encostas, sobre a baía.',
+        en: 'We left the Azores and crossed the sea once more, Chizo and I, all the way to the island of Madeira. Green mountains drop steeply down to the Atlantic, and there are vines on the slopes above the bay.',
+        es: 'Dejamos las Azores y volvimos a cruzar el mar, Chizo y yo, hasta la isla de Madeira. Las montañas verdes caen en picado hasta el Atlántico y hay viñas en las laderas, sobre la bahía.',
+        fr: 'Nous avons quitté les Açores et traversé de nouveau la mer, Chizo et moi, jusqu’à l’île de Madère. Les montagnes vertes plongent à pic dans l’Atlantique, et il y a des vignes sur les pentes, au-dessus de la baie.',
+        de: 'Wir haben die Azoren verlassen und noch einmal das Meer überquert, Chizo und ich, bis zur Insel Madeira. Grüne Berge fallen steil zum Atlantik ab, und an den Hängen über der Bucht wachsen Reben.',
+        it: 'Abbiamo lasciato le Azzorre e attraversato di nuovo il mare, io e Chizo, fino all’isola di Madeira. Le montagne verdi scendono a picco fino all’Atlantico e sui pendii, sopra la baia, ci sono vigne.',
+        uk: 'Ми залишили Азорські острови і знову перетнули море, я і Chizo, аж до острова Madeira. Зелені гори стрімко спускаються до Атлантичного океану, а на схилах над затокою ростуть виноградники.',
+        ru: 'Мы оставили Азорские острова и снова пересекли море, я и Chizo, до самого острова Мадейра. Зелёные горы круто спускаются к Атлантическому океану, а на склонах над бухтой растут виноградники.',
+        hi: 'हमने अज़ोरेस छोड़ा और एक बार फिर समुद्र पार किया, मैं और Chizo, मदेइरा द्वीप तक। हरे पहाड़ तीखी ढलान के साथ अटलांटिक महासागर तक उतरते हैं, और खाड़ी के ऊपर ढलानों पर अंगूर-बाग़ फैले हैं।',
+        ind: 'Kami meninggalkan Kepulauan Azores dan sekali lagi menyeberangi laut, aku dan Chizo, sampai ke Pulau Madeira. Pegunungan hijau menurun curam sampai ke Samudra Atlantik, dan ada kebun anggur di lereng-lerengnya, di atas teluk.',
+        ar: 'تركنا جزر الأزور وعبرنا البحر من جديد، أنا وChizo، حتى جزيرة ماديرا. تنحدر الجبال الخضراء بشدة حتى المحيط الأطلسي، وتوجد كروم على السفوح فوق الخليج.'
+      }
+    },
+    {
+      texto: {
+        pt: 'O Chizo fareja o ar do porto. Os navios que seguiam para as Índias e para o Novo Mundo paravam aqui e levavam vinho nos porões. Com o calor da viagem, o vinho ficava melhor, e o que regressava à ilha chamava-se «vinho da roda».',
+        en: 'Chizo sniffs the harbour air. Ships bound for the Indies and the New World stopped here and carried wine in their holds. The heat of the voyage made the wine better, and the wine that came back to the island was called “vinho da roda”.',
+        es: 'Chizo olfatea el aire del puerto. Los barcos que iban a las Indias y al Nuevo Mundo paraban aquí y llevaban vino en sus bodegas. Con el calor del viaje, el vino mejoraba, y el que volvía a la isla se llamaba «vinho da roda».',
+        fr: 'Chizo renifle l’air du port. Les navires en route vers les Indes et le Nouveau Monde faisaient escale ici et chargeaient du vin dans leurs cales. Avec la chaleur du voyage, le vin devenait meilleur, et celui qui revenait sur l’île s’appelait « vinho da roda ».',
+        de: 'Chizo schnuppert die Hafenluft. Die Schiffe, die nach Indien und in die Neue Welt fuhren, machten hier Halt und nahmen Wein im Laderaum mit. Durch die Hitze der Reise wurde der Wein besser, und der Wein, der auf die Insel zurückkehrte, hieß «vinho da roda».',
+        it: 'Chizo annusa l’aria del porto. Le navi dirette alle Indie e al Nuovo Mondo si fermavano qui e portavano vino nelle stive. Con il caldo del viaggio, il vino diventava migliore, e quello che tornava all’isola si chiamava «vinho da roda».',
+        uk: 'Chizo нюхає повітря в порту. Кораблі, що йшли до Індій і Нового Світу, зупинялися тут і брали вино в трюми. Від спеки в дорозі вино ставало кращим, а те, що поверталося на острів, називали «vinho da roda».',
+        ru: 'Chizo принюхивается к воздуху порта. Корабли, шедшие в Индию и в Новый Свет, останавливались здесь и брали вино в трюмы. От жары в пути вино становилось лучше, а то, что возвращалось на остров, называли «винью да рода».',
+        hi: 'Chizo बंदरगाह की हवा सूँघ रहा है। भारत और नई दुनिया की ओर जाने वाले जहाज़ यहाँ रुकते थे और अपने निचले हिस्से में वाइन भरकर ले जाते थे। यात्रा की गर्मी से वाइन और अच्छी हो जाती थी, और जो वाइन लौटकर द्वीप पर आती थी, उसे «विन्यु दा रोदा» कहा जाता था।',
+        ind: 'Chizo mengendus udara pelabuhan. Kapal-kapal yang menuju Hindia dan Dunia Baru singgah di sini dan membawa anggur di ruang muatan. Panasnya perjalanan membuat anggur itu menjadi lebih baik, dan anggur yang kembali ke pulau disebut «vinho da roda».',
+        ar: 'يشم Chizo هواء الميناء. كانت السفن المتجهة إلى الهند والعالم الجديد تتوقف هنا وتحمل النبيذ في عنابرها. وبفضل حرارة الرحلة كان النبيذ يصبح أفضل، وكان النبيذ العائد إلى الجزيرة يسمى «فينيو دا رودا».'
+      }
+    },
+    {
+      foto: 'assets/ecras/levada_da_madeira.jpg',
+      texto: {
+        pt: 'Chove mais no norte da ilha e menos no sul. Por isso, desde o século XVI, canais de pedra, as levadas, levam a água da montanha às terras secas. Têm mais de dois mil quilómetros, e ao lado de muitas há caminhos onde o Chizo e eu passeamos.',
+        en: 'It rains more in the north of the island and less in the south. That is why, since the 16th century, stone channels called levadas have carried water from the mountain to the dry lands. They run for more than two thousand kilometres, and beside many of them there are paths where Chizo and I go for walks.',
+        es: 'Llueve más en el norte de la isla y menos en el sur. Por eso, desde el siglo XVI, unos canales de piedra, las levadas, llevan el agua de la montaña a las tierras secas. Tienen más de dos mil kilómetros, y junto a muchas hay caminos por donde Chizo y yo paseamos.',
+        fr: 'Il pleut davantage dans le nord de l’île et moins dans le sud. C’est pourquoi, depuis le XVIe siècle, des canaux de pierre, les levadas, amènent l’eau de la montagne jusqu’aux terres sèches. Ils font plus de deux mille kilomètres, et le long de beaucoup d’entre eux il y a des chemins où Chizo et moi nous promenons.',
+        de: 'Im Norden der Insel regnet es mehr und im Süden weniger. Deshalb bringen seit dem 16. Jahrhundert Kanäle aus Stein, die levadas, das Wasser vom Berg in die trockenen Gebiete. Sie sind mehr als zweitausend Kilometer lang, und neben vielen von ihnen verlaufen Wege, auf denen Chizo und ich spazieren gehen.',
+        it: 'Piove di più nel nord dell’isola e meno nel sud. Per questo, fin dal XVI secolo, canali di pietra, le levadas, portano l’acqua dalla montagna alle terre aride. Sono lunghe più di duemila chilometri e accanto a molte ci sono sentieri dove io e Chizo facciamo passeggiate.',
+        uk: 'На півночі острова дощів більше, а на півдні менше. Тому з XVI століття кам’яні канали, які називають levadas, несуть воду з гори на сухі землі. Їхня довжина понад дві тисячі кілометрів, а поруч із багатьма є стежки, якими ми з Chizo гуляємо.',
+        ru: 'На севере острова дождей больше, а на юге меньше. Поэтому с XVI века каменные каналы, левады, несут воду с гор на сухие земли. Их длина больше двух тысяч километров, а рядом со многими есть тропы, по которым мы с Chizo гуляем.',
+        hi: 'द्वीप के उत्तर में ज़्यादा बारिश होती है और दक्षिण में कम। इसलिए XVI सदी से पत्थर की नहरें, जिन्हें लेवादाश कहते हैं, पहाड़ का पानी सूखी ज़मीनों तक पहुँचाती हैं। ये दो हज़ार किलोमीटर से भी लंबी हैं, और कई के किनारे ऐसे रास्ते हैं जहाँ Chizo और मैं सैर करते हैं।',
+        ind: 'Hujan lebih banyak turun di utara pulau dan lebih sedikit di selatan. Karena itu, sejak abad XVI, saluran-saluran batu yang disebut levadas mengalirkan air dari gunung ke tanah-tanah yang kering. Panjangnya lebih dari dua ribu kilometer, dan di samping banyak di antaranya ada jalan setapak tempat Chizo dan aku berjalan-jalan.',
+        ar: 'تمطر في شمال الجزيرة أكثر مما تمطر في جنوبها. ولهذا، منذ القرن XVI، تنقل قنوات حجرية تسمى ليفاداش الماء من الجبل إلى الأراضي الجافة. يزيد طولها على ألفي كيلومتر، وإلى جانب كثير منها ممرات نتنزه فيها أنا وChizo.'
+      }
+    },
+    {
+      texto: {
+        pt: 'O vinho da Madeira é um vinho generoso, primo do nosso Moscatel, e envelhece ao calor, de um modo só dele. Vem à Enciclopédia ver as histórias da ilha, enquanto eu e o Chizo seguimos viagem.',
+        en: 'Madeira wine is a fortified wine, a cousin of our Moscatel, and it ages in the heat, in a way all its own. Come to the Encyclopedia to see the stories of the island, while Chizo and I carry on with our journey.',
+        es: 'El vino de Madeira es un vino generoso, primo de nuestro Moscatel, y envejece con el calor, de una manera solo suya. Ven a la Enciclopedia a ver las historias de la isla, mientras Chizo y yo seguimos el viaje.',
+        fr: 'Le vin de Madère est un vin généreux, cousin de notre Moscatel, et il vieillit à la chaleur, d’une manière bien à lui. Viens à l’Encyclopédie voir les histoires de l’île, pendant que Chizo et moi poursuivons notre route.',
+        de: 'Der Madeira-Wein ist ein Likörwein, ein Vetter unseres Moscatel, und er reift in der Wärme, auf eine ganz eigene Art. Komm in die Enzyklopädie und sieh dir die Geschichten der Insel an, während Chizo und ich weiterziehen.',
+        it: 'Il vino di Madeira è un vino liquoroso, cugino del nostro Moscatel, e invecchia al caldo, in un modo tutto suo. Vieni nell’Enciclopedia a scoprire le storie dell’isola, mentre io e Chizo proseguiamo il viaggio.',
+        uk: 'Вино Madeira є кріпленим, воно двоюрідний брат нашого Moscatel і старіє в теплі, у свій особливий спосіб. Зазирни в Енциклопедію, щоб почути історії острова, а ми з Chizo рушимо далі.',
+        ru: 'Вино Мадейры крепкое, оно родственник нашего муската и выдерживается в тепле особым, только своим способом. Загляни в Энциклопедию, чтобы узнать истории острова, а мы с Chizo отправимся дальше.',
+        hi: 'मदेइरा की वाइन एक फ़ोर्टिफ़ाइड वाइन है, हमारे मुश्कातेल की रिश्तेदार, और वह गर्मी में पुरानी होती है, अपने ही अनोखे ढंग से। विश्वकोश में द्वीप की कहानियाँ देखिए, जबकि मैं और Chizo आगे का सफ़र जारी रखते हैं।',
+        ind: 'Anggur Madeira adalah anggur diperkuat, kerabat dekat Moscatel kita, dan menua dalam panas, dengan cara yang hanya dimiliki anggur ini. Datanglah ke Ensiklopedia untuk melihat kisah-kisah pulau ini, sementara aku dan Chizo melanjutkan perjalanan.',
+        ar: 'نبيذ ماديرا نبيذ مدعم، وهو من أقارب الموسكاتيل عندنا، ويتعتق بالحرارة على طريقة خاصة به. وفي الموسوعة حكايات الجزيرة تنتظر من يقرؤها، بينما نتابع أنا وChizo رحلتنا.'
+      }
+    }
+  ]
+});

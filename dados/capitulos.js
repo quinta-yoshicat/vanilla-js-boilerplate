@@ -382,3 +382,36 @@ dadosAcrescentar('capitulos', {
     ar: 'صار لكروم الحجر في بيكو مكان في موسوعتك. ويتابع YoshiCat وChizo رحلتهما، والموسكاتيل في القلب.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap28',
+  nivel: 28,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['madeira_levadas', 'madeira_roda', 'madeira_estufa'] }],
+  titulo: { pt: 'O Vinho que Viajou', en: 'The Wine That Travelled', es: 'El vino que viajó', fr: 'Le vin qui a voyagé', de: 'Der Wein, der reiste', it: 'Il vino che ha viaggiato', uk: 'Вино, що мандрувало', ru: 'Вино, которое путешествовало', hi: 'वह वाइन जिसने सफ़र किया', ind: 'Anggur yang Bepergian', ar: 'النبيذ الذي سافر' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias da Madeira na Enciclopédia.',
+    en: 'Discover the 3 stories of Madeira in the Encyclopedia.',
+    es: 'Descubre las 3 historias de Madeira en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires de Madère dans l’Encyclopédie.',
+    de: 'Entdecke die 3 Geschichten über Madeira in der Enzyklopädie.',
+    it: 'Scopri le 3 storie di Madeira nell’Enciclopedia.',
+    uk: 'Відкрий 3 історії про Madeira в Енциклопедії.',
+    ru: 'Открой 3 истории о Мадейре в Энциклопедии.',
+    hi: 'विश्वकोश में मदेइरा की 3 कहानियाँ खोजिए।',
+    ind: 'Temukan 3 kisah tentang Madeira di Ensiklopedia.',
+    ar: 'اكتشاف 3 قصص عن ماديرا في الموسوعة.'
+  },
+  conclusao: {
+    pt: 'As histórias da Madeira já têm lugar na tua Enciclopédia. O YoshiCat e o Chizo seguem viagem, com o Moscatel no coração.',
+    en: 'The stories of Madeira now have a place in your Encyclopedia. YoshiCat and Chizo go on their journey, with Moscatel in their hearts.',
+    es: 'Las historias de Madeira ya tienen su lugar en tu Enciclopedia. El YoshiCat y Chizo siguen viaje, con el Moscatel en el corazón.',
+    fr: 'Les histoires de Madère ont maintenant leur place dans ton Encyclopédie. YoshiCat et Chizo poursuivent leur voyage, avec le Moscatel dans le cœur.',
+    de: 'Die Geschichten von Madeira haben jetzt einen Platz in deiner Enzyklopädie. YoshiCat und Chizo ziehen weiter, mit dem Moscatel im Herzen.',
+    it: 'Le storie di Madeira hanno ormai un posto nella tua Enciclopedia. YoshiCat e Chizo proseguono il viaggio, con il Moscatel nel cuore.',
+    uk: 'Історії Madeira вже мають місце у твоїй Енциклопедії. YoshiCat і Chizo рушають далі, а Moscatel лишається в їхніх серцях.',
+    ru: 'Истории Мадейры теперь заняли место в твоей Энциклопедии. YoshiCat и Chizo идут дальше, а мускат остаётся в их сердцах.',
+    hi: 'मदेइरा की कहानियों को अब आपके विश्वकोश में जगह मिल गई है। YoshiCat और Chizo आगे बढ़ते हैं, दिल में मुश्कातेल लिए।',
+    ind: 'Kisah-kisah Madeira kini punya tempat di Ensiklopediamu. YoshiCat dan Chizo melanjutkan perjalanan, dengan Moscatel di dalam hati.',
+    ar: 'صار لحكايات ماديرا مكان في موسوعتك. ويتابع YoshiCat وChizo رحلتهما، والموسكاتيل في القلب.'
+  }
+});

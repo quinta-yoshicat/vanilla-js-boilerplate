@@ -1131,3 +1131,68 @@ dadosAcrescentar('enciclopedia', {
     ar: 'في مادالينا يشغل متحف النبيذ، الذي أنشئ عام 1999، ديرا كرمليا قديما. وفيه معصرة بثلاثة مصبات وأنابيق وأشجار تنين يقدر عمرها بنحو 500 إلى 1000 عام.'
   }
 });
+
+// Nível 28, «Moscatel da Madeira» (Parte 3, O País, a ilha da Madeira, a seguir aos Açores do 27): as 3 histórias que o capítulo 28 (dados/capitulos.js) pede. Só a primeira leva imagem.
+// Fontes: UNESCO, Laurisilva da Madeira (https://whc.unesco.org/en/list/934/);
+// Wikipédia, Levada (Madeira) (https://en.wikipedia.org/wiki/Levada_(Madeira)).
+dadosAcrescentar('enciclopedia', {
+  id: 'madeira_levadas',
+  imagem: 'assets/ecras/levada_da_madeira.jpg',
+  nivelMinimo: 28,
+  titulo: { pt: 'As levadas da Madeira', en: 'The Levadas of Madeira', es: 'Las levadas de Madeira', fr: 'Les levadas de Madère', de: 'Die levadas von Madeira', it: 'Le levadas di Madeira', uk: 'Levadas острова Madeira', ru: 'Левады Мадейры', hi: 'मदेइरा की लेवादाश', ind: 'Levadas di Madeira', ar: 'ليفاداش ماديرا' },
+  texto: {
+    pt: 'Na Madeira chove mais a norte e menos a sul. Desde o século XVI, canais de pedra chamados levadas levam a água da montanha às terras do sul. Têm mais de 2000 km e hoje são também caminhos de passeio.',
+    en: 'In Madeira it rains more in the north and less in the south. Since the 16th century, stone channels called levadas have carried water from the mountain to the lands of the south. They run for more than 2000 km and today are also walking paths.',
+    es: 'En Madeira llueve más en el norte y menos en el sur. Desde el siglo XVI, unos canales de piedra llamados levadas llevan el agua de la montaña a las tierras del sur. Tienen más de 2000 km y hoy son también caminos para pasear.',
+    fr: 'À Madère, il pleut davantage au nord et moins au sud. Depuis le XVIe siècle, des canaux de pierre appelés levadas amènent l’eau de la montagne jusqu’aux terres du sud. Ils mesurent plus de 2000 km et sont aujourd’hui aussi des chemins de promenade.',
+    de: 'Auf Madeira regnet es im Norden mehr und im Süden weniger. Seit dem 16. Jahrhundert bringen Kanäle aus Stein, die levadas heißen, das Wasser vom Berg in die Gebiete im Süden. Sie sind mehr als 2000 km lang und heute auch Spazierwege.',
+    it: 'A Madeira piove di più a nord e meno a sud. Dal XVI secolo, canali di pietra chiamati levadas portano l’acqua dalla montagna alle terre del sud. Sono lunghi più di 2000 km e oggi sono anche sentieri per passeggiare.',
+    uk: 'На Madeira на півночі дощів більше, а на півдні менше. З XVI століття кам’яні канали levadas несуть воду з гори на землі півдня. Їхня довжина понад 2000 км, а сьогодні вони є ще й прогулянковими стежками.',
+    ru: 'На Мадейре на севере дождей больше, а на юге меньше. С XVI века каменные каналы, которые называют левадами, несут воду с гор на земли юга. Их длина больше 2000 км, а сегодня это ещё и прогулочные тропы.',
+    hi: 'मदेइरा में उत्तर में ज़्यादा बारिश होती है और दक्षिण में कम। XVI सदी से लेवादाश नाम की पत्थर की नहरें पहाड़ का पानी दक्षिण की ज़मीनों तक पहुँचाती हैं। इनकी लंबाई 2000 किमी से ज़्यादा है और आज ये सैर के रास्ते भी हैं।',
+    ind: 'Di Madeira hujan lebih banyak turun di utara dan lebih sedikit di selatan. Sejak abad XVI, saluran batu bernama levadas mengalirkan air dari gunung ke tanah-tanah di selatan. Panjangnya lebih dari 2000 km, dan kini juga menjadi jalan setapak untuk berjalan-jalan.',
+    ar: 'في ماديرا تمطر شمالا أكثر مما تمطر جنوبا. ومنذ القرن XVI تنقل قنوات حجرية تسمى ليفاداش الماء من الجبل إلى أراضي الجنوب. يزيد طولها على 2000 كم، وهي اليوم أيضا ممرات للتنزه.'
+  }
+});
+
+// Fontes: Wikipédia, Madeira wine (https://en.wikipedia.org/wiki/Madeira_wine);
+// Wikipédia, Vinho da Madeira (https://pt.wikipedia.org/wiki/Vinho_da_Madeira).
+dadosAcrescentar('enciclopedia', {
+  id: 'madeira_roda',
+  nivelMinimo: 28,
+  titulo: { pt: 'O vinho da roda', en: 'The “Vinho da Roda”', es: 'El «vinho da roda»', fr: 'Le « vinho da roda »', de: 'Der «vinho da roda»', it: 'Il «vinho da roda»', uk: '«Vinho da roda»', ru: 'Винью да рода', hi: 'विन्यु दा रोदा', ind: '«Vinho da roda»', ar: 'فينيو دا رودا' },
+  texto: {
+    pt: 'Os navios rumo às Índias e ao Novo Mundo paravam na Madeira e levavam vinho nos porões. O calor da viagem melhorava-o, e o vinho que voltava à ilha ficou conhecido como «vinho da roda».',
+    en: 'Ships bound for the Indies and the New World stopped at Madeira and carried wine in their holds. The heat of the voyage improved it, and the wine that came back to the island became known as “vinho da roda”.',
+    es: 'Los barcos rumbo a las Indias y al Nuevo Mundo paraban en Madeira y llevaban vino en sus bodegas. El calor del viaje lo mejoraba, y el vino que volvía a la isla pasó a conocerse como «vinho da roda».',
+    fr: 'Les navires en route vers les Indes et le Nouveau Monde faisaient escale à Madère et chargeaient du vin dans leurs cales. La chaleur du voyage l’améliorait, et le vin qui revenait sur l’île fut connu sous le nom de « vinho da roda ».',
+    de: 'Die Schiffe nach Indien und in die Neue Welt legten auf Madeira an und nahmen Wein im Laderaum mit. Die Hitze der Reise verbesserte ihn, und der Wein, der auf die Insel zurückkehrte, wurde als «vinho da roda» bekannt.',
+    it: 'Le navi dirette alle Indie e al Nuovo Mondo si fermavano a Madeira e portavano vino nelle stive. Il caldo del viaggio lo migliorava, e il vino che tornava all’isola divenne noto come «vinho da roda».',
+    uk: 'Кораблі, що йшли до Індій і Нового Світу, зупинялися на Madeira і брали вино в трюми. Спека в дорозі покращувала його, а вино, що поверталося на острів, стало відоме як «vinho da roda».',
+    ru: 'Корабли, шедшие в Индию и в Новый Свет, останавливались на Мадейре и брали вино в трюмы. Жара в пути улучшала его, а вино, вернувшееся на остров, стало известно как «винью да рода».',
+    hi: 'भारत और नई दुनिया की ओर जाने वाले जहाज़ मदेइरा में रुकते थे और अपने निचले हिस्से में वाइन भरकर ले जाते थे। यात्रा की गर्मी उसे बेहतर बना देती थी, और जो वाइन लौटकर द्वीप पर आई, वह «विन्यु दा रोदा» के नाम से जानी गई।',
+    ind: 'Kapal-kapal yang menuju Hindia dan Dunia Baru singgah di Madeira dan membawa anggur di ruang muatan. Panas perjalanan membuat anggur itu lebih baik, dan anggur yang kembali ke pulau dikenal sebagai «vinho da roda».',
+    ar: 'كانت السفن المتجهة إلى الهند والعالم الجديد تتوقف في ماديرا وتحمل النبيذ في عنابرها. وكانت حرارة الرحلة تحسنه، وصار النبيذ العائد إلى الجزيرة معروفا باسم «فينيو دا رودا».'
+  }
+});
+
+// Fontes: Wikipédia, Vinho da Madeira (https://pt.wikipedia.org/wiki/Vinho_da_Madeira);
+// Wikipédia, Madeira wine (https://en.wikipedia.org/wiki/Madeira_wine).
+dadosAcrescentar('enciclopedia', {
+  id: 'madeira_estufa',
+  nivelMinimo: 28,
+  titulo: { pt: 'A estufa e o canteiro', en: 'The Estufa and the Canteiro', es: 'La estufa y el canteiro', fr: 'L’« étuve » et le canteiro', de: 'Das «Treibhaus» und der canteiro', it: 'La «stufa» e il canteiro', uk: '«Теплиця» і canteiro', ru: 'Эштуфа и кантейру', hi: 'एश्तूफ़ा और कांतेइरु', ind: '«Estufa» dan canteiro', ar: 'الدفيئة والكانتيرو' },
+  texto: {
+    pt: 'O vinho da Madeira é fortificado e envelhece ao calor. Na estufa é aquecido com suavidade, cerca de 90 dias a 50 °C. No canteiro envelhece devagar nos cascos, só com o calor natural da adega, durante anos.',
+    en: 'Madeira wine is fortified and ages in the heat. In the estufa it is gently warmed, for about 90 days at 50 °C. In the canteiro it ages slowly in casks, with only the natural warmth of the winery, for years.',
+    es: 'El vino de Madeira es fortificado y envejece con el calor. En la estufa se calienta con suavidad, unos 90 días a 50 °C. En el canteiro envejece despacio en toneles, solo con el calor natural de la bodega, durante años.',
+    fr: 'Le vin de Madère est fortifié et vieillit à la chaleur. Dans l’« étuve », il est chauffé en douceur, environ 90 jours à 50 °C. Dans le canteiro, il vieillit lentement en fûts, avec la seule chaleur naturelle du chai, pendant des années.',
+    de: 'Der Madeira-Wein ist ein Likörwein und reift in der Wärme. Im «Treibhaus» wird er sanft erwärmt, etwa 90 Tage lang auf 50 °C. Im canteiro reift er langsam in Fässern, nur mit der natürlichen Wärme des Weinkellers, über Jahre.',
+    it: 'Il vino di Madeira è liquoroso e invecchia al caldo. Nella «stufa» viene scaldato dolcemente, per circa 90 giorni a 50 °C. Nel canteiro invecchia lentamente nelle botti, solo con il calore naturale della cantina, per anni.',
+    uk: 'Вино Madeira є кріпленим і старіє в теплі. У «теплиці» його м’яко нагрівають приблизно 90 днів при 50 °C. У canteiro воно повільно визріває в бочках, лише за природного тепла винарні, протягом років.',
+    ru: 'Вино Мадейры крепкое и выдерживается в тепле. В эштуфе его мягко нагревают около 90 дней при 50 °C. В кантейру оно медленно выдерживается в бочках, только при естественном тепле винодельни, годами.',
+    hi: 'मदेइरा की वाइन फ़ोर्टिफ़ाइड होती है और गर्मी में पुरानी होती है। एश्तूफ़ा में उसे नरमी से गरम किया जाता है, लगभग 90 दिन तक 50 डिग्री सेल्सियस पर। कांतेइरु में वह पीपों में धीरे-धीरे पुरानी होती है, सिर्फ़ वाइनरी की प्राकृतिक गर्मी में, कई सालों तक।',
+    ind: 'Anggur Madeira adalah anggur diperkuat dan menua dalam panas. Di «estufa» anggur dipanaskan dengan lembut, sekitar 90 hari pada suhu 50 °C. Di canteiro anggur menua perlahan di dalam tong, hanya dengan panas alami dari kilang anggur, selama bertahun-tahun.',
+    ar: 'نبيذ ماديرا نبيذ مدعم ويتعتق بالحرارة. في الدفيئة يسخن برفق نحو 90 يوما عند 50 درجة مئوية. وفي الكانتيرو يتعتق ببطء في البراميل، بحرارة بيت النبيذ الطبيعية وحدها، على مدى سنوات.'
+  }
+});

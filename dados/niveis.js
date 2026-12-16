@@ -103,3 +103,9 @@ dadosAcrescentar('niveis', {
   min: 23550,
   nome: { pt: 'Verdelho do Pico', en: 'Pico Verdelho', es: 'Verdelho del Pico', fr: 'Verdelho de Pico', de: 'Verdelho aus Pico', it: 'Verdelho di Pico', uk: 'Verdelho з Pico', ru: 'Верделью Пику', hi: 'पिकु का वेर्देल्यु', ind: 'Verdelho dari Pico', ar: 'فيرديليو بيكو' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_28',
+  min: 24950,
+  nome: { pt: 'Moscatel da Madeira', en: 'Madeira Moscatel', es: 'Moscatel de Madeira', fr: 'Moscatel de Madère', de: 'Moscatel aus Madeira', it: 'Moscatel di Madeira', uk: 'Moscatel з Madeira', ru: 'Мускат Мадейры', hi: 'मदेइरा का मुश्कातेल', ind: 'Moscatel dari Madeira', ar: 'موسكاتيل ماديرا' }
+});
