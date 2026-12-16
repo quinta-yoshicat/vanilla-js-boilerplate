@@ -46,9 +46,9 @@ correr({
     sesimbra_castelo: {
       titulo: { pt: 'Castelo de Sesimbra', en: 'Sesimbra Castle', es: 'Castillo de Sesimbra' },
       texto: {
-        pt: 'Fortificação de origem islâmica, conquistada em 1165 por D. Afonso Henriques e entregue mais tarde à Ordem de Santiago.',
-        en: 'A fortress of Islamic origin, taken in 1165 by Afonso Henriques and later handed over to the Order of Santiago.',
-        es: 'Fortaleza de origen islámico, conquistada en 1165 por Afonso Henriques y entregada más tarde a la Orden de Santiago.'
+        pt: 'O Castelo de Sesimbra é uma fortificação de origem islâmica, conquistada em 1165 por D. Afonso Henriques e entregue mais tarde à Ordem de Santiago.',
+        en: 'Sesimbra Castle is a fortress of Islamic origin, taken in 1165 by Afonso Henriques and later handed over to the Order of Santiago.',
+        es: 'El Castillo de Sesimbra es una fortaleza de origen islámico, conquistada en 1165 por Afonso Henriques y entregada más tarde a la Orden de Santiago.'
       }
     },
     sesimbra_vila: {
