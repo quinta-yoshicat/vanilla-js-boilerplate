@@ -7737,6 +7737,27 @@ function isolarNomesLatinos(frase, nomes) {
   return String(frase).replace(re, function (m, jaIsolado, antes, nome) { return jaIsolado ? m : antes + isolarBidi(nome); });
 }
 
+// Pedaços latinos com pontuação que, num texto RTL, o algoritmo bidi poria do lado errado: a «/» de «/apagar» ia para a direita
+// («apagar/»), o «*» de «yc_state_*» para a esquerda e o «)» final de «Português (Brasil)», texto todo latino num botão RTL,
+// invertia-se. Em árabe, ao MOSTRAR (t(), abaixo), cada um isola-se como texto da esquerda para a direita: LRI (U+2066, «isola e
+// escreve da esquerda para a direita») ... PDI. Por chave de TRANSLATIONS: uma lista = só esses pedaços; true = o texto todo.
+// Como com os nomes latinos, TRANSLATIONS.ar fica sem caracteres de direção e as outras línguas não mudam.
+const BIDI_LRI = '\u2066';
+const ISOLAR_LTR_EM_ARABE = {
+  'perfil.apagarAviso': ['/apagar'],
+  'perfil.diag.chaves': ['yc_state_*'],
+  'lingua.ptbr': true
+};
+
+function isolarLtr(texto, pedacos) {
+  const s = String(texto);
+  if (pedacos === true) return s === '' || s.charAt(0) === BIDI_LRI ? s : BIDI_LRI + s + BIDI_PDI;
+  return pedacos.reduce(function (r, p) {
+    // Só o pedaço que ainda não está isolado (não isola duas vezes).
+    return r.split(BIDI_LRI + p + BIDI_PDI).map(function (parte) { return parte.split(p).join(BIDI_LRI + p + BIDI_PDI); }).join(BIDI_LRI + p + BIDI_PDI);
+  }, s);
+}
+
 // Em árabe (RTL), o texto que se vai mostrar com os nomes latinos isolados (isolarNomesLatinos); nas outras línguas, tal e qual.
 // Aceita o que os dicionários trazem: texto, lista, objeto ou função que devolve texto (como iscoFala(porco) no Proteger).
 function textoParaMostrar(valor) {
@@ -7762,7 +7783,12 @@ let currentLang = linguaDisponivel(state.lang) ? state.lang : 'pt';
 function t(key) {
   const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.pt;
   const texto = dict[key] !== undefined ? dict[key] : (TRANSLATIONS.pt[key] !== undefined ? TRANSLATIONS.pt[key] : key);
-  return currentLang === 'ar' ? textoParaMostrar(texto) : texto; // em árabe, nomes latinos isolados (FSI/PDI)
+  if (currentLang !== 'ar') return texto;
+  const mostrado = textoParaMostrar(texto); // em árabe, nomes latinos isolados (FSI/PDI)
+  // ... e os pedaços latinos de ISOLAR_LTR_EM_ARABE (LRI/PDI).
+  return Object.prototype.hasOwnProperty.call(ISOLAR_LTR_EM_ARABE, key) && typeof mostrado === 'string'
+    ? isolarLtr(mostrado, ISOLAR_LTR_EM_ARABE[key])
+    : mostrado;
 }
 
 // Texto que vem DENTRO de uma entrada de dados ({ pt, en, es }, como as visitas):
