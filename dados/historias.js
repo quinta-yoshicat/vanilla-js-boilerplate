@@ -13,7 +13,7 @@ dadosAcrescentar('historias', {
       texto: {
         pt: 'Já ninguém fala só da Quinta: fala-se da terra inteira. Do alto da colina, o YoshiCat olha a Serra da Arrábida ao longe, com o mar do outro lado.',
         en: 'Nobody talks only about the Quinta anymore: people talk about the whole land. From the top of the hill, YoshiCat gazes at the Serra da Arrábida in the distance, with the sea on the other side.',
-        es: 'Ya nadie habla solo de la Quinta: se habla de toda la tierra. Desde lo alto de la colina, YoshiCat mira la Sierra de la Arrábida a lo lejos, con el mar al otro lado.',
+        es: 'Ya nadie habla solo de la Quinta: se habla de toda la tierra. Desde lo alto de la colina, el YoshiCat mira la Sierra de la Arrábida a lo lejos, con el mar al otro lado.',
         fr: 'Plus personne ne parle seulement de la Quinta : on parle de toute la région. Du haut de la colline, YoshiCat regarde la Serra da Arrábida au loin, avec la mer de l’autre côté.',
         de: 'Niemand spricht mehr nur von der Quinta: Man spricht vom ganzen Land. Oben auf dem Hügel schaut YoshiCat in der Ferne auf die Serra da Arrábida, auf der anderen Seite liegt das Meer.', it: 'Ormai nessuno parla solo della Quinta: si parla di tutta la terra. Dall’alto della collina, YoshiCat guarda in lontananza la Serra da Arrábida, con il mare dall’altra parte.', uk: 'Тепер уже говорять не лише про Quinta, а про весь край. З вершини пагорба YoshiCat дивиться на гори Arrábida вдалині, а по той бік — море.', ru: 'Теперь говорят не только об Усадьбе, а обо всём крае. С вершины холма YoshiCat смотрит на далёкие горы Аррабиды, а за ними море.', hi: 'अब लोग सिर्फ़ फ़ार्म की बात नहीं करते: पूरे इलाक़े की बात होती है। पहाड़ी की चोटी से YoshiCat दूर अराबिदा पर्वत को देखता है, जिसके उस पार समुद्र है।', ind: 'Sekarang orang tidak lagi bicara soal Quinta saja: orang bicara soal seluruh daerah. Dari puncak bukit, YoshiCat memandang Serra da Arrábida di kejauhan, dengan laut di seberangnya.', ar: 'لم يعد الحديث عن المزرعة وحدها: صار الحديث عن الأرض كلها. من أعلى التل ينظر YoshiCat إلى جبل أرابيدا البعيد، والبحر في الجهة الأخرى.'
       }
@@ -58,7 +58,7 @@ dadosAcrescentar('historias', {
       texto: {
         pt: 'Do alto da colina, vê-se o rio Sado a abrir-se para o mar. A Quinta já é conhecida, mas o YoshiCat quer ir mais longe: descer até à água.',
         en: 'From the top of the hill, you can see the Sado river opening out to the sea. The Quinta is already well known, but YoshiCat wants to go further: down to the water.',
-        es: 'Desde lo alto de la colina se ve el río Sado abriéndose al mar. La Quinta ya es conocida, pero YoshiCat quiere ir más lejos: bajar hasta el agua.',
+        es: 'Desde lo alto de la colina se ve el río Sado abriéndose al mar. La Quinta ya es conocida, pero el YoshiCat quiere ir más lejos: bajar hasta el agua.',
         fr: 'Du haut de la colline, on voit le fleuve Sado s’ouvrir sur la mer. La Quinta est déjà connue, mais YoshiCat veut aller plus loin : descendre jusqu’à l’eau.',
         de: 'Oben vom Hügel sieht man, wie sich der Fluss Sado zum Meer hin öffnet. Die Quinta ist schon bekannt, aber YoshiCat will weiter hinaus: hinunter bis ans Wasser.', it: 'Dall’alto della collina si vede il fiume Sado aprirsi verso il mare. La Quinta è già conosciuta, ma YoshiCat vuole andare più lontano: scendere fino all’acqua.', uk: 'З вершини пагорба видно, як річка Sado розкривається до моря. Quinta вже відома, але YoshiCat хоче піти далі: спуститися до води.', ru: 'С вершины холма видно, как река Саду открывается к морю. Усадьбу уже знают, но YoshiCat хочет пойти дальше: спуститься к воде.', hi: 'पहाड़ी की चोटी से सादु नदी समुद्र की ओर खुलती दिखती है। फ़ार्म अब जाना-पहचाना है, पर YoshiCat और आगे जाना चाहता है: नीचे पानी तक उतरना।', ind: 'Dari puncak bukit, terlihat sungai Sado yang melebar ke laut. Quinta sudah dikenal, tapi YoshiCat ingin pergi lebih jauh: turun sampai ke air.', ar: 'من أعلى التل يرى نهر سادو ينفتح على البحر. صارت المزرعة معروفة، لكن YoshiCat يريد الذهاب أبعد: النزول حتى الماء.'
       }
@@ -103,7 +103,7 @@ dadosAcrescentar('historias', {
       texto: {
         pt: 'Do alto do castelo de Palmela vê-se a terra toda: vinhas e mar. O YoshiCat sobe a colina para ver até onde chega a sua Quinta.',
         en: 'From the top of Palmela castle you can see the whole land: vineyards and sea. YoshiCat climbs the hill to see how far his Quinta reaches.',
-        es: 'Desde lo alto del castillo de Palmela se ve toda la tierra: viñedos y mar. YoshiCat sube la colina para ver hasta dónde llega su Quinta.',
+        es: 'Desde lo alto del castillo de Palmela se ve toda la tierra: viñedos y mar. El YoshiCat sube la colina para ver hasta dónde llega su Quinta.',
         fr: 'Du haut du château de Palmela, on voit toute la région : vignes et mer. YoshiCat monte sur la colline pour voir jusqu’où va sa Quinta.',
         de: 'Von der Burg von Palmela sieht man das ganze Land: Weinberge und Meer. YoshiCat steigt den Hügel hinauf, um zu sehen, wie weit seine Quinta reicht.', it: 'Dall’alto del castello di Palmela si vede tutta la terra: vigne e mare. YoshiCat sale sulla collina per vedere fin dove arriva la sua Quinta.', uk: 'З вершини замку Palmela видно весь край: виноградники й море. YoshiCat піднімається на пагорб, щоб побачити, куди сягає його Quinta.', ru: 'С вершины замка Палмелы виден весь край: виноградники и море. YoshiCat поднимается на холм, чтобы посмотреть, докуда доходит его Усадьба.', hi: 'पालमेला के क़िले से पूरा इलाक़ा दिखता है: अंगूर-बाग़ और समुद्र। YoshiCat पहाड़ी पर चढ़ता है, यह देखने के लिए कि उसका फ़ार्म कहाँ तक पहुँचता है।', ind: 'Dari puncak Kastel Palmela, seluruh daerah terlihat: kebun anggur dan laut. YoshiCat mendaki bukit untuk melihat sampai mana Quinta-nya membentang.', ar: 'من أعلى قلعة بالميلا ترى الأرض كلها: كروم وبحر. يصعد YoshiCat التل ليرى إلى أين تمتد مزرعته.'
       }
@@ -148,7 +148,7 @@ dadosAcrescentar('historias', {
       texto: {
         pt: 'Ao pé da Serra da Arrábida fica Azeitão, terra de queijo, vinho e palácios. O YoshiCat vem ver como se vive e se trabalha por aqui.',
         en: 'At the foot of the Serra da Arrábida lies Azeitão, a land of cheese, wine and palaces. YoshiCat comes to see how people live and work here.',
-        es: 'Al pie de la Sierra de la Arrábida está Azeitão, tierra de queso, vino y palacios. YoshiCat viene a ver cómo se vive y se trabaja por aquí.',
+        es: 'Al pie de la Sierra de la Arrábida está Azeitão, tierra de queso, vino y palacios. El YoshiCat viene a ver cómo se vive y se trabaja por aquí.',
         fr: 'Au pied de la Serra da Arrábida se trouve Azeitão, terre de fromage, de vin et de palais. YoshiCat vient voir comment on y vit et on y travaille.',
         de: 'Am Fuß der Serra da Arrábida liegt Azeitão, das Land von Käse, Wein und Palästen. YoshiCat kommt, um zu sehen, wie man hier lebt und arbeitet.', it: 'Ai piedi della Serra da Arrábida si trova Azeitão, terra di formaggio, vino e palazzi. YoshiCat viene a vedere come si vive e si lavora da queste parti.', uk: 'Біля підніжжя гір Arrábida лежить Azeitão, край сиру, вина й палаців. YoshiCat приходить подивитися, як тут живуть і працюють.', ru: 'У подножия гор Аррабиды лежит Азейтан, край сыра, вина и дворцов. YoshiCat приходит посмотреть, как здесь живут и работают.', hi: 'अराबिदा पर्वत की तलहटी में अज़ेइताउँ है, पनीर, वाइन और महलों की धरती। YoshiCat यह देखने आया है कि यहाँ लोग कैसे रहते और काम करते हैं।', ind: 'Di kaki Serra da Arrábida terletak Azeitão, daerah keju, anggur, dan istana. YoshiCat datang untuk melihat bagaimana orang hidup dan bekerja di sini.', ar: 'عند سفح جبل أرابيدا تقع أزيتاو، أرض الجبن والنبيذ والقصور. جاء YoshiCat ليرى كيف يعيش الناس ويعملون هنا.'
       }
@@ -756,46 +756,46 @@ dadosAcrescentar('historias', {
     {
       texto: {
         pt: 'Chizo, aqui o vinho faz-se à moda dos romanos: dentro de talhas de barro, enormes! Em vez de barris, como na nossa adega, é na mesma talha que o vinho se faz e fica a descansar. E o essencial quase não mudou em mais de dois mil anos.',
-        en: 'Chizo, here wine is made the Roman way: inside huge clay jars called talhas! Instead of barrels, like in our winery, the wine is made and left to rest in the very same talha. And the essentials have barely changed in more than two thousand years.',
+        en: 'Chizo, here wine is made the Roman way: inside huge clay jars! Instead of barrels, like in our winery, the wine is made and left to rest in the very same jar. And the essentials have barely changed in more than two thousand years.',
         es: 'Chizo, aquí el vino se hace a la manera de los romanos: ¡dentro de tinajas de barro, enormes! En vez de barriles, como en nuestra bodega, el vino se hace y reposa en la misma tinaja. Y lo esencial casi no ha cambiado en más de dos mil años.',
-        fr: 'Chizo, ici, le vin se fait à la manière des Romains : dans d’énormes jarres de terre, les talhas ! Au lieu de tonneaux, comme dans notre chai, c’est dans la même talha que le vin se fait et se repose. Et l’essentiel n’a presque pas changé depuis plus de deux mille ans.',
-        de: 'Chizo, hier wird der Wein nach Art der Römer gemacht: in riesigen Tongefäßen, den Talhas! Statt in Fässern, wie in unserer Kellerei, entsteht der Wein in derselben Talha und ruht auch darin. Und das Wesentliche hat sich seit mehr als zweitausend Jahren kaum verändert.',
+        fr: 'Chizo, ici, le vin se fait à la manière des Romains : dans d’énormes jarres de terre ! Au lieu de tonneaux, comme dans notre chai, c’est dans la même jarre que le vin se fait et se repose. Et l’essentiel n’a presque pas changé depuis plus de deux mille ans.',
+        de: 'Chizo, hier wird der Wein nach Art der Römer gemacht: in riesigen Tongefäßen! Statt in Fässern, wie in unserer Kellerei, entsteht der Wein in demselben Gefäß und ruht auch darin. Und das Wesentliche hat sich seit mehr als zweitausend Jahren kaum verändert.',
         it: 'Chizo, qui il vino si fa alla maniera dei Romani: dentro grandi giare di terracotta, enormi! Invece delle botti, come nella nostra cantina, è nella stessa giara che il vino si fa e riposa. E l’essenziale non è quasi cambiato in più di duemila anni.',
-        uk: 'Chizo, тут вино роблять по-римськи: у величезних глиняних посудинах talha! Замість бочок, як у нашій винарні, вино і робиться, і відпочиває в одній і тій самій посудині. А головне майже не змінилося за понад дві тисячі років.',
-        ru: 'Chizo, здесь вино делают по-римски: в огромных глиняных сосудах талья! Вместо бочек, как в нашей винодельне, вино и делается, и отдыхает в одном и том же сосуде. А главное почти не изменилось больше чем за две тысячи лет.',
-        hi: 'Chizo, यहाँ वाइन रोमन लोगों के ढंग से बनती है: मिट्टी के विशाल मटकों में, जिन्हें ताल्या कहते हैं! हमारी वाइनरी के बैरलों की जगह, वाइन उसी एक ताल्या में बनती भी है और आराम भी करती है। और ज़रूरी बात दो हज़ार साल से ज़्यादा में लगभग नहीं बदली।',
-        ind: 'Chizo, di sini anggur dibuat ala bangsa Romawi: di dalam guci tanah liat raksasa bernama talha! Alih-alih tong, seperti di kilang anggur kita, anggur dibuat dan diistirahatkan di talha yang sama. Dan hal pokoknya nyaris tidak berubah selama lebih dari dua ribu tahun.',
-        ar: 'يا Chizo، هنا يصنع النبيذ على طريقة الرومان: داخل جرار طينية ضخمة تسمى التاليا! وبدل البراميل، كما في قبونا، يصنع النبيذ ويرتاح في الجرة نفسها. والأساس لم يتغير تقريبا منذ أكثر من ألفي عام.'
+        uk: 'Chizo, тут вино роблять по-римськи: у величезних глиняних посудинах! Замість бочок, як у нашій винарні, вино і робиться, і відпочиває в одній і тій самій посудині. А головне майже не змінилося за понад дві тисячі років.',
+        ru: 'Chizo, здесь вино делают по-римски: в огромных глиняных сосудах! Вместо бочек, как в нашей винодельне, вино и делается, и отдыхает в одном и том же сосуде. А главное почти не изменилось больше чем за две тысячи лет.',
+        hi: 'Chizo, यहाँ वाइन रोमन लोगों के ढंग से बनती है: मिट्टी के विशाल मटकों में! हमारी वाइनरी के बैरलों की जगह, वाइन उसी एक मटके में बनती भी है और आराम भी करती है। और ज़रूरी बात दो हज़ार साल से ज़्यादा में लगभग नहीं बदली।',
+        ind: 'Chizo, di sini anggur dibuat ala bangsa Romawi: di dalam guci tanah liat raksasa! Alih-alih tong, seperti di kilang anggur kita, anggur dibuat dan diistirahatkan di guci yang sama. Dan hal pokoknya nyaris tidak berubah selama lebih dari dua ribu tahun.',
+        ar: 'يا Chizo، هنا يصنع النبيذ على طريقة الرومان: داخل جرار طينية ضخمة! وبدل البراميل، كما في قبونا، يصنع النبيذ ويرتاح في الجرة نفسها. والأساس لم يتغير تقريبا منذ أكثر من ألفي عام.'
       }
     },
     {
       foto: 'assets/ecras/adega_de_talhas.jpg',
       texto: {
         pt: 'Olha, Chizo! Uma adega cheia de talhas de barro, alinhadas ao longo da parede. O Chizo cheirou uma talha de cima a baixo e eu espreitei lá para dentro, de chapéu na mão.',
-        en: 'Look, Chizo! A winery full of clay talhas, lined up along the wall. Chizo sniffed one talha from top to bottom and I peeked inside, hat in hand.',
+        en: 'Look, Chizo! A winery full of clay jars, lined up along the wall. Chizo sniffed one jar from top to bottom and I peeked inside, hat in hand.',
         es: '¡Mira, Chizo! Una bodega llena de tinajas de barro, alineadas a lo largo de la pared. Chizo olfateó una tinaja de arriba abajo y yo me asomé al interior, con el sombrero en la mano.',
-        fr: 'Regarde, Chizo ! Un chai plein de talhas de terre, alignées le long du mur. Chizo a reniflé une talha de haut en bas et moi, j’ai jeté un coup d’œil à l’intérieur, le chapeau à la main.',
-        de: 'Schau, Chizo! Eine Kellerei voller Tongefäße, den Talhas, aufgereiht an der Wand entlang. Chizo hat an einer Talha von oben bis unten geschnuppert, und ich habe hineingespäht, den Hut in der Hand.',
+        fr: 'Regarde, Chizo ! Un chai plein de jarres de terre, alignées le long du mur. Chizo a reniflé une jarre de haut en bas et moi, j’ai jeté un coup d’œil à l’intérieur, le chapeau à la main.',
+        de: 'Schau, Chizo! Eine Kellerei voller Tongefäße, aufgereiht an der Wand entlang. Chizo hat an einem Gefäß von oben bis unten geschnuppert, und ich habe hineingespäht, den Hut in der Hand.',
         it: 'Guarda, Chizo! Una cantina piena di giare di terracotta, allineate lungo la parete. Chizo ha annusato una giara da cima a fondo e io ho dato un’occhiata dentro, con il cappello in mano.',
-        uk: 'Глянь, Chizo! Винарня, повна глиняних посудин talha, що стоять рядами вздовж стіни. Chizo обнюхав одну посудину зверху донизу, а я зазирнув досередини, з капелюхом у руці.',
-        ru: 'Смотри, Chizo! Винодельня, полная глиняных сосудов талья, выстроенных в ряд вдоль стены. Chizo обнюхал один сосуд сверху донизу, а я заглянул внутрь, со шляпой в руке.',
-        hi: 'देखो, Chizo! मिट्टी की ताल्याओं से भरी एक वाइनरी, दीवार के साथ-साथ कतार में रखी हुईं। Chizo ने एक ताल्या को ऊपर से नीचे तक सूँघा और मैंने हाथ में टोपी लिए अंदर झाँका।',
-        ind: 'Lihat, Chizo! Sebuah kilang anggur penuh talha dari tanah liat, berjajar di sepanjang dinding. Chizo mengendus sebuah talha dari atas sampai bawah dan aku mengintip ke dalam, dengan topi di tangan.',
-        ar: 'انظر يا Chizo! قبو مليء بجرار التاليا الطينية، مصطفة على طول الجدار. شم Chizo جرة من أعلاها إلى أسفلها، وتطلعت أنا إلى داخلها والقبعة في يدي.'
+        uk: 'Глянь, Chizo! Винарня, повна глиняних посудин, що стоять рядами вздовж стіни. Chizo обнюхав одну посудину зверху донизу, а я зазирнув досередини, з капелюхом у руці.',
+        ru: 'Смотри, Chizo! Винодельня, полная глиняных сосудов, выстроенных в ряд вдоль стены. Chizo обнюхал один сосуд сверху донизу, а я заглянул внутрь, со шляпой в руке.',
+        hi: 'देखो, Chizo! मिट्टी के मटकों से भरी एक वाइनरी, दीवार के साथ-साथ कतार में रखे हुए। Chizo ने एक मटके को ऊपर से नीचे तक सूँघा और मैंने हाथ में टोपी लिए अंदर झाँका।',
+        ind: 'Lihat, Chizo! Sebuah kilang anggur penuh guci tanah liat, berjajar di sepanjang dinding. Chizo mengendus sebuah guci dari atas sampai bawah dan aku mengintip ke dalam, dengan topi di tangan.',
+        ar: 'انظر يا Chizo! قبو مليء بالجرار الطينية، مصطفة على طول الجدار. شم Chizo جرة من أعلاها إلى أسفلها، وتطلعت أنا إلى داخلها والقبعة في يدي.'
       }
     },
     {
       texto: {
         pt: 'Como é que um vinho se faz e se guarda dentro de uma talha só? Vamos à Enciclopédia descobrir, Chizo?',
-        en: 'How can a wine be made and kept inside one single talha? Shall we go to the Encyclopedia and find out, Chizo?',
+        en: 'How can a wine be made and kept inside one single jar? Shall we go to the Encyclopedia and find out, Chizo?',
         es: '¿Cómo se hace y se guarda un vino dentro de una sola tinaja? ¿Vamos a la Enciclopedia a descubrirlo, Chizo?',
-        fr: 'Comment un vin peut-il se faire et se garder dans une seule talha ? Allons à l’Encyclopédie le découvrir, Chizo ?',
-        de: 'Wie kann ein Wein in nur einer Talha gemacht und aufbewahrt werden? Wollen wir in der Enzyklopädie nachschauen, Chizo?',
+        fr: 'Comment un vin peut-il se faire et se garder dans une seule jarre ? Allons à l’Encyclopédie le découvrir, Chizo ?',
+        de: 'Wie kann ein Wein in nur einem Gefäß gemacht und aufbewahrt werden? Wollen wir in der Enzyklopädie nachschauen, Chizo?',
         it: 'Come può un vino farsi e conservarsi dentro una sola giara? Andiamo a scoprirlo nell’Enciclopedia, Chizo?',
         uk: 'Як вино може і виготовлятися, і зберігатися в одній-єдиній посудині? Ходімо в Енциклопедію дізнатися, Chizo?',
         ru: 'Как вино может и делаться, и храниться в одном-единственном сосуде? Пойдём в Энциклопедию узнать, Chizo?',
-        hi: 'एक ही ताल्या में वाइन बनती भी है और रखी भी जाती है, यह कैसे होता है? चलें, विश्वकोश में जानें, Chizo?',
-        ind: 'Bagaimana bisa anggur dibuat dan disimpan di dalam satu talha saja? Mau kita cari tahu di Ensiklopedia, Chizo?',
+        hi: 'एक ही मटके में वाइन बनती भी है और रखी भी जाती है, यह कैसे होता है? चलें, विश्वकोश में जानें, Chizo?',
+        ind: 'Bagaimana bisa anggur dibuat dan disimpan di dalam satu guci saja? Mau kita cari tahu di Ensiklopedia, Chizo?',
         ar: 'كيف يصنع النبيذ ويحفظ داخل جرة واحدة فقط؟ هل نذهب إلى الموسوعة لنكتشف يا Chizo؟'
       }
     }

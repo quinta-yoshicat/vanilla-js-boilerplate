@@ -1,7 +1,8 @@
 // Agente (propor nível): cria um agente (Managed Agents) que PROPÕE o próximo nível do jogo. Duas fases (input «fase»):
 //   A: pesquisa o tema e escreve uma Issue (tema, história, 3 entradas da Enciclopédia, as 2 imagens em falta). Não escreve ficheiros.
 //   B: com as imagens já em imagens_JOGO_TELEGRAM/, escreve o nível completo num ramo agente/nivel-N, nas 11 línguas do jogo (pt, en, es,
-//      fr, de, it, uk, ru, hi, ind e ar; o ptbr só se mudar), e este programa abre a PR (antes confere as línguas com mestre/linguas-nivel.js).
+//      fr, de, it, uk, ru, hi, ind e ar; o ptbr só se mudar), e este programa abre a PR (antes confere as línguas com mestre/linguas-nivel.js
+//      e gera bot/src/curiosidades.js no ramo com o scripts/gerar-curiosidades.js, porque o agente não pode mexer em bot/).
 // Nunca mescla, nunca escreve na master, nunca mexe em segredos. Corre no workflow .github/workflows/agente-propor.yml.
 // Em ensaio não chama a API da Anthropic (só confirma os segredos, o próximo nível e, na fase B, a Issue e as imagens).
 // Tudo o que vai para o registo passa por limpar().
@@ -10,6 +11,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import linguasNivel from './linguas-nivel.js';
+import curiosidadesRamo from './curiosidades-ramo.js';
 
 const REPO_URL = 'https://github.com/quinta-yoshicat/vanilla-js-boilerplate';
 const MONTAGEM = '/workspace/jogo';
@@ -288,6 +290,35 @@ function linguasDoRamo(ramo) {
   }
 }
 
+// Fase B: o agente não pode mexer em bot/, mas as entradas novas da Enciclopédia mudam bot/src/curiosidades.js (e o
+// scripts/verificar-curiosidades.js falha no CI se o ficheiro não estiver em dia). O programa gera-o a partir do dados/enciclopedia.js do
+// ramo (mestre/curiosidades-ramo.js: o gerador da master, num processo à parte, sem segredos) e, se mudou, faz um commit no ramo pela
+// API do GitHub. Devolve { mudou, aviso } (aviso = null quando correu bem).
+function curiosidadesNoRamo(ramo) {
+  const caminho = curiosidadesRamo.SAIDA;
+  try {
+    const enc = gh(['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO}/contents/dados/enciclopedia.js?ref=${encodeURIComponent(ramo)}`], GITHUB_ESCREVER);
+    const gerado = curiosidadesRamo.gerarCuriosidades(enc + '\n', raiz, pastaTemp);
+    const atual = JSON.parse(gh(['api', `repos/${REPO}/contents/${caminho}?ref=${encodeURIComponent(ramo)}`], GITHUB_ESCREVER));
+    if (Buffer.from(String(atual.content || ''), 'base64').toString('utf8') === gerado) return { mudou: false, aviso: null };
+    const pedido = path.join(pastaTemp, 'curiosidades-ramo.json');
+    fs.writeFileSync(
+      pedido,
+      JSON.stringify({
+        message: `Bot: curiosidades em dia com as entradas do nível ${N} (node scripts/gerar-curiosidades.js)`,
+        content: Buffer.from(gerado, 'utf8').toString('base64'),
+        sha: atual.sha,
+        branch: ramo,
+        committer: { name: 'Agente (propor nível)', email: 'agente-propor@users.noreply.github.com' },
+      }),
+    );
+    gh(['api', '-X', 'PUT', `repos/${REPO}/contents/${caminho}`, '--input', pedido], GITHUB_ESCREVER);
+    return { mudou: true, aviso: null };
+  } catch (e) {
+    return { mudou: false, aviso: `não consegui gerar ${caminho} no ramo (${ghErro(e)}); corre \`node scripts/gerar-curiosidades.js\` no ramo e faz commit desse ficheiro` };
+  }
+}
+
 // ---------- A mensagem para o agente ----------
 function mensagem() {
   const base =
@@ -347,7 +378,7 @@ if (ENSAIO) {
     `4. Enviar a mensagem da fase ${FASE} e juntar as respostas do agente (tempo máximo: ${TEMPO_MAX_MIN[FASE]} minutos).`,
     FASE === 'A'
       ? `5. Publicar a proposta numa Issue «${PREFIXO_ISSUE}${N}): <tema>». Não escreve ficheiros nem abre PR.`
-      : `5. O agente escreve o nível ${N} no ramo agente/nivel-${N}, nas ${linguasNivel.LINGUAS.length} línguas (${linguasNivel.LINGUAS.join(', ')}; ptbr só se mudar), depois de ler mestre/LIVRO.md e os glossários; eu confiro que o ramo só toca em ficheiros permitidos e que o nível traz as ${linguasNivel.LINGUAS.length} línguas, e abro a PR para a ${BASE} (nunca mesclo).`,
+      : `5. O agente escreve o nível ${N} no ramo agente/nivel-${N}, nas ${linguasNivel.LINGUAS.length} línguas (${linguasNivel.LINGUAS.join(', ')}; ptbr só se mudar), depois de ler mestre/LIVRO.md e os glossários; eu confiro que o ramo só toca em ficheiros permitidos e que o nível traz as ${linguasNivel.LINGUAS.length} línguas, gero bot/src/curiosidades.js no ramo (node scripts/gerar-curiosidades.js) e abro a PR para a ${BASE} (nunca mesclo).`,
     `6. Conferir que a ${BASE} não mudou, escrever o estado, o motivo de paragem e o custo que a API devolver.`,
     '7. Arquivar o agente e apagar o ambiente desta corrida.',
     '',
@@ -635,6 +666,16 @@ try {
           falhar(`O ramo ${ramo} toca em ficheiros que não são permitidos (${fora.slice(0, 8).join(', ')}). Não abro PR; o ramo fica para o Yoshi_Cat ver.`);
         } else {
           let corpo = corpoBruto.replace(/^RAMO:.*\n?/m, '').replace(/^TITULO:.*\n?/m, '').trim();
+          // As curiosidades do bot: geradas pelo programa (o agente não mexe em bot/), antes de a PR abrir.
+          const cur = curiosidadesNoRamo(ramo);
+          if (cur.aviso) {
+            corpo = `> **Atenção:** ${cur.aviso}. Sem isso, o scripts/verificar-curiosidades.js falha.\n\n` + corpo;
+            erros.push(`Curiosidades do bot: ${cur.aviso}`);
+            log(`Aviso: ${cur.aviso}`);
+          } else {
+            corpo += `\n\n_${curiosidadesRamo.SAIDA}: ${cur.mudou ? 'gerado pelo programa com `node scripts/gerar-curiosidades.js` e juntado ao ramo' : 'já estava em dia'}._`;
+            log(`Curiosidades do bot: ${cur.mudou ? 'geradas e juntadas ao ramo' : 'já estavam em dia'}.`);
+          }
           // As 11 línguas: se faltar alguma, a PR abre na mesma (o ramo fica para o Yoshi_Cat ver), com o aviso no topo.
           const faltasLinguas = linguasDoRamo(ramo);
           if (faltasLinguas.length) {

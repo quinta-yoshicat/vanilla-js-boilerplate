@@ -9,7 +9,11 @@
 // c) mestre/agente-propor.mjs e .github/workflows/agente-propor.yml: o pedido da fase B com as línguas, o livro e os glossários, a
 //    conferência das línguas antes da PR (processo à parte, sem segredos), o limite por defeito (300 cêntimos na fase A, 800 na B,
 //    o mesmo no programa e no workflow) e o tempo da fase B dentro do tempo do job;
-// d) os ficheiros nomeados existem (o livro, os 5 glossários e os 9 testes de línguas) e o mapa já não fala de 5 línguas.
+// d) os ficheiros nomeados existem (o livro, os 5 glossários e os 9 testes de línguas) e o mapa já não fala de 5 línguas;
+// e) as duas regras (es «el YoshiCat»; nada de «Lagar» e «talha» fora do português, com hi e ind como únicas exceções do Lagar) estão no
+//    AGENTE-PROPOR.md, valem também para o texto copiado nos verificar-nivel-N.js, e os 2 testes delas estão no passo de testar;
+// f) as curiosidades do bot: o agente não mexe em bot/ nem corre o gerador; o programa gera bot/src/curiosidades.js no ramo
+//    (mestre/curiosidades-ramo.js, num processo sem segredos) antes de abrir a PR, e o gerador dá o mesmo que o ficheiro do jogo.
 //
 // Uso: node scripts/verificar-agente-propor.js
 // Sai com código 0 se estiver tudo OK e 1 se alguma verificação falhar.
@@ -86,7 +90,7 @@ ok(/os dados, a história, o capítulo e as 3 entradas da Enciclopédia/.test(fa
 ok(/\*\*lê\*\* `mestre\/LIVRO\.md`, secção 5/.test(faseB) && /5\.8 hi/.test(faseB), '(b) a fase B manda ler o mestre/LIVRO.md, secção 5 e seguintes (até à 5.8)');
 GLOSSARIOS.forEach(function (g) { ok(faseB.indexOf(g === 'GLOSSARIO-UK.md' ? 'mestre/GLOSSARIO-UK.md' : g) !== -1, '(b) a fase B manda ler ' + g); });
 TESTES_LINGUAS.forEach(function (t) { ok(faseB.indexOf(t) !== -1, '(b) o passo de testar corre ' + t); });
-ok(/\*\*9 testes de línguas\*\*/.test(faseB) && /Se um teste de línguas falhar, corrige a entrada[^*]*antes do commit/.test(faseB), '(b) se um teste de línguas falhar, o agente corrige a entrada antes do commit');
+ok(/\*\*9 testes de línguas\*\*/.test(faseB) && /Se um teste de línguas \(ou o `verificar-es-yoshicat\.js` ou o `verificar-palavras-portuguesas\.js`\) falhar, corrige a entrada[^*]*antes do commit\*\*, e a cópia dela no `verificar-nivel-N\.js`/.test(faseB), '(b) se um teste de línguas falhar, o agente corrige a entrada antes do commit');
 ok(/O que o Yoshi_Cat tem de fazer\*\* \(rever as traduções em en, es, fr, de, it, uk, ru, hi, ind e ar/.test(faseB), '(b) o texto da PR («O que o Yoshi_Cat tem de fazer») manda rever as traduções nas 10 línguas');
 ok(!/rever as traduções em fr e de/.test(md), '(b) a PR já não fala só de fr e de');
 ok(/nível 25, já com as 11 línguas/.test(md) && /cópia do 25/.test(faseB), '(b) o modelo é o nível 25 (já com as 11 línguas)');
@@ -120,6 +124,37 @@ const livro = ler('mestre/LIVRO.md');
 });
 const mapa = ler('mestre/mapa-jogo.md');
 ok(!/\{ pt, en, es, fr, de \}|em 5 línguas|Línguas: pt, en, es, fr e de/.test(mapa) && /11 línguas/.test(mapa), '(d) o mestre/mapa-jogo.md fala das 11 línguas, não das 5');
+
+// ---------- e) as duas regras ----------
+const termos = md.slice(md.indexOf('## Termos fixos'));
+ok(/\*\*«el YoshiCat» em espanhol\.\*\*/.test(termos) && /nunca «YoshiCat» sozinho/.test(termos) && /scripts\/verificar-es-yoshicat\.js/.test(termos), '(e) a regra «el YoshiCat» em es está nos Termos fixos, com o teste');
+ok(/\*\*Nada de palavras portuguesas fora do português\*\*/.test(termos) && /Exceções, só estas: \*\*hi\*\* \(«लागार»\) e \*\*ind\*\* \(«Lagar»\)/.test(termos) && /«talha» só como nome do vinho/.test(termos) && /scripts\/verificar-palavras-portuguesas\.js/.test(termos), '(e) a regra das palavras portuguesas («Lagar», com hi e ind como exceções; «talha» só no nome do vinho) está nos Termos fixos, com o teste');
+ok(/\*\*O texto copiado à letra no `scripts\/verificar-nivel-N\.js`\*\*[^\n]*também respeita estas duas regras/.test(termos), '(e) as duas regras valem também para o texto copiado nos verificar-nivel-N.js');
+ok(/`node scripts\/verificar-es-yoshicat\.js`, `node scripts\/verificar-palavras-portuguesas\.js`/.test(faseB) && /duas regras de «Termos fixos e línguas»/.test(faseB), '(e) a fase B manda seguir as duas regras e corre os 2 testes delas');
+['verificar-es-yoshicat.js', 'verificar-palavras-portuguesas.js'].forEach(function (t) { ok(fs.existsSync(path.join(RAIZ, 'scripts', t)), '(e) existe scripts/' + t); });
+const VALORES_EXCECOES = /const EXCECOES_LAGAR = \['hi', 'ind'\];/.test(ler('scripts/verificar-palavras-portuguesas.js'));
+ok(VALORES_EXCECOES, '(e) o teste das palavras portuguesas tem as mesmas exceções do Lagar (hi e ind)');
+
+// ---------- f) as curiosidades do bot ----------
+const cr = require(path.join(RAIZ, 'mestre', 'curiosidades-ramo.js'));
+ok(/Não corras o `node scripts\/gerar-curiosidades\.js` nem mexas em `bot\/`/.test(faseB) && /o `bot\/src\/curiosidades\.js` gera-o o programa/.test(faseB), '(f) o agente não corre o gerador nem mexe em bot/: é o programa');
+ok(!PERMITIDOS_TEM_BOT(mjs), '(f) o agente continua sem poder mexer em bot/ (PERMITIDOS sem bot/)');
+ok(/import curiosidadesRamo from '\.\/curiosidades-ramo\.js';/.test(mjs) && /function curiosidadesNoRamo\(ramo\)/.test(mjs) && /const cur = curiosidadesNoRamo\(ramo\);/.test(mjs), '(f) o programa gera as curiosidades no ramo');
+ok(mjs.indexOf('const fora = ') < mjs.indexOf('const cur = curiosidadesNoRamo(ramo);') && mjs.indexOf('const cur = curiosidadesNoRamo(ramo);') < mjs.indexOf("`repos/${REPO}/pulls`"), '(f) depois de conferir os ficheiros do agente e antes de abrir a PR');
+ok(/'-X', 'PUT', `repos\/\$\{REPO\}\/contents\/\$\{caminho\}`/.test(mjs) && /branch: ramo/.test(mjs), '(f) o commit vai para o ramo do agente (API do GitHub), nunca para a master');
+ok(/env: \{ PATH: process\.env\.PATH \|\| '' \}/.test(ler('mestre/curiosidades-ramo.js')), '(f) o gerador corre num processo sem segredos no ambiente');
+let gerado = null;
+try { gerado = cr.gerarCuriosidades(ler('dados/enciclopedia.js'), RAIZ); } catch (e) { ok(false, '(f) o gerador no ramo falhou: ' + e.message); }
+ok(gerado !== null && gerado === ler('bot/src/curiosidades.js'), '(f) gerado a partir do dados/enciclopedia.js do jogo, dá o bot/src/curiosidades.js do jogo');
+let falhou = false;
+try { cr.gerarCuriosidades('isto não é javascript (', RAIZ); } catch (e) { falhou = true; }
+ok(falhou, '(f) se o dados/enciclopedia.js do ramo não correr, o gerador dá erro (o programa põe o aviso na PR)');
+ok(/gera\s*#?\s*bot\/src\/curiosidades\.js no ramo/.test(yml.replace(/\n#\s*/g, ' ')), '(f) o cabeçalho do workflow diz que o programa gera bot/src/curiosidades.js no ramo');
+
+function PERMITIDOS_TEM_BOT(fonte) {
+  const bloco = (/const PERMITIDOS = \[([\s\S]*?)\];/.exec(fonte) || [])[1] || '';
+  return /bot/.test(bloco) || !bloco;
+}
 
 if (falhas) { console.log('\n' + falhas + ' verificação(ões) falharam.'); process.exit(1); }
 console.log('OK: o Agente (propor nível) escreve e confere as 11 línguas; o livro, os glossários e os 9 testes de línguas estão ligados.');
