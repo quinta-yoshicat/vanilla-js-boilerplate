@@ -2,7 +2,9 @@
 # Duas fases, escolhidas no input «fase»:
 #   A: pesquisa o tema (só este agente tem pesquisa) e abre uma Issue com o tema, a história, as 3 entradas da Enciclopédia e as 2 imagens
 #      em falta (com o texto para o Yoshi_Cat as gerar). Não escreve ficheiros.
-#   B: com as 2 imagens já em imagens_JOGO_TELEGRAM/, escreve o nível completo no ramo agente/nivel-N e este workflow abre a PR.
+#   B: com as 2 imagens já em imagens_JOGO_TELEGRAM/, escreve o nível completo no ramo agente/nivel-N, nas 11 línguas do jogo (pt, en, es,
+#      fr, de, it, uk, ru, hi, ind e ar; o ptbr só se mudar), depois de ler mestre/LIVRO.md e os mestre/GLOSSARIO-*.md, corre os 9
+#      scripts/verificar-lingua-*.js, e este workflow abre a PR (antes confere as 11 línguas com mestre/linguas-nivel.js).
 # NUNCA mescla e nunca escreve na master (o programa confere que a master não mudou e só abre a PR se o ramo tocar em ficheiros permitidos).
 # Só arranca à mão (Actions → Agente (propor nível) → Run workflow); não tem agendamento. Corre primeiro em ENSAIO (por defeito):
 # não chama a API da Anthropic, só confirma os segredos, o próximo nível e (fase B) a Issue e as imagens.
@@ -29,9 +31,9 @@ on:
         type: string
         default: 'claude-sonnet-5-5'
       limite_centimos:
-        description: 'Limite de custo da sessão, em cêntimos de dólar (300 = 3,00 USD)'
+        description: 'Limite de custo da sessão, em cêntimos de dólar (300 = 3,00 USD). Vazio = por defeito: 300 na fase A, 800 na fase B (11 línguas)'
         type: string
-        default: '300'
+        default: ''
 
 # Só este workflow tem escrita: o ramo do agente (contents), a PR e a Issue.
 permissions:
@@ -48,7 +50,8 @@ jobs:
   agente-propor:
     name: agente-propor
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # A fase B pode ir até 70 minutos (11 línguas e os testes de línguas), mais a preparação e a PR.
+    timeout-minutes: 90
     env:
       ENSAIO: ${{ inputs.ensaio }}
       FASE: ${{ inputs.fase }}
