@@ -5,6 +5,14 @@ Imprime `OK` (código 0) ou a lista do que falta, por nível e chave (código 1)
 Só lê os ficheiros de `js/`; não altera nada e não precisa de instalar nada.
 Cada nível (`nome`), capítulo (`titulo`, `objetivo`, `conclusao`) e fala da história (`texto`) pode trazer o texto na própria entrada, como `{ pt, en, es }`, em vez de uma chave de `js/i18n.js`; o validador aceita um dos dois (nas 3 línguas).
 
+# Curiosidades do aviso diário do bot
+
+`node scripts/gerar-curiosidades.js` — lê `dados/enciclopedia.js` (só as entradas de `dadosAcrescentar('enciclopedia', …)`, sem correr o jogo) e reescreve `bot/src/curiosidades.js`, para o Worker do bot não depender de mais nada: por entrada, o `id`, o `texto` (a primeira frase do texto pt, até 200 letras; se for maior, a frase seguinte que caiba; senão cortada no último espaço, com «…»; «D.», «Sr.» e afins não acabam a frase) e a `imagem` (`https://yoshicat.app/` + o caminho da entrada, ou `null`). **Corre-o sempre que mudares `dados/enciclopedia.js`** e junta o ficheiro gerado à PR.
+
+`node scripts/verificar-curiosidades.js` — falha se `bot/src/curiosidades.js` não for exatamente o que o gerador dá hoje (desatualizado em relação à Enciclopédia); confirma também uma curiosidade por entrada, pela ordem, o limite de 200 letras, frases inteiras (ou corte entre palavras), e que cada imagem existe em `assets/`; e prova com mutações (texto mudado, entrada nova, imagem nova, entrada apagada) que apanha um ficheiro desatualizado. Imprime `OK` (código 0) ou o que falhou (código 1).
+
+`node scripts/verificar-bot-aviso.js` — teste local do Worker (`bot/src/index.js`, `scheduled`), com o Telegram, a D1 e o relógio simulados: fora das 10h não faz nada; dia de frase (dia par) = a frase fixa do dia da semana com `sendMessage`, sem botão; dia de curiosidade (ímpar) com imagem = `sendPhoto` com `https://yoshicat.app/assets/...`, a legenda «🍇 Sabias que…» + frase + «Para parar: /parar» e o botão «▶️ Jogar»; sem imagem = `sendMessage` com o texto e o botão; imagem que falha = só texto, sem voltar a tentar imagens nessa execução (no máximo 26 pedidos ao Telegram para 25 pessoas), 403 apaga o registo; em 2 × N dias seguidos alterna frase/curiosidade e saem as N curiosidades uma vez cada, pela ordem; só grava `ultimo_aviso_dia`. Imprime `OK` (código 0) ou o que falhou (código 1).
+
 # Cartão "Nova entrada!"
 
 `node scripts/verificar-cartao-entrada.js` — teste puro: abaixo do Nível 4 não há cartão, no Nível 4 ou mais há, e o jogador antigo vê sempre o cartão. Imprime `OK` (código 0) ou o que falhou (código 1).

@@ -53,9 +53,9 @@ correr({
     verde_ramada: {
       titulo: { pt: 'A vinha lá no alto', en: 'The Vineyard Up High', es: 'La viña allá arriba' },
       texto: {
-        pt: 'No século XVII chegou o milho e as videiras foram para a beira dos campos. Subiram às árvores e às ramadas, sobre pilares de granito, para não roubarem terra à comida.',
-        en: 'In the 17th century maize arrived and the vines were moved to the edges of the fields. They climbed up trees and onto ramadas, on granite pillars, so as not to take land from food crops.',
-        es: 'En el siglo XVII llegó el maíz y las vides pasaron al borde de los campos. Subieron a los árboles y a las ramadas, sobre pilares de granito, para no quitarle tierra a la comida.'
+        pt: 'Nos Vinhos Verdes, no século XVII chegou o milho e as videiras foram para a beira dos campos. Subiram às árvores e às ramadas, sobre pilares de granito, para não roubarem terra à comida.',
+        en: 'In the Vinho Verde region, in the 17th century maize arrived and the vines were moved to the edges of the fields. They climbed up trees and onto ramadas, on granite pillars, so as not to take land from food crops.',
+        es: 'En los Vinhos Verdes, en el siglo XVII llegó el maíz y las vides pasaron al borde de los campos. Subieron a los árboles y a las ramadas, sobre pilares de granito, para no quitarle tierra a la comida.'
       }
     },
     verde_alvarinho: {

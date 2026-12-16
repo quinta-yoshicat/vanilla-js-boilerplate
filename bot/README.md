@@ -71,7 +71,16 @@ O Worker acorda sozinho de 5 em 5 minutos (às :00, :05, :10... em hora UTC, def
 - Na execução seguinte (5 minutos depois) apanha as próximas 25, e assim por diante até ninguém faltar. Ninguém recebe duas vezes no mesmo dia, mesmo havendo 12 execuções na hora das 10h.
 - Se um envio falhar (rede, erro do Telegram...), essa pessoa **não** é marcada e volta a ser tentada na execução seguinte, ainda dentro das 10h.
 - Se alguém tiver bloqueado o bot (o Telegram responde 403), o registo dessa pessoa é apagado automaticamente (no mesmo lote do fim da execução).
-- O texto muda com o dia da semana: 7 textos, da segunda-feira (1.º) ao domingo (7.º). Cada texto termina com "Para parar: /parar".
+- Em dias alternados sai uma frase fixa ou uma curiosidade da Enciclopédia (ver «Curiosidades da Enciclopédia» abaixo).
+- A frase fixa muda com o dia da semana: 7 textos, da segunda-feira (1.º) ao domingo (7.º). Cada texto termina com "Para parar: /parar".
+
+### Curiosidades da Enciclopédia
+
+- **Que dia sai o quê:** só pela data de Lisboa, sem guardar nada novo na D1. O Worker conta os dias desde 1970-01-01 (`numeroDoDia`): num dia **par** sai a frase fixa do dia da semana; num dia **ímpar** sai uma curiosidade. A curiosidade é a número `((dia − 1) / 2) % total`, por isso avança uma por cada dia de curiosidade e só se repete depois de saírem todas (hoje 66, ou seja, cada uma volta ao fim de 132 dias).
+- **Texto:** «🍇 Sabias que…», depois a primeira frase do texto da entrada em português (no máximo 200 letras; se a primeira for maior, a frase seguinte que caiba; se nenhuma couber, cortada no último espaço, com «…»), e «Para parar: /parar». São 3 linhas.
+- **Botão:** «▶️ Jogar», uma ligação a `https://t.me/YoshiCatQuintaBot`, como o «Jogar» do canal. As frases fixas continuam sem botão.
+- **Imagem:** se a entrada tiver imagem, o aviso vai com `sendPhoto` (a imagem em `https://yoshicat.app/assets/...`, o texto como legenda e o botão); se não tiver, com `sendMessage` e o botão. Se o `sendPhoto` falhar (sem ser 403), a mesma pessoa recebe logo só o texto (com o botão), para o aviso nunca se perder, e o resto dessa execução já vai só com texto (assim o limite de pedidos não passa: ver a tabela abaixo). Um 403 no `sendPhoto` conta como bot bloqueado, como no `sendMessage`.
+- **De onde vêm:** de `src/curiosidades.js`, que é **gerado** a partir de `dados/enciclopedia.js` (as entradas novas da Enciclopédia, pela ordem do ficheiro) para o Worker não depender de mais nada. Não se edita à mão: depois de mudar a Enciclopédia, corre `node scripts/gerar-curiosidades.js` e junta o ficheiro novo à PR. `node scripts/verificar-curiosidades.js` falha se ele estiver desatualizado, e `node scripts/verificar-bot-aviso.js` simula o aviso (dia de frase, dia de curiosidade com e sem imagem, imagem que falha) sem rede.
 
 ### Limite do plano grátis (conta feita)
 
@@ -80,12 +89,13 @@ O plano grátis permite **50 pedidos externos por execução**, e contam tanto o
 | Pedido | Quantos |
 | --- | --- |
 | Procurar quem falta avisar (`SELECT`) | 1 |
-| Envios ao Telegram (`sendMessage`), no máximo 25 pessoas | 25 |
+| Envios ao Telegram (`sendMessage` ou `sendPhoto`), no máximo 25 pessoas | 25 |
+| Reenvio só com texto, quando a imagem falha (só na primeira falha de cada execução) | 1 |
 | Marcar quem recebeu e apagar quem bloqueou o bot (um só `DB.batch`) | 1 |
 | Repetição do lote, só se o primeiro falhar | 1 |
-| **Total máximo** | **28** |
+| **Total máximo** | **29** |
 
-Sobra margem (22 pedidos) mesmo que a D1 falhe. Cada pessoa gasta no máximo 1 envio, e quem recebe ou bloqueia só entra uma vez no lote, por isso o total nunca passa de 1 + 25 + 2 = 28. Quando já ninguém falta avisar, a execução gasta só 1 pedido.
+Sobra margem (21 pedidos) mesmo que a D1 falhe. Cada pessoa gasta no máximo 1 envio (mais 1 só para a primeira pessoa cuja imagem falhe: depois disso a execução já não tenta imagens), e quem recebe ou bloqueia só entra uma vez no lote, por isso o total nunca passa de 1 + 26 + 2 = 29. Quando já ninguém falta avisar, a execução gasta só 1 pedido.
 
 **Capacidade:** 25 pessoas por execução × 12 execuções na hora das 10h (às 10:00, 10:05 ... 10:55) = **300 pessoas por dia**. Para passar disso é preciso subir o tamanho do lote (sem passar dos 50 pedidos: o lote máximo seguro ronda as 45 pessoas, ou seja 540 por dia) ou pagar o plano que tem mais pedidos.
 
