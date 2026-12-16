@@ -46,8 +46,11 @@ const BOTOES_CANAL = [
   ],
 ];
 
-// Botão do aviso com curiosidade: uma ligação, como os de BOTOES_CANAL.
-const BOTOES_CURIOSIDADE = [[{ text: "▶️ Jogar", url: URL_JOGAR }]];
+// Botão do aviso com curiosidade: abre o jogo como Mini App (web_app), porque o aviso chega na conversa privada com o bot,
+// onde uma ligação ao próprio bot não abre nada. É o endereço do jogo (o CNAME do repositório, yoshicat.app).
+// Os botões do canal (BOTOES_CANAL) continuam a ser ligações: num canal o Telegram não aceita botões web_app.
+const URL_MINI_APP = "https://yoshicat.app/";
+const BOTOES_CURIOSIDADE = [[{ text: "▶️ Jogar", web_app: { url: URL_MINI_APP } }]];
 
 const DIAS_SEMANA = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
 

@@ -6,12 +6,13 @@
 //  (a) fora das 10h de Lisboa não faz nada (nem consulta a base de dados);
 //  (b) num dia de frase (dia par) envia a frase fixa do dia da semana com sendMessage, sem botão, como antes;
 //  (c) num dia de curiosidade (dia ímpar) com imagem: sendPhoto com https://yoshicat.app/assets/..., o texto
-//      «🍇 Sabias que…» + frase + «Para parar: /parar» como legenda e o botão «▶️ Jogar» (ligação ao bot);
+//      «🍇 Sabias que…» + frase + «Para parar: /parar» como legenda e o botão «▶️ Jogar» (web_app: abre o jogo como Mini App em https://yoshicat.app/);
 //  (d) num dia de curiosidade sem imagem: sendMessage com o mesmo texto e o botão;
 //  (e) se o sendPhoto falhar, envia só o texto (com o botão) e marca a pessoa como avisada; o resto do lote já vai
 //      só com texto (no máximo 1 + 25 + 1 pedidos ao Telegram); um 403 no sendPhoto apaga o registo sem repetir;
 //  (f) a escolha depende só da data de Lisboa: os dias alternam frase/curiosidade e, em 2 × N dias seguidos,
-//      saem as N curiosidades uma vez cada, pela ordem, uma por dia de curiosidade; nada novo é gravado na D1.
+//      saem as N curiosidades uma vez cada, pela ordem, uma por dia de curiosidade; nada novo é gravado na D1;
+//  (g) o botão do aviso é web_app (nunca uma ligação t.me ao bot) e os botões do canal (BOTOES_CANAL) continuam a ser ligações (url).
 //
 // Uso: node scripts/verificar-bot-aviso.js
 // Sai com código 0 se estiver tudo OK e 1 se alguma verificação falhar.
@@ -119,7 +120,7 @@ const FRASES = [
   'O sol está bom para as uvas hoje. ☀️ Vem espreitar!\nPara parar: /parar',
   'Um cafezinho e cinco minutos na Quinta? 🍇\nPara parar: /parar',
 ];
-const BOTAO = [[{ text: '▶️ Jogar', url: 'https://t.me/YoshiCatQuintaBot' }]];
+const BOTAO = [[{ text: '▶️ Jogar', web_app: { url: 'https://yoshicat.app/' } }]];
 
 function textoCuriosidade(c) {
   return `🍇 Sabias que…\n${c.texto}\nPara parar: /parar`;
@@ -239,6 +240,19 @@ function diaSemana(data) {
     verificar(primeiras.every((v, i) => i === 0 || v === (primeiras[i - 1] + 1) % N), '(f) avança uma curiosidade por dia de curiosidade');
     verificar(vistas[N] === vistas[0], '(f) depois de todas, recomeça pela mesma ordem');
     verificar(!gravacoesNovas, '(f) só grava ultimo_aviso_dia (nada novo na D1)');
+  }
+
+  // (g) o botão do aviso abre a Mini App; os do canal continuam a ser ligações
+  {
+    const fs = require('fs');
+    const fonte = fs.readFileSync(path.join(RAIZ, 'bot', 'src', 'index.js'), 'utf8');
+    const cname = fs.readFileSync(path.join(RAIZ, 'CNAME'), 'utf8').trim();
+    verificar(BOTAO[0][0].web_app.url === 'https://' + cname + '/', '(g) o web_app aponta para o endereço do jogo (o CNAME, ' + cname + ')');
+    const curiosidade = (/const BOTOES_CURIOSIDADE = ([^\n]*);/.exec(fonte) || [])[1] || '';
+    verificar(/web_app: \{ url: URL_MINI_APP \}/.test(curiosidade) && !/\burl: URL_JOGAR|t\.me/.test(curiosidade), '(g) BOTOES_CURIOSIDADE usa web_app, nunca a ligação t.me');
+    const canal = (/const BOTOES_CANAL = \[([\s\S]*?)\n\];/.exec(fonte) || [])[1] || '';
+    verificar(/\{ text: "Jogar", url: URL_JOGAR \}/.test(canal) && /\{ text: "GitHub", url: "https:\/\/github\.com\/quinta-yoshicat" \}/.test(canal) && !/web_app/.test(canal), '(g) BOTOES_CANAL continua com as duas ligações (url), sem web_app');
+    verificar(/const URL_JOGAR = "https:\/\/t\.me\/YoshiCatQuintaBot";/.test(fonte), '(g) o «Jogar» do canal continua a ser a ligação ao bot');
   }
 
   // Formato das curiosidades: 3 linhas, a frase com até 200 letras.
