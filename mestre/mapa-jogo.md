@@ -86,16 +86,16 @@ Total hoje: 100 entradas (34 de origem em `js/explorar.js`, as 66 de `dados/enci
 - Cada nível usa 2 imagens: a foto da fala 1 e a foto da fala 3 da história; a foto da fala 3 é também o campo `imagem` de UMA das 3 entradas da Enciclopédia (a 1.ª no nível 22, a da adega no 21); as outras 2 entradas não levam imagem. As falas 2 e 4 não levam foto (o jogo mantém a anterior). Nenhuma fala leva som.
 - Se o ficheiro JPG vier com o mesmo nome em `imagens_JOGO_TELEGRAM/` e em `assets/ecras/`, acrescenta o nome à lista `DA_LOJA` de `scripts/verificar-granizo.js` (como no nível 21); se vier em PNG, não é preciso.
 
-## 5. Formato de cada peça de um nível (copiar de 21 e 22)
+## 5. Formato de cada peça de um nível (copiar de 24 e 25)
 
-Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22`), `dados/capitulos.js` (`cap22`), `dados/enciclopedia.js` (`douro_*`), `dados/pacotes/moscatel_alto_douro.json`, `scripts/verificar-nivel-22.js`.
+Modelo exato (já nas 11 línguas): `dados/niveis.js` (`nivel_25`), `dados/historias.js` (`historia_25`), `dados/capitulos.js` (`cap25`), `dados/enciclopedia.js` (`verde_*`), `dados/pacotes/moscatel_vinho_verde.json`, `scripts/verificar-nivel-25.js`.
 
-- **Nível**: `{ id: 'nivel_N', min: <reputação>, nome: { pt, en, es, fr, de } }`. O `min` sobe 1400 em relação ao anterior (19350 → 20750); o nível 26 fica em **22150**, salvo ordem em contrário do Yoshi_Cat. Nome «Moscatel de/do/da …».
-- **História**: `{ id: 'historia_N', nivel: N, falas: [ 4 × { foto?, texto: { pt, en, es, fr, de } } ] }`. Primeira pessoa do YoshiCat; a fala 4 convida a ir à Enciclopédia. Fotos só nas falas 1 e 3.
-- **Capítulo**: `{ id: 'capN', nivel: N, criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: [3 ids] }], titulo, objetivo, conclusao }`, cada um em 5 línguas. A conclusão nunca soa a fim.
-- **Enciclopédia**: 3 entradas `{ id, imagem? (só a 1.ª), nivelMinimo: N, titulo, texto }` em 5 línguas, cerca de 160 caracteres em PT (as de 21 e 22 têm 140 a 210); antes de cada uma, um comentário `// Fontes: nome (url);` com as fontes reais. Facto real e com fonte, sem inventar.
+- **Nível**: `{ id: 'nivel_N', min: <reputação>, nome: { pt, en, es, fr, de, it, uk, ru, hi, ind, ar } }`. O `min` sobe 1400 em relação ao anterior (19350 → 20750); o nível 26 fica em **22150**, salvo ordem em contrário do Yoshi_Cat. Nome «Moscatel de/do/da …».
+- **História**: `{ id: 'historia_N', nivel: N, falas: [ 4 × { foto?, texto: { pt, en, es, fr, de, it, uk, ru, hi, ind, ar } } ] }`. Primeira pessoa do YoshiCat; a fala 4 convida a ir à Enciclopédia. Fotos só nas falas 1 e 3.
+- **Capítulo**: `{ id: 'capN', nivel: N, criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: [3 ids] }], titulo, objetivo, conclusao }`, cada um nas 11 línguas. A conclusão nunca soa a fim.
+- **Enciclopédia**: 3 entradas `{ id, imagem? (só a 1.ª), nivelMinimo: N, titulo, texto }` nas 11 línguas, cerca de 160 caracteres em PT (as de 21 e 22 têm 140 a 210); antes de cada uma, um comentário `// Fontes: nome (url);` com as fontes reais. Facto real e com fonte, sem inventar.
 - **Pacote** `dados/pacotes/<id>.json`: copia `_modelo.json` / `moscatel_alto_douro.json` (`id`, `nome` «… (nível N)», `estado: "em PR"`, `fontes`, `ids` com `enciclopedia`, `niveis`, `historias`, `capitulos` (e `palavras`, `visitas`, `provas` vazios), `imagens` com `estado: "feita"`, `sons: []`, `excecoes: []`). `scripts/verificar-pacote.js` valida-o.
-- Línguas: pt, en, es, fr e de. `ptbr` é opcional e não se escreve. Regras de língua e de tom: `mestre/LIVRO.md` secções 5, 5.1 e 5.2 (fr: apóstrofo ’ e espaço inseparável antes de `: ; ? !` e dentro de « »; de: «Du»).
+- Línguas: as 11 do jogo, pt, en, es, fr, de, it, uk, ru, hi, ind e ar (o indonésio é `ind`, nunca `id`), pela ordem dos ficheiros. `ptbr` só se mudar alguma coisa em relação ao pt (logo a seguir ao fr). Regras de língua e de tom: `mestre/LIVRO.md` secção 5 e seguintes (5.1b ptbr, 5.1 fr, 5.2 de, 5.3 it, 5.4 uk, 5.5 ind, 5.6 ar, 5.7 ru, 5.8 hi; fr: apóstrofo ’ e espaço inseparável antes de `: ; ? !` e dentro de « »; de: «Du») e os glossários `mestre/GLOSSARIO-UK.md`, `-ID`, `-AR`, `-RU` e `-HI`. Os 9 `scripts/verificar-lingua-*.js` provam-nas.
 - Termos fixos: «YoshiCat» sem `_` nos textos do jogador (nunca «Yoshi_Cat»), «Fygmo II» (nunca «Fygmo 2»), «Chizo», «Dr. Henrique». Nunca nomes reais de pessoas, nunca `< > &`, nunca as palavras «Mestre», «bot» nem «IA», nunca despedidas nem «fim» (o jogo nunca acaba; `scripts/verificar-textos-sem-fim.js`).
 
 ## 6. Ficheiros que um nível novo toca (lista do nível 25; o 24, o 23, o 22 e o 21 foram iguais)
@@ -105,7 +105,7 @@ Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22
 3. `dados/ids-publicados.json`: acrescentar `nivel_N`, `historia_N`, `capN` e os 3 ids da Enciclopédia (só acrescentar; `node scripts/sincronizar-dados.js --aplicar` faz isto e sobe os `?v=`).
 4. `index.html`: sobe o `?v=` dos 4 `dados/*.js` mudados (só pelo `sincronizar-dados.js --aplicar`).
 5. `assets/ecras/<imagem1>.jpg` e `<imagem2>.jpg` (JPEG 720x1280) e as 2 linhas em `CREDITOS.md`.
-6. `scripts/verificar-nivel-N.js`: novo, copiado de `verificar-nivel-22.js` (muda `nivel`, `imagens`, `limiares` (+1 valor), `nome`, `nomeAnt`, `foto`, `fotoRaiz`, `fotosExtra`, `falas`, `ids`, `enc`, `cap` e acrescenta um grupo aos `grupos` com as 3 entradas do nível anterior). Só pt, en e es.
+6. `scripts/verificar-nivel-N.js`: novo, copiado de `verificar-nivel-25.js` (muda `nivel`, `imagens`, `limiares` (+1 valor), `nome`, `nomeAnt`, `foto`, `fotoRaiz`, `fotosExtra`, `falas`, `ids`, `enc`, `cap` e acrescenta um grupo aos `grupos` com as 3 entradas do nível anterior). Só pt, en e es (o auxiliar `scripts/_pacote-nivel.js` só compara essas; as outras 8 línguas provam-nas os `scripts/verificar-lingua-*.js`).
 7. Testes que contam níveis ou ids e têm de ser atualizados à mão, linha a linha:
    - `scripts/_ids-publicados.js`: os 3 ids novos em `PACOTES_DE_NIVEL` (e «níveis 11 a N» nos comentários);
    - `scripts/verificar-enciclopedia-dados.js`: uma linha nova `{ nome, nivel: N, ids: [...], imagens: {...} }` na lista dos pacotes;
@@ -118,6 +118,7 @@ Modelo exato: `dados/niveis.js` (`nivel_22`), `dados/historias.js` (`historia_22
 ## 7. Como se testa
 
 - Corre `node scripts/sincronizar-dados.js --aplicar` e depois `for f in scripts/verificar-*.js; do node $f >/dev/null || echo FALHOU $f; done` (o `verificar-festas.js` demora cerca de 14 minutos e só importa se mexeres nas festas: salta-o). Têm de passar todos.
+- `node scripts/verificar-lingua-fr.js`, `-ptbr`, `-de`, `-it`, `-uk`, `-ru`, `-hi`, `-id` e `-ar` (os 9 testes de línguas) provam as línguas do nível novo: se um falhar, corrige-se a entrada, nunca o teste.
 - `node scripts/verificar-nivel-N.js` prova o nível novo; `node scripts/verificar-pacote.js` valida os pacotes; `node scripts/verificar-niveis.js` valida níveis e capítulos.
 - A PR corre o workflow «Testes» (`.github/workflows/testes.yml`) sozinho.
 
