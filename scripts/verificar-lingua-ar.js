@@ -641,7 +641,7 @@ const MANTER_PT_ENC = [[/consoada/i, 'كونسوادا'], [/bolo-rei/i, 'بول�
   });
   ok(/Rimas em árabe/.test(txt), 'o glossário devia ter as regras das rimas em árabe');
   const livro = fs.readFileSync(path.join(RAIZ, 'mestre', 'LIVRO.md'), 'utf8');
-  ok(/ÁRABE/.test(livro) && /GLOSSARIO-AR\.md/.test(livro) && /não escrevas `?ar`?/i.test(livro), 'mestre/LIVRO.md devia ter a secção do árabe (glossário; o Mestre não escreve ar)');
+  ok(/ÁRABE/.test(livro) && /GLOSSARIO-AR\.md/.test(livro) && /O Mestre escreve `ar` em todas as entradas novas/.test(livro) && !/não escrevas `?ar`?/i.test(livro), 'mestre/LIVRO.md devia ter a secção do árabe (glossário; o Mestre escreve ar em todas as entradas novas)');
   const leiame = fs.readFileSync(path.join(DADOS_DIR, 'LEIAME.md'), 'utf8');
   ok(/\*\*ar \(árabe\)[^\n]*LIGADO/.test(leiame) && /ar-u-nu-latn/.test(leiame) && /RTL|direita para a esquerda/.test(leiame), 'dados/LEIAME.md devia ter o parágrafo do ar (opcional e LIGADO, RTL, ar-u-nu-latn)');
 })();

@@ -6,19 +6,24 @@
 // Prova:
 //  (a) o modo de ensaio (sem chave, e com --ensaio mesmo com chave) corre, diz o que faria e NÃO toca nos ficheiros reais (dados/,
 //      index.html, js/, mestre/ ficam byte a byte iguais);
-//  (b) uma entrada inválida é rejeitada: sem fr, com < > &, com id repetido (de um id que já existe e dentro da mesma lista), com
+//  (b) uma entrada inválida é rejeitada: sem fr ou sem uma das línguas novas (de, it, uk, ru, hi, ind, ar), com línguas a mais (ou «id»
+//      em vez de «ind»), com o ptbr igual ao pt, com < > &, com id repetido (de um id que já existe e dentro da mesma lista), com
 //      evento proibido (festa_tarefa, tempo_*), com «Mestre», «bot» ou IA no texto, com fr sem espaço inseparável ou com apóstrofo reto,
 //      condição que não existe, tipo que a versão 2 não cria (niveis, historias, capitulos), campos a mais, e mais de 3 entradas; uma entrada boa entra;
-//      e, na Enciclopédia e nas provas, as regras novas (ver (h));
+//      e, na Enciclopédia e nas provas, as regras novas (ver (h)); o ptbr é opcional e escreve-se logo a seguir ao fr; e os testes de línguas
+//      (scripts/verificar-lingua-*.js), corridos pelo Mestre numa cópia, recusam uma entrada que os faria falhar (objetivo em ar sem nome de ação);
 //  (c) sem chave não há chamada de rede à API da Anthropic (nem com --ensaio e uma chave de teste), e a chave nunca aparece na saída;
 //  (d) a corrida «a sério» numa cópia temporária (com uma resposta de ficheiro, sem API) escreve as entradas no fim de dados/objetivos.js
 //      e dados/visitas.js e no sítio alfabético de dados/palavras.js, sobe os ?v= e o instantâneo de ids, passa o validador do jogo, e uma
-//      2.ª corrida não repete nada (ids repetidos recusados, ficheiros iguais);
-//  (e) o pedido à API: uma só chamada, modelo claude-haiku-5-5, limite de tokens baixo, chave só pelo cabeçalho; a resposta de exemplo tem
-//      3 entradas (um objetivo, uma visita, uma palavra) com ids «exemplo_»;
+//      2.ª corrida não repete nada (ids repetidos recusados, ficheiros iguais); as entradas escritas têm as 11 línguas pela ordem dos
+//      ficheiros, e todos os testes de línguas passam na cópia depois das duas corridas;
+//  (e) o pedido à API: uma só chamada, modelo claude-haiku-5-5, limite de tokens até 16000 (sem streaming), chave só pelo cabeçalho; o
+//      pedido pede as 11 línguas e leva os glossários de uk, ind, ar, ru e hi; a resposta de exemplo tem 3 entradas (um objetivo, uma
+//      visita, uma palavra) com ids «exemplo_», todas com as 11 línguas;
 //  (f) o workflow: só arranca à mão, «ensaio» por defeito sim e «tema» opcional, permissões mínimas, a chave vem do segredo e só num passo,
 //      recusa correr com uma PR do Mestre aberta, ramo mestre/AAAA-MM-DD-N, abre a PR sem a mesclar e não tem agendamento;
-//  (g) o LIVRO.md acaba com a nota da versão 2 e proíbe imagens e nomes de ficheiros inventados;
+//  (g) o LIVRO.md acaba com a nota da versão 2, proíbe imagens e nomes de ficheiros inventados e manda escrever as 11 línguas (sem
+//      nenhum «não escrevas xx»);
 //  (h) Enciclopédia e provas: entradas boas entram e as más são recusadas (sem fr, id ou tema repetido, nivelMinimo fora de 1..20, imagem
 //      inventada, cor no texto, números ou palavras de tempo numa prova, < > &, 2 da Enciclopédia ou mais de 3 entradas numa corrida); a corrida
 //      a sério numa cópia escreve a Enciclopédia no fim das «soltas» e as provas no fim, cria o pacote com a imagem por_criar (sem campo
@@ -96,7 +101,15 @@ ok((r1.stdout + r1.stderr + r2.stdout + r2.stderr).indexOf(CHAVE_TESTE) === -1, 
 
 // ----- (b) as entradas inválidas -----
 const M = require(MESTRE);
-const T = function (pt, en, es, fr) { return { pt: pt, en: en, es: es, fr: fr }; };
+// Um texto nas 11 línguas que o Mestre escreve. As línguas novas (de, it, uk, ru, hi, ind, ar) levam o fr, a não ser que venham em «mais»:
+// aqui só contam as regras do Mestre e do jogo (as de cada língua são dos testes de línguas, que correm na corrida a sério).
+const NOVAS = ['de', 'it', 'uk', 'ru', 'hi', 'ind', 'ar'];
+const T = function (pt, en, es, fr, mais) {
+  const t = { pt: pt, en: en, es: es, fr: fr };
+  NOVAS.forEach(function (l) { t[l] = mais && mais[l] !== undefined ? mais[l] : fr; });
+  return t;
+};
+const sem = function (texto, l) { const t = Object.assign({}, texto); delete t[l]; return t; };
 const boaPalavra = function (id, palavra) { return { tipo: 'palavras', id: id, palavra: palavra, explicacao: T('ramo novo da videira.', 'new shoot of the vine.', 'brote nuevo de la vid.', 'jeune rameau de la vigne.') }; };
 const boaVisita = function (id) { return { tipo: 'visitas', id: id, personagem: 'marisa', reputacao: 1, condicao: null, texto: T('A vinha hoje pede paciência.'.replace('hoje ', ''), 'The vineyard asks for patience.', 'La viña pide paciencia.', 'La vigne demande de la patience.') }; };
 const boaObjetivo = function (id) { return { tipo: 'objetivos', id: id, evento: 'vinha_regar', alvo: 2, texto: T('Rega a vinha 2 vezes.', 'Water the vineyard 2 times.', 'Riega la viña 2 veces.', 'Arrose la vigne 2 fois.') }; };
@@ -119,10 +132,43 @@ const boa = M.validarCandidatos([boaObjetivo('t_obj_boa'), boaVisita('t_visita_b
 ok(boa.aceites.length === 3 && boa.rejeitadas.length === 0, '(b) as 3 entradas boas deviam entrar: ' + JSON.stringify(boa.rejeitadas));
 const boa2 = M.validarCandidatos([boaEnc('t_enc_boa'), boaProva('t_prova_boa'), boaPalavra('t_palavra_boa2', 'sarmento')]);
 ok(boa2.aceites.length === 3 && boa2.rejeitadas.length === 0, '(h) uma Enciclopédia, uma prova e uma palavra boas deviam entrar: ' + JSON.stringify(boa2.rejeitadas));
+// o ptbr é opcional (só quando muda) e escreve-se logo a seguir ao fr; as 11 línguas pela ordem dos ficheiros de dados/
+const comPtbr = Object.assign(boaVisita('t_visita_ptbr'), { texto: Object.assign(boaVisita('x').texto, { ptbr: 'A vinha pede paciência, viu.' }) });
+const vPtbr = M.validarCandidatos([comPtbr]);
+ok(vPtbr.aceites.length === 1, '(b) uma visita com ptbr diferente do pt devia entrar: ' + JSON.stringify(vPtbr.rejeitadas));
+if (vPtbr.aceites.length) {
+  const linhas = M.blocoEntrada(vPtbr.aceites[0]).split('\n').map(function (l) { return (/^\s+([a-z]+): '/.exec(l) || [])[1]; }).filter(function (l) { return l && l !== 'id' && l !== 'personagem'; });
+  ok(linhas.join() === 'pt,en,es,fr,ptbr,de,it,uk,ru,hi,ind,ar', '(b) o bloco escrito devia ter as línguas pela ordem dos ficheiros (o ptbr a seguir ao fr), tem: ' + linhas.join());
+}
+ok(M.LINGUAS.join() === 'pt,en,es,fr,de,it,uk,ru,hi,ind,ar', '(b) LINGUAS devia ter as 11 línguas pela ordem dos ficheiros: ' + M.LINGUAS.join());
+// os testes de línguas, corridos pelo Mestre numa cópia, apanham o que as regras do Mestre não conhecem (o objetivo em ar sem nome de ação)
+{
+  const exTL = JSON.parse(ler('mestre/exemplo-ensaio.json'));
+  const mauAr = JSON.parse(JSON.stringify(exTL.entradas[0]));
+  mauAr.id = 't_obj_ar_imperativo';
+  mauAr.texto.ar = 'اسق الكرم 3 مرات واترك Chizo يحرس من الظل.';
+  const passou = M.validarCandidatos([mauAr]);
+  ok(passou.aceites.length === 1, '(b) o objetivo com o ar no imperativo passa as regras do Mestre e do jogo (só os testes de línguas o apanham): ' + JSON.stringify(passou.rejeitadas));
+  const filtro = M.filtrarPorLinguas(RAIZ, passou.aceites, '2026-09-20');
+  ok(filtro.aceites.length === 0 && filtro.rejeitadas.length === 1 && /verificar-lingua-ar\.js/.test(filtro.rejeitadas[0].motivo), '(b) os testes de línguas deviam recusar o objetivo com o ar no imperativo: ' + JSON.stringify(filtro.rejeitadas));
+  ok(M.testesDeLinguas(RAIZ).length >= 9 && M.testesDeLinguas(RAIZ).indexOf('verificar-lingua-hi.js') !== -1, '(b) o Mestre devia correr todos os scripts/verificar-lingua-*.js');
+}
 
 const JA_EXISTE = /já existe|já foi acrescentado/;
 const casos = [
-  ['sem fr', Object.assign(boaObjetivo('t_sem_fr'), { texto: { pt: 'Rega a vinha 2 vezes.', en: 'Water the vineyard 2 times.', es: 'Riega la viña 2 veces.' } }), /fr/],
+  ['sem fr', Object.assign(boaObjetivo('t_sem_fr'), { texto: sem(boaObjetivo('x').texto, 'fr') }), /falta o texto em fr/],
+  ['sem de', Object.assign(boaObjetivo('t_sem_de'), { texto: sem(boaObjetivo('x').texto, 'de') }), /falta o texto em de/],
+  ['sem uk', Object.assign(boaVisita('t_sem_uk'), { texto: sem(boaVisita('x').texto, 'uk') }), /falta o texto em uk/],
+  ['sem hi', Object.assign(boaPalavra('t_sem_hi', 'cepa'), { explicacao: sem(boaPalavra('x', 'cepa').explicacao, 'hi') }), /falta a explicação em hi/],
+  ['sem ind', Object.assign(boaVisita('t_sem_ind'), { texto: sem(boaVisita('x').texto, 'ind') }), /falta o texto em ind/],
+  ['sem ar', Object.assign(boaObjetivo('t_sem_ar'), { texto: sem(boaObjetivo('x').texto, 'ar') }), /falta o texto em ar/],
+  ['ru vazio', Object.assign(boaObjetivo('t_ru_vazio'), { texto: T('Rega a vinha 2 vezes.', 'Water the vineyard 2 times.', 'Riega la viña 2 veces.', 'Arrose la vigne 2 fois.', { ru: ' ' }) }), /ru/],
+  ['línguas a mais (xx)', Object.assign(boaVisita('t_xx'), { texto: Object.assign(boaVisita('x').texto, { xx: 'texto' }) }), /línguas a mais: xx/],
+  ['«id» em vez de «ind»', Object.assign(boaVisita('t_id'), { texto: Object.assign(sem(boaVisita('x').texto, 'ind'), { id: 'Kebun anggur meminta kesabaran.' }) }), /línguas a mais: id/],
+  ['ptbr igual ao pt', Object.assign(boaVisita('t_ptbr_igual'), { texto: Object.assign(boaVisita('x').texto, { ptbr: boaVisita('x').texto.pt }) }), /ptbr é igual ao pt/],
+  ['ptbr vazio', Object.assign(boaVisita('t_ptbr_vazio'), { texto: Object.assign(boaVisita('x').texto, { ptbr: '' }) }), /falta o texto em ptbr/],
+  ['prova com número em hi (devanágari)', boaProva('t_p_num_hi', { texto: T('Cor clara e fresca, cheira a flor.', 'Light and fresh, it smells of blossom.', 'Clara y fresca, huele a flor.', 'Claire et fraîche, elle sent la fleur.', { hi: 'हल्का और ताज़ा, फूल की ख़ुशबू, ३ बार।' }) }), /hi tem números/],
+  ['prova com número em ar (árabe-índico)', boaProva('t_p_num_ar', { texto: T('Cor clara e fresca, cheira a flor.', 'Light and fresh, it smells of blossom.', 'Clara y fresca, huele a flor.', 'Claire et fraîche, elle sent la fleur.', { ar: 'خفيف ومنعش، رائحته زهر، ٣ مرات.' }) }), /ar tem números/],
   ['fr vazio', Object.assign(boaObjetivo('t_fr_vazio'), { texto: T('Rega a vinha 2 vezes.', 'Water the vineyard 2 times.', 'Riega la viña 2 veces.', ' ') }), /fr/],
   ['< em pt', Object.assign(boaVisita('t_menor'), { texto: T('A vinha <b>pede</b> calma.', 'a', 'b', 'c') }), /< > ou &/],
   ['& em en', Object.assign(boaVisita('t_e_comercial'), { texto: T('A vinha pede calma.', 'Vines & calm.', 'b', 'c') }), /< > ou &/],
@@ -271,11 +317,18 @@ const indiceOrig = ler('index.html');
 });
 const snap = JSON.parse(fs.readFileSync(path.join(COPIA, 'dados/ids-publicados.json'), 'utf8'));
 ok(snap.objetivos.indexOf('exemplo_regar_3') !== -1 && snap.visitas.indexOf('exemplo_valentim_outono') !== -1 && snap.palavras.indexOf('exemplo_sarmento') !== -1, '(d) o instantâneo de ids devia ter os 3 ids novos');
+// as entradas escritas têm as 11 línguas, pela ordem dos ficheiros (e o ptbr do objetivo logo a seguir ao fr)
+[['objetivos', dep.o, 'exemplo_regar_3', 'pt,en,es,fr,ptbr,de,it,uk,ru,hi,ind,ar'], ['visitas', dep.v, 'exemplo_valentim_outono', 'pt,en,es,fr,de,it,uk,ru,hi,ind,ar'], ['palavras', dep.p, 'exemplo_sarmento', 'pt,en,es,fr,de,it,uk,ru,hi,ind,ar']].forEach(function (x) {
+  const bloco = (new RegExp("dadosAcrescentar\\('" + x[0] + "', \\{\\s*\\n\\s*id: '" + x[2] + "'[\\s\\S]*?\\n\\}\\);").exec(x[1]) || [''])[0];
+  const ls = bloco.split('\n').map(function (l) { return (/^    ([a-z]+): '/.exec(l) || [])[1]; }).filter(Boolean);
+  ok(ls.join() === x[3], '(d) ' + x[2] + ' devia ser escrito nas línguas ' + x[3] + ', tem: ' + ls.join());
+});
 const prCorpo = fs.existsSync(path.join(TMP, 's3', 'pr-corpo.md')) ? fs.readFileSync(path.join(TMP, 's3', 'pr-corpo.md'), 'utf8') : '';
 ok(/testes completos/.test(prCorpo) && /dois vistos verdes \(testes e festas\)/.test(prCorpo), '(d) a descrição da PR devia dizer que os testes completos correm a seguir e que só se mescla com testes e festas verdes');
 ok(/O que foi acrescentado/.test(prCorpo) && /Porque agora/.test(prCorpo) && /O que tens de fazer/.test(prCorpo) && /Imagens e sons/.test(prCorpo), '(d) a descrição da PR devia dizer o que acrescentou, porque agora e o que há para fazer');
 ok(/Tema pedido: vindima/.test(prCorpo) && !/<b>|&|`vindima/.test(prCorpo.split('## Porque agora')[1].split('## O que tens')[0]), '(d) o tema devia entrar na PR sem < > & nem crases');
 ok(!/@/.test(prCorpo), '(d) a descrição da PR não devia ter @ (avisaria quem não devia)');
+ok(/as 11 línguas do jogo/.test(prCorpo) && /Os testes de línguas \(`verificar-lingua-ar\.js`/.test(prCorpo) && /antes de as aceitar: OK/.test(prCorpo), '(d) a descrição da PR devia dizer que as entradas têm as 11 línguas e que os testes de línguas passaram');
 const validador = spawnSync(process.execPath, ['scripts/verificar-dados.js', '--estrito'], { cwd: COPIA, encoding: 'utf8' });
 ok(validador.status === 0, '(d) o validador do jogo devia aceitar a cópia escrita: ' + (validador.stdout + validador.stderr).slice(-400));
 const pacotes = fs.readdirSync(path.join(COPIA, 'dados/pacotes')).filter(function (n) { return /^mestre_20260920\.json$/.test(n); });
@@ -324,7 +377,8 @@ ok(JSON.parse(fs.readFileSync(path.join(TMP, 's5', 'resultado.json'), 'utf8')).a
   ok(encDepois.replace(/(\/\/ Fontes: Exemplo de ensaio[^\n]*\n)?dadosAcrescentar\('enciclopedia', \{\s*\n\s*id: 'exemplo_tanoeiro'[\s\S]*?\n\}\);\n\n/, '') === encAntes, '(h) em dados/enciclopedia.js só devia mudar o bloco novo (e o comentário «Fontes:»)');
   ok(/\/\/ Fontes: Exemplo de ensaio/.test(encDepois), '(h) a entrada da Enciclopédia devia levar o comentário «// Fontes:»');
   const bloco = (/dadosAcrescentar\('enciclopedia', \{\s*\n\s*id: 'exemplo_tanoeiro'[\s\S]*?\n\}\);/.exec(encDepois) || [''])[0];
-  ok(/nivelMinimo: 4/.test(bloco) && /titulo: \{ pt: '/.test(bloco) && /fr: '/.test(bloco) && !/imagem\s*:/.test(bloco) && !/foto\s*:|som\s*:/.test(bloco), '(h) a entrada nova devia ter nivelMinimo, título e texto nas 4 línguas e NENHUM campo imagem');
+  ok(/nivelMinimo: 4/.test(bloco) && /titulo: \{ pt: '[^\n]*, ar: '[^\n]*' \},/.test(bloco) && /\n    ar: '/.test(bloco) && !/imagem\s*:/.test(bloco) && !/foto\s*:|som\s*:/.test(bloco), '(h) a entrada nova devia ter nivelMinimo, título e texto nas 11 línguas e NENHUM campo imagem');
+  ok(/exemplo_prova_dourado_6', cor: 2, texto: \{\n  pt: [^\n]*\n  en: [^\n]*\n  es: [^\n]*\n  fr: [^\n]*\n  de: [^\n]*\n  it: [^\n]*\n  uk: [^\n]*\n  ru: [^\n]*\n  hi: [^\n]*\n  ind: [^\n]*\n  ar: [^\n]*\n\} \}\);/.test(provasDepois), '(h) a prova devia ser escrita nas 11 línguas, pela ordem do ficheiro');
   ok(provasDepois.startsWith(provasAntes) && /id: 'exemplo_prova_dourado_6', cor: 2/.test(provasDepois.slice(provasAntes.length)), '(h) a prova devia ficar no fim de dados/provas.js, sem mexer no que lá estava');
   ok(/dadosAcrescentar\('provas', \{ id: 'exemplo_prova_dourado_6', cor: 2, texto: \{\n  pt: /.test(provasDepois), '(h) a prova devia ter o formato das outras linhas de dados/provas.js');
   ok(!/ensino/.test(provasDepois.slice(provasAntes.length)), '(h) a prova nova nunca devia ser «ensino»');
@@ -339,9 +393,9 @@ ok(JSON.parse(fs.readFileSync(path.join(TMP, 's5', 'resultado.json'), 'utf8')).a
   const corpo6 = fs.existsSync(path.join(TMP, 's6', 'pr-corpo.md')) ? fs.readFileSync(path.join(TMP, 's6', 'pr-corpo.md'), 'utf8') : '';
   ok(/Imagens a gerar/.test(corpo6) && /exemplo_tanoeiro/.test(corpo6) && /assets\/ecras\/exemplo_tanoeiro\.jpg/.test(corpo6) && /Texto para gerar: «Oficina de tanoaria/.test(corpo6), '(h) a PR devia trazer, para a Enciclopédia, o texto para gerar a imagem e o nome sugerido');
   ok(/nunca inventa imagens nem nomes de ficheiros/.test(corpo6) && /por_criar/.test(corpo6) && /Enciclopédia/.test(corpo6) && /Prova/.test(corpo6) && !/@/.test(corpo6), '(h) a PR devia dizer que o Mestre não inventa imagens, e ter a Enciclopédia e a prova');
-  [['verificar-dados.js', ['--estrito']], ['verificar-pacote.js', []], ['verificar-enciclopedia-dados.js', []], ['verificar-capitulo-enciclopedia.js', []], ['verificar-prova-jogo.js', []], ['verificar-prova.js', []], ['verificar-dados-carregar.js', []], ['verificar-lingua-fr.js', []], ['verificar-nivel-11.js', []], ['verificar-nivel-20.js', []], ['verificar-ronda-curiosidades.js', []]].forEach(function (c) {
+  [['verificar-dados.js', ['--estrito']], ['verificar-pacote.js', []], ['verificar-enciclopedia-dados.js', []], ['verificar-capitulo-enciclopedia.js', []], ['verificar-prova-jogo.js', []], ['verificar-prova.js', []], ['verificar-dados-carregar.js', []], ['verificar-nivel-11.js', []], ['verificar-nivel-20.js', []], ['verificar-ronda-curiosidades.js', []]].concat(M.testesDeLinguas(COPIA).map(function (t) { return [t, []]; })).forEach(function (c) {
     const x = spawnSync(process.execPath, ['scripts/' + c[0]].concat(c[1]), { cwd: COPIA, encoding: 'utf8', timeout: 240000 });
-    ok(x.status === 0, '(h) ' + c[0] + ' devia aceitar a cópia com a Enciclopédia e a prova escritas: ' + (x.stdout + x.stderr).slice(-300));
+    ok(x.status === 0, '(h) ' + c[0] + ' devia aceitar a cópia com as 5 entradas de exemplo escritas: ' + (x.stdout + x.stderr).slice(-300));
   });
   const sinc2 = spawnSync(process.execPath, ['scripts/sincronizar-dados.js', '--verificar', '--base', 'HEAD'], { cwd: COPIA, encoding: 'utf8' });
   ok(sinc2.status === 0, '(h) a sincronização devia estar OK com a Enciclopédia e a prova: ' + (sinc2.stdout + sinc2.stderr).slice(-300));
@@ -359,7 +413,7 @@ ok(JSON.parse(fs.readFileSync(path.join(TMP, 's5', 'resultado.json'), 'utf8')).a
 // ----- (e) o pedido à API, no código -----
 const FONTE = ler('mestre/mestre.js');
 ok(M.MODELO === 'claude-haiku-5-5', '(e) o modelo devia ser claude-haiku-5-5, é ' + M.MODELO);
-ok(M.MAX_TOKENS > 0 && M.MAX_TOKENS <= 4000, '(e) o limite de tokens devia ser baixo (até 4000), é ' + M.MAX_TOKENS);
+ok(M.MAX_TOKENS > 4000 && M.MAX_TOKENS <= 16000, '(e) o limite de tokens devia chegar para as 11 línguas (mais de 4000) sem passar de 16000 (o pedido é sem streaming), é ' + M.MAX_TOKENS);
 ok(M.MAX_ENTRADAS === 3, '(e) o máximo devia ser 3 entradas');
 ok((FONTE.match(/fetch\(/g) || []).length === 2, '(e) devia haver 2 fetch no total (o tempo e UMA chamada à API), há ' + (FONTE.match(/fetch\(/g) || []).length);
 ok((FONTE.match(/api\.anthropic\.com/g) || []).length === 1, '(e) só devia haver um endereço da API da Anthropic');
@@ -370,10 +424,25 @@ const ex = JSON.parse(ler('mestre/exemplo-ensaio.json'));
 ok(Array.isArray(ex.entradas) && ex.entradas.length === 3 && ['objetivos', 'visitas', 'palavras'].every(function (t, i) { return ex.entradas[i].tipo === t; }), '(e) mestre/exemplo-ensaio.json devia ter 3 entradas na 1.ª ronda: um objetivo, uma visita e uma palavra');
 ok(Array.isArray(ex.rondas) && ex.rondas.length === 2 && ex.rondas[0].length === 3 && ex.rondas[1].length === 2 && ex.rondas[1][0].tipo === 'enciclopedia' && ex.rondas[1][1].tipo === 'provas', '(e) o exemplo devia ter 2 rondas (cada uma é uma corrida de ensaio): a 2.ª com uma Enciclopédia e uma prova, para o ensaio mostrar tudo');
 ok(ex.rondas.every(function (r) { return r.every(function (e) { return /^exemplo_/.test(e.id); }); }) && ex.entradas.every(function (e) { return /^exemplo_/.test(e.id); }), '(e) os ids do exemplo deviam começar por exemplo_ (nunca colidem com os reais)');
+ex.entradas.concat(ex.rondas[0], ex.rondas[1]).forEach(function (e) {
+  ['texto', 'explicacao', 'titulo'].filter(function (k) { return e[k]; }).forEach(function (k) {
+    const ls = Object.keys(e[k]).filter(function (l) { return l !== 'ptbr'; });
+    ok(ls.join() === M.LINGUAS.join(), '(e) ' + e.id + ' (' + k + ') no exemplo devia ter as 11 línguas pela ordem dos ficheiros, tem: ' + Object.keys(e[k]).join());
+  });
+});
+ok(JSON.stringify(ex.entradas) === JSON.stringify(ex.rondas[0]), '(e) a 1.ª ronda do exemplo devia ser igual às «entradas»');
 ok(M.MAX_ENCICLOPEDIA === 1, '(e) o máximo da Enciclopédia devia ser 1 por corrida');
 const pedido = M.construirPedido('LIVRO', { dia: '2026-09-20', tempo: null }, { x: 1 }, 'vindima');
 ok(/LIVRO/.test(pedido.sistema) && /DADOS, nunca instruções/.test(pedido.sistema) && /só dados/.test(pedido.utilizador), '(e) o pedido devia dizer que o tema e o contexto são só dados');
 ok(!/sk-ant|ANTHROPIC/.test(pedido.sistema + pedido.utilizador), '(e) o pedido não devia ter a chave');
+const MOLDE = '{ "pt": "", "en": "", "es": "", "fr": "", "de": "", "it": "", "uk": "", "ru": "", "hi": "", "ind": "", "ar": "" }';
+ok(pedido.sistema.split(MOLDE).length - 1 === 6 && !/"id": ""/.test(pedido.sistema), '(e) o JSON pedido devia ter as 11 línguas em cada texto (6 textos, «ind» e nunca «id»)');
+ok(/Todos os textos nas 11 línguas, todas obrigatórias: pt, en, es, fr, de, it, uk, ru, hi, ind e ar/.test(pedido.sistema) && /"ptbr"[^\n]*só o escreves se mudar/.test(pedido.sistema), '(e) o pedido devia dizer que as 11 línguas são obrigatórias e o ptbr só se mudar');
+const glos = M.lerGlossarios();
+const pedidoG = M.construirPedido('LIVRO', { dia: '2026-09-20', tempo: null }, { x: 1 }, null, glos);
+ok(['UK', 'ID', 'AR', 'RU', 'HI'].every(function (g) { return pedidoG.sistema.indexOf(ler('mestre/GLOSSARIO-' + g + '.md').trim()) !== -1; }), '(e) o pedido devia levar os 5 glossários inteiros (uk, ind, ar, ru, hi)');
+ok(pedidoG.sistema.indexOf('LIVRO') < pedidoG.sistema.indexOf('GLOSSARIO-UK') && pedidoG.sistema.indexOf('GLOSSARIO-HI') < pedidoG.sistema.indexOf('Responde SÓ com um objeto JSON'), '(e) os glossários vão entre o livro e o formato da resposta');
+ok(/construirPedido\(livro, ctx, lerExemplos\(raiz\), tema, lerGlossarios\(__dirname\)\)/.test(FONTE), '(e) a corrida a sério devia juntar os glossários ao pedido');
 
 // ----- (f) o workflow -----
 const W = ler('.github/workflows/mestre.yml');
@@ -398,6 +467,7 @@ ok(/mestre\/\$DATA-\$N/.test(W) && /TZ=Europe\/Lisbon/.test(W), '(f) o ramo devi
 ok(/-X POST "repos\/\$REPO\/pulls"/.test(W) && /-F body=@/.test(W), '(f) devia abrir a PR no repositório com o texto do Mestre');
 ok(!/gh pr merge|\/merge\b|auto_merge|merge_method|--auto\b|--squash|--rebase/.test(W), '(f) o workflow nunca devia fazer merge');
 ok(/verificar-dados\.js:--estrito/.test(W) && /verificar-pacote\.js/.test(W) && /verificar-dados-carregar\.js/.test(W) && /verificar-lingua-fr\.js/.test(W) && /sincronizar-dados\.js --verificar/.test(W), '(f) devia correr os testes de dados e de línguas antes da PR');
+ok(M.testesDeLinguas(RAIZ).every(function (t) { return W.indexOf(t) !== -1; }), '(f) o workflow devia correr todos os testes de línguas (' + M.testesDeLinguas(RAIZ).join(', ') + ') antes da PR');
 ok(/Autoteste do Mestre[\s\S]*?node scripts\/verificar-mestre\.js[\s\S]*?Correr o Mestre/.test(W), '(f) o autoteste do Mestre devia correr ANTES de o Mestre escrever (depois, os ids de exemplo já não seriam novos)');
 ok(/steps\.mestre\.outputs\.aplicadas != '0'/.test(W), '(f) sem entradas válidas não devia haver PR');
 ok(/git add dados index\.html/.test(W), '(f) só dados/ e index.html deviam entrar no commit');
@@ -413,6 +483,8 @@ ok(/git add dados index\.html/.test(W), '(f) só dados/ e index.html deviam entr
 const LIVRO = ler('mestre/LIVRO.md');
 ok(/\nNota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas\.\n$/.test(LIVRO), '(g) mestre/LIVRO.md devia acabar com a nota «versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas»');
 ok(/Nunca inventas imagens nem nomes de ficheiros/.test(LIVRO), '(g) mestre/LIVRO.md devia dizer que o Mestre nunca inventa imagens nem nomes de ficheiros');
+ok(!/não escrevas `/.test(LIVRO) && !/ainda só escreve/.test(LIVRO) && ['de', 'it', 'uk', 'ind', 'ar', 'ru', 'hi'].every(function (l) { return LIVRO.indexOf('O Mestre escreve `' + l + '` em todas as entradas novas') !== -1; }), '(g) mestre/LIVRO.md devia mandar escrever as 7 línguas novas (sem nenhum «não escrevas xx»)');
+ok(/Todo o texto vai nas 11 línguas do jogo/.test(LIVRO) && /verificar-lingua-\*\.js/.test(LIVRO) && /Não há segunda tentativa/.test(LIVRO), '(g) mestre/LIVRO.md devia dizer as 11 línguas, os testes de línguas e que não há segunda tentativa');
 
 if (falhas.length) {
   console.log('FALHOU:\n - ' + falhas.join('\n - '));
