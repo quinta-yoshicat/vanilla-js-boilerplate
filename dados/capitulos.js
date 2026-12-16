@@ -349,3 +349,36 @@ dadosAcrescentar('capitulos', {
     ar: 'صار معروفا لديك كيف تحفظ الجرار الطينية النبيذ في ألنتيجو. ويتابع YoshiCat وChizo طريقهما، وما زال السهل كله في انتظار الاكتشاف.'
   }
 });
+
+dadosAcrescentar('capitulos', {
+  id: 'cap27',
+  nivel: 27,
+  criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['pico_currais', 'pico_verdelho', 'pico_museu'] }],
+  titulo: { pt: 'A Ilha das Vinhas de Pedra', en: 'The Island of Stone Vineyards', es: 'La isla de las viñas de piedra', fr: 'L’île aux vignes de pierre', de: 'Die Insel der Steinweinberge', it: 'L’isola delle vigne di pietra', uk: 'Острів кам’яних виноградників', ru: 'Остров каменных виноградников', hi: 'पत्थर के अंगूर-बाग़ों का द्वीप', ind: 'Pulau Kebun Anggur Batu', ar: 'جزيرة كروم الحجر' },
+  objetivo: {
+    pt: 'Descobre as 3 histórias da vinha do Pico na Enciclopédia.',
+    en: 'Discover the 3 stories about the Pico vineyard in the Encyclopedia.',
+    es: 'Descubre las 3 historias de la viña del Pico en la Enciclopedia.',
+    fr: 'Découvre les 3 histoires de la vigne de Pico dans l’Encyclopédie.',
+    de: 'Entdecke die 3 Geschichten über den Weinberg von Pico in der Enzyklopädie.',
+    it: 'Scopri le 3 storie della vigna di Pico nell’Enciclopedia.',
+    uk: 'Відкрий 3 історії про виноградник Pico в Енциклопедії.',
+    ru: 'Открой 3 истории о винограднике Пику в Энциклопедии.',
+    hi: 'विश्वकोश में पिकु की बेलों की 3 कहानियाँ खोजिए।',
+    ind: 'Temukan 3 kisah tentang kebun anggur Pico di Ensiklopedia.',
+    ar: 'اكتشاف 3 قصص عن كرم بيكو في الموسوعة.'
+  },
+  conclusao: {
+    pt: 'As vinhas de pedra do Pico já têm lugar na tua Enciclopédia. O YoshiCat e o Chizo seguem viagem, com o Moscatel no coração.',
+    en: 'The stone vineyards of Pico now have a place in your Encyclopedia. YoshiCat and Chizo go on their journey, with Moscatel in their hearts.',
+    es: 'Las viñas de piedra del Pico ya tienen su lugar en tu Enciclopedia. El YoshiCat y Chizo siguen viaje, con el Moscatel en el corazón.',
+    fr: 'Les vignes de pierre de Pico ont maintenant leur place dans ton Encyclopédie. YoshiCat et Chizo poursuivent leur voyage, avec le Moscatel dans le cœur.',
+    de: 'Die Steinweinberge von Pico haben jetzt einen Platz in deiner Enzyklopädie. YoshiCat und Chizo ziehen weiter, mit dem Moscatel im Herzen.',
+    it: 'Le vigne di pietra di Pico hanno ormai un posto nella tua Enciclopedia. YoshiCat e Chizo proseguono il viaggio, con il Moscatel nel cuore.',
+    uk: 'Кам’яні виноградники Pico вже мають місце у твоїй Енциклопедії. YoshiCat і Chizo рушають далі, а Moscatel лишається в їхніх серцях.',
+    ru: 'Каменные виноградники Пику теперь заняли место в твоей Энциклопедии. YoshiCat и Chizo идут дальше, а мускат остаётся в их сердцах.',
+    hi: 'पिकु के पत्थर के अंगूर-बाग़ों को अब आपके विश्वकोश में जगह मिल गई है। YoshiCat और Chizo आगे बढ़ते हैं, दिल में मुश्कातेल लिए।',
+    ind: 'Kebun anggur batu di Pico kini punya tempat di Ensiklopediamu. YoshiCat dan Chizo melanjutkan perjalanan, dengan Moscatel di dalam hati.',
+    ar: 'صار لكروم الحجر في بيكو مكان في موسوعتك. ويتابع YoshiCat وChizo رحلتهما، والموسكاتيل في القلب.'
+  }
+});

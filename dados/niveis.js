@@ -97,3 +97,9 @@ dadosAcrescentar('niveis', {
   min: 22150,
   nome: { pt: 'Moscatel do Alentejo', en: 'Alentejo Moscatel', es: 'Moscatel del Alentejo', fr: 'Moscatel de l’Alentejo', de: 'Moscatel aus dem Alentejo', it: 'Moscatel dell’Alentejo', uk: 'Moscatel з Alentejo', ru: 'Мускат Алентежу', hi: 'आलेंतेज़ु का मुश्कातेल', ind: 'Moscatel dari Alentejo', ar: 'موسكاتيل ألنتيجو' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_27',
+  min: 23550,
+  nome: { pt: 'Moscatel do Pico', en: 'Pico Moscatel', es: 'Moscatel del Pico', fr: 'Moscatel de Pico', de: 'Moscatel aus Pico', it: 'Moscatel di Pico', uk: 'Moscatel з Pico', ru: 'Мускат Пику', hi: 'पिकु का मुश्कातेल', ind: 'Moscatel dari Pico', ar: 'موسكاتيل بيكو' }
+});

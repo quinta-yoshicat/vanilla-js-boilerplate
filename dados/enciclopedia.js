@@ -1065,3 +1065,69 @@ dadosAcrescentar('enciclopedia', {
     ar: 'في فيلا دي فرادش توجد أطلال ساو كوكوفاتي الرومانية، وهي على الأرجح أكبر فيلا في البرتغال. كان فيها مشغل فخار ومعصرة نبيذ، وعثر هناك على آثار نبيذ التاليا.'
   }
 });
+
+// Nível 27, «Moscatel do Pico» (Parte 3, O País, os Açores, a seguir ao Alentejo do 26): as 3 histórias que o capítulo 27 (dados/capitulos.js) pede. Só a primeira leva imagem.
+// Fontes: UNESCO, Paisagem da Cultura da Vinha da Ilha do Pico (https://whc.unesco.org/en/list/1117/);
+// Wikipédia, Landscape of the Pico Island Vineyard Culture (https://en.wikipedia.org/wiki/Landscape_of_the_Pico_Island_Vineyard_Culture).
+dadosAcrescentar('enciclopedia', {
+  id: 'pico_currais',
+  imagem: 'assets/ecras/curral_de_pedra_pico.jpg',
+  nivelMinimo: 27,
+  titulo: { pt: 'Os currais de pedra do Pico', en: 'The Stone Currais of Pico', es: 'Los currais de piedra del Pico', fr: 'Les currais de pierre de Pico', de: 'Die Stein-currais von Pico', it: 'I currais di pietra di Pico', uk: 'Кам’яні currais Pico', ru: 'Каменные загоны Пику', hi: 'पिकु के पत्थर के बाड़े', ind: 'Currais Batu di Pico', ar: 'حظائر الحجر في بيكو' },
+  texto: {
+    pt: 'Na ilha do Pico, nos Açores, as vinhas crescem em milhares de pequenos currais de pedra negra de basalto. Os muros protegem as videiras do vento e do sal do mar.',
+    en: 'On the island of Pico, in the Azores, vines grow in thousands of small currais made of black basalt stone. The walls protect the vines from the wind and the sea salt.',
+    es: 'En la isla del Pico, en las Azores, las viñas crecen en miles de pequeños currais de piedra negra de basalto. Los muros protegen las vides del viento y de la sal del mar.',
+    fr: 'Sur l’île de Pico, aux Açores, les vignes poussent dans des milliers de petits currais de pierre de basalte noire. Les murs protègent les ceps du vent et du sel de la mer.',
+    de: 'Auf der Insel Pico auf den Azoren wachsen die Reben in Tausenden kleiner currais aus schwarzem Basaltstein. Die Mauern schützen die Reben vor Wind und Meersalz.',
+    it: 'Sull’isola di Pico, nelle Azzorre, le viti crescono in migliaia di piccoli currais di pietra nera di basalto. I muri proteggono le viti dal vento e dal sale del mare.',
+    uk: 'На острові Pico на Азорських островах виноград росте в тисячах маленьких currais із чорного базальту. Мури захищають лозу від вітру і морської солі.',
+    ru: 'На острове Пику, на Азорских островах, виноград растёт в тысячах маленьких каменных загонов из чёрного базальта. Стены защищают лозу от ветра и морской соли.',
+    hi: 'अज़ोरेस के पिकु द्वीप पर अंगूर की बेलें काले बेसाल्ट पत्थर के हज़ारों छोटे बाड़ों में उगती हैं। दीवारें बेलों को हवा और समुद्र के नमक से बचाती हैं।',
+    ind: 'Di Pulau Pico, Kepulauan Azores, pohon anggur tumbuh di ribuan currais kecil dari batu basal hitam. Dinding-dindingnya melindungi pohon anggur dari angin dan garam laut.',
+    ar: 'في جزيرة بيكو في جزر الأزور، تنمو الكروم في آلاف الحظائر الصغيرة من حجر البازلت الأسود. وتحمي الجدران الكروم من الريح ومن ملح البحر.'
+  }
+});
+
+// Fontes: UNESCO, Paisagem da Cultura da Vinha da Ilha do Pico (https://whc.unesco.org/en/list/1117/);
+// Wikipédia, Pico IPR (https://en.wikipedia.org/wiki/Pico_IPR);
+// Wikipédia, Açores VR (https://en.wikipedia.org/wiki/A%C3%A7ores_VR).
+dadosAcrescentar('enciclopedia', {
+  id: 'pico_verdelho',
+  nivelMinimo: 27,
+  titulo: { pt: 'O Verdelho do Pico', en: 'The Verdelho of Pico', es: 'El Verdelho del Pico', fr: 'Le Verdelho de Pico', de: 'Der Verdelho von Pico', it: 'Il Verdelho di Pico', uk: 'Verdelho з Pico', ru: 'Верделью с Пику', hi: 'पिकु का वेर्देल्यु', ind: 'Verdelho dari Pico', ar: 'فيردليو بيكو' },
+  texto: {
+    pt: 'No Pico faz-se vinho desde o século XV. Julga-se que os frades trouxeram a casta Verdelho, e o vinho branco e licoroso, como o Moscatel, foi vendido para o norte da Europa e para a Rússia.',
+    en: 'Wine has been made on Pico since the 15th century. The Verdelho grape variety is thought to have been brought by friars, and the white, liqueur-style wine, like Moscatel, was sold to northern Europe and to Russia.',
+    es: 'En el Pico se hace vino desde el siglo XV. Se cree que los frailes trajeron la casta Verdelho, y el vino blanco y licoroso, como el Moscatel, se vendió al norte de Europa y a Rusia.',
+    fr: 'On fait du vin à Pico depuis le XVe siècle. On pense que les moines ont apporté le cépage Verdelho, et ce vin blanc et liquoreux, comme le Moscatel, a été vendu dans le nord de l’Europe et en Russie.',
+    de: 'Auf Pico wird seit dem 15. Jahrhundert Wein gemacht. Man vermutet, dass Mönche die Rebsorte Verdelho brachten, und der weiße Likörwein, so wie Moscatel, wurde nach Nordeuropa und nach Russland verkauft.',
+    it: 'A Pico si fa vino dal XV secolo. Si ritiene che i frati abbiano portato il vitigno Verdelho, e il vino bianco e liquoroso, come il Moscatel, veniva venduto nel nord dell’Europa e in Russia.',
+    uk: 'На Pico виробляють вино з XV століття. Вважається, що ченці привезли сорт Verdelho, а біле лікерне вино, як і Moscatel, продавали на північ Європи та в Росію.',
+    ru: 'На Пику вино делают с XV века. Считается, что монахи привезли сорт Верделью, а белое ликёрное вино, как и мускат, продавали в Северную Европу и в Россию.',
+    hi: 'पिकु में XV सदी से वाइन बनती आ रही है। माना जाता है कि भिक्षु वेर्देल्यु क़िस्म लाए थे, और मुश्कातेल की तरह यह सफ़ेद, लिकर जैसी मीठी वाइन उत्तरी यूरोप और रूस को बेची गई।',
+    ind: 'Di Pico anggur dibuat sejak abad XV. Diperkirakan para biarawan membawa varietas Verdelho, dan anggur putih yang manis dan kuat, seperti Moscatel, dijual ke Eropa utara dan ke Rusia.',
+    ar: 'يصنع النبيذ في بيكو منذ القرن XV. ويعتقد أن الرهبان جلبوا صنف الفيردليو، وبيع النبيذ الأبيض الحلو، مثل الموسكاتيل، إلى شمال أوروبا وإلى روسيا.'
+  }
+});
+
+// Fontes: Wikipédia, Museu do Vinho (Madalena) (https://pt.wikipedia.org/wiki/Museu_do_Vinho_(Madalena));
+// Wikipédia, Madalena (Açores) (https://pt.wikipedia.org/wiki/Madalena_(A%C3%A7ores)).
+dadosAcrescentar('enciclopedia', {
+  id: 'pico_museu',
+  nivelMinimo: 27,
+  titulo: { pt: 'O Museu do Vinho da Madalena', en: 'The Wine Museum of Madalena', es: 'El Museo del Vino de Madalena', fr: 'Le musée du vin de Madalena', de: 'Das Weinmuseum von Madalena', it: 'Il Museo del Vino di Madalena', uk: 'Музей вина в Madalena', ru: 'Музей вина в Мадалене', hi: 'मादालेना का वाइन संग्रहालय', ind: 'Museum Anggur Madalena', ar: 'متحف النبيذ في مادالينا' },
+  texto: {
+    pt: 'Na Madalena, o Museu do Vinho, criado em 1999, ocupa um antigo convento carmelita. Tem um lagar de três bicas, alambiques e dragoeiros com cerca de 500 a 1000 anos.',
+    en: 'In Madalena, the Wine Museum, created in 1999, occupies a former Carmelite convent. It has a wine press with three spouts, stills and dragon trees about 500 to 1000 years old.',
+    es: 'En Madalena, el Museo del Vino, creado en 1999, ocupa un antiguo convento carmelita. Tiene un lagar de tres caños, alambiques y dragos de unos 500 a 1000 años.',
+    fr: 'À Madalena, le musée du vin, créé en 1999, occupe un ancien couvent carmélite. Il possède un pressoir à trois becs, des alambics et des dragonniers âgés d’environ 500 à 1000 ans.',
+    de: 'In Madalena belegt das Weinmuseum, 1999 gegründet, ein ehemaliges Karmeliterkloster. Es besitzt eine Weinkelter mit drei Ausläufen, Brennblasen und Drachenbäume, die etwa 500 bis 1000 Jahre alt sind.',
+    it: 'A Madalena, il Museo del Vino, creato nel 1999, occupa un antico convento carmelitano. Ha un torchio a tre beccucci, alambicchi e alberi del drago che hanno da 500 a 1000 anni circa.',
+    uk: 'У Madalena Музей вина, створений 1999 року, займає колишній кармелітський монастир. Там є давильня з трьома жолобами, аламбіки та драконові дерева віком приблизно від 500 до 1000 років.',
+    ru: 'В Мадалене Музей вина, созданный в 1999 году, занимает бывший кармелитский монастырь. Там есть давильня с тремя желобами, перегонные кубы и драконовы деревья возрастом примерно от 500 до 1000 лет.',
+    hi: 'मादालेना में 1999 में बना वाइन संग्रहालय एक पुराने कार्मेलाइट मठ में है। वहाँ तीन टोंटियों वाला लागार, भभके और लगभग 500 से 1000 साल पुराने ड्रैगन ट्री हैं।',
+    ind: 'Di Madalena, Museum Anggur, yang didirikan pada 1999, menempati bekas biara Karmelit. Museum ini memiliki Lagar bercerat tiga, alat suling, dan pohon darah naga berusia sekitar 500 sampai 1000 tahun.',
+    ar: 'في مادالينا يشغل متحف النبيذ، الذي أنشئ عام 1999، ديرا كرمليا قديما. وفيه معصرة بثلاثة مصبات وأنابيق وأشجار تنين يقدر عمرها بنحو 500 إلى 1000 عام.'
+  }
+});
