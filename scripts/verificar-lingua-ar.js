@@ -445,7 +445,7 @@ const COR_AR = { 1: new RegExp('(?:^|[^' + LIMITE_AR + '])[وف]?(?:لل|[بلك
   // Os séculos da Estrada (parte 3) também em romano.
   ok(!/القرن(?:ين)? \d/.test(fs.readFileSync(path.join(JS_DIR, 'estrada-dados.js'), 'utf8')), '(i) os séculos da Estrada em árabe também em romano («القرن XIX»)');
   // Regras de cada tipo.
-  DADOS.niveis.forEach(function (n) { if (n.nome) ok(/^موسكاتيل /.test(n.nome.ar || ''), 'nível ' + n.id + ': o nome em ar começa por «موسكاتيل» (glossário: «موسكاتيل X»)'); });
+  DADOS.niveis.forEach(function (n) { if (n.nome) ok(/^(?:موسكاتيل|فيرديليو) /.test(n.nome.ar || ''), 'nível ' + n.id + ': o nome em ar começa por «موسكاتيل» (glossário: «موسكاتيل X») ou «فيرديليو» (a casta do Pico)'); });
   DADOS.objetivos.forEach(function (o) {
     const nums = (o.texto.ar || '').match(/\d+/g) || [];
     ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em ar devia trazer só o número do alvo (' + o.alvo + ')');

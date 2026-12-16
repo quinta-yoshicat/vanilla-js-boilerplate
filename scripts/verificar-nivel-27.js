@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O NÍVEL 27 REAL, «Moscatel do Pico» (Parte 3, O País, continua o Alentejo do nível 26: do Alentejo, por mar, até à ilha do Pico, nos Açores, e às suas vinhas de pedra), que vive só como dados (dados/niveis.js, historias.js,
+// O NÍVEL 27 REAL, «Verdelho do Pico» (Parte 3, O País, continua o Alentejo do nível 26: do Alentejo, por mar, até à ilha do Pico, nos Açores, e às suas vinhas de pedra), que vive só como dados (dados/niveis.js, historias.js,
 // enciclopedia.js e capitulos.js): o nível (23550 de Reputação), a história de 4 falas (a 1.ª com a foto assets/ecras/ilha_do_pico.jpg e a 3.ª com assets/ecras/curral_de_pedra_pico.jpg, SEM som), as 3
 // histórias da vinha do Pico na Enciclopédia (nível mínimo 27; só a primeira leva imagem) e o capítulo 27 «A Ilha das Vinhas de Pedra» (critério temIds nessas 3).
 // Só traz os textos e números do nível: a prova em si está no auxiliar scripts/_pacote-nivel.js. Textos escritos aqui, à parte (não lidos de dados/).
@@ -13,7 +13,7 @@ correr({
   nivel: 27,
   imagens: { pico_currais: 'assets/ecras/curral_de_pedra_pico.jpg' },
   limiares: [0, 15, 50, 120, 300, 600, 1000, 1500, 2100, 2800, 3650, 4550, 5500, 6500, 7550, 8650, 9850, 11050, 12350, 13750, 15150, 16550, 17950, 19350, 20750, 22150, 23550],
-  nome: { pt: 'Moscatel do Pico', en: 'Pico Moscatel', es: 'Moscatel del Pico' },
+  nome: { pt: 'Verdelho do Pico', en: 'Pico Verdelho', es: 'Verdelho del Pico' },
   nomeAnt: { pt: 'Moscatel do Alentejo', en: 'Alentejo Moscatel', es: 'Moscatel del Alentejo' },
   foto: 'assets/ecras/ilha_do_pico.jpg',
   fotoRaiz: 'ilha_do_pico.jpg',

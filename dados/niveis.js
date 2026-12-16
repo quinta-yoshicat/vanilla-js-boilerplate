@@ -101,5 +101,5 @@ dadosAcrescentar('niveis', {
 dadosAcrescentar('niveis', {
   id: 'nivel_27',
   min: 23550,
-  nome: { pt: 'Moscatel do Pico', en: 'Pico Moscatel', es: 'Moscatel del Pico', fr: 'Moscatel de Pico', de: 'Moscatel aus Pico', it: 'Moscatel di Pico', uk: 'Moscatel з Pico', ru: 'Мускат Пику', hi: 'पिकु का मुश्कातेल', ind: 'Moscatel dari Pico', ar: 'موسكاتيل بيكو' }
+  nome: { pt: 'Verdelho do Pico', en: 'Pico Verdelho', es: 'Verdelho del Pico', fr: 'Verdelho de Pico', de: 'Verdelho aus Pico', it: 'Verdelho di Pico', uk: 'Verdelho з Pico', ru: 'Верделью Пику', hi: 'पिकु का वेर्देल्यु', ind: 'Verdelho dari Pico', ar: 'فيرديليو بيكو' }
 });

@@ -1066,7 +1066,7 @@ dadosAcrescentar('enciclopedia', {
   }
 });
 
-// Nível 27, «Moscatel do Pico» (Parte 3, O País, os Açores, a seguir ao Alentejo do 26): as 3 histórias que o capítulo 27 (dados/capitulos.js) pede. Só a primeira leva imagem.
+// Nível 27, «Verdelho do Pico» (Parte 3, O País, os Açores, a seguir ao Alentejo do 26): as 3 histórias que o capítulo 27 (dados/capitulos.js) pede. Só a primeira leva imagem.
 // Fontes: UNESCO, Paisagem da Cultura da Vinha da Ilha do Pico (https://whc.unesco.org/en/list/1117/);
 // Wikipédia, Landscape of the Pico Island Vineyard Culture (https://en.wikipedia.org/wiki/Landscape_of_the_Pico_Island_Vineyard_Culture).
 dadosAcrescentar('enciclopedia', {

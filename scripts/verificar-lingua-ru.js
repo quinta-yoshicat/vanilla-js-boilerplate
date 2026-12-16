@@ -528,7 +528,7 @@ function constDe(ficheiro, nome) {
     });
   });
   // Regras de cada tipo.
-  ok(DADOS.niveis.every(function (n) { return /^Мускат [А-ЯЁ]/.test(n.nome.ru); }), 'os nomes dos níveis em ru começam por «Мускат …» (Мускат Аррабиды…)');
+  ok(DADOS.niveis.every(function (n) { return /^(Мускат|Верделью) [А-ЯЁ]/.test(n.nome.ru); }), 'os nomes dos níveis em ru começam por «Мускат …» (Мускат Аррабиды…) ou «Верделью …» (a casta do Pico)');
   DADOS.objetivos.forEach(function (o) {
     const nums = (o.texto.ru || '').match(/\d+/g) || [];
     ok(nums.length === 1 && Number(nums[0]) === o.alvo, 'objetivo ' + o.id + ' em ru devia trazer só o número do alvo (' + o.alvo + ') em algarismos');
