@@ -636,7 +636,7 @@ function constDe(ficheiro, nome) {
   // Livro do Mestre, LEIAME e glossário.
   const livro = fs.readFileSync(path.join(RAIZ, 'mestre', 'LIVRO.md'), 'utf8');
   const sec = (/\n5\.7 RUSSO \(ru\)\n([\s\S]*?)\n\n/.exec(livro) || [])[1] || '';
-  ok(/já está ligado/.test(sec) && /não escrevas `ru` nas entradas novas/.test(sec) && /GLOSSARIO-RU\.md/.test(sec) && /«ты»/.test(sec) && /«ё» sempre/.test(sec) && /граппа/.test(sec) && /Fygmo 2/.test(sec) && /Rimas em ru/.test(sec) && /Provas às cegas em ru/.test(sec), 'mestre/LIVRO.md devia ter a secção 5.7 RUSSO (ru): ligado, o Mestre não escreve ru, glossário, «ты», «ё», nunca «граппа» nem «Fygmo 2», provas e rimas');
+  ok(/já está ligado/.test(sec) && /O Mestre escreve `ru` em todas as entradas novas/.test(sec) && !/não escrevas `ru`/.test(sec) && /GLOSSARIO-RU\.md/.test(sec) && /«ты»/.test(sec) && /«ё» sempre/.test(sec) && /граппа/.test(sec) && /Fygmo 2/.test(sec) && /Rimas em ru/.test(sec) && /Provas às cegas em ru/.test(sec), 'mestre/LIVRO.md devia ter a secção 5.7 RUSSO (ru): ligado, o Mestre escreve ru, glossário, «ты», «ё», nunca «граппа» nem «Fygmo 2», provas e rimas');
   const leiame = fs.readFileSync(path.join(DADOS_DIR, 'LEIAME.md'), 'utf8');
   ok(/\*\*ru \(russo\) é opcional e está LIGADO\*\* \(`LINGUA_RU_ATIVA = true`/.test(leiame) && /\*\*12 rimas originais\*\* \(`rima_ronda_vinha`[^)]*`ru`[^)]*\)/.test(leiame), 'dados/LEIAME.md devia dizer que o ru está LIGADO e que as 12 rimas têm ru');
   const glos = fs.readFileSync(GLOSSARIO, 'utf8');

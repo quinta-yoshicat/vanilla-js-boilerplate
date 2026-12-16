@@ -251,7 +251,7 @@ function suite(fontes) {
     ['pt', 'en', 'es', 'fr', 'de', 'it', 'uk', 'ind', 'ar', 'ru', 'hi'].forEach(function (l) {
       D.forEach(function (d) {
         const x = d.texto[l];
-        if ((l === 'de' || l === 'it' || l === 'uk' || l === 'ind' || l === 'ar' || l === 'ru' || l === 'hi') && x === undefined) return; // o Mestre ainda só escreve pt, en, es e fr; verificar-lingua-de.js exige o de das provas que estão em dados/
+        // todas as provas de dados/ têm as 11 línguas (o Mestre também as escreve todas)
         ok(typeof x === 'string' && x.trim().length >= 20, '(h) ' + d.id + ' em ' + l + ': texto curto de mais ou em falta');
         ok(!proibido(l).test(x), '(h) ' + d.id + ' em ' + l + ': tem números, «dias», «horas», «anos» ou «Fygmo»');
         ok([1, 2, 3, 4].every(function (c) { return !NOMES[c][l].test(x); }), '(h) ' + d.id + ' em ' + l + ': diz o nome de uma cor');

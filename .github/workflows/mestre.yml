@@ -114,7 +114,9 @@ jobs:
           set -e
           node scripts/sincronizar-dados.js --verificar
           for t in verificar-dados.js:--estrito verificar-dados-carregar.js verificar-palavras.js verificar-palavras-ecra.js \
-                   verificar-objetivos-dados.js verificar-visitas.js verificar-lingua-fr.js verificar-sincronizar-dados.js verificar-pacote.js; do
+                   verificar-objetivos-dados.js verificar-visitas.js verificar-sincronizar-dados.js verificar-pacote.js \
+                   verificar-lingua-fr.js verificar-lingua-ptbr.js verificar-lingua-de.js verificar-lingua-it.js verificar-lingua-uk.js \
+                   verificar-lingua-ru.js verificar-lingua-hi.js verificar-lingua-id.js verificar-lingua-ar.js; do
             S="${t%%:*}"; A=""; [ "$S" != "$t" ] && A="${t#*:}"
             echo "== node scripts/$S $A"
             node "scripts/$S" $A

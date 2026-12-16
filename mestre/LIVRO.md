@@ -31,7 +31,8 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Tamanhos típicos em PT: Enciclopédia cerca de 160 caracteres; visita 100 a 160; explicação de palavra 20 a 140; descrição de prova 55 a 90; objetivo cerca de 85.
 - Termos fixos: YoshiCat, Fygmo II (nunca «Fygmo 2»), Chizo, Dr. Henrique. Em ES: «el YoshiCat», «el Fygmo II». Nos textos do jogador nunca «Yoshi_Cat».
 - Nunca os caracteres < > &.
-- Todo o texto vai em PT, EN, ES e FR, com a mesma ideia. O fr é opcional para o jogo aceitar a entrada, mas escreve-o sempre. EN, ES e FR simples e corretos. Revê a gramática de cada língua duas vezes.
+- Todo o texto vai nas 11 línguas do jogo, com a mesma ideia: PT, EN, ES, FR, DE, IT, UK, RU, HI, IND e AR (o indonésio é `ind`, nunca `id`). O jogo só exige PT, EN e ES, mas o Mestre escreve-as sempre todas. O PTBR só se mudar alguma coisa (ver 5.1b). Cada língua segue a sua secção abaixo e, em UK, IND, AR, RU e HI, também o glossário dessa língua (mestre/GLOSSARIO-*.md, que vai no pedido). Textos simples e corretos. Revê a gramática de cada língua duas vezes.
+- Antes de aceitar uma entrada, o programa corre os testes de línguas do projeto (scripts/verificar-lingua-*.js) numa cópia com a entrada escrita; se algum falhar por causa dela, a entrada é recusada. Não há segunda tentativa (seria outra chamada).
 
 5.1b PORTUGUÊS DO BRASIL (ptbr)
 - O português do Brasil já está ligado (o botão «Português (Brasil)» aparece na escolha da língua), à espera de revisão por uma pessoa do Brasil.
@@ -50,7 +51,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Nos textos do jogo, em nenhuma língua, aparecem as palavras «Mestre», «bot» nem «IA».
 
 5.2 ALEMÃO (de)
-- O alemão já está ligado no jogo (o botão «Deutsch» aparece na escolha da língua), à espera de revisão por uma pessoa que fale alemão: escreve-o com o mesmo cuidado das outras línguas. O Mestre ainda só escreve pt, en, es e fr: não escrevas `de` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `de` for ligado ao Mestre.
+- O alemão já está ligado no jogo (o botão «Deutsch» aparece na escolha da língua), à espera de revisão por uma pessoa que fale alemão: escreve-o com o mesmo cuidado das outras línguas. O Mestre escreve `de` em todas as entradas novas, com estas regras.
 - Alemão simples e caloroso, com «Du» (nunca «Sie»). Traduz fielmente: sem acrescentar nem tirar factos. Revê as maiúsculas dos substantivos, os artigos e os casos.
 - «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem (sem artigo: «YoshiCat sagt…»). «Sr. Valentim» passa a «Herr Valentim», «Dr. Henrique» fica «Dr. Henrique»; nos vizinhos, «Sr.» passa a «Herr» e «Dona» fica «Dona».
 - «Lagar» escreve-se sempre com maiúscula (plural «Lagares»). Plurais à alemã, nunca à portuguesa: «Moscatels» (não «Moscatéis»).
@@ -60,7 +61,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Provas às cegas em de: nada de números nem de «Tag(e)», «Stunde(n)», «Jahr(e)», «Monat(e)», «Woche(n)», nem «Fygmo»; e a descrição nunca diz o nome da cor (Jung, Gold, Bernstein, Kupfer); só a linha que ensina diz a sua cor.
 
 5.3 ITALIANO (it)
-- O italiano já está ligado no jogo (o botão «Italiano» aparece na escolha da língua), à espera de revisão por uma pessoa que fale italiano: escreve-o com o mesmo cuidado das outras línguas. O Mestre ainda só escreve pt, en, es e fr: não escrevas `it` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `it` for ligado ao Mestre.
+- O italiano já está ligado no jogo (o botão «Italiano» aparece na escolha da língua), à espera de revisão por uma pessoa que fale italiano: escreve-o com o mesmo cuidado das outras línguas. O Mestre escreve `it` em todas as entradas novas, com estas regras.
 - Italiano simples e caloroso, com «tu» (nunca «Lei»). Traduz fielmente: sem acrescentar nem tirar factos. Atenção aos artigos e às elisões («l’», «un’», «dell’»).
 - «YoshiCat», «Fygmo II» e «Chizo» nunca se traduzem (sem artigo: «Chizo dice…»). Nos nomes das personagens: «Signor Valentim», «Dr. Henrique»; nos vizinhos, «Dona» fica «Dona»; no meio da frase, «il signor Valentim» (minúscula).
 - Termos fixos: Cantina (Adega), Cella (Cave), Cella di Riserva, Gocce, Uve, Alambicco, Dispensa, acquavite di vinaccia (bagaceira), acquavite di vino, «frantoio» (lagar de azeite), «il Lagar» (o Lagar da Quinta, sempre com maiúscula), «seppia» (choco), «il riccio» (ouriço da castanha), «cantine di Gaia» (as caves de Gaia), «culla del pinolo». «Moscatel» é invariável («i Moscatel»).
@@ -70,7 +71,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Provas às cegas em it: nada de números nem de «giorno/giorni», «ora/ore», «anno/anni», «mese/mesi», «settimana/settimane», nem «Fygmo»; e a descrição nunca diz o nome da cor (giovane, dorato, ambra, rame); só a linha que ensina diz a sua cor.
 
 5.4 UCRANIANO (uk)
-- O ucraniano já está ligado no jogo (o botão «🇺🇦 Українська» aparece na escolha da língua), à espera de revisão por uma pessoa que fale ucraniano. O Mestre ainda só escreve pt, en, es e fr: não escrevas `uk` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `uk` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-UK.md.
+- O ucraniano já está ligado no jogo (o botão «🇺🇦 Українська» aparece na escolha da língua), à espera de revisão por uma pessoa que fale ucraniano. O Mestre escreve `uk` em todas as entradas novas, com estas regras. O glossário completo está em mestre/GLOSSARIO-UK.md.
 - Ucraniano simples e caloroso, com «ти». Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português.
 - Nunca o passado na 2.ª pessoa dirigido ao jogador (o passado ucraniano tem género: «ти зробив/зробила»): usa o presente, o futuro ou uma forma impessoal. Nas falas das personagens o passado pode ser usado, com o género certo (YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim e o Dr. Henrique masculinos; a Marisa feminina). Ninguém chama o jogador por «сусіде», «друже» ou «любий/люба».
 - «YoshiCat», «Fygmo II», «Chizo», «Quinta», «Moscatel» e os topónimos portugueses (Setúbal, Arrábida, Azeitão, Sado, Douro…) ficam em latino e sem declinação. As personagens: «Пан Валентін», «Маріза», «Доктор Енріке»; no meio da frase «пан Валентін».
@@ -81,7 +82,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Rimas em uk: rimas a sério (não traduções à letra); a certa rima com o fim da linha1, a errada do Fygmo faz graça e a normal faz sentido mas não rima.
 
 5.5 INDONÉSIO (ind)
-- O indonésio já está ligado no jogo (o botão «🇮🇩 Bahasa Indonesia» aparece na escolha da língua), à espera de revisão por uma pessoa que fale indonésio. O Mestre ainda só escreve pt, en, es e fr: não escrevas `ind` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `ind` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-ID.md.
+- O indonésio já está ligado no jogo (o botão «🇮🇩 Bahasa Indonesia» aparece na escolha da língua), à espera de revisão por uma pessoa que fale indonésio. O Mestre escreve `ind` em todas as entradas novas, com estas regras. O glossário completo está em mestre/GLOSSARIO-ID.md.
 - O código da língua é `ind`, nunca `id` (`id` é o campo de identificação das entradas). Só o `<html lang>` («id») e as datas («id-ID») usam `id`.
 - Indonésio simples e caloroso, com «kamu» (nunca «Anda»). Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português, e os séculos ficam em romano («abad XVII»).
 - Indonésio, não malaio: nunca «kerana», «sahaja», «boleh», «sangat», «tak», «awak», «faham», «percuma», «kereta» (carro alegórico: «mobil hias»), «bilik», «cuba», «pasar raya» (feira: «pekan raya»), «negeri ini» («negara ini»). «Pokok» só no sentido de «principal» («makanan pokok»); a videira é «pohon anggur», nunca «pokok anggur». «Almond» (nunca «almon») e «kacang fava» (nunca «biji kacang»).
@@ -94,7 +95,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Rimas em ind: rimas a sério (não traduções à letra), com o mesmo sentido do português; a certa rima com o fim da linha1, a errada do Fygmo faz graça e a normal faz sentido mas não rima; as 3 palavras são uma só palavra cada.
 
 5.6 ÁRABE (ar)
-- O árabe já está ligado no jogo (o botão «العربية» aparece na escolha da língua), à espera de revisão por uma pessoa que fale árabe. O Mestre ainda só escreve pt, en, es e fr: não escrevas `ar` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `ar` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-AR.md.
+- O árabe já está ligado no jogo (o botão «العربية» aparece na escolha da língua), à espera de revisão por uma pessoa que fale árabe. O Mestre escreve `ar` em todas as entradas novas, com estas regras. O glossário completo está em mestre/GLOSSARIO-AR.md.
 - Escreve-se da direita para a esquerda (o jogo põe `<html lang="ar" dir="rtl">`); datas e números em `ar-u-nu-latn`: algarismos ocidentais (0-9, nunca ٠١٢٣), calendário gregoriano.
 - Árabe padrão moderno simples e claro, sem dialeto. Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português, e os séculos ficam em romano («القرن XVII»).
 - O jogador sem género: nunca o presente, o imperativo nem adjetivos de 2.ª pessoa («تجمع/تجمعين»، «اجمع/اجمعي»); usa o passado sem vogais («صنعت»), o «ـك» («لديك»), frases impessoais ou o nome de ação («جمع العنب»). Entre personagens o imperativo com o género certo está bem.
@@ -105,7 +106,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Rimas em ar: escritas de raiz em árabe (não traduzidas), com a mesma letra final (a «rawiy») na certa e no fim da linha1; a errada do Fygmo faz graça e a normal faz sentido mas não rima; as 3 palavras são uma só palavra cada.
 
 5.7 RUSSO (ru)
-- O russo já está ligado no jogo (o botão «🇷🇺 Русский» aparece na escolha da língua), à espera de revisão por uma pessoa que fale russo. O Mestre ainda só escreve pt, en, es e fr: não escrevas `ru` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `ru` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-RU.md.
+- O russo já está ligado no jogo (o botão «🇷🇺 Русский» aparece na escolha da língua), à espera de revisão por uma pessoa que fale russo. O Mestre escreve `ru` em todas as entradas novas, com estas regras. O glossário completo está em mestre/GLOSSARIO-RU.md.
 - Escreve-se da esquerda para a direita (`<html lang="ru" dir="ltr">`); datas em `ru-RU`; algarismos ocidentais (0-9).
 - Russo moderno, simples e claro, com «ты». Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português, e os séculos ficam em romano («в XVII веке»).
 - O jogador sem género: nunca o passado nem adjetivos curtos dirigidos ao jogador («ты сделал/сделала», «готов/готова», «рад/рада»); usa o presente, o futuro, formas impessoais ou particípios que concordam com a coisa («Продана 1 бутылка»). Ninguém o chama «сосед», «друг» ou «дорогой/дорогая». Nas falas das personagens o passado usa-se com o género certo (YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim e o Dr. Henrique masculinos; a Marisa feminina).
@@ -117,7 +118,7 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Rimas em ru: escritas de raiz em russo (não traduzidas); a certa rima ao ouvido com o fim da linha1, com o acento na mesma sílaba («рассвéте / свéте»); a errada do Fygmo faz graça e a normal faz sentido mas não rima; as 3 palavras são uma só palavra cada.
 
 5.8 HINDI (hi)
-- O hindi já está ligado no jogo (o botão «🇮🇳 हिन्दी» aparece na escolha da língua), à espera de revisão por uma pessoa que fale hindi. O Mestre ainda só escreve pt, en, es e fr: não escrevas `hi` nas entradas novas (o jogo cai para o português). Estas regras são para quando o `hi` for ligado ao Mestre. O glossário completo está em mestre/GLOSSARIO-HI.md.
+- O hindi já está ligado no jogo (o botão «🇮🇳 हिन्दी» aparece na escolha da língua), à espera de revisão por uma pessoa que fale hindi. O Mestre escreve `hi` em todas as entradas novas, com estas regras. O glossário completo está em mestre/GLOSSARIO-HI.md.
 - Escreve-se em Devanagari, da esquerda para a direita (`<html lang="hi" dir="ltr">`); datas em `hi-IN-u-nu-latn`; algarismos ocidentais (0-9, nunca ०१२३).
 - Hindi padrão moderno, simples e claro, com «आप» e o imperativo respeitoso «-इए» («खोजिए», «बनाइए»). Traduz fielmente: sem acrescentar nem tirar factos; os números (datas, hectares, percentagens) são os do português, e os séculos ficam em romano («XVII सदी»).
 - O jogador sem género: nunca o verbo nem o particípio que marcam o género de quem joga («आप गए/गई», «आप करते/करती हैं», «आप करेंगे/करेंगी»); usa o passado com «ने» (concorda com a coisa), a passiva, o impessoal, «आपको … मिला», «आपके पास … है» ou o imperativo «-इए». Nas falas das personagens o verbo concorda com o género delas (YoshiCat, Chizo, Fygmo, Fygmo II, o Sr. Valentim e o Dr. Henrique masculinos; a Marisa feminina).
@@ -136,7 +137,8 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 
 7. OBJETIVOS
 - O evento tem de ser um dos permitidos e o alvo respeita o máximo desse evento, ambos descritos em dados/LEIAME.md. O alvo tem de caber num dia.
-- O texto traz o número do alvo em algarismos, e só esse número.
+- O texto traz o número do alvo em algarismos, e só esse número, em todas as línguas.
+- Como começa o objetivo (os testes de línguas só aceitam isto): em ind, «Temukan …» ou «Buat …» (uma ordem a «kamu» sem sujeito; para regar: «Buat kebun anggur segar dengan menyiramnya 3 kali…»); em ar, um destes nomes de ação: «اكتشاف»، «تحضير»، «صنع»، «جمع» ou «إعداد» (para regar: «إعداد الكرم بسقيه 3 مرات…»); em hi, o imperativo «-इए» logo seguido de «:» ou «।» («… 3 बार सींचिए: …»). Se nenhuma destas formas servir ao objetivo, escolhe outro.
 - Prefere variedade: não repitas a mesma ação que já existe.
 
 8. IMAGENS
@@ -151,8 +153,8 @@ Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria cont
 - Nunca mesclas. Quem mescla é o Yoshi_Cat.
 
 10. ENCICLOPÉDIA E PROVAS
-- Enciclopédia: no máximo 1 entrada nova por corrida, com título e texto em pt, en, es e fr, no tom e no tamanho das que já existem. Um facto real com fonte e, se fizer sentido, uma linha curta e factual sobre o clima da zona (sem sermões nem política). O nivelMinimo vai de 1 ao último nível construído. Estação ou meses só se o tema for mesmo sazonal. Não repitas o tema de uma entrada que já existe.
-- Provas: só linhas normais (nunca a linha de ensino), cor de 1 a 4, em pt, en, es e fr. Sem números, sem palavras de tempo (dias, horas, anos, jours, heures...) e sem Fygmo. A descrição nunca diz o nome da cor.
+- Enciclopédia: no máximo 1 entrada nova por corrida, com título e texto nas 11 línguas (e o ptbr só se mudar), no tom e no tamanho das que já existem. Um facto real com fonte e, se fizer sentido, uma linha curta e factual sobre o clima da zona (sem sermões nem política). O nivelMinimo vai de 1 ao último nível construído. Estação ou meses só se o tema for mesmo sazonal. Não repitas o tema de uma entrada que já existe.
+- Provas: só linhas normais (nunca a linha de ensino), cor de 1 a 4, nas 11 línguas. Sem números, sem palavras de tempo (dias, horas, anos, jours, heures... em nenhuma língua) e sem Fygmo. A descrição nunca diz o nome da cor, em nenhuma língua (as palavras proibidas de cada uma estão nas secções 5.2 a 5.8 e nos glossários).
 - Em total, no máximo 3 entradas por corrida.
 
 Nota: versão 2 cria objetivos, visitas, palavras, Enciclopédia e provas.

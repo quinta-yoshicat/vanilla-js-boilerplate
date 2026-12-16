@@ -723,7 +723,7 @@ function constDe(ficheiro, nome) {
   // Livro do Mestre, LEIAME e glossário.
   const livro = fs.readFileSync(LIVRO, 'utf8');
   const sec = (/\n5\.8 HINDI \(hi\)\n([\s\S]*?)\n\n/.exec(livro) || [])[1] || '';
-  ok(/já está ligado/.test(sec) && /não escrevas `hi` nas entradas novas/.test(sec) && /GLOSSARIO-HI\.md/.test(sec) && /«आप»/.test(sec) && /-इए/.test(sec) && /danda/.test(sec) && /nukta/.test(sec) && /ग्रैपा/.test(sec) && /Fygmo 2/.test(sec) && /बड़ा दिन/.test(sec) && /Rimas em hi/.test(sec) && /Provas às cegas em hi/.test(sec), 'mestre/LIVRO.md devia ter a secção 5.8 HINDI (hi): ligado, o Mestre não escreve hi, glossário, «आप» e «-इए», danda, nukta, nunca «ग्रैपा», «Fygmo 2» nem «बड़ा दिन», provas e rimas');
+  ok(/já está ligado/.test(sec) && /O Mestre escreve `hi` em todas as entradas novas/.test(sec) && !/não escrevas `hi`/.test(sec) && /GLOSSARIO-HI\.md/.test(sec) && /«आप»/.test(sec) && /-इए/.test(sec) && /danda/.test(sec) && /nukta/.test(sec) && /ग्रैपा/.test(sec) && /Fygmo 2/.test(sec) && /बड़ा दिन/.test(sec) && /Rimas em hi/.test(sec) && /Provas às cegas em hi/.test(sec), 'mestre/LIVRO.md devia ter a secção 5.8 HINDI (hi): ligado, o Mestre escreve hi, glossário, «आप» e «-इए», danda, nukta, nunca «ग्रैपा», «Fygmo 2» nem «बड़ा दिन», provas e rimas');
   const leiame = fs.readFileSync(path.join(DADOS_DIR, 'LEIAME.md'), 'utf8');
   ok(/\*\*hi \(hindi\) é opcional e está LIGADO\*\* \(`LINGUA_HI_ATIVA = true`/.test(leiame) && /\*\*12 rimas originais\*\* \(`rima_ronda_vinha`[^)]*`hi`\)/.test(leiame), 'dados/LEIAME.md devia dizer que o hi está LIGADO e que as 12 rimas têm hi');
   const glos = fs.readFileSync(GLOSSARIO, 'utf8');
