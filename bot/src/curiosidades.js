@@ -72,4 +72,7 @@ export const CURIOSIDADES = [
   {"id":"talha_romana","texto":"O vinho de talha é uma maneira romana de fazer vinho, ainda viva no Alentejo.","imagem":"https://yoshicat.app/assets/ecras/adega_de_talhas.jpg"},
   {"id":"talha_frades","texto":"Vila de Frades, no Alentejo, é considerada a capital do vinho de talha.","imagem":null},
   {"id":"talha_cucufate","texto":"Em Vila de Frades ficam as ruínas romanas de São Cucufate, provavelmente a maior villa de Portugal.","imagem":null},
+  {"id":"pico_currais","texto":"Na ilha do Pico, nos Açores, as vinhas crescem em milhares de pequenos currais de pedra negra de basalto.","imagem":"https://yoshicat.app/assets/ecras/curral_de_pedra_pico.jpg"},
+  {"id":"pico_verdelho","texto":"No Pico faz-se vinho desde o século XV.","imagem":null},
+  {"id":"pico_museu","texto":"Na Madalena, o Museu do Vinho, criado em 1999, ocupa um antigo convento carmelita.","imagem":null},
 ];
