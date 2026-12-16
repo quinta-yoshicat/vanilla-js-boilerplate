@@ -75,4 +75,7 @@ export const CURIOSIDADES = [
   {"id":"pico_currais","texto":"Na ilha do Pico, nos Açores, as vinhas crescem em milhares de pequenos currais de pedra negra de basalto.","imagem":"https://yoshicat.app/assets/ecras/curral_de_pedra_pico.jpg"},
   {"id":"pico_verdelho","texto":"No Pico faz-se vinho desde o século XV.","imagem":null},
   {"id":"pico_museu","texto":"Na Madalena, o Museu do Vinho, criado em 1999, ocupa um antigo convento carmelita.","imagem":null},
+  {"id":"madeira_levadas","texto":"Na Madeira chove mais a norte e menos a sul.","imagem":"https://yoshicat.app/assets/ecras/levada_da_madeira.jpg"},
+  {"id":"madeira_roda","texto":"Os navios rumo às Índias e ao Novo Mundo paravam na Madeira e levavam vinho nos porões.","imagem":null},
+  {"id":"madeira_estufa","texto":"O vinho da Madeira é fortificado e envelhece ao calor.","imagem":null},
 ];
