@@ -1,0 +1,49 @@
+{
+  "id": "moscatel_alentejo_talha",
+  "nome": "Moscatel do Alentejo (nível 26)",
+  "estado": "em PR",
+  "fontes": [
+    "https://pt.wikipedia.org/wiki/Vinho_de_talha",
+    "https://pt.wikipedia.org/wiki/Vinho_do_Alentejo",
+    "https://pt.wikipedia.org/wiki/Vila_de_Frades",
+    "https://pt.wikipedia.org/wiki/Vitifrades",
+    "https://pt.wikipedia.org/wiki/Villa_romana_de_S%C3%A3o_Cucufate"
+  ],
+  "ids": {
+    "enciclopedia": [
+      "talha_romana",
+      "talha_frades",
+      "talha_cucufate"
+    ],
+    "palavras": [],
+    "visitas": [],
+    "niveis": [
+      "nivel_26"
+    ],
+    "historias": [
+      "historia_26"
+    ],
+    "capitulos": [
+      "cap26"
+    ],
+    "provas": []
+  },
+  "imagens": [
+    {
+      "caminho": "assets/ecras/planicie_do_alentejo.jpg",
+      "uso": "História do nível 26 (fala 1, campo foto)",
+      "descricao": "O YoshiCat e o Chizo num caminho de terra do Alentejo, ao fim da manhã, com uma planície larga e dourada, colinas suaves, filas de videiras e uma casa caiada de branco ao longe, sob um céu muito azul.",
+      "estado": "feita"
+    },
+    {
+      "caminho": "assets/ecras/adega_de_talhas.jpg",
+      "uso": "História do nível 26 (fala 3, campo foto) e entrada da Enciclopédia «talha_romana» (campo imagem)",
+      "descricao": "O YoshiCat, de chapéu na mão, espreita para dentro de uma talha de barro e o Chizo cheira-a de cima a baixo, numa adega alentejana de paredes caiadas, com talhas alinhadas, chão de tijoleira e luz dourada pela porta aberta.",
+      "estado": "feita"
+    }
+  ],
+  "sons": [],
+  "excecoes": [
+    "enciclopedia:talha_frades:titulo"
+  ]
+}

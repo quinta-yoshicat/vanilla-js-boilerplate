@@ -732,3 +732,72 @@ dadosAcrescentar('historias', {
     }
   ]
 });
+
+dadosAcrescentar('historias', {
+  id: 'historia_26',
+  nivel: 26,
+  falas: [
+    {
+      foto: 'assets/ecras/planicie_do_alentejo.jpg',
+      texto: {
+        pt: 'Deixámos o Minho verde e descemos para sul, eu e o Chizo, até ao Alentejo. Aqui a terra abre-se numa planície enorme, de céu muito azul e vinhas espalhadas até onde a vista alcança.',
+        en: 'We left the green Minho and headed south, Chizo and I, all the way to the Alentejo. Here the land opens into an enormous plain, with a very blue sky and vines scattered as far as the eye can see.',
+        es: 'Dejamos el Minho verde y bajamos hacia el sur, Chizo y yo, hasta el Alentejo. Aquí la tierra se abre en una llanura enorme, de cielo muy azul y viñas esparcidas hasta donde alcanza la vista.',
+        fr: 'Nous avons quitté le Minho vert et nous sommes descendus vers le sud, Chizo et moi, jusqu’à l’Alentejo. Ici, la terre s’ouvre en une immense plaine, sous un ciel très bleu, avec des vignes éparpillées à perte de vue.',
+        de: 'Wir haben das grüne Minho verlassen und sind nach Süden hinabgezogen, Chizo und ich, bis in den Alentejo. Hier öffnet sich das Land zu einer riesigen Ebene mit tiefblauem Himmel und Weinbergen, die verstreut liegen, so weit das Auge reicht.',
+        it: 'Abbiamo lasciato il Minho verde e siamo scesi verso sud, io e Chizo, fino all’Alentejo. Qui la terra si apre in una pianura immensa, dal cielo azzurrissimo e con vigne sparse fin dove arriva lo sguardo.',
+        uk: 'Ми залишили зелений Minho й спустилися на південь, я і Chizo, аж до Alentejo. Тут земля розкривається величезною рівниною з дуже блакитним небом і виноградниками, розкиданими, скільки сягає око.',
+        ru: 'Мы оставили зелёный край Минью и спустились на юг, я и Chizo, до самого Алентежу. Здесь земля раскрывается огромной равниной с ярко-синим небом и виноградниками, разбросанными, сколько хватает глаз.',
+        hi: 'हम हरा-भरा मिन्यु छोड़कर दक्षिण की ओर उतरे, मैं और Chizo, आलेंतेज़ु तक। यहाँ धरती एक विशाल मैदान में खुल जाती है, गहरे नीले आसमान के साथ, और अंगूर-बाग़ वहाँ तक बिखरे हैं जहाँ तक नज़र जाती है।',
+        ind: 'Kami meninggalkan Minho yang hijau dan turun ke selatan, aku dan Chizo, sampai ke Alentejo. Di sini tanah terbuka menjadi dataran yang luas sekali, dengan langit biru terang dan kebun anggur yang tersebar sejauh mata memandang.',
+        ar: 'تركنا مينيو الأخضر ونزلنا جنوبا، أنا وChizo، حتى ألنتيجو. هنا تنفتح الأرض على سهل هائل، بسماء شديدة الزرقة وكروم متناثرة إلى حيث يصل النظر.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Chizo, aqui o vinho faz-se à moda dos romanos: dentro de talhas de barro, enormes! Em vez de barris, como na nossa adega, é na mesma talha que o vinho se faz e fica a descansar. E o essencial quase não mudou em mais de dois mil anos.',
+        en: 'Chizo, here wine is made the Roman way: inside huge clay jars called talhas! Instead of barrels, like in our winery, the wine is made and left to rest in the very same talha. And the essentials have barely changed in more than two thousand years.',
+        es: 'Chizo, aquí el vino se hace a la manera de los romanos: ¡dentro de tinajas de barro, enormes! En vez de barriles, como en nuestra bodega, el vino se hace y reposa en la misma tinaja. Y lo esencial casi no ha cambiado en más de dos mil años.',
+        fr: 'Chizo, ici, le vin se fait à la manière des Romains : dans d’énormes jarres de terre, les talhas ! Au lieu de tonneaux, comme dans notre chai, c’est dans la même talha que le vin se fait et se repose. Et l’essentiel n’a presque pas changé depuis plus de deux mille ans.',
+        de: 'Chizo, hier wird der Wein nach Art der Römer gemacht: in riesigen Tongefäßen, den Talhas! Statt in Fässern, wie in unserer Kellerei, entsteht der Wein in derselben Talha und ruht auch darin. Und das Wesentliche hat sich seit mehr als zweitausend Jahren kaum verändert.',
+        it: 'Chizo, qui il vino si fa alla maniera dei Romani: dentro grandi giare di terracotta, enormi! Invece delle botti, come nella nostra cantina, è nella stessa giara che il vino si fa e riposa. E l’essenziale non è quasi cambiato in più di duemila anni.',
+        uk: 'Chizo, тут вино роблять по-римськи: у величезних глиняних посудинах talha! Замість бочок, як у нашій винарні, вино і робиться, і відпочиває в одній і тій самій посудині. А головне майже не змінилося за понад дві тисячі років.',
+        ru: 'Chizo, здесь вино делают по-римски: в огромных глиняных сосудах талья! Вместо бочек, как в нашей винодельне, вино и делается, и отдыхает в одном и том же сосуде. А главное почти не изменилось больше чем за две тысячи лет.',
+        hi: 'Chizo, यहाँ वाइन रोमन लोगों के ढंग से बनती है: मिट्टी के विशाल मटकों में, जिन्हें ताल्या कहते हैं! हमारी वाइनरी के बैरलों की जगह, वाइन उसी एक ताल्या में बनती भी है और आराम भी करती है। और ज़रूरी बात दो हज़ार साल से ज़्यादा में लगभग नहीं बदली।',
+        ind: 'Chizo, di sini anggur dibuat ala bangsa Romawi: di dalam guci tanah liat raksasa bernama talha! Alih-alih tong, seperti di kilang anggur kita, anggur dibuat dan diistirahatkan di talha yang sama. Dan hal pokoknya nyaris tidak berubah selama lebih dari dua ribu tahun.',
+        ar: 'يا Chizo، هنا يصنع النبيذ على طريقة الرومان: داخل جرار طينية ضخمة تسمى التاليا! وبدل البراميل، كما في قبونا، يصنع النبيذ ويرتاح في الجرة نفسها. والأساس لم يتغير تقريبا منذ أكثر من ألفي عام.'
+      }
+    },
+    {
+      foto: 'assets/ecras/adega_de_talhas.jpg',
+      texto: {
+        pt: 'Olha, Chizo! Uma adega cheia de talhas de barro, alinhadas ao longo da parede. O Chizo cheirou uma talha de cima a baixo e eu espreitei lá para dentro, de chapéu na mão.',
+        en: 'Look, Chizo! A winery full of clay talhas, lined up along the wall. Chizo sniffed one talha from top to bottom and I peeked inside, hat in hand.',
+        es: '¡Mira, Chizo! Una bodega llena de tinajas de barro, alineadas a lo largo de la pared. Chizo olfateó una tinaja de arriba abajo y yo me asomé al interior, con el sombrero en la mano.',
+        fr: 'Regarde, Chizo ! Un chai plein de talhas de terre, alignées le long du mur. Chizo a reniflé une talha de haut en bas et moi, j’ai jeté un coup d’œil à l’intérieur, le chapeau à la main.',
+        de: 'Schau, Chizo! Eine Kellerei voller Tongefäße, den Talhas, aufgereiht an der Wand entlang. Chizo hat an einer Talha von oben bis unten geschnuppert, und ich habe hineingespäht, den Hut in der Hand.',
+        it: 'Guarda, Chizo! Una cantina piena di giare di terracotta, allineate lungo la parete. Chizo ha annusato una giara da cima a fondo e io ho dato un’occhiata dentro, con il cappello in mano.',
+        uk: 'Глянь, Chizo! Винарня, повна глиняних посудин talha, що стоять рядами вздовж стіни. Chizo обнюхав одну посудину зверху донизу, а я зазирнув досередини, з капелюхом у руці.',
+        ru: 'Смотри, Chizo! Винодельня, полная глиняных сосудов талья, выстроенных в ряд вдоль стены. Chizo обнюхал один сосуд сверху донизу, а я заглянул внутрь, со шляпой в руке.',
+        hi: 'देखो, Chizo! मिट्टी की ताल्याओं से भरी एक वाइनरी, दीवार के साथ-साथ कतार में रखी हुईं। Chizo ने एक ताल्या को ऊपर से नीचे तक सूँघा और मैंने हाथ में टोपी लिए अंदर झाँका।',
+        ind: 'Lihat, Chizo! Sebuah kilang anggur penuh talha dari tanah liat, berjajar di sepanjang dinding. Chizo mengendus sebuah talha dari atas sampai bawah dan aku mengintip ke dalam, dengan topi di tangan.',
+        ar: 'انظر يا Chizo! قبو مليء بجرار التاليا الطينية، مصطفة على طول الجدار. شم Chizo جرة من أعلاها إلى أسفلها، وتطلعت أنا إلى داخلها والقبعة في يدي.'
+      }
+    },
+    {
+      texto: {
+        pt: 'Como é que um vinho se faz e se guarda dentro de uma talha só? Vamos à Enciclopédia descobrir, Chizo?',
+        en: 'How can a wine be made and kept inside one single talha? Shall we go to the Encyclopedia and find out, Chizo?',
+        es: '¿Cómo se hace y se guarda un vino dentro de una sola tinaja? ¿Vamos a la Enciclopedia a descubrirlo, Chizo?',
+        fr: 'Comment un vin peut-il se faire et se garder dans une seule talha ? Allons à l’Encyclopédie le découvrir, Chizo ?',
+        de: 'Wie kann ein Wein in nur einer Talha gemacht und aufbewahrt werden? Wollen wir in der Enzyklopädie nachschauen, Chizo?',
+        it: 'Come può un vino farsi e conservarsi dentro una sola giara? Andiamo a scoprirlo nell’Enciclopedia, Chizo?',
+        uk: 'Як вино може і виготовлятися, і зберігатися в одній-єдиній посудині? Ходімо в Енциклопедію дізнатися, Chizo?',
+        ru: 'Как вино может и делаться, и храниться в одном-единственном сосуде? Пойдём в Энциклопедию узнать, Chizo?',
+        hi: 'एक ही ताल्या में वाइन बनती भी है और रखी भी जाती है, यह कैसे होता है? चलें, विश्वकोश में जानें, Chizo?',
+        ind: 'Bagaimana bisa anggur dibuat dan disimpan di dalam satu talha saja? Mau kita cari tahu di Ensiklopedia, Chizo?',
+        ar: 'كيف يصنع النبيذ ويحفظ داخل جرة واحدة فقط؟ هل نذهب إلى الموسوعة لنكتشف يا Chizo؟'
+      }
+    }
+  ]
+});

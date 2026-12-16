@@ -91,3 +91,9 @@ dadosAcrescentar('niveis', {
   min: 20750,
   nome: { pt: 'Moscatel do Minho', en: 'Minho Moscatel', es: 'Moscatel del Miño', fr: 'Moscatel du Minho', de: 'Moscatel aus dem Minho', it: 'Moscatel del Minho', uk: 'Moscatel з Minho', ru: 'Мускат Минью', hi: 'मिन्यु का मुश्कातेल', ind: 'Moscatel dari Minho', ar: 'موسكاتيل مينيو' }
 });
+
+dadosAcrescentar('niveis', {
+  id: 'nivel_26',
+  min: 22150,
+  nome: { pt: 'Moscatel do Alentejo', en: 'Alentejo Moscatel', es: 'Moscatel del Alentejo', fr: 'Moscatel de l’Alentejo', de: 'Moscatel aus dem Alentejo', it: 'Moscatel dell’Alentejo', uk: 'Moscatel з Alentejo', ru: 'Мускат Алентежу', hi: 'आलेंतेज़ु का मुश्कातेल', ind: 'Moscatel dari Alentejo', ar: 'موسكاتيل ألنتيجو' }
+});

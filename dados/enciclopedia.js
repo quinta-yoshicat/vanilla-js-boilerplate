@@ -999,3 +999,69 @@ dadosAcrescentar('enciclopedia', {
     ar: 'مونساو إي ميلغاسو واحدة من المناطق الفرعية التسع لفينيو فيردي. تحيط بها الجبال التي تحميها من رياح البحر، وشتاؤها أبرد وصيفها أحر، وهي أرض الألفارينيو.'
   }
 });
+
+// Nível 26, «Moscatel do Alentejo» (Parte 3, O País, o Alentejo, a seguir ao Minho do 25): as 3 histórias que o capítulo 26 (dados/capitulos.js) pede. Só a primeira leva imagem.
+// Fontes: Wikipédia, Vinho de talha (https://pt.wikipedia.org/wiki/Vinho_de_talha);
+// Wikipédia, Vinho do Alentejo (https://pt.wikipedia.org/wiki/Vinho_do_Alentejo).
+dadosAcrescentar('enciclopedia', {
+  id: 'talha_romana',
+  imagem: 'assets/ecras/adega_de_talhas.jpg',
+  nivelMinimo: 26,
+  titulo: { pt: 'O vinho de talha', en: 'Talha Wine', es: 'El vino de tinaja', fr: 'Le vin de talha', de: 'Der Talha-Wein', it: 'Il vino di talha', uk: 'Вино talha', ru: 'Вино талья', hi: 'ताल्या वाइन', ind: 'Anggur Talha', ar: 'نبيذ التاليا' },
+  texto: {
+    pt: 'O vinho de talha é uma maneira romana de fazer vinho, ainda viva no Alentejo. As uvas fermentam sozinhas dentro de uma grande talha de barro, e o vinho fica a descansar na mesma talha.',
+    en: 'Talha wine is a Roman way of making wine, still alive in the Alentejo. The grapes ferment on their own inside a large clay talha, and the wine is left to rest in the same talha.',
+    es: 'El vino de tinaja es una manera romana de hacer vino, aún viva en el Alentejo. Las uvas fermentan solas dentro de una gran tinaja de barro, y el vino queda reposando en la misma tinaja.',
+    fr: 'Le vin de talha est une manière romaine de faire le vin, encore vivante dans l’Alentejo. Les raisins fermentent tout seuls dans une grande talha de terre, et le vin reste à reposer dans la même talha.',
+    de: 'Der Talha-Wein ist eine römische Art, Wein zu machen, die im Alentejo noch lebendig ist. Die Trauben gären von allein in einem großen Tongefäß, der Talha, und der Wein ruht in derselben Talha.',
+    it: 'Il vino di talha è un modo romano di fare il vino, ancora vivo nell’Alentejo. Le uve fermentano da sole dentro una grande giara di terracotta, la talha, e il vino riposa nella stessa giara.',
+    uk: 'Вино talha є римським способом робити вино, який ще живий в Alentejo. Виноград бродить сам у великій глиняній посудині talha, а вино залишається відпочивати в тій самій посудині.',
+    ru: 'Вино талья делают по римскому способу, который ещё жив в Алентежу. Виноград бродит сам в большом глиняном сосуде талья, а вино остаётся отдыхать в том же сосуде.',
+    hi: 'वाइन बनाने का एक रोमन तरीक़ा है ताल्या वाइन, जो आलेंतेज़ु में आज भी जीवित है। अंगूर मिट्टी की एक बड़ी ताल्या के अंदर अपने आप किण्वित होते हैं, और वाइन उसी ताल्या में आराम करती रहती है।',
+    ind: 'Anggur talha adalah cara Romawi membuat anggur, yang masih hidup di Alentejo. Buah anggur berfermentasi sendiri di dalam talha tanah liat yang besar, dan anggur dibiarkan beristirahat di talha yang sama.',
+    ar: 'نبيذ التاليا طريقة رومانية لصنع النبيذ، ما زالت حية في ألنتيجو. يتخمر العنب من تلقاء نفسه داخل جرة تاليا طينية كبيرة، ثم يبقى النبيذ يرتاح في الجرة نفسها.'
+  }
+});
+
+// Fontes: Wikipédia, Vila de Frades (https://pt.wikipedia.org/wiki/Vila_de_Frades);
+// Wikipédia, Vitifrades (https://pt.wikipedia.org/wiki/Vitifrades);
+// Wikipédia, Vinho de talha (https://pt.wikipedia.org/wiki/Vinho_de_talha).
+dadosAcrescentar('enciclopedia', {
+  id: 'talha_frades',
+  nivelMinimo: 26,
+  titulo: { pt: 'Vila de Frades', en: 'Vila de Frades', es: 'Vila de Frades', fr: 'Vila de Frades', de: 'Vila de Frades', it: 'Vila de Frades', uk: 'Vila de Frades', ru: 'Вила-ди-Фрадеш', hi: 'विला दि फ़्रादेश', ind: 'Vila de Frades', ar: 'فيلا دي فرادش' },
+  texto: {
+    pt: 'Vila de Frades, no Alentejo, é considerada a capital do vinho de talha. Em regra no segundo fim de semana de dezembro, as adegas da vila abrem as portas na Vitifrades, a festa do vinho novo.',
+    en: 'Vila de Frades, in the Alentejo, is considered the capital of talha wine. As a rule on the second weekend of December, the village’s wineries open their doors at Vitifrades, the new-wine festival.',
+    es: 'Vila de Frades, en el Alentejo, está considerada la capital del vino de tinaja. Por lo general, el segundo fin de semana de diciembre, las bodegas de la villa abren sus puertas en la Vitifrades, la fiesta del vino nuevo.',
+    fr: 'Vila de Frades, dans l’Alentejo, est considérée comme la capitale du vin de talha. En règle générale, le deuxième week-end de décembre, les chais de la ville ouvrent leurs portes à la Vitifrades, la fête du vin nouveau.',
+    de: 'Vila de Frades im Alentejo gilt als die Hauptstadt des Talha-Weins. In der Regel am zweiten Dezemberwochenende öffnen die Kellereien des Ortes bei der Vitifrades, dem Fest des neuen Weins, ihre Türen.',
+    it: 'Vila de Frades, nell’Alentejo, è considerata la capitale del vino di talha. Di regola nel secondo fine settimana di dicembre, le cantine del paese aprono le porte alla Vitifrades, la festa del vino novello.',
+    uk: 'Vila de Frades в Alentejo вважають столицею вина talha. Зазвичай на другі вихідні грудня винарні містечка відчиняють двері на Vitifrades, святі нового вина.',
+    ru: 'Вила-ди-Фрадеш в Алентежу считают столицей вина талья. Как правило, во вторые выходные декабря винодельни городка открывают двери на Витифрадеш, празднике нового вина.',
+    hi: 'आलेंतेज़ु का विला दि फ़्रादेश ताल्या वाइन की राजधानी माना जाता है। आम तौर पर दिसंबर के दूसरे सप्ताहांत में क़स्बे की वाइनरियाँ वितिफ़्रादेश, यानी नई वाइन के उत्सव, में अपने दरवाज़े खोल देती हैं।',
+    ind: 'Vila de Frades, di Alentejo, dianggap sebagai ibu kota anggur talha. Biasanya pada akhir pekan kedua bulan Desember, kilang anggur di kota kecil itu membuka pintunya pada Vitifrades, pesta anggur baru.',
+    ar: 'تعد فيلا دي فرادش في ألنتيجو عاصمة نبيذ التاليا. وفي العادة، في عطلة نهاية الأسبوع الثانية من ديسمبر، تفتح أقبية البلدة أبوابها في فيتيفرادش، عيد النبيذ الجديد.'
+  }
+});
+
+// Fontes: Wikipédia, Villa romana de São Cucufate (https://pt.wikipedia.org/wiki/Villa_romana_de_S%C3%A3o_Cucufate);
+// Wikipédia, Vila de Frades (https://pt.wikipedia.org/wiki/Vila_de_Frades).
+dadosAcrescentar('enciclopedia', {
+  id: 'talha_cucufate',
+  nivelMinimo: 26,
+  titulo: { pt: 'A villa de São Cucufate', en: 'The Villa of São Cucufate', es: 'La villa de São Cucufate', fr: 'La villa de São Cucufate', de: 'Die Villa von São Cucufate', it: 'La villa di São Cucufate', uk: 'Вілла São Cucufate', ru: 'Вилла Сан-Кукуфате', hi: 'साउँ कुकुफ़ाते का विला', ind: 'Vila São Cucufate', ar: 'فيلا ساو كوكوفاتي' },
+  texto: {
+    pt: 'Em Vila de Frades ficam as ruínas romanas de São Cucufate, provavelmente a maior villa de Portugal. Tinha uma olaria e um lagar de vinho, e ali foram achados vestígios de vinho de talha.',
+    en: 'In Vila de Frades lie the Roman ruins of São Cucufate, probably the largest villa in Portugal. It had a pottery workshop and a wine press, and traces of talha wine were found there.',
+    es: 'En Vila de Frades están las ruinas romanas de São Cucufate, probablemente la mayor villa de Portugal. Tenía una alfarería y un lagar de vino, y allí se hallaron vestigios de vino de tinaja.',
+    fr: 'À Vila de Frades se trouvent les ruines romaines de São Cucufate, probablement la plus grande villa du Portugal. Elle avait une poterie et un pressoir à vin, et on y a trouvé des vestiges de vin de talha.',
+    de: 'In Vila de Frades liegen die römischen Ruinen von São Cucufate, wahrscheinlich die größte Villa Portugals. Sie hatte eine Töpferei und eine Weinkelter, und dort wurden Spuren von Talha-Wein gefunden.',
+    it: 'A Vila de Frades si trovano le rovine romane di São Cucufate, probabilmente la più grande villa del Portogallo. Aveva una fornace per ceramiche e un torchio per il vino, e lì sono state trovate tracce di vino di talha.',
+    uk: 'У Vila de Frades є римські руїни São Cucufate, ймовірно, найбільшої вілли в Португалії. У ній були гончарня й давильня для вина, і там знайшли сліди вина talha.',
+    ru: 'В Вила-ди-Фрадеш находятся римские руины Сан-Кукуфате, вероятно, самой большой виллы Португалии. Там были гончарная мастерская и давильня для вина, и там нашли следы вина талья.',
+    hi: 'विला दि फ़्रादेश में साउँ कुकुफ़ाते के रोमन खंडहर हैं, जो शायद पुर्तगाल का सबसे बड़ा विला है। वहाँ मिट्टी के बर्तन बनाने की एक कार्यशाला और वाइन के लिए एक लागार था, और वहीं ताल्या वाइन के निशान मिले।',
+    ind: 'Di Vila de Frades terdapat reruntuhan Romawi São Cucufate, kemungkinan vila terbesar di Portugal. Tempat itu punya bengkel tembikar dan sebuah Lagar untuk anggur, dan di sana ditemukan jejak anggur talha.',
+    ar: 'في فيلا دي فرادش توجد أطلال ساو كوكوفاتي الرومانية، وهي على الأرجح أكبر فيلا في البرتغال. كان فيها مشغل فخار ومعصرة نبيذ، وعثر هناك على آثار نبيذ التاليا.'
+  }
+});

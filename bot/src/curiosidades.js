@@ -69,4 +69,7 @@ export const CURIOSIDADES = [
   {"id":"verde_1908","texto":"A região dos Vinhos Verdes foi demarcada a 18 de setembro de 1908, no noroeste de Portugal.","imagem":null},
   {"id":"verde_ramada","texto":"Nos Vinhos Verdes, no século XVII chegou o milho e as videiras foram para a beira dos campos.","imagem":"https://yoshicat.app/assets/ecras/ramada_vinho_verde.jpg"},
   {"id":"verde_alvarinho","texto":"Monção e Melgaço é uma das nove sub-regiões dos Vinhos Verdes.","imagem":null},
+  {"id":"talha_romana","texto":"O vinho de talha é uma maneira romana de fazer vinho, ainda viva no Alentejo.","imagem":"https://yoshicat.app/assets/ecras/adega_de_talhas.jpg"},
+  {"id":"talha_frades","texto":"Vila de Frades, no Alentejo, é considerada a capital do vinho de talha.","imagem":null},
+  {"id":"talha_cucufate","texto":"Em Vila de Frades ficam as ruínas romanas de São Cucufate, provavelmente a maior villa de Portugal.","imagem":null},
 ];
