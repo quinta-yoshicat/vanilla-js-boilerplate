@@ -338,7 +338,7 @@ dadosAcrescentar('capitulos', {
   conclusao: {
     pt: 'Já sabes como as talhas de barro guardam o vinho no Alentejo. O YoshiCat e o Chizo seguem caminho, com a planície inteira por descobrir.',
     en: 'Now you know how the clay talhas keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.',
-    es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. El YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.',
+    es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.',
     fr: 'Tu sais maintenant comment les talhas de terre gardent le vin dans l’Alentejo. YoshiCat et Chizo poursuivent leur route, avec toute la plaine encore à découvrir.',
     de: 'Jetzt weißt du, wie die Talhas aus Ton den Wein im Alentejo aufbewahren. YoshiCat und Chizo ziehen weiter, und die ganze Ebene wartet noch darauf, entdeckt zu werden.',
     it: 'Ora sai come le giare di terracotta custodiscono il vino nell’Alentejo. YoshiCat e Chizo proseguono il cammino, con tutta la pianura ancora da scoprire.',

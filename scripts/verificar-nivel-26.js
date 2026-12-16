@@ -70,7 +70,7 @@ correr({
   cap: {
     titulo: { pt: 'O Alentejo das Talhas', en: 'The Alentejo of the Talhas', es: 'El Alentejo de las tinajas' },
     objetivo: { pt: 'Descobre as 3 histórias do vinho de talha na Enciclopédia.', en: 'Discover the 3 stories about talha wine in the Encyclopedia.', es: 'Descubre las 3 historias del vino de tinaja en la Enciclopedia.' },
-    conclusao: { pt: 'Já sabes como as talhas de barro guardam o vinho no Alentejo. O YoshiCat e o Chizo seguem caminho, com a planície inteira por descobrir.', en: 'Now you know how the clay talhas keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.', es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. El YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.' }
+    conclusao: { pt: 'Já sabes como as talhas de barro guardam o vinho no Alentejo. O YoshiCat e o Chizo seguem caminho, com a planície inteira por descobrir.', en: 'Now you know how the clay talhas keep wine in the Alentejo. YoshiCat and Chizo go on their way, with the whole plain still to discover.', es: 'Ya sabes cómo las tinajas de barro guardan el vino en el Alentejo. YoshiCat y Chizo siguen su camino, con toda la llanura por descubrir.' }
   },
   // As entradas dos pacotes anteriores, por grupo de nivelMinimo (11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25).
   grupos: [
