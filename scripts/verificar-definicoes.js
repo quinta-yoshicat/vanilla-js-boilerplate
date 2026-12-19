@@ -167,6 +167,14 @@ function suite(fontes) {
     ok(h.indexOf('data-i18n="perfil.conhecimentoNota"') !== -1 && h.indexOf('data-i18n="perfil.galeriaTitulo"') !== -1 && h.indexOf('data-i18n="perfil.semGarrafas"') !== -1, '(a) a nota do Conhecimento e o texto das garrafas ficam');
     g.ev("state.garrafas = 13; state.ultimaGarrafaData = '16/11/2026'; renderPerfil()");
     ok(g.html('perfil-container').indexOf("13 — <span data-i18n=\"perfil.ultimaLabel\"></span>: 16/11/2026") !== -1, '(a) «13 — última: 16/11/2026» fica');
+    // B5: a data grava-se neutra (AAAA-MM-DD) e formata-se ao mostrar, na língua atual; a de um save antigo mostra-se como está.
+    g.ev("state.ultimaGarrafaData = '2026-11-16'; currentLang = 'pt'; renderPerfil()");
+    ok(g.html('perfil-container').indexOf(': 16/11/2026</p>') !== -1, '(a) data neutra em português: 16/11/2026');
+    g.ev("currentLang = 'de'; renderPerfil()");
+    ok(g.html('perfil-container').indexOf(': 16.11.2026</p>') !== -1, '(a) a mesma data em alemão: 16.11.2026');
+    g.ev("currentLang = 'pt'; state.ultimaGarrafaData = '<b>x</b>'; renderPerfil()");
+    ok(g.html('perfil-container').indexOf('<b>x</b>') === -1, '(a) uma data estranha vinda de um save não entra como HTML');
+    g.ev("currentLang = 'pt'");
     const c = abrir({ antigo: true, search: '?convites=teste' });
     c.ev("goTo('perfil')");
     const hc = c.html('perfil-container');

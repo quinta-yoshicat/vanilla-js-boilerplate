@@ -94,13 +94,25 @@ function gh(args, token) {
     maxBuffer: 20 * 1024 * 1024,
   }).trim();
 }
+// O erro do «gh api» é um 404 (o recurso não existe)? O gh escreve «... (HTTP 404)» no stderr.
+function ramoNaoExiste(e) {
+  const texto = String((e && e.stderr) || '') + ' ' + String((e && e.message) || '');
+  return /\(HTTP 404\)|HTTP 404|Not Found/.test(texto) && !/HTTP (401|403|5\d\d)/.test(texto);
+}
 function ghErro(e) {
   return limpar(e && e.stderr ? e.stderr : e && e.message ? e.message : String(e)).slice(0, 400);
 }
 
 // ---------- Validação das entradas ----------
+// Limite de custo: número inteiro de cêntimos, de 1 até LIMITE_MAXIMO (2000 cêntimos = 20,00 USD), para um engano no input
+// (ex.: «60000» em vez de «600») não deixar uma corrida gastar centenas de dólares.
+const LIMITE_MAXIMO = 2000;
 if (!/^[1-9][0-9]*$/.test(LIMITE)) {
   falhar(`limite_centimos tem de ser um número inteiro de cêntimos maior que 0 (recebi «${limpar(LIMITE).slice(0, 20)}»).`);
+  process.exit(1);
+}
+if (Number(LIMITE) > LIMITE_MAXIMO) {
+  falhar(`limite_centimos não pode passar de ${LIMITE_MAXIMO} cêntimos (${(LIMITE_MAXIMO / 100).toFixed(2).replace('.', ',')} USD); recebi ${LIMITE}.`);
   process.exit(1);
 }
 if (!/^[A-Za-z0-9._-]+$/.test(MODELO)) {
@@ -252,9 +264,14 @@ function preparar() {
   if (bloco && bloco.ramo) {
     try {
       gh(['api', `repos/${REPO}/git/ref/heads/${bloco.ramo}`], GITHUB_ESCREVER || undefined);
-      bloqueios.push(`O ramo ${bloco.ramo} já existe no repositório; apaga-o (ou muda o ramo na Issue) antes de voltar a correr.`);
-    } catch {
-      /* 404: não existe, é o que queremos */
+      bloqueios.push(
+        `O ramo ${bloco.ramo} já existe no repositório (de uma corrida anterior do agente para o nível ${N}). ` +
+          `Não escrevo por cima dele. Para voltar a correr: se houver uma PR aberta desse ramo, revê-a ou fecha-a; depois apaga o ramo ` +
+          `${bloco.ramo} (separador Branches do repositório) e corre outra vez. O nome do ramo não se pode mudar: tem de ser agente/nivel-${N}.`
+      );
+    } catch (e) {
+      // Só um 404 quer dizer «o ramo não existe». Outro erro (token sem acesso, rede, limite da API) não prova nada: para.
+      if (!ramoNaoExiste(e)) bloqueios.push(`Não consegui confirmar se o ramo ${bloco.ramo} já existe (${ghErro(e)}); não continuo sem saber.`);
     }
   }
 }
@@ -556,8 +573,8 @@ try {
     }
   } finally {
     clearTimeout(relogio);
-  }
-  if (esgotou) {
+    // Interromper SEMPRE (tempo esgotado, erro no stream, fim normal ou exceção): uma sessão que ficasse a correr
+    // continuava a gastar até ao limite de custo. Numa sessão já parada não faz nada.
     try {
       await client.beta.sessions.events.send(sessao.id, { events: [{ type: 'user.interrupt' }] });
     } catch {

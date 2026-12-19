@@ -59,6 +59,20 @@ function palavrasCartaoPerfil() {
     ' role="button" tabindex="0" onclick="goTo(\'palavras\')" onkeydown="if (event.key === \'Enter\') goTo(\'palavras\')"');
 }
 
+// Data da última garrafa para mostrar, na língua atual. Desde a B5 grava-se neutra (AAAA-MM-DD, dia de Lisboa); os
+// saves antigos têm-na já formatada na língua de então (ex.: '16/11/2026'), que se mostra tal como está.
+function dataGarrafaTexto(valor) {
+  if (typeof valor !== 'string') return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(valor);
+  if (m) {
+    try {
+      return new Intl.DateTimeFormat(localeAtual(), { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' })
+        .format(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
+    } catch (e) { return valor; }
+  }
+  return escaparHtml(valor);
+}
+
 function renderPerfil() {
   const container = document.getElementById('perfil-container');
   if (typeof conquistasRegistarGanhas === 'function') conquistasRegistarGanhas(); // conquistas e medalha já ganhas ficam registadas
@@ -68,7 +82,7 @@ function renderPerfil() {
     : '';
 
   const garrafasInfoHtml = state.garrafas > 0
-    ? '<p class="info-text">' + state.garrafas + ' — <span data-i18n="perfil.ultimaLabel"></span>: ' + state.ultimaGarrafaData + '</p>'
+    ? '<p class="info-text">' + state.garrafas + ' — <span data-i18n="perfil.ultimaLabel"></span>: ' + dataGarrafaTexto(state.ultimaGarrafaData) + '</p>'
     : '<p class="info-text" data-i18n="perfil.semGarrafas"></p>';
 
   const convidarHtml = convitesVisiveis()
