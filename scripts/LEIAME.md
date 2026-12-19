@@ -446,6 +446,10 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 
 `node scripts/verificar-publicacao.js` — lê `.github/workflows/static.yml` (as variáveis `PUBLICAR_FICHEIROS`, `PUBLICAR_PASTAS` e `PUBLICAR_DADOS`, a mesma lista que o passo de cópia usa) e confere: publica na master com `actions/upload-pages-artifact` + `actions/deploy-pages` a partir de uma pasta de saída; a lista é só index.html, privacidade.html, CNAME, .nojekyll, Yoshi_Cat.jpg, assets/, js/ e dados/*.js; cada caminho que o index.html, o privacidade.html, os js/ e os dados/*.js pedem (scripts, imagens, sons, fontes, .json...) fica dentro dessa lista e existe; nada de scripts/, mestre/, revisao/, bot/, imagens_JOGO_TELEGRAM/, .github/ ou README entra; e prova que a regra apanha um caminho de fora e um ficheiro em falta.
 
+# Bocage: o facto certo (nível 20)
+
+`node scripts/verificar-bocage.js` — em todas as línguas, a fala da `historia_20` e a entrada `bocage_poeta` dizem que aos 16 anos Bocage assentou praça no regimento de Setúbal e que em 1783 foi para Lisboa (a entrada diz também a Academia Real da Marinha, a Índia, Macau e 1805); nenhum texto de `dados/`, `js/`, `bot/src/` ou `revisao/` diz que ele saiu aos 16 anos para estudar em Lisboa; e prova que a regra apanha a frase antiga.
+
 # Nome do programa e idade mínima
 
 `node scripts/verificar-nomes-idade.js` — os ficheiros públicos de texto chamam ao programa «programa de conteúdo» (o nome antigo já não aparece), sem mudar nomes de código (pasta `mestre/`, `mestre/mestre.js`, workflow «Mestre», segredo `ANTHROPIC_API_KEY`); a `privacidade.html` pede 18 anos ou mais e diz que o jogo trata de vinho e aguardente; e prova que as regras apanham o texto antigo.
