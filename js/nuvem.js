@@ -35,11 +35,12 @@
 const NUVEM_CHAVE_META = 'yc_state_meta';
 const NUVEM_CHAVE_PREFIXO_PARTE = 'yc_state_parte_';
 const NUVEM_TAMANHO_PARTE = 3000; // margem de segurança abaixo do limite de 4096 do CloudStorage
-const NUVEM_MAX_PARTES = 20;      // até 60 000 caracteres de progresso — bem acima do que o jogo usa hoje
+const NUVEM_MAX_PARTES = 60;      // até 180 000 caracteres de progresso (60 × 3000); o CloudStorage aguenta 1024 chaves por utilizador
 const NUVEM_ATRASO_GRAVACAO_MS = 800; // agrupa gravações seguidas (ex: vários toques rápidos) numa só
 const NUVEM_ESPERA_LEITURA_MS = 8000;  // sem resposta da nuvem ao abrir passados 8 s: conta como erro de leitura
 const NUVEM_RELEITURAS_ERRO_MS = [15000, 60000, 300000]; // depois de um erro: nova leitura aos 15 s, 60 s e 5 min (máximo 3)
 const NUVEM_CONFIRMAR_VAZIO_MS = 10000; // nuvem vazia e progresso no aparelho: 2.ª leitura 10 s depois, antes de copiar
+const NUVEM_REGRAVAR_ESPERA_MS = 15000; // regravação depois das 3 releituras em erro: se o jogo não estiver seguro, tenta outra vez 15 s depois
 
 function nuvemModoTeste() {
   return new URLSearchParams(location.search).get('nuvem') === 'teste';
@@ -226,18 +227,22 @@ function nuvemGuardarEstado(s, callback) {
 
   const meta = { partes: pedacos.length, atualizadoEm: s.ultimaGravacaoEm || Date.now() };
 
-  storage.setItem(NUVEM_CHAVE_META, JSON.stringify(meta), function (erroMeta) {
-    if (apagando) { if (callback) callback(false); return; }
-    if (erroMeta) { concluir(false, 'gravacao'); return; }
-
-    let restantes = pedacos.length;
-    let falhou = false;
-    pedacos.forEach(function (pedaco, i) {
-      storage.setItem(NUVEM_CHAVE_PREFIXO_PARTE + i, pedaco, function (erroParte) {
-        if (erroParte) falhou = true;
-        restantes -= 1;
-        if (restantes !== 0) return;
-        if (falhou) { concluir(false, 'gravacao'); return; }
+  // Primeiro TODAS as partes e só no fim o meta: enquanto as partes se gravam,
+  // o meta antigo continua a apontar para um save completo. Se alguma parte
+  // falhar, o meta não é gravado (a nuvem nunca fica a apontar para partes
+  // que não chegaram).
+  let restantes = pedacos.length;
+  let falhou = false;
+  pedacos.forEach(function (pedaco, i) {
+    storage.setItem(NUVEM_CHAVE_PREFIXO_PARTE + i, pedaco, function (erroParte) {
+      if (erroParte) falhou = true;
+      restantes -= 1;
+      if (restantes !== 0) return;
+      if (apagando) { if (callback) callback(false); return; }
+      if (falhou) { concluir(false, 'gravacao'); return; }
+      storage.setItem(NUVEM_CHAVE_META, JSON.stringify(meta), function (erroMeta) {
+        if (apagando) { if (callback) callback(false); return; }
+        if (erroMeta) { concluir(false, 'gravacao'); return; }
         const chaves = pedacos.map(function (_, j) { return NUVEM_CHAVE_PREFIXO_PARTE + j; });
         nuvemVerificarGravacao(storage, meta, texto.length, chaves, function (coincide) {
           concluir(coincide, 'verificacao');
@@ -641,7 +646,7 @@ let _nuvemTimerReleitura = null;
 let _nuvemReleiturasFeitas = 0;
 
 function nuvemLerParaSincronizar(confirmandoVazio) {
-  if (apagando || arranque.respondeu || _nuvemALer) return;
+  if (apagando || arranque.respondeu || _nuvemALer || _nuvemRegravando) return;
   _nuvemALer = true;
   let respondida = false;
   // Sem resposta passados 8 s conta como erro (uma resposta tardia é ignorada:
@@ -663,6 +668,51 @@ function nuvemLerParaSincronizar(confirmandoVazio) {
   });
 }
 
+// Há progresso a sério guardado NO APARELHO (localStorage)? Só nesse caso se pode
+// regravar a nuvem depois das releituras em erro. Não basta o carimbo
+// (ultimaGravacaoEm): as gravações de arranque também o põem numa conta nova, e
+// um aparelho novo nunca pode regravar um estado vazio por cima da nuvem.
+function nuvemTemProgressoNoAparelho() {
+  let guardado = null;
+  try { guardado = localStorage.getItem(STORAGE_KEY); } catch (e) { guardado = null; }
+  if (!guardado) return false;
+  return typeof temProgressoExistente === 'function' && temProgressoExistente();
+}
+
+// Depois de esgotadas as releituras com a nuvem sempre em 'erro' (nunca 'ok' nem
+// 'vazio'): se houver progresso no aparelho, regrava a nuvem a partir dele, com a
+// gravação normal (partes primeiro, meta no fim, verificação). Assim uma nuvem
+// estragada (ex.: meta a apontar para uma parte que nunca chegou) deixa de ficar
+// presa para sempre. Só quando o jogo está seguro (nuvemRelerPodeAplicar());
+// senão tenta outra vez daqui a NUVEM_REGRAVAR_ESPERA_MS. Se a gravação for
+// confirmada, liberta o envio normal (arranque.respondeu).
+let _nuvemRegravando = false;
+let _nuvemTimerRegravar = null;
+function nuvemRegravarAposErros() {
+  if (apagando || arranque.respondeu || arranque.nuvemEstatus !== 'erro' || _nuvemALer || _nuvemRegravando || _nuvemTimerRegravar) return;
+  if (_nuvemTimerReleitura || _nuvemReleiturasFeitas < NUVEM_RELEITURAS_ERRO_MS.length) return; // ainda há releituras por fazer
+  if (!nuvemTemProgressoNoAparelho()) return; // nada no aparelho: não grava nada
+  if (!nuvemRelerPodeAplicar()) {
+    _nuvemTimerRegravar = setTimeout(function () {
+      _nuvemTimerRegravar = null;
+      nuvemRegravarAposErros();
+    }, NUVEM_REGRAVAR_ESPERA_MS);
+    return;
+  }
+  _nuvemRegravando = true;
+  arranque.adiada = false; // o que estava por enviar vai nesta gravação
+  nuvemGuardarEstado(state, function (ok) {
+    _nuvemRegravando = false;
+    if (!ok) { arranque.adiada = true; return; }
+    if (apagando || arranque.respondeu) return;
+    arranque.respondeu = true;
+    arranque.nuvemErro = false;
+    arranque.ganhou = 'local (nuvem regravada)';
+    // Uma ação feita durante a regravação ficou por enviar: segue agora, pelo caminho normal.
+    if (arranque.adiada) { arranque.adiada = false; nuvemGuardarEstadoComAtraso(state); }
+  });
+}
+
 function nuvemAgendarReleitura() {
   if (_nuvemTimerReleitura || _nuvemReleiturasFeitas >= NUVEM_RELEITURAS_ERRO_MS.length) return;
   const espera = NUVEM_RELEITURAS_ERRO_MS[_nuvemReleiturasFeitas++];
@@ -679,10 +729,13 @@ function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio) {
   if (estatus === 'erro') {
     // Erro NÃO é "nuvem vazia": não grava nada, não troca o estado, não liberta
     // o envio. O jogo segue com o local (já gravado no aparelho) e tenta ler outra vez.
+    // Só depois de esgotadas as releituras (todas em erro) é que a nuvem pode ser
+    // regravada a partir do aparelho (nuvemRegravarAposErros()).
     arranque.nuvemErro = true;
     arranque.ganhou = 'erro (fica o local)';
     nuvemDiagRegistar('erro', estatus);
     nuvemAgendarReleitura();
+    nuvemRegravarAposErros();
     return;
   }
 
