@@ -441,3 +441,7 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 # Pequenos erros certos nos dados
 
 `node scripts/verificar-dados-pequenos-erros.js` — nenhum texto em inglês de `dados/*.js` e `js/*.js` usa «sierra» (a Serra da Arrábida diz-se «mountains» / «mountain range»; o espanhol continua com «sierra»); os textos do nível 11 que o tinham têm o texto novo; os 9 pacotes que já estão na master (`moscatel_*` e `mestre_20261206`) têm `"estado": "feita"`; e prova que a regra apanha o texto antigo.
+
+# Publicação do site (F12)
+
+`node scripts/verificar-publicacao.js` — lê `.github/workflows/static.yml` (as variáveis `PUBLICAR_FICHEIROS`, `PUBLICAR_PASTAS` e `PUBLICAR_DADOS`, a mesma lista que o passo de cópia usa) e confere: publica na master com `actions/upload-pages-artifact` + `actions/deploy-pages` a partir de uma pasta de saída; a lista é só index.html, privacidade.html, CNAME, .nojekyll, Yoshi_Cat.jpg, assets/, js/ e dados/*.js; cada caminho que o index.html, o privacidade.html, os js/ e os dados/*.js pedem (scripts, imagens, sons, fontes, .json...) fica dentro dessa lista e existe; nada de scripts/, mestre/, revisao/, bot/, imagens_JOGO_TELEGRAM/, .github/ ou README entra; e prova que a regra apanha um caminho de fora e um ficheiro em falta.

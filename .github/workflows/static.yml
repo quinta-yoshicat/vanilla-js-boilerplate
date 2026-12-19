@@ -1,43 +1,75 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# Publica o site do jogo (yoshicat.app) no GitHub Pages em cada push na master (e à mão, no separador Actions).
+# Publica SÓ o que o jogo precisa: copia esses ficheiros para uma pasta de saída e publica essa pasta.
+# Fica de fora tudo o resto: scripts/, mestre/, revisao/, bot/, imagens_JOGO_TELEGRAM/, .github/, README, dados/pacotes/...
+# A lista está nas variáveis PUBLICAR_* abaixo; o scripts/verificar-publicacao.js lê-a daqui e falha se o jogo pedir
+# algum ficheiro de fora dela.
+# Precisa de Settings > Pages > Build and deployment > Source = «GitHub Actions».
+name: Publicar o site (Pages)
 
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: ["master"]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Só lê o código e publica no Pages.
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Uma publicação de cada vez; uma que já começou vai até ao fim.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
+  publicar:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      # O que se publica (só isto). Pastas inteiras em PUBLICAR_PASTAS; em dados/ só os .js (os pacotes, .json e .md não).
+      PUBLICAR_FICHEIROS: "index.html privacidade.html CNAME .nojekyll Yoshi_Cat.jpg"
+      PUBLICAR_PASTAS: "assets js"
+      PUBLICAR_DADOS: "dados/*.js"
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+
+      - name: Copiar só o que o jogo precisa
+        shell: bash
+        env:
+          # A pasta de saída (o runner só existe ao nível do passo).
+          SAIDA: ${{ runner.temp }}/site
+        run: |
+          set -euo pipefail
+          rm -rf "$SAIDA"
+          mkdir -p "$SAIDA/dados"
+          for f in $PUBLICAR_FICHEIROS; do
+            cp -- "$f" "$SAIDA/"
+          done
+          for p in $PUBLICAR_PASTAS; do
+            cp -R -- "$p" "$SAIDA/"
+          done
+          # Sem aspas de propósito: o * de dados/*.js expande aqui.
+          for f in $PUBLICAR_DADOS; do
+            cp -- "$f" "$SAIDA/dados/"
+          done
+          echo "Publicado:"
+          (cd "$SAIDA" && find . -maxdepth 2 -not -path './assets/*' | sort)
+          echo "Total de ficheiros: $(find "$SAIDA" -type f | wc -l)"
+
+      - name: Enviar a pasta de saída
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
+          path: ${{ runner.temp }}/site
+
+      - name: Publicar no GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
