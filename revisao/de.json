@@ -8452,8 +8452,8 @@
     {
       "grupo": "histórias",
       "id": "dados/historias.js › nível 20 › fala 3 › texto",
-      "pt": "Aos 16 anos saiu daqui para estudar em Lisboa, e a vida levou-o até Macau.",
-      "texto": "Mit 16 Jahren verließ er den Ort, um in Lissabon zu studieren, und das Leben führte ihn bis nach Macau."
+      "pt": "Aos 16 anos assentou praça no regimento de Setúbal; em 1783 foi para Lisboa, e a vida levou-o até à Índia e a Macau.",
+      "texto": "Mit 16 Jahren trat er in das Infanterieregiment von Setúbal ein; 1783 ging er nach Lissabon, und das Leben führte ihn bis nach Indien und Macau."
     },
     {
       "grupo": "histórias",
@@ -10324,8 +10324,8 @@
     {
       "grupo": "Enciclopédia",
       "id": "dados/enciclopedia.js › bocage_poeta › texto",
-      "pt": "Manuel Maria Barbosa du Bocage nasceu em Setúbal em 1765. Saiu de casa aos 16 anos para estudar em Lisboa e tornou-se um dos grandes sonetistas da língua portuguesa. Morreu em Lisboa em 1805.",
-      "texto": "Manuel Maria Barbosa du Bocage wurde 1765 in Setúbal geboren. Mit 16 Jahren verließ er sein Zuhause, um in Lissabon zu studieren, und wurde einer der großen Sonettdichter der portugiesischen Sprache. Er starb 1805 in Lissabon."
+      "pt": "Manuel Maria Barbosa du Bocage nasceu em Setúbal em 1765. Aos 16 anos assentou praça no Regimento de Infantaria de Setúbal e, em 1783, foi para Lisboa, para a Academia Real da Marinha. Viveu na Índia e em Macau e tornou-se um dos grandes sonetistas da língua portuguesa. Morreu em Lisboa em 1805.",
+      "texto": "Manuel Maria Barbosa du Bocage wurde 1765 in Setúbal geboren. Mit 16 Jahren trat er in das Infanterieregiment von Setúbal ein, und 1783 ging er nach Lissabon an die Königliche Marineakademie. Er lebte in Indien und Macau und wurde einer der großen Sonettdichter der portugiesischen Sprache. Er starb 1805 in Lissabon."
     },
     {
       "grupo": "Enciclopédia",

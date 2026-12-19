@@ -30,9 +30,9 @@ correr({
       es: 'Se llamaba Manuel Maria Barbosa du Bocage y nació en Setúbal el 15 de septiembre de 1765. Todavía hoy es fiesta en la ciudad.'
     },
     {
-      pt: 'Aos 16 anos saiu daqui para estudar em Lisboa, e a vida levou-o até Macau.',
-      en: 'At 16 he left here to study in Lisbon, and life took him as far as Macau.',
-      es: 'A los 16 años salió de aquí para estudiar en Lisboa, y la vida lo llevó hasta Macao.'
+      pt: 'Aos 16 anos assentou praça no regimento de Setúbal; em 1783 foi para Lisboa, e a vida levou-o até à Índia e a Macau.',
+      en: 'At 16 he joined the infantry regiment of Setúbal; in 1783 he went to Lisbon, and life took him as far as India and Macau.',
+      es: 'A los 16 años se alistó en el regimiento de infantería de Setúbal; en 1783 se fue a Lisboa, y la vida lo llevó hasta la India y Macao.'
     },
     {
       pt: 'A Quinta fica cá, Chizo, mas o caminho sai de Setúbal. Vamos ver até onde vai?',
@@ -45,9 +45,9 @@ correr({
     bocage_poeta: {
       titulo: { pt: 'Bocage, o poeta de Setúbal', en: 'Bocage, the Poet of Setúbal', es: 'Bocage, el poeta de Setúbal' },
       texto: {
-        pt: 'Manuel Maria Barbosa du Bocage nasceu em Setúbal em 1765. Saiu de casa aos 16 anos para estudar em Lisboa e tornou-se um dos grandes sonetistas da língua portuguesa. Morreu em Lisboa em 1805.',
-        en: 'Manuel Maria Barbosa du Bocage was born in Setúbal in 1765. He left home at 16 to study in Lisbon and became one of the great sonnet writers of the Portuguese language. He died in Lisbon in 1805.',
-        es: 'Manuel Maria Barbosa du Bocage nació en Setúbal en 1765. Salió de casa a los 16 años para estudiar en Lisboa y se convirtió en uno de los grandes sonetistas de la lengua portuguesa. Murió en Lisboa en 1805.'
+        pt: 'Manuel Maria Barbosa du Bocage nasceu em Setúbal em 1765. Aos 16 anos assentou praça no Regimento de Infantaria de Setúbal e, em 1783, foi para Lisboa, para a Academia Real da Marinha. Viveu na Índia e em Macau e tornou-se um dos grandes sonetistas da língua portuguesa. Morreu em Lisboa em 1805.',
+        en: 'Manuel Maria Barbosa du Bocage was born in Setúbal in 1765. At 16 he enlisted in the Setúbal Infantry Regiment and, in 1783, went to Lisbon to the Royal Naval Academy. He lived in India and Macau and became one of the great sonnet writers of the Portuguese language. He died in Lisbon in 1805.',
+        es: 'Manuel Maria Barbosa du Bocage nació en Setúbal en 1765. A los 16 años se alistó en el Regimiento de Infantería de Setúbal y, en 1783, se fue a Lisboa, a la Academia Real de Marina. Vivió en la India y en Macao y se convirtió en uno de los grandes sonetistas de la lengua portuguesa. Murió en Lisboa en 1805.'
       }
     },
     bocage_casa: {
