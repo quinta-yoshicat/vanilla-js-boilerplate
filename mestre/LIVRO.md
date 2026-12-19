@@ -1,4 +1,4 @@
-LIVRO DE REGRAS DO MESTRE DA QUINTA
+LIVRO DE REGRAS DO PROGRAMA DE CONTEÚDO
 
 Este ficheiro é lido antes de cada pedido. Quem escreve a partir dele cria conteúdo novo em dados/ para o jogo «YoshiCat e a Quinta do Moscatel». Quem decide e mescla é sempre o Yoshi_Cat.
 
