@@ -32,7 +32,7 @@ on:
         type: string
         default: 'claude-sonnet-5-5'
       limite_centimos:
-        description: 'Limite de custo da sessão, em cêntimos de dólar (300 = 3,00 USD). Vazio = por defeito: 300 na fase A, 800 na fase B (11 línguas)'
+        description: 'Limite de custo da sessão, em cêntimos de dólar (300 = 3,00 USD). Vazio = por defeito: 300 na fase A, 800 na fase B (11 línguas). Máximo 2000 (20,00 USD)'
         type: string
         default: ''
 

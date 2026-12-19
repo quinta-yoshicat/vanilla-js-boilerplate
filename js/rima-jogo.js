@@ -44,10 +44,6 @@ function rimaBotaoEstado() {
   return 'escondido';
 }
 
-function rimaEmCurso() {
-  return !!rimaJogo;
-}
-
 function rimaLingua() {
   return typeof currentLang === 'string' && currentLang ? currentLang : 'pt';
 }

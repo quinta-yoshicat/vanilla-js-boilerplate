@@ -47,10 +47,8 @@
 // ---------------------------------------------------------------------
 
 const DADOS_TIPOS = ['visitas', 'niveis', 'historias', 'capitulos', 'enciclopedia', 'palavras', 'provas', 'objetivos', 'rimas'];
-// pt, en e es são obrigatórias em toda a entrada nova. O francês (fr) é OPCIONAL até estar completo:
-// se a entrada o trouxer aceita-se (texto não vazio), mas nunca se exige; onde falte, cai para o português.
+// pt, en e es são obrigatórias em toda a entrada nova; as outras línguas são opcionais (ver abaixo).
 const DADOS_LINGUAS = ['pt', 'en', 'es'];
-const DADOS_LINGUA_OPCIONAL = 'fr';
 // As línguas opcionais: fr (francês), ptbr (português do Brasil, só o que muda em relação ao de Portugal) de (alemão), it (italiano), uk (ucraniano)
 // ind (indonésio; o código é 'ind' e não 'id', que é o campo de identificação das entradas) e ar (árabe, escrito da direita para a esquerda;
 // os nomes latinos isolam-se ao mostrar, nunca à mão nos dados), ru (russo) e hi (hindi, Devanagari). Se a entrada as trouxer

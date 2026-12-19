@@ -712,7 +712,7 @@ function executarAcaoAdega(acao) {
     // Se esta garrafa fez chegar ao nível 6, ela já conta para a Coleção:
     // guarda-se o tamanho ANTES de entrar (ver carimbarGarrafasAoNivel6, js/niveis.js).
     if (nivelPelaReputacao(state.reputacao) >= 6) carimbarGarrafasAoNivel6(a.historico.length);
-    state.ultimaGarrafaData = new Date().toLocaleDateString(localeAtual());
+    state.ultimaGarrafaData = dataNeutraDeHoje(); // data neutra AAAA-MM-DD; formata-se ao mostrar (dataGarrafaTexto(), js/perfil.js)
     a.historico.push({ data: state.ultimaGarrafaData, estacao: estacaoAtual(), diasDescanso: diasCompletos });
     // Encomenda da visita (js/encomendas.js): se esta garrafa cumpre a ativa, paga UMA vez (grava-se com o resto, mais
     // abaixo). A garrafa não se gasta. Em modo de teste não paga. Só aqui: a jeropiga (js/festas.js) não chama.
