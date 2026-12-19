@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O MESTRE DA QUINTA (versão 2): propõe 1 a 3 entradas novas para dados/ (objetivos, visitas, palavras, Enciclopédia e provas; no máximo
+// O PROGRAMA DE CONTEÚDO (versão 2): propõe 1 a 3 entradas novas para dados/ (objetivos, visitas, palavras, Enciclopédia e provas; no máximo
 // 1 da Enciclopédia), valida-as com os
 // validadores do próprio jogo e escreve as boas no fim dos ficheiros certos. Quem decide e mescla é sempre o Yoshi_Cat
 // (as regras estão em mestre/LIVRO.md). Só Node, sem dependências novas.
@@ -752,7 +752,7 @@ async function principal(argv, env) {
   const tema = limparTema(a.tema);
   const say = function (t) { console.log(t); };
 
-  say('O Mestre da Quinta (versão 2: objetivos, visitas, palavras, Enciclopédia e provas)');
+  say('O programa de conteúdo (versão 2: objetivos, visitas, palavras, Enciclopédia e provas)');
   if (ensaio) {
     say(a.ensaio ? 'MODO DE ENSAIO (pedido com --ensaio): não chamo a API e não toco nos ficheiros reais.' : 'MODO DE ENSAIO (não há ANTHROPIC_API_KEY): não chamo a API e não toco nos ficheiros reais.');
   } else {

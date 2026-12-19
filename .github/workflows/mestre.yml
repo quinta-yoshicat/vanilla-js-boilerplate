@@ -1,4 +1,4 @@
-# O Mestre da Quinta (versão 1): propõe 1 a 3 entradas novas (só objetivos, visitas e palavras) em dados/ e abre UMA pull request para o
+# O programa de conteúdo (versão 1): propõe 1 a 3 entradas novas (só objetivos, visitas e palavras) em dados/ e abre UMA pull request para o
 # Yoshi_Cat rever. Só arranca à mão (Actions → Mestre → Run workflow); não tem agendamento. Nunca faz merge.
 # Por defeito corre em ENSAIO: não chama a API da Anthropic, não escreve nos ficheiros reais e não abre PR (diz no resumo da corrida o que faria).
 # A PR é aberta com o github.token, que não dispara a CI sozinha: no fim, este workflow dispara o «Testes» (testes e festas) no ramo da PR.

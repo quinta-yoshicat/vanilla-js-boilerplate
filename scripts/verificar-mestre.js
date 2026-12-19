@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// O MESTRE DA QUINTA (mestre/mestre.js e .github/workflows/mestre.yml), versão 2 (objetivos, visitas, palavras, Enciclopédia e provas). Não chama a rede a sério: a API da Anthropic nunca é
+// O PROGRAMA DE CONTEÚDO (mestre/mestre.js e .github/workflows/mestre.yml), versão 2 (objetivos, visitas, palavras, Enciclopédia e provas). Não chama a rede a sério: a API da Anthropic nunca é
 // chamada (o fetch é trocado por um falso que só regista os endereços e falha), e nenhum ficheiro real é escrito (as provas de escrita
 // correm numa cópia temporária do projeto).
 //
