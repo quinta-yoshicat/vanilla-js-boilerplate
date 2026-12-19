@@ -15,7 +15,43 @@
 // Ligação ao Telegram — criada aqui (o primeiro ficheiro a carregar)
 // para que js/nuvem.js a possa usar já. tg.ready()/tg.expand() continuam
 // a ser chamados em js/main.js, como antes.
-const tg = window.Telegram.WebApp;
+// Se o script do Telegram não carregar (sem rede, bloqueado, aberto fora do
+// Telegram sem ele), ou se existir window.Telegram sem WebApp, usa-se um
+// objeto de reserva com tudo o que o jogo chama, que não faz nada e nunca
+// rebenta: o jogo abre na mesma, só com o localStorage. Não tem CloudStorage
+// nem initDataUnsafe.user, por isso a nuvem fica «sem nuvem» (nuvemStorage()
+// em js/nuvem.js) e a chave do save é a de sempre (chaveDoSaveLocal() abaixo).
+function tgDeReserva() {
+  const nada = function () {};
+  return {
+    initData: '',
+    initDataUnsafe: {},
+    platform: 'unknown',
+    version: '0',
+    colorScheme: 'light',
+    themeParams: {},
+    isVersionAtLeast: function () { return false; },
+    ready: nada,
+    expand: nada,
+    close: nada,
+    disableVerticalSwipes: nada,
+    openTelegramLink: nada,
+    showAlert: function (mensagem, callback) {
+      try { window.alert(String(mensagem)); } catch (e) { /* sem alert: não mostra nada */ }
+      if (typeof callback === 'function') callback();
+    },
+    showConfirm: function (mensagem, callback) {
+      let resposta = false;
+      try { resposta = !!window.confirm(String(mensagem)); } catch (e) { resposta = false; }
+      if (typeof callback === 'function') callback(resposta);
+    },
+    onEvent: nada,
+    offEvent: nada,
+    HapticFeedback: { impactOccurred: nada, notificationOccurred: nada, selectionChanged: nada },
+    BackButton: { isVisible: false, show: nada, hide: nada, onClick: nada, offClick: nada }
+  };
+}
+const tg = (window.Telegram && window.Telegram.WebApp) || tgDeReserva();
 
 // Chave do save local. No Telegram, o localStorage é do telemóvel e não da conta:
 // duas contas no mesmo aparelho partilhavam o mesmo save (e a conta nova copiava-o
