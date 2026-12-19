@@ -53,6 +53,23 @@ function tgDeReserva() {
 }
 const tg = (window.Telegram && window.Telegram.WebApp) || tgDeReserva();
 
+// Parâmetros de TESTE no endereço (?dias=, ?festa=, ?tempo=, ?visita=, ?estacao=, ?nuvem=, ...): só valem a correr em
+// localhost / 127.0.0.1 (o servidor de testes). No site real (yoshicat.app) são ignorados: quem lá abrir um endereço
+// com eles joga como se não estivessem lá. Nos testes em Node (vm) o "location" falso não tem hostname (um browser tem
+// sempre um texto, mesmo vazio): conta como ambiente de teste.
+function enderecoDeTeste() {
+  try {
+    const h = location.hostname;
+    if (typeof h !== 'string') return true;
+    return h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1';
+  } catch (e) { return false; }
+}
+
+// Os parâmetros de teste do endereço (URLSearchParams), ou nenhum fora de localhost (ver enderecoDeTeste()).
+function parametrosDeTeste() {
+  try { return new URLSearchParams(enderecoDeTeste() ? location.search : ''); } catch (e) { return new URLSearchParams(''); }
+}
+
 // Chave do save local. No Telegram, o localStorage é do telemóvel e não da conta:
 // duas contas no mesmo aparelho partilhavam o mesmo save (e a conta nova copiava-o
 // para a nuvem dela). Por isso, quando há o id do utilizador do Telegram (inteiro

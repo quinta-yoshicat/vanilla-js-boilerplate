@@ -412,6 +412,10 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 
 `node scripts/verificar-agentes-e11.js` — `mestre/agente-ler.mjs` e `mestre/agente-propor.mjs`: o `limite_centimos` tem máximo de 2000 cêntimos (20,00 USD) e os dois programas param logo com 2001 ou 60000 (corridos só até à validação, sem chaves nem rede); o `user.interrupt` é enviado sempre, no `finally` do stream; no `agente-propor`, só um 404 quer dizer que o ramo `agente/nivel-N` não existe (401, 403, 5xx ou erro de rede param a corrida) e a mensagem do ramo já existente diz o que fazer. Prova que a versão antiga de cada regra falha.
 
+# A CI dos testes
+
+`node scripts/verificar-testes-yml.js` — lê `.github/workflows/testes.yml` e `agente-ler.yml` e confere: corre em pull request, à mão, em push na master e uma vez por semana; o job das festas corre com qualquer mudança em `js/` ou `dados/` (e sempre na semanal); cada teste tem um limite de tempo (`TEMPO_POR_TESTE`); os checkouts não guardam credenciais (`persist-credentials: false`); e o `verificar-escutar-porta.js` usa a cópia guardada de `js/proteger.js` de b2ea33f (`scripts/copias/proteger-b2ea33f.js.txt`, conferida pelo id do blob do git), sem depender do histórico. Prova que a versão antiga de cada regra falha.
+
 # Testes da B4, B5 e C6
 
 `node scripts/verificar-sem-telegram.js` — sem o script do Telegram (sem rede, bloqueado, ou num browser normal) o jogo não fica em branco: carrega todos os scripts pela ordem do `index.html` num DOM falso e prova que, sem `window.Telegram` ou sem `WebApp`, o `tg` de reserva (`tgDeReserva()` em `js/state.js`) responde a tudo sem rebentar e a chave do save é a de sempre; com um Telegram falso com `user.id` usa esse e a chave da conta.
