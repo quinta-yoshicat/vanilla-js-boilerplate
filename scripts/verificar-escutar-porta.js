@@ -60,7 +60,7 @@ function abrir(src, opcoes) {
   const sb = {
     console: { log() {}, warn() {}, error() {} },
     URLSearchParams: URLSearchParams,
-    location: { search: o.search },
+    location: { search: o.search }, parametrosDeTeste: function () { return new URLSearchParams(o.search); },
     document: {
       getElementById: function () { return { set innerHTML(v) { reg.html = v; reg.botoes = (v.match(/escutar-botao/g) || []).map(function () { return { disabled: false }; }); }, get innerHTML() { return reg.html; } }; },
       querySelectorAll: function () { return reg.botoes; }

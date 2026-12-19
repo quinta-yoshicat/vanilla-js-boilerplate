@@ -32,7 +32,7 @@ const FASE_REAL_DO_MES = [
 const MES_DA_ESTACAO_FORCADA = { inverno: 11, primavera: 2, verao: 5, outono: 8 };
 
 function mesForcadoNoEndereco() {
-  const estacao = parametrosDeTeste().get('estacao');
+  const estacao = (typeof parametrosDeTeste === 'function' ? parametrosDeTeste() : new URLSearchParams('')).get('estacao');
   return MES_DA_ESTACAO_FORCADA.hasOwnProperty(estacao) ? MES_DA_ESTACAO_FORCADA[estacao] : null;
 }
 
