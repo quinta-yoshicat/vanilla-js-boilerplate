@@ -17,7 +17,7 @@ on:
         type: string
         default: 'claude-sonnet-5-5'
       limite_centimos:
-        description: 'Limite de custo da sessão, em cêntimos de dólar (600 = 6,00 USD)'
+        description: 'Limite de custo da sessão, em cêntimos de dólar (600 = 6,00 USD; máximo 2000 = 20,00 USD)'
         type: string
         default: '600'
 

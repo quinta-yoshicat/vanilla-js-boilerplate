@@ -49,8 +49,15 @@ function erroCurto(e) {
 }
 
 // ---------- Validação das entradas ----------
+// Limite de custo: número inteiro de cêntimos, de 1 até LIMITE_MAXIMO (2000 cêntimos = 20,00 USD), para um engano no input
+// (ex.: «60000» em vez de «600») não deixar uma corrida gastar centenas de dólares.
+const LIMITE_MAXIMO = 2000;
 if (!/^[1-9][0-9]*$/.test(LIMITE)) {
   falhar(`limite_centimos tem de ser um número inteiro de cêntimos maior que 0 (recebi «${limpar(LIMITE).slice(0, 20)}»).`);
+  process.exit(1);
+}
+if (Number(LIMITE) > LIMITE_MAXIMO) {
+  falhar(`limite_centimos não pode passar de ${LIMITE_MAXIMO} cêntimos (${(LIMITE_MAXIMO / 100).toFixed(2).replace('.', ',')} USD); recebi ${LIMITE}.`);
   process.exit(1);
 }
 if (!/^[A-Za-z0-9._-]+$/.test(MODELO)) {
@@ -225,8 +232,8 @@ try {
     }
   } finally {
     clearTimeout(relogio);
-  }
-  if (esgotou) {
+    // Interromper SEMPRE (tempo esgotado, erro no stream, fim normal ou exceção): uma sessão que ficasse a correr
+    // continuava a gastar até ao limite de custo. Numa sessão já parada não faz nada.
     try {
       await client.beta.sessions.events.send(sessao.id, { events: [{ type: 'user.interrupt' }] });
     } catch {

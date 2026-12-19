@@ -522,12 +522,14 @@ const dadosLocais = function (rep, em, extra) { return { yoshicat_quinta_state_v
     j.tocar(); j.ev('state.gotas = 7; saveState(state);'); j.avancar(1000);
     ok(lida(j).estado.gotas === 7, '(10c) a ação seguinte devia seguir para a nuvem');
 
-    // Jogo a meio de uma ação (ecrã que não é seguro): espera, e regrava quando ficar seguro.
+    // Jogo a meio de uma ação (ecrã que não é seguro) na hora da 3.ª releitura: a releitura e a regravação esperam
+    // (ver (11c)), e tudo corre quando o jogo fica seguro.
     const n2 = estragada();
     const j2 = abrir(dadosLocais(50, 1000), { t: 9000 }, n2, true);
+    ateDuasReleituras(j2);
     j2.ev("document.querySelector = function () { return { id: 'screen-vinha' }; };");
-    ateDuasReleituras(j2); j2.avancar(300000); j2.avancar(30000);
-    ok(n2.escritas === 0, '(10c) com o jogo a meio de uma ação não devia regravar');
+    j2.avancar(300000); j2.avancar(30000);
+    ok(n2.leituras === 3 && n2.escritas === 0, '(10c) com o jogo a meio de uma ação não devia reler nem regravar (' + n2.leituras + ' leituras)');
     j2.ev('document.querySelector = function () { return null; };');
     j2.avancar(15000);
     ok(n2.escritas > 0 && lida(j2).estatus === 'ok', '(10c) devia regravar quando o jogo ficou seguro');
@@ -572,6 +574,31 @@ const dadosLocais = function (rep, em, extra) { return { yoshicat_quinta_state_v
       ok(j.ev('arranque.respondeu') === false, '(10d) ' + c[0] + ': não devia libertar o envio');
     });
   }
+}
+
+// (11c) As releituras do arranque (em erro e a confirmação do vazio) só trocam o estado com o jogo seguro
+// (nuvemRelerPodeAplicar()): com o jogo a meio de uma ação esperam, e correm logo que o jogo fica seguro.
+{
+  const n = nuvemFalsa({}); guardarNaNuvem(n, { reputacao: 80, ultimaGravacaoEm: 5000 }, 5000);
+  n.modo = 'erro';
+  const j = abrir(dadosLocais(50, 1000), { t: 9000 }, n, true);
+  j.ev("document.querySelector = function () { return { id: 'screen-vinha' }; };");
+  n.modo = 'ok';
+  j.avancar(15500); j.avancar(60000);
+  ok(n.leituras === 1 && j.ev('state.reputacao') === 50, '(11c) com o jogo a meio de uma ação a releitura em erro devia esperar (' + n.leituras + ' leituras)');
+  j.ev('document.querySelector = function () { return null; };');
+  j.avancar(15000);
+  ok(n.leituras === 2 && j.ev('state.reputacao') === 80 && j.ev('arranque.ganhou') === 'nuvem', '(11c) com o jogo seguro a releitura devia correr e aplicar-se: ' + j.ev('arranque.ganhou'));
+
+  // Confirmação do vazio: com o jogo a meio de uma ação não relê; relê quando fica seguro.
+  const nv = nuvemFalsa({});
+  const jv = abrir(dadosLocais(50, 1000), { t: 9000 }, nv, true);
+  jv.ev("document.querySelector = function () { return { id: 'screen-vinha' }; };");
+  jv.avancar(30000);
+  ok(nv.leituras === 1 && nv.escritas === 0 && jv.ev('arranque.respondeu') === false, '(11c) a confirmação do vazio devia esperar pelo jogo seguro (' + nv.leituras + ' leituras)');
+  jv.ev('document.querySelector = function () { return null; };');
+  jv.avancar(15000);
+  ok(nv.leituras >= 2 && nv.escritas > 0 && jv.ev('arranque.respondeu') === true, '(11c) com o jogo seguro devia confirmar o vazio e copiar o local (' + nv.leituras + ' leituras, ' + jv.ev('arranque.ganhou') + ')');
 }
 
 console.log(falhas === 0 ? 'OK' : falhas + ' FALHA(S)');
