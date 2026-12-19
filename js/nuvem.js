@@ -34,6 +34,10 @@
 
 const NUVEM_CHAVE_META = 'yc_state_meta';
 const NUVEM_CHAVE_PREFIXO_PARTE = 'yc_state_parte_';
+// Marca deixada pelo «Apagar» (perfilApagarTudo, js/definicoes.js): a hora (ms) a que o progresso desta conta foi
+// apagado. Um aparelho com um save MAIS ANTIGO do que isto não o devolve à nuvem (ver nuvemSaveAntesDoApagar()).
+// Não começa por 'yc_state_', para não ser apagada pelo próprio «Apagar».
+const NUVEM_CHAVE_APAGADO = 'yc_apagado_em';
 const NUVEM_TAMANHO_PARTE = 3000; // margem de segurança abaixo do limite de 4096 do CloudStorage
 const NUVEM_MAX_PARTES = 60;      // até 180 000 caracteres de progresso (60 × 3000); o CloudStorage aguenta 1024 chaves por utilizador
 const NUVEM_ATRASO_GRAVACAO_MS = 800; // agrupa gravações seguidas (ex: vários toques rápidos) numa só
@@ -298,31 +302,40 @@ function nuvemLerEstado(callback) {
 
   storage.getItem(NUVEM_CHAVE_META, function (erro, metaTexto) {
     if (erro) { callback(null, 'erro'); return; }
-    if (metaTexto === '' || metaTexto === null || metaTexto === undefined) { if (nuvemDiag.partesMeta === null) nuvemDiag.partesMeta = 0; callback(null, 'vazio'); return; }
-    if (typeof metaTexto !== 'string') { callback(null, 'erro'); return; }
-
-    let meta;
-    try { meta = JSON.parse(metaTexto); } catch (e) { callback(null, 'erro'); return; }
-    if (!meta || !Number.isInteger(meta.partes) || meta.partes < 1 || meta.partes > NUVEM_MAX_PARTES) { callback(null, 'erro'); return; }
-    if (nuvemDiag.partesMeta === null) nuvemDiag.partesMeta = meta.partes;
-
-    const chaves = [];
-    for (let i = 0; i < meta.partes; i++) chaves.push(NUVEM_CHAVE_PREFIXO_PARTE + i);
-
-    storage.getItems(chaves, function (erroPartes, valores) {
-      if (erroPartes || !valores) { callback(null, 'erro'); return; }
-      try {
-        const partes = chaves.map(function (c) { return valores[c]; });
-        // Uma parte em falta ou vazia nunca é válida (cada parte tem pelo menos 1 carácter).
-        if (partes.some(function (x) { return typeof x !== 'string' || x === ''; })) { callback(null, 'erro'); return; }
-        const estado = JSON.parse(partes.join(''));
-        if (!estado || typeof estado !== 'object' || Array.isArray(estado)) { callback(null, 'erro'); return; }
-        estado.ultimaGravacaoEm = meta.atualizadoEm;
-        callback(estado, 'ok');
-      } catch (e) {
-        callback(null, 'erro');
-      }
+    // A marca do «Apagar» (3.º argumento do callback: { apagadoEm }); sem ela, 0.
+    storage.getItem(NUVEM_CHAVE_APAGADO, function (erroMarca, marcaTexto) {
+      if (erroMarca) { callback(null, 'erro'); return; }
+      const marca = Number(marcaTexto);
+      nuvemLerEstadoComMarca(storage, metaTexto, { apagadoEm: Number.isFinite(marca) && marca > 0 ? marca : 0 }, callback);
     });
+  });
+}
+
+function nuvemLerEstadoComMarca(storage, metaTexto, info, callback) {
+  if (metaTexto === '' || metaTexto === null || metaTexto === undefined) { if (nuvemDiag.partesMeta === null) nuvemDiag.partesMeta = 0; callback(null, 'vazio', info); return; }
+  if (typeof metaTexto !== 'string') { callback(null, 'erro'); return; }
+
+  let meta;
+  try { meta = JSON.parse(metaTexto); } catch (e) { callback(null, 'erro'); return; }
+  if (!meta || !Number.isInteger(meta.partes) || meta.partes < 1 || meta.partes > NUVEM_MAX_PARTES) { callback(null, 'erro'); return; }
+  if (nuvemDiag.partesMeta === null) nuvemDiag.partesMeta = meta.partes;
+
+  const chaves = [];
+  for (let i = 0; i < meta.partes; i++) chaves.push(NUVEM_CHAVE_PREFIXO_PARTE + i);
+
+  storage.getItems(chaves, function (erroPartes, valores) {
+    if (erroPartes || !valores) { callback(null, 'erro'); return; }
+    try {
+      const partes = chaves.map(function (c) { return valores[c]; });
+      // Uma parte em falta ou vazia nunca é válida (cada parte tem pelo menos 1 carácter).
+      if (partes.some(function (x) { return typeof x !== 'string' || x === ''; })) { callback(null, 'erro'); return; }
+      const estado = JSON.parse(partes.join(''));
+      if (!estado || typeof estado !== 'object' || Array.isArray(estado)) { callback(null, 'erro'); return; }
+      estado.ultimaGravacaoEm = meta.atualizadoEm;
+      callback(estado, 'ok', info);
+    } catch (e) {
+      callback(null, 'erro');
+    }
   });
 }
 
@@ -659,12 +672,12 @@ function nuvemLerParaSincronizar(confirmandoVazio) {
     nuvemTratarLeitura(null, 'erro', confirmandoVazio);
   }, NUVEM_ESPERA_LEITURA_MS);
 
-  nuvemLerEstado(function (estadoNuvem, estatus) {
+  nuvemLerEstado(function (estadoNuvem, estatus, info) {
     if (respondida) return;
     respondida = true;
     clearTimeout(limite);
     _nuvemALer = false;
-    nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio);
+    nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio, info);
   });
 }
 
@@ -689,7 +702,7 @@ function nuvemTemProgressoNoAparelho() {
 let _nuvemRegravando = false;
 let _nuvemTimerRegravar = null;
 function nuvemRegravarAposErros() {
-  if (apagando || arranque.respondeu || arranque.nuvemEstatus !== 'erro' || _nuvemALer || _nuvemRegravando || _nuvemTimerRegravar) return;
+  if (apagando || arranque.respondeu || arranque.nuvemEstatus !== 'erro' || _nuvemALer || _nuvemTimerLerSeguro || _nuvemRegravando || _nuvemTimerRegravar) return;
   if (_nuvemTimerReleitura || _nuvemReleiturasFeitas < NUVEM_RELEITURAS_ERRO_MS.length) return; // ainda há releituras por fazer
   if (!nuvemTemProgressoNoAparelho()) return; // nada no aparelho: não grava nada
   if (!nuvemRelerPodeAplicar()) {
@@ -718,12 +731,27 @@ function nuvemAgendarReleitura() {
   const espera = NUVEM_RELEITURAS_ERRO_MS[_nuvemReleiturasFeitas++];
   _nuvemTimerReleitura = setTimeout(function () {
     _nuvemTimerReleitura = null;
-    nuvemLerParaSincronizar(false);
+    nuvemLerParaSincronizarQuandoSeguro(false);
   }, espera);
 }
 
-function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio) {
+// As leituras do arranque DEPOIS da primeira (releituras depois de um erro, a confirmação do vazio e a leitura ao
+// voltar a ficar visível) podem trocar o estado do jogo: só correm com o jogo seguro (nuvemRelerPodeAplicar(): sem
+// gravação por enviar e num ecrã sem ação a meio). Senão esperam NUVEM_REGRAVAR_ESPERA_MS e tentam outra vez.
+let _nuvemTimerLerSeguro = null;
+function nuvemLerParaSincronizarQuandoSeguro(confirmandoVazio) {
+  if (apagando || arranque.respondeu) return;
+  if (_nuvemTimerLerSeguro) { clearTimeout(_nuvemTimerLerSeguro); _nuvemTimerLerSeguro = null; }
+  if (nuvemRelerPodeAplicar()) { nuvemLerParaSincronizar(confirmandoVazio); return; }
+  _nuvemTimerLerSeguro = setTimeout(function () {
+    _nuvemTimerLerSeguro = null;
+    nuvemLerParaSincronizarQuandoSeguro(confirmandoVazio);
+  }, NUVEM_REGRAVAR_ESPERA_MS);
+}
+
+function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio, info) {
   if (apagando) return; // a apagar o progresso: não repor nada
+  const apagadoEm = (info && info.apagadoEm) || 0;
   arranque.nuvemEstatus = estatus;
 
   if (estatus === 'erro') {
@@ -742,7 +770,8 @@ function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio) {
   arranque.nuvemErro = false;
 
   if (estatus === 'vazio') {
-    const temProgresso = !!state.ultimaGravacaoEm || (typeof temProgressoExistente === 'function' && temProgressoExistente());
+    const temProgresso = !!state.ultimaGravacaoEm || (typeof temProgressoExistente === 'function' && temProgressoExistente()) ||
+      (typeof saveAntigoCandidato !== 'undefined' && !!saveAntigoCandidato);
     if (!temProgresso) { // conta nova: nada a copiar, sem esperas
       nuvemDiagRegistar('novo', estatus, 0);
       arranque.respondeu = true;
@@ -756,19 +785,44 @@ function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio) {
       arranque.nuvemEstatus = 'vazio (a confirmar)';
       arranque.ganhou = 'a confirmar vazio';
       nuvemDiagRegistar(nuvemDiagOrigemDeVazio(), estatus, 0);
-      setTimeout(function () { nuvemLerParaSincronizar(true); }, NUVEM_CONFIRMAR_VAZIO_MS);
+      setTimeout(function () { nuvemLerParaSincronizarQuandoSeguro(true); }, NUVEM_CONFIRMAR_VAZIO_MS);
+      return;
+    }
+    arranque.respondeu = true;
+    arranque.adiada = false;
+    // Save antigo (sem id de conta) desta conta: adota-o e copia-o para a nuvem (ver adotarSaveAntigo(), js/state.js).
+    if (!temProgressoExistente() && typeof adotarSaveAntigo === 'function' && adotarSaveAntigo(apagadoEm)) {
+      arranque.ganhou = 'save antigo';
+      nuvemDiagRegistar('local', estatus, 0);
+      nuvemDepoisDeTrocarEstado();
+      nuvemGuardarEstado(state);
+      return;
+    }
+    // O save deste aparelho é de antes de o progresso ter sido apagado noutro aparelho: não volta à nuvem.
+    if (temProgressoExistente() && nuvemSaveAntesDoApagar(apagadoEm, arranque.localEm)) {
+      arranque.ganhou = 'apagado noutro aparelho';
+      nuvemDiagRegistar('novo', estatus, 0);
+      nuvemDescartarSaveApagado();
       return;
     }
     nuvemDiagRegistar(nuvemDiagOrigemDeVazio(), estatus, 0);
-    arranque.respondeu = true;
     arranque.ganhou = 'sem nuvem';
-    arranque.adiada = false;
     nuvemGuardarEstado(state); // vazio confirmado: copia o local para a nuvem
     return;
   }
 
   // estatus === 'ok'
   arranque.respondeu = true;
+
+  // O save deste aparelho é de antes de o progresso ter sido apagado noutro aparelho: a nuvem (o que se jogou
+  // depois de apagar) fica tal como está, sem lhe juntar nada do save antigo.
+  if (nuvemSaveAntesDoApagar(apagadoEm, arranque.localEm)) {
+    arranque.ganhou = 'nuvem (local apagado noutro aparelho)';
+    nuvemDiagRegistar('nuvem', estatus, estadoNuvem.ultimaGravacaoEm || 0);
+    arranque.adiada = false;
+    nuvemAdotarSemJuntar(estadoNuvem);
+    return;
+  }
 
   // O local conta com o carimbo de ANTES das gravações de arranque, a não ser
   // que o jogador tenha feito uma ação real antes de a nuvem responder: aí o
@@ -841,11 +895,43 @@ function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio) {
   nuvemRefazerQuinta();
 }
 
+// «APAGAR» NOUTRO APARELHO. O «Apagar» deixa na nuvem a marca NUVEM_CHAVE_APAGADO (hora do apagar). Um save
+// local gravado ANTES dessa hora é progresso que o jogador mandou apagar: não volta à nuvem nem se junta ao que
+// lá está. Um save gravado DEPOIS (progresso novo) conta como sempre.
+function nuvemSaveAntesDoApagar(apagadoEm, localEm) {
+  return apagadoEm > 0 && (localEm || 0) < apagadoEm;
+}
+
+// Depois de trocar o estado do jogo: refaz o que depende dele (como quando a nuvem ganha).
+function nuvemDepoisDeTrocarEstado() {
+  if (typeof avaliarJogadorAntigo === 'function') avaliarJogadorAntigo();
+  if (typeof capitulosAvaliarEmSilencio === 'function') capitulosAvaliarEmSilencio();
+  if (typeof garantirObjetivosDoDia === 'function') garantirObjetivosDoDia();
+  nuvemAtualizarEcraAposSync();
+  nuvemRefazerQuinta();
+}
+
+// O save local é de antes do «Apagar» e a nuvem está vazia: o aparelho fica como depois de apagar.
+function nuvemDescartarSaveApagado() {
+  state = defaultState();
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* sem acesso: fica só em memória */ }
+  nuvemDepoisDeTrocarEstado();
+}
+
+// O save local é de antes do «Apagar» e a nuvem tem progresso novo: fica o da nuvem, sem juntar nada do local.
+function nuvemAdotarSemJuntar(estadoNuvem) {
+  state = mergeDeep(defaultState(), estadoNuvem);
+  localGravarSemRebentar(STORAGE_KEY, JSON.stringify(state));
+  nuvemDepoisDeTrocarEstado();
+}
+
 function nuvemSincronizarAoAbrir() {
   if (!nuvemStorage()) { // fora do Telegram (e sem ?nuvem=teste): só localStorage, como já era
     nuvemDiagRegistar('sem nuvem', null);
     arranque.respondeu = true;
     arranque.ganhou = 'sem nuvem';
+    // Sem nuvem (ex.: Telegram antigo) com o save antigo desta conta: adota-o (ver adotarSaveAntigo(), js/state.js).
+    if (!temProgressoExistente() && typeof adotarSaveAntigo === 'function' && adotarSaveAntigo(0)) arranque.ganhou = 'save antigo';
     return;
   }
 
@@ -853,7 +939,7 @@ function nuvemSincronizarAoAbrir() {
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible' || arranque.respondeu || !arranque.nuvemErro) return;
     if (_nuvemTimerReleitura) { clearTimeout(_nuvemTimerReleitura); _nuvemTimerReleitura = null; }
-    nuvemLerParaSincronizar(false);
+    nuvemLerParaSincronizarQuandoSeguro(false);
   });
 
   nuvemLerParaSincronizar(false);
@@ -936,13 +1022,21 @@ function nuvemApagarTudo(callback) {
   const storage = nuvemStorageParaApagar();
   if (!storage) { callback(true); return; }
 
+  // Depois de apagar, deixa a marca com a hora (ver NUVEM_CHAVE_APAGADO): outro aparelho com um save mais antigo
+  // não o devolve à nuvem. Se a marca não ficar gravada, conta como falha (o jogador pode tentar outra vez).
+  function marcar() {
+    nuvemComLimite(function (cb) { storage.setItem(NUVEM_CHAVE_APAGADO, String(Date.now()), cb); }, function (erroMarca) {
+      callback(!erroMarca);
+    });
+  }
   nuvemComLimite(function (cb) { storage.getKeys(cb); }, function (erroChaves, chaves) {
     if (erroChaves || !Array.isArray(chaves)) { callback(false); return; }
     const aApagar = chaves.filter(function (c) { return String(c).indexOf(NUVEM_PREFIXO_APAGAR) === 0; });
-    if (aApagar.length === 0) { callback(true); return; }
+    if (aApagar.length === 0) { marcar(); return; }
 
     nuvemComLimite(function (cb) { storage.removeItems(aApagar, cb); }, function (erroApagar) {
-      callback(!erroApagar);
+      if (erroApagar) { callback(false); return; }
+      marcar();
     });
   });
 }
@@ -1045,19 +1139,30 @@ function nuvemReler() {
     _nuvemUltimaReleitura = Date.now();
   }, NUVEM_ESPERA_LEITURA_MS);
 
-  nuvemLerEstado(function (estadoNuvem, estatus) {
+  nuvemLerEstado(function (estadoNuvem, estatus, info) {
     if (respondida) return;
     respondida = true;
     clearTimeout(limite);
     _nuvemRelerEmCurso = false;
     if (apagando || volta !== _nuvemRelerVoltas || document.visibilityState === 'hidden') return;
+    const apagadoEm = (info && info.apagadoEm) || 0;
+    // Nuvem vazia porque o progresso foi apagado noutro aparelho DEPOIS da última gravação deste: este aparelho
+    // fica também apagado (senão a próxima gravação devolvia o progresso apagado à nuvem).
+    if (estatus === 'vazio' && temProgressoExistente() && nuvemSaveAntesDoApagar(apagadoEm, state.ultimaGravacaoEm)) {
+      if (!nuvemRelerPodeAplicar()) { _nuvemRelerAdiada = true; return; }
+      nuvemDescartarSaveApagado();
+      _nuvemUltimaReleitura = Date.now();
+      _nuvemRelerAdiada = false;
+      return;
+    }
     if (estatus !== 'ok' || !estadoNuvem || typeof estadoNuvem !== 'object') {
       _nuvemUltimaReleitura = Date.now(); // 'erro' ou 'vazio': nada muda, nada se grava; só não repete já
       return;
     }
     if (!nuvemRelerPodeAplicar()) { _nuvemRelerAdiada = true; return; } // gravação por enviar ou ecrã a meio de uma ação
     try {
-      nuvemAplicarReleitura(estadoNuvem);
+      if (nuvemSaveAntesDoApagar(apagadoEm, state.ultimaGravacaoEm)) nuvemAdotarSemJuntar(estadoNuvem);
+      else nuvemAplicarReleitura(estadoNuvem);
     } catch (e) {
       if (typeof console !== 'undefined' && console.warn) console.warn('Nuvem: a releitura falhou.');
     }

@@ -4239,7 +4239,7 @@ function fazerJeropiga(festa) {
   const diaGrande = estaNoDiaGrandeFesta(festa);
   const repGanha = custo.reputacao * (diaGrande ? festa.recompensas.multiplicadorDiaGrande : 1);
   state.reputacao += repGanha;
-  state.ultimaGarrafaData = new Date().toLocaleDateString(localeAtual());
+  state.ultimaGarrafaData = dataNeutraDeHoje(); // data neutra AAAA-MM-DD; formata-se ao mostrar (dataGarrafaTexto(), js/perfil.js)
   state.adega.historico.push({ data: state.ultimaGarrafaData, estacao: estacaoAtual(), diasDescanso: 0, festa: festa.id });
   festaRegistarTarefaHoje(festa.id, 'jeropiga');
   festaSomTarefa(true);

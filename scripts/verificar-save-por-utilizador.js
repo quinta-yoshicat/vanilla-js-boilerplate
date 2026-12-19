@@ -14,6 +14,11 @@
 //  (e) «Apagar o meu progresso» (perfilApagarTudo, js/definicoes.js; antes no Perfil) só toca na chave desta conta e na nuvem desta
 //      conta: nunca na chave de outra conta nem na antiga; sem id apaga a antiga (como antes);
 //  (f) com o jogo completo (scripts/_jogo-vm.js, utilizadorId) o estado guardado é o da chave do utilizador.
+//  (g) o save antigo (chave de sempre, sem id) só passa para uma conta quando é seguro: id de conta, nenhuma outra
+//      conta no aparelho, ainda sem dono, nuvem vazia (ou sem nuvem), e não anterior a um «Apagar»; fica a marca de
+//      dono (uma vez só) e o save antigo nunca se apaga;
+//  (h) «Apagar» deixa na nuvem a marca yc_apagado_em: outro aparelho com o save de antes não o ressuscita (nem o junta
+//      ao progresso novo), e o progresso gravado depois da marca fica.
 //
 // Uso: node scripts/verificar-save-por-utilizador.js
 // Sai com código 0 se estiver tudo OK e 1 se alguma verificação falhar.
@@ -72,6 +77,11 @@ function abrir(opcoes) {
     showMessage: function () {},
     Date: class extends Date { static now() { return relogio.t; } }
   };
+  // comChaves: o localStorage também tem key() e length (como o verdadeiro), para se poder procurar as chaves de outras contas.
+  if (o.comChaves) {
+    sandbox.localStorage.key = function (i) { const ks = Object.keys(o.ls); return i < ks.length ? ks[i] : null; };
+    Object.defineProperty(sandbox.localStorage, 'length', { get: function () { return Object.keys(o.ls).length; } });
+  }
   sandbox.window = sandbox;
   sandbox.window.addEventListener = function () {};
   const webapp = {};
@@ -81,6 +91,8 @@ function abrir(opcoes) {
     webapp.CloudStorage = o.nuvem;
     webapp.isVersionAtLeast = function () { return true; };
   }
+  // semNuvem: Telegram antigo, com o utilizador mas sem CloudStorage.
+  if (o.semNuvem && o.utilizador) webapp.initDataUnsafe = { auth_date: 1, user: o.utilizador };
   sandbox.Telegram = { WebApp: webapp };
   const ctx = vm.createContext(sandbox);
   vm.runInContext(lerJs('state.js'), ctx, { filename: 'js/state.js' });
@@ -254,6 +266,122 @@ function estadoDaNuvem(n) { return n.dados.yc_state_parte_0 ? JSON.parse(n.dados
   ok(B.ev('state.reputacao') === 0, '(f) outro utilizador no mesmo telemóvel começa do zero, mesmo com save antigo');
   const C = abrirJogo({ guardadoComum: comum, dadosDir: null });
   ok(C.ev('state.reputacao') === 1122, '(f) sem utilizador lê a chave de sempre');
+}
+
+// =====================================================================
+// (g) Save antigo (da chave de sempre, sem id de conta) depois da atualização: não se perde nem se mistura
+// =====================================================================
+{
+  // g1. Uma só conta no aparelho, nuvem vazia: o save antigo é dela e é adotado (uma vez), sem o apagar.
+  const ls = {};
+  ls[ANTIGA] = save(300, 5000, { uvas: 120, garrafas: 7 });
+  const antes = ls[ANTIGA];
+  const nuvem = criarNuvemFalsa({});
+  const g = abrir({ ls: ls, utilizador: { id: 41 }, nuvem: nuvem, comChaves: true });
+  g.avancar(60000);
+  ok(g.ev('state.reputacao') === 300 && g.ev('state.garrafas') === 7, '(g1) uma só conta com nuvem vazia recupera o save antigo');
+  ok(ls[chaveDe(41)] && JSON.parse(ls[chaveDe(41)]).reputacao === 300, '(g1) o save antigo passa para a chave desta conta');
+  const naN = estadoDaNuvem(nuvem);
+  ok(naN && naN.reputacao === 300, '(g1) e sobe para a nuvem desta conta');
+  ok(ls[ANTIGA] === antes, '(g1) o save antigo continua igual, byte a byte');
+  ok(ls[ANTIGA + '_dono'] === '41', '(g1) fica a marca de que conta o adotou');
+
+  // g2. Outra conta abre depois no mesmo aparelho: já há marca de dono e uma chave _u, não adota.
+  const n2 = criarNuvemFalsa({});
+  const h = abrir({ ls: ls, utilizador: { id: 42 }, nuvem: n2, comChaves: true });
+  h.avancar(60000);
+  ok(h.ev('state.reputacao') === 0, '(g2) a segunda conta no mesmo aparelho NÃO recebe o save antigo');
+  ok(JSON.stringify(n2.dados).indexOf('300') === -1, '(g2) nada do save antigo chega à nuvem da segunda conta');
+
+  // g3. Já há uma chave de outra conta no aparelho (sem marca de dono): não se sabe de quem é o antigo, não adota.
+  const ls3 = {};
+  ls3[ANTIGA] = save(300, 5000); ls3[chaveDe(7)] = save(10, 1000);
+  const i3 = abrir({ ls: ls3, utilizador: { id: 8 }, nuvem: criarNuvemFalsa({}), comChaves: true });
+  i3.avancar(60000);
+  ok(i3.ev('state.reputacao') === 0, '(g3) com a chave de outra conta no aparelho, não adota o save antigo');
+
+  // g4. A nuvem desta conta tem progresso: ganha a nuvem, o save antigo não se junta.
+  const ls4 = {};
+  ls4[ANTIGA] = save(300, 5000, { garrafas: 7 });
+  const i4 = abrir({ ls: ls4, utilizador: { id: 9 }, nuvem: criarNuvemFalsa(naNuvem(20, 9000)), comChaves: true });
+  i4.avancar(60000);
+  ok(i4.ev('state.reputacao') === 20 && i4.ev('state.garrafas') !== 7, '(g4) com nuvem desta conta, o save antigo não se mistura');
+  ok(!((ANTIGA + '_dono') in ls4), '(g4) e não fica marcado como adotado');
+
+  // g7. A conta que adotou o save antigo apaga o progresso (sem nuvem): o save antigo não volta a ser adotado.
+  const ls7 = {}; ls7[ANTIGA] = save(300, 5000);
+  const i7 = abrir({ ls: ls7, utilizador: { id: 6 }, nuvem: null, semNuvem: true, comChaves: true });
+  i7.avancar(1000);
+  ok(i7.ev('state.reputacao') === 300, '(g7) adota o save antigo');
+  i7.ev('perfilApagarTudo()'); i7.avancar(10000);
+  ok(!(chaveDe(6) in ls7) && (ANTIGA in ls7), '(g7) apagar tira a chave da conta e deixa o save antigo');
+  const i7b = abrir({ ls: ls7, utilizador: { id: 6 }, nuvem: null, semNuvem: true, comChaves: true });
+  i7b.avancar(1000);
+  ok(i7b.ev('state.reputacao') === 0, '(g7) depois de apagar, o save antigo NÃO volta');
+
+  // g5. Fora do Telegram (sem id) continua a usar a chave de sempre, como antes.
+  const ls5 = {}; ls5[ANTIGA] = save(300, 5000);
+  const i5 = abrir({ ls: ls5, nuvem: null, comChaves: true });
+  ok(i5.ev('state.reputacao') === 300, '(g5) sem id continua a ler a chave de sempre');
+
+  // g6. Sem nuvem (Telegram antigo) mas com id e uma só conta: adota também.
+  const ls6 = {}; ls6[ANTIGA] = save(300, 5000);
+  const i6 = abrir({ ls: ls6, utilizador: { id: 5 }, nuvem: null, semNuvem: true, comChaves: true });
+  i6.avancar(1000);
+  ok(i6.ev('state.reputacao') === 300, '(g6) sem nuvem, uma só conta recupera o save antigo');
+}
+
+// =====================================================================
+// (h) «Apagar» num aparelho não é desfeito pelo save mais antigo de outro aparelho
+// =====================================================================
+{
+  // Aparelho A e aparelho B da mesma conta. Os dois têm o progresso (100, gravado em 1000).
+  const relA = { t: 20000000 };
+  const lsA = {}; lsA[chaveDe(3)] = save(100, 1000);
+  const lsB = {}; lsB[chaveDe(3)] = save(100, 1000);
+  const nuvem = criarNuvemFalsa(naNuvem(100, 1000));
+  const a = abrir({ ls: lsA, utilizador: { id: 3 }, nuvem: nuvem, relogio: relA });
+  a.avancar(1000);
+  a.ev('perfilApagarTudo()');
+  a.avancar(10000);
+  const marca = Number(nuvem.dados.yc_apagado_em);
+  ok(marca > 1000, '(h1) apagar deixa na nuvem a marca «apagado em»');
+  ok(!nuvem.dados.yc_state_meta, '(h1) e o save da nuvem foi apagado');
+
+  // B abre depois com o save antigo: não o ressuscita.
+  const relB = { t: relA.t + 60000 };
+  const b = abrir({ ls: lsB, utilizador: { id: 3 }, nuvem: nuvem, relogio: relB });
+  b.avancar(60000);
+  ok(b.ev('state.reputacao') === 0, '(h2) o outro aparelho com o save de antes do apagar começa do zero');
+  ok(!nuvem.dados.yc_state_parte_0 || estadoDaNuvem(nuvem).reputacao === 0, '(h2) e não volta a pôr o progresso apagado na nuvem');
+  ok(!(chaveDe(3) in lsB) || JSON.parse(lsB[chaveDe(3)]).reputacao === 0, '(h2) o save apagado sai também do aparelho B');
+
+  // Progresso novo depois do apagar (em A) chega à nuvem; C, com o save de antes, adota-o sem juntar o antigo.
+  const a2 = abrir({ ls: lsA, utilizador: { id: 3 }, nuvem: nuvem, relogio: { t: relB.t + 70000 } });
+  a2.avancar(60000);
+  a2.ev('state.reputacao = 7; state.uvas = 7; saveState(state);');
+  a2.avancar(10000);
+  ok(estadoDaNuvem(nuvem) && estadoDaNuvem(nuvem).reputacao === 7, '(h3) o progresso novo depois do apagar vai para a nuvem');
+  const lsC = {}; lsC[chaveDe(3)] = save(100, 1000, { garrafas: 50, caderno: { paginas: { ronda_1: '2026-01-01' } } });
+  const c = abrir({ ls: lsC, utilizador: { id: 3 }, nuvem: nuvem, relogio: { t: relB.t + 200000 } });
+  c.avancar(60000);
+  ok(c.ev('state.reputacao') === 7 && c.ev('state.garrafas') !== 50, '(h3) o aparelho com o save de antes do apagar fica com o progresso novo, sem juntar o antigo');
+  ok(!c.ev('state.caderno.paginas.ronda_1'), '(h3) nem as páginas do Caderno do save apagado se juntam');
+
+  // Apagar com a nuvem ainda vazia (o progresso só estava no aparelho) também deixa a marca.
+  const lsE = {}; lsE[chaveDe(4)] = save(30, 1000);
+  const nE = criarNuvemFalsa({});
+  const e = abrir({ ls: lsE, utilizador: { id: 4 }, nuvem: nE });
+  e.ev('perfilApagarTudo()'); e.avancar(10000);
+  ok(Number(nE.dados.yc_apagado_em) > 0, '(h1) com a nuvem vazia, apagar também deixa a marca');
+
+  // Progresso feito DEPOIS da marca num aparelho sem nuvem a responder ainda: não se apaga.
+  const lsD = {}; lsD[chaveDe(3)] = save(9, marca + 5000);
+  const nVazia = criarNuvemFalsa({ yc_apagado_em: String(marca) });
+  const d = abrir({ ls: lsD, utilizador: { id: 3 }, nuvem: nVazia, relogio: { t: marca + 10000 } });
+  d.avancar(60000);
+  ok(d.ev('state.reputacao') === 9, '(h4) progresso gravado depois da marca é mantido');
+  ok(estadoDaNuvem(nVazia) && estadoDaNuvem(nVazia).reputacao === 9, '(h4) e sobe para a nuvem');
 }
 
 if (falhas) { console.log(falhas + ' falha(s)'); process.exit(1); }
