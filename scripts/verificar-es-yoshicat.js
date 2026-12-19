@@ -5,6 +5,8 @@
 // Corre sobre todos os textos `es` de dados/*.js (cada ficheiro corre com um dadosAcrescentar falso; não grava nada) e:
 // a) cada «YoshiCat» de um texto es vem logo a seguir a «el», «El», «del», «Del», «al» ou «Al»;
 // b) prova que o teste apanha o erro: frases com e sem artigo, num texto e numa cópia dos dados.
+// c) o mesmo nos textos `es` de js/i18n.js (TRANSLATIONS.es). Exceções: o nome do jogo («YoshiCat y la Quinta do
+//    Moscatel», um título) e o vocativo («Lo intentamos, YoshiCat.»: quando se fala COM ele não leva artigo).
 //
 // Uso: node scripts/verificar-es-yoshicat.js
 // DADOS_DIR=pasta  corre sobre outra versão dos dados/ (para provar que o teste apanha o que se estraga).
@@ -85,5 +87,36 @@ if (!process.env.DADOS_DIR) {
   }
 }
 
+// c) js/i18n.js
+function textosEsDoI18n(fonte) {
+  const i = fonte.indexOf('const TRANSLATIONS = {');
+  const ini = fonte.indexOf('{', i);
+  let d = 0, fim = -1;
+  for (let k = ini; k < fonte.length; k++) { if (fonte[k] === '{') d++; else if (fonte[k] === '}') { d--; if (d === 0) { fim = k; break; } } }
+  const T = vm.runInNewContext('(' + fonte.slice(ini, fim + 1) + ')');
+  return Object.keys(T.es).filter(function (k) { return typeof T.es[k] === 'string'; }).map(function (k) { return { onde: 'js/i18n.js es.' + k, texto: T.es[k] }; });
+}
+function semArtigoI18n(texto) {
+  const limpo = texto.replace(/YoshiCat y la Quinta do Moscatel/g, 'NOME_DO_JOGO').replace(/, YoshiCat([.!?,])/g, ', VOCATIVO$1');
+  return semArtigo(limpo);
+}
+function errosDoI18n(fonte) {
+  const erros = [];
+  textosEsDoI18n(fonte).forEach(function (t) { semArtigoI18n(t.texto).forEach(function (x) { erros.push(t.onde + ': ' + x); }); });
+  return erros;
+}
+{
+  const fonte = fs.readFileSync(path.join(RAIZ, 'js', 'i18n.js'), 'utf8');
+  const textos = textosEsDoI18n(fonte);
+  ok(textos.length > 300 && textos.filter(function (t) { return /YoshiCat/.test(t.texto); }).length >= 5, '(c) há textos es com «YoshiCat» em js/i18n.js');
+  const e = errosDoI18n(fonte);
+  ok(e.length === 0, '(c) em js/i18n.js (es), «YoshiCat» leva sempre artigo; sem artigo:\n  ' + e.join('\n  '));
+  ok(semArtigoI18n('¡Ja! Lo intentamos, YoshiCat. ¡Vamos!').length === 0 && semArtigoI18n('YoshiCat y la Quinta do Moscatel').length === 0, '(c) o vocativo e o nome do jogo passam');
+  const estragada = fonte.replace("'rima.intro': 'El YoshiCat y Chizo fueron", "'rima.intro': 'YoshiCat y Chizo fueron");
+  ok(estragada !== fonte, '(c) preparação: rima.intro (es) tem «El YoshiCat y Chizo fueron»');
+  const e2 = errosDoI18n(estragada);
+  ok(e2.length === 1 && /es\.rima\.intro/.test(e2[0]), '(c) sem o artigo em rima.intro o teste falha (deu: ' + e2.join('; ') + ')');
+}
+
 if (falhas) { console.log('\n' + falhas + ' verificação(ões) falharam.'); process.exit(1); }
-console.log('OK: em es, «YoshiCat» leva sempre artigo em dados/ (' + total + ' textos).');
+console.log('OK: em es, «YoshiCat» leva sempre artigo em dados/ (' + total + ' textos) e em js/i18n.js.');

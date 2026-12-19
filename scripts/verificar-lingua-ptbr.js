@@ -225,12 +225,12 @@ function suite(trocasMutacao) {
     const palavra = function (id) { return ev('textoNaLingua(PALAVRAS_DA_QUINTA.filter(function (x) { return x.id === ' + JSON.stringify(id) + '; })[0].explicacao)'); };
     const historia = function () { return ev('(function () { var r = ""; Object.keys(HISTORIA_NIVEIS).forEach(function (n) { HISTORIA_NIVEIS[n].forEach(function (f) { if (f.texto && f.texto.pt && f.texto.pt.indexOf("Arroz de marisco") === 0) r = textoNaLingua(f.texto); }); }); return r; })()'); };
     // em pt (Portugal): tudo como estava
-    ok(enc('pesca_choco_sado').indexOf('apanha-se choco') !== -1 && enc('azeitao_coalho').indexOf('estão a aumentar') !== -1 && enc('pinha_tres_anos').indexOf('e apanha-se no inverno') !== -1, '(g) em pt as 3 entradas da Enciclopédia ficam como estavam');
+    ok(enc('pesca_choco_sado').indexOf('apanha-se choco') !== -1 && enc('azeitao_coalho').indexOf('cresce sobretudo nas terras secas') !== -1 && enc('pinha_tres_anos').indexOf('e apanha-se no inverno') !== -1, '(g) em pt as 3 entradas da Enciclopédia ficam como estavam');
     ok(historia().indexOf('um bocadinho do Sado') !== -1 && palavra('curtimenta').indexOf('em contacto') !== -1 && palavra('mosto').indexOf('o sumo das uvas') !== -1, '(g) em pt a história e as palavras ficam como estavam');
     ev('selecionarLingua("ptbr")');
     const c = enc('pesca_choco_sado'), q = enc('azeitao_coalho'), pn = enc('pinha_tres_anos');
     ok(c.indexOf('pesca-se choco') !== -1 && c.indexOf('apanha-se') === -1, '(g) em ptbr: «pesca-se choco»');
-    ok(q.indexOf('estão aumentando') !== -1 && q.indexOf('estão a aumentar') === -1, '(g) em ptbr: «estão aumentando»');
+    ok(q.indexOf('cresce sobretudo nas terras secas') !== -1 && q.indexOf('estão a aumentar') === -1, '(g) em ptbr: a frase do cardo da Serra da Estrela');
     ok(pn.indexOf('e se colhe no inverno') !== -1 && pn.indexOf('para ficar pronta') !== -1 && pn.indexOf('apanha-se') === -1 && pn.indexOf('anos a ficar pronta') === -1, '(g) em ptbr: «e se colhe no inverno» e «para ficar pronta»');
     ok(historia().indexOf('um pedacinho do Sado') !== -1, '(g) em ptbr: «um pedacinho do Sado»');
     ok(palavra('curtimenta').indexOf('em contato') !== -1 && palavra('curtimenta').indexOf('contacto') === -1, '(g) em ptbr: «em contato»');

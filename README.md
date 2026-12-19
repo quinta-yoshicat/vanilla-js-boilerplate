@@ -1,10 +1,10 @@
 # YoshiCat e a Quinta do Moscatel
 
-Um jogo para o Telegram (Mini App) feito só com JavaScript, HTML e CSS, sem bibliotecas nem passo de compilação. O YoshiCat, um gato de chapéu de cowboy, devolve a vida à Quinta do Moscatel, em Setúbal: planta a vinha, faz Moscatel na adega e defende a quinta dos porcos Fygmo e Fygmo2, com a ajuda do cão Chizo. Está em português, inglês e espanhol.
+Um jogo para o Telegram (Mini App) feito só com JavaScript, HTML e CSS, sem bibliotecas nem passo de compilação. O YoshiCat, um gato de chapéu de cowboy, devolve a vida à Quinta do Moscatel, em Setúbal: planta a vinha, faz Moscatel na adega e defende a quinta dos porcos Fygmo e Fygmo II, com a ajuda do cão Chizo. Está em 12 línguas: português (de Portugal e do Brasil), inglês, espanhol, francês, alemão, italiano, ucraniano, indonésio, árabe, russo e hindi.
 
 ## Como se joga
 
-Trabalha a **Vinha**, faz vinho na **Adega**, protege a quinta no **Proteger** e descobre coisas no **Explorar**. Tudo isso dá Reputação, e a Reputação faz subir de nível e abre ecrãs novos. Há objetivos diários ("Hoje na Quinta"), festas ligadas à data real (São Martinho), visitas à Quinta, e o tempo real de Setúbal (Open-Meteo) e a estação do ano mudam algumas coisas.
+Trabalha a **Vinha**, faz vinho na **Adega**, protege a quinta no **Proteger** e descobre coisas no **Explorar**. Tudo isso dá Reputação, e a Reputação faz subir de nível e abre ecrãs novos. Há objetivos diários ("Hoje na Quinta"), festas ligadas à data real (São Martinho, Natal, Reis e Janeiras, Carnaval, Páscoa, Santos Populares, a Feira de Sant'Iago e a Festa das Vindimas de Palmela), visitas à Quinta, e o tempo real de Setúbal (Open-Meteo) e a estação do ano mudam algumas coisas.
 
 ## Os 28 níveis
 

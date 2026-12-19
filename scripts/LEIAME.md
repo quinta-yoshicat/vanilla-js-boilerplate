@@ -415,3 +415,19 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 # A CI dos testes
 
 `node scripts/verificar-testes-yml.js` — lê `.github/workflows/testes.yml` e `agente-ler.yml` e confere: corre em pull request, à mão, em push na master e uma vez por semana; o job das festas corre com qualquer mudança em `js/` ou `dados/` (e sempre na semanal); cada teste tem um limite de tempo (`TEMPO_POR_TESTE`); os checkouts não guardam credenciais (`persist-credentials: false`); e o `verificar-escutar-porta.js` usa a cópia guardada de `js/proteger.js` de b2ea33f (`scripts/copias/proteger-b2ea33f.js.txt`, conferida pelo id do blob do git), sem depender do histórico. Prova que a versão antiga de cada regra falha.
+
+# Testes da B4, B5 e C6
+
+`node scripts/verificar-sem-telegram.js` — sem o script do Telegram (sem rede, bloqueado, ou num browser normal) o jogo não fica em branco: carrega todos os scripts pela ordem do `index.html` num DOM falso e prova que, sem `window.Telegram` ou sem `WebApp`, o `tg` de reserva (`tgDeReserva()` em `js/state.js`) responde a tudo sem rebentar e a chave do save é a de sempre; com um Telegram falso com `user.id` usa esse e a chave da conta.
+
+`node scripts/verificar-gravar-sem-rebentar.js` — com o `localStorage` cheio, privado ou bloqueado (`setItem` a lançar), e com o `tg.showAlert` a lançar, o jogo não rebenta: arranque, `saveState`, a nuvem a ganhar ao abrir e a releitura continuam com o estado em memória (`localGravarSemRebentar()` em `js/state.js`); o som de ambiente só guarda o último na cache (`js/som.js`). Prova com mutações que cada proteção é precisa.
+
+`node scripts/verificar-tempo-nulo.js` — a temperatura ou o vento a `null` (da Open-Meteo ou de uma cache antiga) nunca aparece como «0 °C» nem conta como frio forte; com a API a mandar `null` fica a cache boa de antes (`js/tempo.js`, com um `fetch` falso, sem internet).
+
+`node scripts/verificar-mergedeep-tipos.js` — `mergeDeep()` (`js/state.js`) valida os tipos contra o estado por omissão sem partir saves antigos (null e chaves desconhecidas entram; tipo errado fica o de omissão; `__proto__` ignora-se) e a data da última garrafa grava-se neutra (`dataNeutraDeHoje()`, AAAA-MM-DD).
+
+`node scripts/verificar-parametros-teste.js` — os parâmetros de teste do endereço (`?dias=`, `?festa=`, `?tempo=`, `?visita=`, `?estacao=`, …) só funcionam em `localhost`/`127.0.0.1` (`parametrosDeTeste()` em `js/state.js`); no site real são ignorados, e nenhum ficheiro de `js/` lê `location.search` diretamente.
+
+`node scripts/verificar-textos-c6.js` — erros certos de texto que não voltam: «Cellar» (en) nas pistas da Cave, «F. e F. II» na carta do Caderno, sem aspas retas em «chão» (es), a frase do cardo da Serra da Estrela, o Instituto da Conservação da Natureza (hoje ICNF) em 1995 no moinho da Mourisca, e o README com as 12 línguas e as festas; prova que o texto antigo falha cada regra.
+
+`node scripts/verificar-es-yoshicat.js` passa também a correr sobre os textos `es` de `js/i18n.js` (exceções: o nome do jogo e o vocativo «…, YoshiCat.»).
