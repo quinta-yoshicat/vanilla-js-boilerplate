@@ -58,9 +58,10 @@ const tg = (window.Telegram && window.Telegram.WebApp) || tgDeReserva();
 // para a nuvem dela). Por isso, quando há o id do utilizador do Telegram (inteiro
 // maior que 0), cada conta tem a sua chave: 'yoshicat_quinta_state_v2_u<ID>'.
 // Sem id (fora do Telegram, ou sem "user") fica a chave de sempre. O save da chave
-// de sempre nunca é apagado, reescrito nem copiado para a chave de uma conta: uma
-// conta com chave própria vazia arranca do estado por omissão e quem decide o resto é
-// a sincronização com a nuvem dessa conta (nuvemSincronizarAoAbrir() em js/nuvem.js).
+// de sempre nunca é apagado nem reescrito, e só é copiado para a chave de uma conta
+// nas condições de saveAntigoParaEstaConta() (abaixo): fora disso, uma conta com chave
+// própria vazia arranca do estado por omissão e quem decide o resto é a sincronização
+// com a nuvem dessa conta (nuvemSincronizarAoAbrir() em js/nuvem.js).
 // Escolhe-se aqui, antes de loadState(); o script do Telegram carrega antes deste.
 const STORAGE_KEY_BASE = 'yoshicat_quinta_state_v2';
 function chaveDoSaveLocal() {
@@ -69,6 +70,35 @@ function chaveDoSaveLocal() {
   return (typeof id === 'number' && Number.isSafeInteger(id) && id > 0) ? STORAGE_KEY_BASE + '_u' + id : STORAGE_KEY_BASE;
 }
 const STORAGE_KEY = chaveDoSaveLocal();
+
+// SAVE ANTIGO (chave de sempre, sem id de conta). Quem jogava antes de haver uma chave por conta tem o
+// progresso na chave de sempre; ao passar a ter id, a conta abria com a chave nova vazia e, se a nuvem dela
+// também estivesse vazia, parecia ter perdido tudo. Para não perder sem misturar contas, o save antigo só é
+// ADOTADO (copiado para a chave desta conta; o original fica como está) quando não há dúvida razoável:
+//   - esta conta ainda não tem save neste aparelho e nenhuma outra conta jogou aqui (nenhuma chave _u<ID>);
+//   - ninguém o adotou antes (marca SAVE_ANTIGO_DONO_KEY: só uma conta, uma vez);
+//   - a nuvem desta conta está vazia (ou não há nuvem) e o save antigo tem progresso a sério.
+// A decisão final (com a nuvem) é em js/nuvem.js; aqui só se vê, ANTES de qualquer gravação, se há candidato.
+const SAVE_ANTIGO_DONO_KEY = STORAGE_KEY_BASE + '_dono';
+function saveAntigoParaEstaConta() {
+  if (STORAGE_KEY === STORAGE_KEY_BASE) return null;
+  try {
+    if (localStorage.getItem(STORAGE_KEY) !== null || localStorage.getItem(SAVE_ANTIGO_DONO_KEY) !== null) return null;
+    const texto = localStorage.getItem(STORAGE_KEY_BASE);
+    if (!texto) return null;
+    // Sem forma de ver as outras chaves, não se arrisca.
+    if (typeof localStorage.key !== 'function' || typeof localStorage.length !== 'number') return null;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (typeof k === 'string' && k.indexOf(STORAGE_KEY_BASE + '_u') === 0) return null; // outra conta já jogou aqui
+    }
+    const antigo = JSON.parse(texto);
+    return (antigo && typeof antigo === 'object' && !Array.isArray(antigo)) ? antigo : null;
+  } catch (e) {
+    return null;
+  }
+}
+let saveAntigoCandidato = saveAntigoParaEstaConta();
 
 // Ligada enquanto o Perfil está a apagar o progresso (ver perfilApagarTudo()
 // em js/perfil.js): com isto a true, saveState() e a nuvem não gravam nada.
@@ -526,8 +556,26 @@ function nuvemPodeEnviar() {
 // "novo" para sempre antes disso acontecer.
 // ---------------------------------------------------------------------
 function temProgressoExistente() {
-  return state.reputacao > 0 || state.uvas > 0 || state.gotas > 0 || state.garrafas > 0 ||
-    state.encyclopedia.unlocked.length > 0 || state.vinha.fase !== 'preparar';
+  return temProgressoEm(state);
+}
+function temProgressoEm(s) {
+  return s.reputacao > 0 || s.uvas > 0 || s.gotas > 0 || s.garrafas > 0 ||
+    s.encyclopedia.unlocked.length > 0 || s.vinha.fase !== 'preparar';
+}
+
+// Adota o save antigo (ver saveAntigoParaEstaConta() acima) para esta conta: copia-o para a chave dela e deixa a
+// marca de dono (nunca mais é adotado). O save antigo fica intacto. Não adota se tiver sido gravado antes de o
+// progresso ter sido apagado noutro aparelho (apagadoEm, marca da nuvem; ver js/nuvem.js). Devolve true se adotou.
+function adotarSaveAntigo(apagadoEm) {
+  if (!saveAntigoCandidato) return false;
+  const antigo = mergeDeep(defaultState(), saveAntigoCandidato);
+  saveAntigoCandidato = null;
+  if (!temProgressoEm(antigo)) return false;
+  if (apagadoEm > 0 && (antigo.ultimaGravacaoEm || 0) < apagadoEm) return false;
+  state = antigo;
+  localGravarSemRebentar(STORAGE_KEY, JSON.stringify(state));
+  localGravarSemRebentar(SAVE_ANTIGO_DONO_KEY, STORAGE_KEY.slice((STORAGE_KEY_BASE + '_u').length));
+  return true;
 }
 
 function avaliarJogadorAntigo() {
