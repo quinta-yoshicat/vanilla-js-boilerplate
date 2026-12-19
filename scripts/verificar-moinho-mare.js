@@ -406,11 +406,13 @@ const sem = function (o, chaves) { const c = JSON.parse(JSON.stringify(o)); chav
   });
   // Só os factos dados: cada um aparece (como número ou palavra) nas 3 línguas.
   const FACTOS = {
-    pt: ['quatro moinhos de maré', 'Sado', 'Herdade da Mourisca', 'Setúbal', 'século XVII', '280 m²', '8 mós', 'tanque', 'maré', 'comporta', 'anos 60', 'ICNF', '1995', 'Câmara Municipal de Setúbal'],
-    en: ['four tide mills', 'Sado', 'Herdade da Mourisca', 'Setúbal', '17th century', '280 m²', '8 millstones', 'tank', 'tide', 'sluice gate', '1960s', 'ICNF', '1995', 'Setúbal Municipal Council'],
-    es: ['cuatro molinos de mareas', 'Sado', 'Herdade da Mourisca', 'Setúbal', 'siglo XVII', '280 m²', '8 piedras', 'tanque', 'marea', 'compuerta', 'años 60', 'ICNF', '1995', 'Ayuntamiento de Setúbal']
+    pt: ['quatro moinhos de maré', 'Sado', 'Herdade da Mourisca', 'Setúbal', 'século XVII', '280 m²', '8 mós', 'tanque', 'maré', 'comporta', 'anos 60', 'Instituto da Conservação da Natureza (hoje ICNF)', '1995', 'Câmara Municipal de Setúbal'],
+    en: ['four tide mills', 'Sado', 'Herdade da Mourisca', 'Setúbal', '17th century', '280 m²', '8 millstones', 'tank', 'tide', 'sluice gate', '1960s', 'Nature Conservation Institute (today the ICNF)', '1995', 'Setúbal Municipal Council'],
+    es: ['cuatro molinos de mareas', 'Sado', 'Herdade da Mourisca', 'Setúbal', 'siglo XVII', '280 m²', '8 piedras', 'tanque', 'marea', 'compuerta', 'años 60', 'Instituto de Conservación de la Naturaleza (hoy el ICNF)', '1995', 'Ayuntamiento de Setúbal']
   };
   ['pt', 'en', 'es'].forEach(function (l) { FACTOS[l].forEach(function (f) { ok(typeof m.texto[l] === 'string' && m.texto[l].indexOf(f) !== -1, 'o texto (' + l + ') devia ter «' + f + '»'); }); });
+  // O ICNF só existe desde 2012: em 1995 quem recuperou o moinho foi o Instituto da Conservação da Natureza (o antecessor).
+  Object.keys(m.texto).forEach(function (l) { ok(!/(pelo|by the|por el|par l’|vom|dall’|відновив|oleh|ورممها معهد) ICNF/.test(m.texto[l]), 'o texto (' + l + ') não diz que o ICNF recuperou o moinho em 1995 (o ICNF é de 2012)'); });
   ok(m.titulo.pt === 'O Moinho de Maré da Mourisca' && m.titulo.en === 'The Mourisca Tide Mill' && m.titulo.es === 'El Molino de Mareas de la Mourisca', 'títulos nas 3 línguas');
   // As fontes só no pacote (e na PR), nunca no jogo.
   const pacote = JSON.parse(ler(path.join(RAIZ, 'dados', 'pacotes', 'moinho_mare_mourisca.json')));

@@ -239,7 +239,7 @@ const digitos = function (x) { return (String(x).replace(/\{[^}]*\}/g, '').match
 const DEV = '\\u0900-\\u0963\\u0966-\\u097F'; // as letras e os sinais, sem o danda «।» e o duplo danda «॥» (pontuação)
 const palavraHi = function (re) { return new RegExp('(?:^|[^' + DEV + '])(?:' + re + ')(?![' + DEV + '])'); };
 // Latim permitido: os nomes que ficam em letras latinas e os poucos termos técnicos (Telegram, state.js, yc_state_*, /apagar).
-// (Parte 2: os séculos em romano, como em pt, e a assinatura «F. और F2» da carta do Caderno. Parte 3: mais séculos e a sigla DOP.)
+// (Parte 2: os séculos em romano, como em pt, e a assinatura «F. और F. II» da carta do Caderno. Parte 3: mais séculos e a sigla DOP.)
 const LATIM_OK = ['YoshiCat', 'Fygmo', 'II', 'Chizo', 'Telegram', 'state.js', 'yc_state_', 'apagar', 'XVI', 'XIX', 'XX', 'F', 'XII', 'XV', 'XVII', 'DOP', 'VI', 'XIII', 'XIV', 'DOC'];
 // Género dirigido ao jogador: «आप» (sozinho, sem pospositiva colada) seguido, na mesma oração, de um verbo que concorda com o sujeito.
 const VERBO_COM_GENERO = new RegExp('(?:[' + DEV + ']*(?:ते|ती|ता)\\s+(?:हैं|थे|थीं|हो)|[' + DEV + ']*(?:ेंगे|ेंगी|ँगे|ँगी|ोगे|ोगी|ेगा|ेगी)|(?:रहे|रही|चुके|चुकी|सकते|सकती|गए|गई|गये|गयी|आए|आई|हुए|हुई|पाए|पाई|लिए|ली|दिए|दी))(?![' + DEV + '])');
