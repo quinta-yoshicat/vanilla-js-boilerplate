@@ -29,7 +29,7 @@ O texto (9 linhas, em `MSG_PRIVACIDADE` no `src/index.js`; a última leva à pá
 > Onde: numa base de dados da Cloudflare.
 > Quanto tempo: até escreveres /parar ou /apagar (ou bloqueares o bot); pode ficar numa cópia de segurança até 7 dias.
 > O progresso do jogo fica no teu telemóvel e na tua conta do Telegram, não no meu servidor.
-> Tens de ter 13 anos ou mais.
+> Tens de ter 18 anos ou mais.
 > Dúvidas: yoshicatquintadomoscatel@gmail.com
 > Responsável: Yoshi_Cat.
 > Texto completo: https://yoshicat.app/privacidade.html
