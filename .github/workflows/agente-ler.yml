@@ -43,6 +43,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # O agente só lê o código: sem o token do GITHUB guardado no .git/config do clone.
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v5
