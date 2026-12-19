@@ -825,7 +825,7 @@ function nuvemTratarLeitura(estadoNuvem, estatus, confirmandoVazio) {
   // Áreas leves: base = a nuvem (que acabou de ganhar), outro = o local de antes de a substituir.
   const levesJuntas = nuvemJuntarLeves(state, estadoLocalAntes);
   NUVEM_LEVES_AREAS.forEach(function (k) { state[k] = levesJuntas[k]; });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localGravarSemRebentar(STORAGE_KEY, JSON.stringify(state));
   // Só agora (progresso local + nuvem já juntos) é que se pode
   // confirmar com segurança se é um jogador antigo — ver
   // avaliarJogadorAntigo() em js/state.js. Sem isto, um veterano num
@@ -1105,7 +1105,7 @@ function nuvemAplicarReleitura(estadoNuvem) {
   state.caderno = nuvemJuntarCaderno(cadernoLocal, state.caderno);
   const levesJuntas = nuvemJuntarLeves(state, estadoLocalAntes);
   NUVEM_LEVES_AREAS.forEach(function (k) { state[k] = levesJuntas[k]; });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localGravarSemRebentar(STORAGE_KEY, JSON.stringify(state));
   if (typeof avaliarJogadorAntigo === 'function') avaliarJogadorAntigo();
   if (typeof capitulosAvaliarEmSilencio === 'function') capitulosAvaliarEmSilencio();
   if (typeof garantirObjetivosDoDia === 'function') garantirObjetivosDoDia();

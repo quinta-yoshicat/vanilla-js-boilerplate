@@ -56,7 +56,13 @@ document.addEventListener('click', function (e) {
 function showMessage(msg) {
   const dentroDoTelegram = tg.initDataUnsafe && Object.keys(tg.initDataUnsafe).length > 0;
   if (dentroDoTelegram) {
-    tg.showAlert(msg);
+    // O showAlert do Telegram pode lançar erro (ex.: já há outro aviso aberto, ou uma versão antiga):
+    // aí mostra-se pelo alert do browser e, se nem esse existir, não rebenta.
+    try {
+      tg.showAlert(msg);
+    } catch (e) {
+      try { alert(msg); } catch (e2) { /* sem forma de mostrar: segue sem rebentar */ }
+    }
   } else {
     alert(msg);
   }

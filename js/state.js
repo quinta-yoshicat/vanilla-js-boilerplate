@@ -445,6 +445,18 @@ function loadState() {
   }
 }
 
+// Grava no localStorage sem nunca rebentar: com o armazenamento cheio, em modo privado ou bloqueado,
+// setItem lança erro. Se falhar, o jogo continua com o estado em memória (e a nuvem, se houver), sem
+// mensagens ao jogador. Devolve true se gravou.
+function localGravarSemRebentar(chave, texto) {
+  try {
+    localStorage.setItem(chave, texto);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function saveState(s) {
   if (apagando) return;
   // O carimbo só muda por ação do jogador (arranque.jogadorTocou) ou se ainda
@@ -453,7 +465,7 @@ function saveState(s) {
   // antigo não parecer o mais recente a js/nuvem.js (nuvemSincronizarAoAbrir).
   if (arranque.jogadorTocou || !s.ultimaGravacaoEm) s.ultimaGravacaoEm = Date.now();
   // FUTURO: substituir esta linha por uma chamada à API (ver nota acima).
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+  localGravarSemRebentar(STORAGE_KEY, JSON.stringify(s));
   // Guarda também na nuvem do Telegram (js/nuvem.js) — nunca substitui o
   // localStorage acima, só acrescenta uma segunda cópia de segurança.
   // Enquanto a cópia da nuvem não foi lida (ver "arranque" abaixo), NÃO se
@@ -531,7 +543,7 @@ function avaliarJogadorAntigo() {
     // nuvemGuardarEstadoComAtraso() ainda não existe. A 2ª chamada (ver
     // nuvemSincronizarAoAbrir() em js/nuvem.js) já corre depois de tudo
     // carregado e usa saveState() normalmente.
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localGravarSemRebentar(STORAGE_KEY, JSON.stringify(state));
   }
 }
 avaliarJogadorAntigo();
