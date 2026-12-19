@@ -412,6 +412,10 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 
 `node scripts/verificar-agentes-e11.js` — `mestre/agente-ler.mjs` e `mestre/agente-propor.mjs`: o `limite_centimos` tem máximo de 2000 cêntimos (20,00 USD) e os dois programas param logo com 2001 ou 60000 (corridos só até à validação, sem chaves nem rede); o `user.interrupt` é enviado sempre, no `finally` do stream; no `agente-propor`, só um 404 quer dizer que o ramo `agente/nivel-N` não existe (401, 403, 5xx ou erro de rede param a corrida) e a mensagem do ramo já existente diz o que fazer. Prova que a versão antiga de cada regra falha.
 
+# A CI dos testes
+
+`node scripts/verificar-testes-yml.js` — lê `.github/workflows/testes.yml` e `agente-ler.yml` e confere: corre em pull request, à mão, em push na master e uma vez por semana; o job das festas corre com qualquer mudança em `js/` ou `dados/` (e sempre na semanal); cada teste tem um limite de tempo (`TEMPO_POR_TESTE`); os checkouts não guardam credenciais (`persist-credentials: false`); e o `verificar-escutar-porta.js` usa a cópia guardada de `js/proteger.js` de b2ea33f (`scripts/copias/proteger-b2ea33f.js.txt`, conferida pelo id do blob do git), sem depender do histórico. Prova que a versão antiga de cada regra falha.
+
 # Bot: comandos, página de estado e aviso diário (D9)
 
 `node scripts/verificar-bot-comandos.js` — os comandos do bot (`bot/src/index.js`, `fetch`), com o Telegram e uma D1 em memória simulados: `/ligar` regista (sem duplicar), `/estado` diz ligados/desligados sem gravar, `/parar` e `/apagar` apagam só o registo de quem escreveu; sem o segredo do webhook o POST dá 403 e nada muda; erro na D1 dá a mensagem genérica; o `GET` só responde com `?chave=` igual a `CHAVE_PAGINA` (senão 404, sem chamar o Telegram); e os erros do `sendMessage` ficam registados sem chat_id nem texto. `BOT_JS=ficheiro` testa outra versão do Worker.

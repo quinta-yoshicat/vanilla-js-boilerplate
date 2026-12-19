@@ -230,7 +230,7 @@ function rondaChizoBotao() {
 // Modo de teste: ?pedido=chizo ou ?pedido=chizo-volta. NÃO ESCREVE NADA.
 function rondaChizoTeste() {
   let valor;
-  try { valor = new URLSearchParams(location.search).get('pedido'); } catch (e) { return false; }
+  try { valor = parametrosDeTeste().get('pedido'); } catch (e) { return false; }
   if (valor === 'chizo') { rondaChizoMostrarPedido('teste'); return true; }
   if (valor === 'chizo-volta') { rondaChizoMostrarVolta(0, 'teste'); return true; }
   return false;

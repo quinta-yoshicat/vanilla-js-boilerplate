@@ -34,7 +34,7 @@ function provaDiaDeHoje() {
 
 // Modo de teste: ?prova=1 no endereço, ou o modo de teste geral (?visita=, ?dias=, ...: visitaEmModoTeste).
 function provaModoTeste() {
-  try { if (new URLSearchParams(location.search).get('prova') === '1') return true; } catch (e) { /* sem endereço */ }
+  try { if (parametrosDeTeste().get('prova') === '1') return true; } catch (e) { /* sem endereço */ }
   return typeof visitaEmModoTeste === 'function' && visitaEmModoTeste() === true;
 }
 

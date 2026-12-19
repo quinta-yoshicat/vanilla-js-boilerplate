@@ -1,4 +1,5 @@
-# Corre os testes (scripts/verificar-*.js) em cada pull request para a master. Só lê o código: não publica nada
+# Corre os testes (scripts/verificar-*.js) em cada pull request para a master, em cada push na master e uma vez por
+# semana (para apanhar o que se estraga sem ninguém mexer, ex.: uma data que passou). Só lê o código: não publica nada
 # (a publicação do site é a static.yml, que não é tocada por este ficheiro).
 name: Testes
 
@@ -9,14 +10,19 @@ on:
   # uma PR aberta com o github.token não dispara o gatilho pull_request, mas o workflow_dispatch é permitido). Corre os dois jobs
   # (testes e festas) no commit do ramo, por isso os resultados aparecem na PR.
   workflow_dispatch:
+  push:
+    branches: ["master"]
+  schedule:
+    # Segundas-feiras às 04:23 UTC.
+    - cron: "23 4 * * 1"
 
 permissions:
   contents: read
 
-# Um push novo na mesma PR cancela a corrida anterior.
+# Um push novo na mesma PR cancela a corrida anterior; na master (push e semanal) cada corrida vai até ao fim.
 concurrency:
   group: testes-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   testes:
@@ -27,8 +33,10 @@ jobs:
       - name: Checkout (histórico completo)
         uses: actions/checkout@v5
         with:
-          # O verificar-escutar-porta.js lê o commit b2ea33f e o verificar-paineis-baixos.js lê origin/master:
-          # com um clone superficial falhavam (ou saltavam a comparação em silêncio).
+          # O verificar-paineis-baixos.js lê origin/master: com um clone superficial falhava (ou saltava a comparação
+          # em silêncio). O verificar-escutar-porta.js já não depende do histórico (ver o passo seguinte).
+          # Sem credenciais guardadas no clone: os testes só leem.
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Setup Node
@@ -53,9 +61,10 @@ jobs:
           # É isto que o verificar-paineis-baixos.js lê para comparar o CSS com o master.
           git show origin/master:index.html >/dev/null
           echo "origin/master:index.html lê-se: o verificar-paineis-baixos.js compara mesmo."
-          # E isto é o que o verificar-escutar-porta.js lê (a versão de js/proteger.js antes do passo de escutar).
-          git show b2ea33f:js/proteger.js >/dev/null
-          echo "b2ea33f existe: o verificar-escutar-porta.js compara mesmo."
+          # O verificar-escutar-porta.js compara com o js/proteger.js de b2ea33f (antes do passo de escutar). Há uma cópia
+          # guardada em scripts/copias/ (o teste confere-a pelo id do blob do git), para não depender do histórico.
+          test -f scripts/copias/proteger-b2ea33f.js.txt
+          echo "A cópia de js/proteger.js de b2ea33f existe: o verificar-escutar-porta.js compara mesmo."
           node --version
 
       # Só lê: confere que cada dados/*.js mudado tem o ?v= do index.html subido e que nenhum id publicado desapareceu.
@@ -71,8 +80,12 @@ jobs:
           fi
           node scripts/sincronizar-dados.js --verificar --base "origin/$BASE"
 
+      # Cada teste tem um limite de tempo (TEMPO_POR_TESTE): um teste preso falha sozinho, com o nome, em vez de
+      # gastar os 20 minutos do job todo sem dizer qual foi.
       - name: Correr os testes (menos o das festas)
         shell: bash
+        env:
+          TEMPO_POR_TESTE: 300
         run: |
           falhas=()
           total=0
@@ -82,8 +95,13 @@ jobs:
             if [ "$n" = "verificar-festas.js" ]; then continue; fi
             total=$((total + 1))
             echo "::group::$n"
-            if node "$f"; then
+            codigo=0
+            timeout --kill-after=10 "$TEMPO_POR_TESTE" node "$f" || codigo=$?
+            if [ "$codigo" -eq 0 ]; then
               echo "OK $n"
+            elif [ "$codigo" -eq 124 ] || [ "$codigo" -eq 137 ]; then
+              echo "::error::FALHOU $n (passou de ${TEMPO_POR_TESTE} s)"
+              falhas+=("$n (tempo)")
             else
               echo "::error::FALHOU $n"
               falhas+=("$n")
@@ -107,29 +125,38 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      # O verificar-festas.js só interessa quando se mexe nas festas. À mão (workflow_dispatch) corre sempre.
+      # O verificar-festas.js corre quando a PR (ou o push na master) mexe em js/, em dados/ ou no próprio teste: as
+      # festas usam regras de quase todo o jogo, por isso uma mudança num js/ qualquer pode estragá-las. À mão
+      # (workflow_dispatch) e na corrida semanal corre sempre.
       - name: Ver se a PR mexe nas festas
         id: mudou
         shell: bash
         env:
           EVENTO: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          CABECA: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABECA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          if [ "$EVENTO" = "workflow_dispatch" ]; then
-            echo "Corrida à mão: o teste das festas corre."
+          if [ "$EVENTO" = "workflow_dispatch" ] || [ "$EVENTO" = "schedule" ]; then
+            echo "Corrida à mão ou semanal: o teste das festas corre."
+            echo "corre=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Push sem commit anterior conhecido (ramo novo ou histórico reescrito): corre, por segurança.
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "Sem commit de base para comparar: o teste das festas corre."
             echo "corre=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           alterados=$(git diff --name-only "$BASE" "$CABECA")
           echo "Ficheiros alterados na PR:"
           echo "$alterados"
-          if echo "$alterados" | grep -Eq '^(js/festas\.js|dados/pacotes/festa_[^/]*|scripts/verificar-festas\.js)$'; then
-            echo "A PR mexe nas festas: o teste das festas corre."
+          if echo "$alterados" | grep -Eq '^(js/|dados/|scripts/verificar-festas\.js$)'; then
+            echo "A mudança mexe em js/ ou dados/: o teste das festas corre."
             echo "corre=true" >> "$GITHUB_OUTPUT"
           else
-            echo "A PR não mexe nas festas: o teste das festas não corre."
+            echo "A mudança não mexe em js/ nem dados/: o teste das festas não corre."
             echo "corre=false" >> "$GITHUB_OUTPUT"
           fi
 

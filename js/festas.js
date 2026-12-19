@@ -411,13 +411,13 @@ function festaAtivaPelaDataReal(dia) {
 
 // ?festa=saomartinho — simula estar dentro da festa (só para testar).
 function festaForcadaNoEndereco() {
-  const id = new URLSearchParams(location.search).get('festa');
+  const id = parametrosDeTeste().get('festa');
   return FESTAS_CONFIG.find(function (f) { return f.id === id; }) || null;
 }
 
 // ?dia=11 — só faz sentido junto com ?festa=, para simular o dia grande.
 function diaForcadoNoEndereco() {
-  const valor = new URLSearchParams(location.search).get('dia');
+  const valor = parametrosDeTeste().get('dia');
   if (valor === null) return null;
   const n = Number(valor);
   return Number.isFinite(n) ? n : null;

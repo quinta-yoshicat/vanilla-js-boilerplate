@@ -47,7 +47,7 @@ const NUVEM_CONFIRMAR_VAZIO_MS = 10000; // nuvem vazia e progresso no aparelho: 
 const NUVEM_REGRAVAR_ESPERA_MS = 15000; // regravação depois das 3 releituras em erro: se o jogo não estiver seguro, tenta outra vez 15 s depois
 
 function nuvemModoTeste() {
-  return new URLSearchParams(location.search).get('nuvem') === 'teste';
+  return parametrosDeTeste().get('nuvem') === 'teste';
 }
 
 // CloudStorage "de mentira" para testar em localhost: mesma forma do
@@ -99,11 +99,11 @@ const nuvemFalsa = {
 // &demora=1 os callbacks nunca respondem (para provar o tempo limite).
 // Serve para testar o "Apagar o meu progresso" quando a nuvem falha.
 function nuvemModoErro() {
-  return new URLSearchParams(location.search).get('nuvem') === 'erro';
+  return parametrosDeTeste().get('nuvem') === 'erro';
 }
 
 function nuvemFazerAvariada() {
-  const semResposta = new URLSearchParams(location.search).get('demora') === '1';
+  const semResposta = parametrosDeTeste().get('demora') === '1';
   function avaria() {
     const cb = arguments[arguments.length - 1];
     if (semResposta || typeof cb !== 'function') return;

@@ -18,8 +18,23 @@ const { execFileSync } = require('child_process');
 const RAIZ = path.join(__dirname, '..');
 const ler = function (f) { return fs.readFileSync(path.join(RAIZ, f), 'utf8'); };
 const NOVO = ler('js/proteger.js');
+// O js/proteger.js de b2ea33f (antes do passo de escutar): primeiro a cópia guardada em scripts/copias/ (não depende do
+// histórico do git: um clone superficial ou um histórico reescrito não a tiram), conferida pelo id do blob do git
+// (956d94d…); se a cópia faltar, o git.
+const ANTES_BLOB = '956d94d4bde14ec0fbdfea3f055e3853579f864d';
+const ANTES_COPIA = path.join(RAIZ, 'scripts', 'copias', 'proteger-b2ea33f.js.txt');
+function blobGit(texto) {
+  const b = Buffer.from(texto, 'utf8');
+  return require('crypto').createHash('sha1').update(Buffer.concat([Buffer.from('blob ' + b.length + '\0'), b])).digest('hex');
+}
 let ANTES = null;
-try { ANTES = execFileSync('git', ['show', 'b2ea33f:js/proteger.js'], { cwd: RAIZ, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { ANTES = null; }
+if (fs.existsSync(ANTES_COPIA)) {
+  ANTES = fs.readFileSync(ANTES_COPIA, 'utf8');
+  if (blobGit(ANTES) !== ANTES_BLOB) { console.log('FALHA: scripts/copias/proteger-b2ea33f.js.txt não é o js/proteger.js de b2ea33f (blob ' + blobGit(ANTES) + ')'); ANTES = null; }
+}
+if (ANTES === null) {
+  try { ANTES = execFileSync('git', ['show', 'b2ea33f:js/proteger.js'], { cwd: RAIZ, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { ANTES = null; }
+}
 // O js/proteger.js de b2ea33f tem os textos antigos da Fechadura (opções erradas e vitória). Pôr-lhe os de agora, para a comparação
 // continuar a provar só o que interessa: o passo novo não mexe na Fechadura (os textos reescritos em tom adulto não contam).
 const TEXTOS_FECHADURA = [
@@ -60,7 +75,7 @@ function abrir(src, opcoes) {
   const sb = {
     console: { log() {}, warn() {}, error() {} },
     URLSearchParams: URLSearchParams,
-    location: { search: o.search },
+    location: { search: o.search }, parametrosDeTeste: function () { return new URLSearchParams(o.search); },
     document: {
       getElementById: function () { return { set innerHTML(v) { reg.html = v; reg.botoes = (v.match(/escutar-botao/g) || []).map(function () { return { disabled: false }; }); }, get innerHTML() { return reg.html; } }; },
       querySelectorAll: function () { return reg.botoes; }
@@ -269,7 +284,7 @@ base.forEach(function (m) { console.log('FALHA: ' + m); falhou++; });
   if (fs.existsSync(path.join(RAIZ, f))) { console.log('FALHA: ' + f + ' devia ter saído da raiz'); falhou++; }
 });
 if (!/cave_passos/.test(ler('CREDITOS.md')) || !/BigSoundBank/.test(ler('CREDITOS.md')) || !/Axeline/.test(ler('CREDITOS.md'))) { console.log('FALHA: CREDITOS.md devia dizer a origem dos sons da porta'); falhou++; }
-if (ANTES === null) { console.log('FALHA: não consegui ler js/proteger.js de b2ea33f (git) para comparar'); falhou++; }
+if (ANTES === null) { console.log('FALHA: não consegui ler js/proteger.js de b2ea33f (nem a cópia em scripts/copias/ nem o git) para comparar'); falhou++; }
 
 // Mutantes.
 const MUTANTES = [
