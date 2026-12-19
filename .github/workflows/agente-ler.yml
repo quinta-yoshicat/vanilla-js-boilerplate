@@ -39,9 +39,6 @@ jobs:
       ENSAIO: ${{ inputs.ensaio }}
       MODELO: ${{ inputs.modelo }}
       LIMITE_CENTIMOS: ${{ inputs.limite_centimos }}
-      ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
-      GITHUB_LER: ${{ secrets.AGENTE_GITHUB_LER }}
-      GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
       - name: Checkout
@@ -52,10 +49,16 @@ jobs:
         with:
           node-version: 22
 
+      # Sem nenhuma chave no ambiente: versão fixa e sem scripts de instalação.
       - name: Instalar o SDK da Anthropic
-        run: npm install --no-save @anthropic-ai/sdk
+        run: npm install --no-save --ignore-scripts @anthropic-ai/sdk@1.23.0
 
       - name: Agente (ler)
+        # As chaves só existem neste passo.
+        env:
+          ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
+          GITHUB_LER: ${{ secrets.AGENTE_GITHUB_LER }}
+          GH_TOKEN: ${{ github.token }}
         run: node mestre/agente-ler.mjs
 
       # Cópia do relatório, para o caso de as Issues estarem desativadas.
