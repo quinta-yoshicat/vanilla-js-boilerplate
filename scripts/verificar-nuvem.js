@@ -20,10 +20,12 @@ let falhas = 0;
 function ok(cond, msg) { if (!cond) { falhas++; console.log('FALHA: ' + msg); } }
 
 // Nuvem falsa (CloudStorage): modo 'ok', 'erro' (devolve erro) ou 'silencio'
-// (nunca responde). Cada pedido de escrita fica registado em .escritas.
+// (nunca responde). Cada pedido de escrita conta em .escritas e a chave fica em
+// .ordem (pela ordem dos pedidos). Uma escrita só guarda se correr bem; .falharEm
+// faz falhar só a escrita dessa chave.
 function nuvemFalsa(inicial) {
   const dados = Object.assign({}, inicial);
-  const f = { modo: 'ok', dados: dados, escritas: 0, leituras: 0, vaziasPrimeiras: 0 };
+  const f = { modo: 'ok', dados: dados, escritas: 0, leituras: 0, vaziasPrimeiras: 0, ordem: [], falharEm: null };
   function responde(cb, erro, valor) {
     if (f.modo === 'silencio') return;
     if (f.modo === 'erro') { cb(new Error('avaria')); return; }
@@ -41,7 +43,14 @@ function nuvemFalsa(inicial) {
     ks.forEach(function (k) { r[k] = Object.prototype.hasOwnProperty.call(dados, k) ? dados[k] : ''; });
     responde(cb, null, r);
   };
-  f.setItem = function (k, v, cb) { f.escritas++; dados[k] = v; if (cb) responde(cb, null, true); };
+  f.setItem = function (k, v, cb) {
+    f.escritas++;
+    f.ordem.push(k);
+    if (f.modo === 'silencio') return;
+    if (f.modo === 'erro' || k === f.falharEm) { if (cb) cb(new Error('avaria')); return; }
+    dados[k] = v;
+    if (cb) cb(null, true);
+  };
   return f;
 }
 
@@ -215,10 +224,16 @@ const dadosLocais = function (rep, em, extra) { return { yoshicat_quinta_state_v
   j.avancar(12000); ok(lei() === 1, '(1) releu cedo demais');
   j.avancar(1500);  ok(lei() === 2, '(1) devia reler aos 15 s: ' + lei());
   j.avancar(60000); ok(lei() === 3, '(1) devia reler aos 60 s: ' + lei());
+  ok(nuvem.escritas === 0, '(1) escreveu na nuvem antes de acabarem as releituras');
   j.avancar(300000); ok(lei() === 4, '(1) devia reler aos 5 min: ' + lei());
+  // 3 releituras em erro com progresso no aparelho: tenta regravar a nuvem (ver (10c)); aqui a
+  // nuvem continua avariada, por isso nada muda lá, o meta nem chega a ser pedido e nada é libertado.
+  ok(nuvem.escritas > 0 && nuvem.ordem.indexOf('yc_state_meta') === -1, '(1) depois das 3 releituras devia tentar regravar, sem chegar ao meta: ' + nuvem.ordem.join());
+  ok(JSON.stringify(nuvem.dados) === antes, '(1) uma regravação falhada mudou a nuvem');
+  ok(j.ev('arranque.respondeu') === false && j.ev('nuvemPodeEnviar()') === false, '(1) uma regravação falhada não devia libertar o envio');
   j.avancar(3600000); ok(lei() === 4, '(1) não devia reler mais de 3 vezes');
   j.visivel(); ok(lei() === 5, '(1) devia reler ao voltar a ficar visível: ' + lei());
-  ok(nuvem.escritas === 0, '(1) escreveu na nuvem durante as releituras');
+  ok(JSON.stringify(nuvem.dados) === antes, '(1) a nuvem mudou durante as releituras');
   ok(j.ev('arranque.nuvemEstatus') === 'erro', '(1) estatuto devia ser erro');
   // sem resposta nenhuma (nunca responde): passados 8 s também é erro, sem enviar
   const nuvem2 = nuvemFalsa({}); nuvem2.modo = 'silencio';
@@ -253,11 +268,15 @@ const dadosLocais = function (rep, em, extra) { return { yoshicat_quinta_state_v
   ok(j.ev('state.reputacao') === 80, '(2b) a nuvem boa devia ganhar');
 }
 
-// (3) meta ok com parte vazia ou JSON truncado, meta sem partes, meta mau: é erro (e meta '' é vazio).
+// (3) meta ok com parte vazia ou JSON truncado, meta sem partes, meta mau, partes acima do
+// máximo: é erro (e meta '' é vazio). Com a ordem de gravação atual (partes primeiro, meta no
+// fim) um meta a apontar para uma parte em falta já não se cria; pode vir de um save antigo,
+// e (10c) mostra que deixa de ficar preso.
 {
   const casos = [
     ['parte vazia', { yc_state_meta: JSON.stringify({ partes: 2, atualizadoEm: 5000 }), yc_state_parte_0: '{"reputacao":80,', yc_state_parte_1: '' }],
     ['parte em falta', { yc_state_meta: JSON.stringify({ partes: 2, atualizadoEm: 5000 }), yc_state_parte_0: '{"reputacao":80}' }],
+    ['61 partes (acima do máximo)', { yc_state_meta: JSON.stringify({ partes: 61, atualizadoEm: 5000 }), yc_state_parte_0: '{"reputacao":80}' }],
     ['JSON truncado', { yc_state_meta: JSON.stringify({ partes: 1, atualizadoEm: 5000 }), yc_state_parte_0: '{"reputacao": 8' }],
     ['meta sem partes', { yc_state_meta: JSON.stringify({ atualizadoEm: 5000 }) }],
     ['meta JSON mau', { yc_state_meta: '{nao-json' }]
@@ -416,6 +435,143 @@ const dadosLocais = function (rep, em, extra) { return { yoshicat_quinta_state_v
   const a = { paginas: { x1: '2026-10-02' } }; const b = { paginas: { y1: '2026-10-01' } };
   j.ev('var _a = ' + JSON.stringify(a) + ', _b = ' + JSON.stringify(b) + '; nuvemJuntarCaderno(_a, _b);');
   ok(j.ev('JSON.stringify(_a)') === JSON.stringify(a) && j.ev('JSON.stringify(_b)') === JSON.stringify(b), '(9f) os argumentos não deviam ser alterados');
+}
+
+// (10) Gravação: partes primeiro e meta no fim; uma parte falhada não grava o meta;
+// limite de 60 partes; e a nuvem que ficou em erro nas 3 releituras é regravada a partir do aparelho.
+{
+  const meta = function (n) { return n.dados.yc_state_meta ? JSON.parse(n.dados.yc_state_meta) : null; };
+  // Estado cujo JSON ocupa exatamente n partes de 3000 caracteres.
+  const comPartes = function (n) {
+    const base = JSON.stringify({ reputacao: 1, lixo: '', ultimaGravacaoEm: 7000 }).length;
+    return { reputacao: 1, lixo: 'x'.repeat(3000 * (n - 1) + 1500 - base), ultimaGravacaoEm: 7000 };
+  };
+  const gravar = function (j, estado) {
+    j.ev('var _ok = null; nuvemGuardarEstado(' + JSON.stringify(estado) + ', function (r) { _ok = r; });');
+    return j.ev('_ok');
+  };
+  const lida = function (j) {
+    j.ev('var _e = null, _s = null; nuvemLerEstado(function (e, s) { _e = e; _s = s; });');
+    return { estatus: j.ev('_s'), estado: j.ev('_e') };
+  };
+  const abrirComNuvemBoa = function () {
+    const nuvem = nuvemFalsa({});
+    guardarNaNuvem(nuvem, { reputacao: 80, ultimaGravacaoEm: 5000 }, 5000);
+    const j = abrir({}, { t: 9000 }, nuvem, true);
+    nuvem.ordem = []; nuvem.escritas = 0;
+    return { nuvem: nuvem, j: j };
+  };
+
+  // (10a) uma parte a falhar a meio: o meta não é gravado. As partes usam as mesmas chaves do save
+  // anterior, por isso o meta antigo pode ficar a apontar para uma parte já trocada: aí a leitura dá
+  // 'erro' (nunca um save misturado como se fosse bom) e (10c) regrava-a. Se a parte que falhou for a
+  // primeira das que o meta antigo usa, o save antigo continua inteiro.
+  {
+    let x = abrirComNuvemBoa();
+    const metaAntes = x.nuvem.dados.yc_state_meta;
+    x.nuvem.falharEm = 'yc_state_parte_1';
+    ok(gravar(x.j, comPartes(3)) === false, '(10a) a gravação com uma parte falhada devia dar false');
+    ok(x.j.ev('nuvemEstado.erro') === 'gravacao', '(10a) o erro devia ser de gravação: ' + x.j.ev('nuvemEstado.erro'));
+    ok(x.nuvem.ordem.indexOf('yc_state_meta') === -1 && x.nuvem.dados.yc_state_meta === metaAntes, '(10a) o meta não devia ser gravado: ' + x.nuvem.ordem.join());
+    let l = lida(x.j);
+    ok(l.estatus === 'erro' || (l.estatus === 'ok' && l.estado.reputacao === 80), '(10a) a nuvem nunca devia dar um save misturado: ' + l.estatus);
+    x = abrirComNuvemBoa();
+    x.nuvem.falharEm = 'yc_state_parte_0';
+    ok(gravar(x.j, comPartes(3)) === false && x.nuvem.ordem.indexOf('yc_state_meta') === -1, '(10a) com a 1.ª parte falhada o meta também não devia ser gravado');
+    l = lida(x.j);
+    ok(l.estatus === 'ok' && l.estado.reputacao === 80, '(10a) com a 1.ª parte falhada a nuvem devia continuar a dar o save antigo: ' + l.estatus);
+  }
+
+  // (10b) a ordem das escritas: todas as partes primeiro, o meta uma vez e no fim.
+  {
+    const x = abrirComNuvemBoa();
+    ok(gravar(x.j, comPartes(3)) === true, '(10b) a gravação devia dar true');
+    ok(JSON.stringify(x.nuvem.ordem) === JSON.stringify(['yc_state_parte_0', 'yc_state_parte_1', 'yc_state_parte_2', 'yc_state_meta']), '(10b) ordem errada: ' + x.nuvem.ordem.join());
+    const l = lida(x.j);
+    ok(l.estatus === 'ok' && meta(x.nuvem).partes === 3 && l.estado.lixo.length === comPartes(3).lixo.length, '(10b) a nuvem devia ter o save novo, com 3 partes');
+  }
+
+  // (10e) 40 partes já cabem (e 60, o máximo); 61 não (não escreve nada).
+  {
+    [40, 60].forEach(function (n) {
+      const x = abrirComNuvemBoa();
+      ok(gravar(x.j, comPartes(n)) === true && meta(x.nuvem).partes === n, '(10e) ' + n + ' partes deviam caber');
+      ok(lida(x.j).estatus === 'ok', '(10e) ' + n + ' partes deviam ler-se de volta');
+    });
+    const x = abrirComNuvemBoa();
+    const antes = JSON.stringify(x.nuvem.dados);
+    ok(gravar(x.j, comPartes(61)) === false && x.j.ev('nuvemEstado.erro') === 'tamanho', '(10e) 61 partes não deviam caber');
+    ok(x.nuvem.escritas === 0 && JSON.stringify(x.nuvem.dados) === antes, '(10e) com 61 partes não devia escrever nada');
+  }
+
+  const estragada = function () { return nuvemFalsa({ yc_state_meta: JSON.stringify({ partes: 2, atualizadoEm: 5000 }), yc_state_parte_0: '{"reputacao":80}' }); };
+  // Leitura inicial + releituras aos 15 s e 60 s (falta a dos 5 min).
+  const ateDuasReleituras = function (j) { j.avancar(15500); j.avancar(60000); };
+
+  // (10c) 3 releituras em erro + progresso no aparelho: regrava a nuvem com a gravação normal e liberta o envio.
+  {
+    const nuvem = estragada();
+    const j = abrir(dadosLocais(50, 1000), { t: 9000 }, nuvem, true);
+    ateDuasReleituras(j);
+    ok(nuvem.leituras === 3 && nuvem.escritas === 0, '(10c) antes da 3.ª releitura não devia escrever (' + nuvem.leituras + ' leituras, ' + nuvem.escritas + ' escritas)');
+    j.avancar(300000);
+    ok(nuvem.escritas > 0 && nuvem.ordem[nuvem.ordem.length - 1] === 'yc_state_meta', '(10c) devia regravar, com o meta no fim: ' + nuvem.ordem.join());
+    const l = lida(j);
+    ok(l.estatus === 'ok' && l.estado.reputacao === 50, '(10c) a nuvem devia ficar com o progresso do aparelho: ' + l.estatus);
+    ok(j.ev('arranque.respondeu') === true && j.ev('nuvemPodeEnviar()') === true && j.ev('arranque.ganhou') === 'local (nuvem regravada)', '(10c) devia libertar o envio: ' + j.ev('arranque.ganhou'));
+    j.tocar(); j.ev('state.gotas = 7; saveState(state);'); j.avancar(1000);
+    ok(lida(j).estado.gotas === 7, '(10c) a ação seguinte devia seguir para a nuvem');
+
+    // Jogo a meio de uma ação (ecrã que não é seguro): espera, e regrava quando ficar seguro.
+    const n2 = estragada();
+    const j2 = abrir(dadosLocais(50, 1000), { t: 9000 }, n2, true);
+    j2.ev("document.querySelector = function () { return { id: 'screen-vinha' }; };");
+    ateDuasReleituras(j2); j2.avancar(300000); j2.avancar(30000);
+    ok(n2.escritas === 0, '(10c) com o jogo a meio de uma ação não devia regravar');
+    j2.ev('document.querySelector = function () { return null; };');
+    j2.avancar(15000);
+    ok(n2.escritas > 0 && lida(j2).estatus === 'ok', '(10c) devia regravar quando o jogo ficou seguro');
+
+    // Nunca por cima de uma nuvem que leu 'ok': a 3.ª releitura responde bem e aplica-se a regra normal.
+    const n3 = nuvemFalsa({}); guardarNaNuvem(n3, { reputacao: 80, ultimaGravacaoEm: 5000 }, 5000);
+    n3.modo = 'erro';
+    const j3 = abrir(dadosLocais(50, 1000), { t: 9000 }, n3, true);
+    ateDuasReleituras(j3); n3.modo = 'ok'; j3.avancar(300000); j3.avancar(3600000);
+    ok(n3.escritas === 0 && j3.ev('state.reputacao') === 80 && j3.ev('arranque.ganhou') === 'nuvem', '(10c) uma releitura ok não devia ser regravada: ' + j3.ev('arranque.ganhou'));
+
+    // Regravação à espera (jogo não seguro) e a nuvem volta a ler-se bem entretanto: já não regrava.
+    const n4 = nuvemFalsa({}); guardarNaNuvem(n4, { reputacao: 80, ultimaGravacaoEm: 5000 }, 5000);
+    n4.modo = 'erro';
+    const j4 = abrir(dadosLocais(50, 1000), { t: 9000 }, n4, true);
+    j4.ev("document.querySelector = function () { return { id: 'screen-vinha' }; };");
+    ateDuasReleituras(j4); j4.avancar(300000);
+    n4.modo = 'ok'; j4.visivel();
+    j4.ev('document.querySelector = function () { return null; };'); j4.avancar(60000);
+    ok(n4.escritas === 0 && j4.ev('state.reputacao') === 80, '(10c) depois de uma leitura ok a regravação pendente não devia correr (' + n4.escritas + ' escritas)');
+    // Nem por cima de uma nuvem que leu 'vazio': com a regravação à espera, uma leitura vazia fica a
+    // confirmar (regra normal do vazio, 10 s) e a regravação pendente não corre entretanto.
+    const n5 = estragada();
+    const j5 = abrir(dadosLocais(50, 1000), { t: 9000 }, n5, true);
+    j5.ev("document.querySelector = function () { return { id: 'screen-vinha' }; };");
+    ateDuasReleituras(j5); j5.avancar(300000); j5.avancar(14000);
+    delete n5.dados.yc_state_meta; delete n5.dados.yc_state_parte_0;
+    j5.ev('document.querySelector = function () { return null; };'); j5.visivel();
+    ok(j5.ev('arranque.nuvemEstatus') === 'vazio (a confirmar)', '(10c) a leitura devia estar a confirmar o vazio: ' + j5.ev('arranque.nuvemEstatus'));
+    j5.avancar(2000);
+    ok(n5.escritas === 0, '(10c) com um vazio a confirmar a regravação pendente não devia correr (' + n5.escritas + ' escritas)');
+  }
+
+  // (10d) 3 releituras em erro SEM progresso no aparelho: não grava nada.
+  {
+    [['localStorage vazio', {}], ['só o estado inicial no aparelho', dadosLocais(0, 1000)]].forEach(function (c) {
+      const nuvem = estragada();
+      const antes = JSON.stringify(nuvem.dados);
+      const j = abrir(c[1], { t: 9000 }, nuvem, true);
+      ateDuasReleituras(j); j.avancar(300000); j.avancar(3600000);
+      ok(nuvem.escritas === 0 && JSON.stringify(nuvem.dados) === antes, '(10d) ' + c[0] + ': não devia gravar nada (' + nuvem.escritas + ' escritas)');
+      ok(j.ev('arranque.respondeu') === false, '(10d) ' + c[0] + ': não devia libertar o envio');
+    });
+  }
 }
 
 console.log(falhas === 0 ? 'OK' : falhas + ' FALHA(S)');
