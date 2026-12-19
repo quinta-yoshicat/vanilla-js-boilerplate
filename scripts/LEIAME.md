@@ -431,3 +431,9 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 `node scripts/verificar-textos-c6.js` — erros certos de texto que não voltam: «Cellar» (en) nas pistas da Cave, «F. e F. II» na carta do Caderno, sem aspas retas em «chão» (es), a frase do cardo da Serra da Estrela, o Instituto da Conservação da Natureza (hoje ICNF) em 1995 no moinho da Mourisca, e o README com as 12 línguas e as festas; prova que o texto antigo falha cada regra.
 
 `node scripts/verificar-es-yoshicat.js` passa também a correr sobre os textos `es` de `js/i18n.js` (exceções: o nome do jogo e o vocativo «…, YoshiCat.»).
+
+# Bot: comandos, página de estado e aviso diário (D9)
+
+`node scripts/verificar-bot-comandos.js` — os comandos do bot (`bot/src/index.js`, `fetch`), com o Telegram e uma D1 em memória simulados: `/ligar` regista (sem duplicar), `/estado` diz ligados/desligados sem gravar, `/parar` e `/apagar` apagam só o registo de quem escreveu; sem o segredo do webhook o POST dá 403 e nada muda; erro na D1 dá a mensagem genérica; o `GET` só responde com `?chave=` igual a `CHAVE_PAGINA` (senão 404, sem chamar o Telegram); e os erros do `sendMessage` ficam registados sem chat_id nem texto. `BOT_JS=ficheiro` testa outra versão do Worker.
+
+`node scripts/verificar-bot-aviso.js` passa também a provar (h): a janela das 10:00 às 11:59, a ordem `ORDER BY ultimo_aviso_dia NULLS FIRST, random()`, a marca antes de enviar (se falhar, não envia nada) e o desfazer da marca de quem teve o envio falhado.

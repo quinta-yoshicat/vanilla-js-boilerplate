@@ -4,7 +4,7 @@ Avisos diários por Telegram, com registo só para quem o pedir. Este Worker da 
 
 ## O que faz
 
-- Num pedido `GET`, mostra uma só linha de texto simples e verifica o webhook (ver «Webhook» abaixo): `YoshiCat bot ativo. Webhook: ok`, `Webhook: reparado` ou `Webhook: erro`. Serve para confirmar que o Worker está no ar.
+- Num pedido `GET` **com `?chave=` igual ao segredo `CHAVE_PAGINA`**, mostra uma só linha de texto simples e verifica o webhook (ver «Webhook» abaixo): `YoshiCat bot ativo. Webhook: ok`, `Webhook: reparado` ou `Webhook: erro`. Serve para confirmar que o Worker está no ar. Sem a chave certa (ou sem `CHAVE_PAGINA` configurada) responde `404` e não chama o Telegram: assim ninguém de fora faz o Worker gastar pedidos.
 - Num pedido `POST` (o Telegram a avisar de uma mensagem nova), verifica primeiro o cabeçalho secreto do webhook, com uma comparação de tempo constante. Se faltar ou não bater certo, responde `403` e não faz mais nada.
 - Só trata conversas privadas. Grupos e o resto são ignorados.
 - **Ninguém fica registado só por escrever ao bot.** O registo só acontece com o comando `/ligar`.
@@ -38,13 +38,13 @@ Se mudar o que a tabela `utilizadores` guarda (ver «Base de dados»), este text
 
 ## Webhook (verificação e reparação)
 
-Se o webhook ficar desligado ou apontar para outro sítio, o bot deixa de responder às mensagens (os avisos das 10h continuam a sair, porque não dependem dele). Para isso se resolver sozinho, cada `GET` ao Worker faz isto:
+Se o webhook ficar desligado ou apontar para outro sítio, o bot deixa de responder às mensagens (os avisos das 10h continuam a sair, porque não dependem dele). Para isso se resolver sozinho, cada `GET` ao Worker com a chave certa (`?chave=`) faz isto:
 
 1. Chama `getWebhookInfo`.
 2. Se o webhook estiver vazio ou apontar para outro endereço, regista-o com `setWebhook`: `url` = o endereço do próprio pedido (o do Worker), `secret_token` = `WEBHOOK_SECRET` e `allowed_updates` só com `message`. Só chama o `setWebhook` quando é preciso; se o endereço já estiver certo, só faz o `getWebhookInfo`.
 3. Mostra o resultado numa só linha: `YoshiCat bot ativo. Webhook: ok`, `Webhook: reparado` ou `Webhook: erro`. Se o `getWebhookInfo` tiver `last_error_message`, acrescenta `. Último erro: ...` com esse texto (curto e sem ligações).
 
-A página nunca mostra o token, o segredo nem o endereço do webhook. Para reparar, basta abrir o endereço do Worker uma vez.
+A página nunca mostra o token, o segredo nem o endereço do webhook. Para reparar, basta abrir uma vez o endereço do Worker com `?chave=` e o valor de `CHAVE_PAGINA`. A chave não vai para o Telegram: o endereço registado no webhook é só o do Worker, sem `?chave=`.
 
 Atenção: abre sempre o endereço que queres usar para o bot (por exemplo o `workers.dev`). Se o Worker também responder noutro domínio, abrir esse outro endereço passa o webhook para lá.
 
@@ -65,11 +65,11 @@ Os comandos funcionam também com o nome do bot (por exemplo `/parar@nome_do_bot
 
 O Worker acorda sozinho de 5 em 5 minutos (às :00, :05, :10... em hora UTC, definido em `triggers` no `wrangler.jsonc`). Cada vez que acorda, vê que horas são em Lisboa (o fuso "Europe/Lisbon", por isso a mudança de hora de verão/inverno é tratada sozinha):
 
-- Se **não** forem 10h em Lisboa, não faz nada e volta a dormir (nem consulta a base de dados).
-- Se forem 10h, calcula a data de hoje em Lisboa (`AAAA-MM-DD`) e procura **até 25 pessoas** com os avisos ligados que **ainda não foram avisadas hoje** (`ultimo_aviso_dia` vazio ou diferente de hoje).
-- Envia o aviso a cada uma e, no fim, marca `ultimo_aviso_dia` = hoje **só em quem recebeu**, tudo de uma vez numa única operação em lote (`DB.batch`).
-- Na execução seguinte (5 minutos depois) apanha as próximas 25, e assim por diante até ninguém faltar. Ninguém recebe duas vezes no mesmo dia, mesmo havendo 12 execuções na hora das 10h.
-- Se um envio falhar (rede, erro do Telegram...), essa pessoa **não** é marcada e volta a ser tentada na execução seguinte, ainda dentro das 10h.
+- Fora da janela das **10:00 às 11:59** de Lisboa, não faz nada e volta a dormir (nem consulta a base de dados).
+- Dentro da janela, calcula a data de hoje em Lisboa (`AAAA-MM-DD`) e procura **até 25 pessoas** com os avisos ligados que **ainda não foram avisadas hoje** (`ultimo_aviso_dia` vazio ou diferente de hoje): primeiro quem nunca recebeu nenhum (`ORDER BY ultimo_aviso_dia NULLS FIRST`) e depois ao acaso (`random()`), para uma falha repetida não deixar sempre as mesmas pessoas para o fim.
+- **Antes de enviar**, marca `ultimo_aviso_dia` = hoje nessas pessoas, numa única operação em lote (`DB.batch`). Se esta marcação falhar, não envia nada nessa execução. Assim, mesmo que a execução pare a meio ou que outra comece antes de esta acabar, ninguém recebe duas vezes no mesmo dia.
+- Na execução seguinte (5 minutos depois) apanha as próximas 25, e assim por diante até ninguém faltar.
+- Se um envio falhar (rede, erro do Telegram...), a marca dessa pessoa é desfeita no fim (volta ao valor de antes) e ela volta a ser tentada numa execução seguinte, ainda dentro da janela.
 - Se alguém tiver bloqueado o bot (o Telegram responde 403), o registo dessa pessoa é apagado automaticamente (no mesmo lote do fim da execução).
 - Em dias alternados sai uma frase fixa ou uma curiosidade da Enciclopédia (ver «Curiosidades da Enciclopédia» abaixo).
 - A frase fixa muda com o dia da semana: 7 textos, da segunda-feira (1.º) ao domingo (7.º). Cada texto termina com "Para parar: /parar".
@@ -89,17 +89,18 @@ O plano grátis permite **50 pedidos externos por execução**, e contam tanto o
 | Pedido | Quantos |
 | --- | --- |
 | Procurar quem falta avisar (`SELECT`) | 1 |
+| Marcar as pessoas do lote antes de enviar (um só `DB.batch`) | 1 |
 | Envios ao Telegram (`sendMessage` ou `sendPhoto`), no máximo 25 pessoas | 25 |
 | Reenvio só com texto, quando a imagem falha (só na primeira falha de cada execução) | 1 |
-| Marcar quem recebeu e apagar quem bloqueou o bot (um só `DB.batch`) | 1 |
+| Desfazer a marca de quem falhou e apagar quem bloqueou o bot (um só `DB.batch`, só se houver algum) | 1 |
 | Repetição do lote, só se o primeiro falhar | 1 |
-| **Total máximo** | **29** |
+| **Total máximo** | **30** |
 
-Sobra margem (21 pedidos) mesmo que a D1 falhe. Cada pessoa gasta no máximo 1 envio (mais 1 só para a primeira pessoa cuja imagem falhe: depois disso a execução já não tenta imagens), e quem recebe ou bloqueia só entra uma vez no lote, por isso o total nunca passa de 1 + 26 + 2 = 29. Quando já ninguém falta avisar, a execução gasta só 1 pedido.
+Sobra margem (20 pedidos) mesmo que a D1 falhe. Cada pessoa gasta no máximo 1 envio (mais 1 só para a primeira pessoa cuja imagem falhe: depois disso a execução já não tenta imagens), por isso o total nunca passa de 1 + 1 + 26 + 2 = 30. Quando já ninguém falta avisar, a execução gasta só 1 pedido.
 
-**Capacidade:** 25 pessoas por execução × 12 execuções na hora das 10h (às 10:00, 10:05 ... 10:55) = **300 pessoas por dia**. Para passar disso é preciso subir o tamanho do lote (sem passar dos 50 pedidos: o lote máximo seguro ronda as 45 pessoas, ou seja 540 por dia) ou pagar o plano que tem mais pedidos.
+**Capacidade:** 25 pessoas por execução × 24 execuções na janela (às 10:00, 10:05 ... 11:55) = **600 pessoas por dia**. Para passar disso é preciso subir o tamanho do lote (sem passar dos 50 pedidos: o lote máximo seguro ronda as 44 pessoas, ou seja 1056 por dia) ou pagar o plano que tem mais pedidos.
 
-Limites conhecidos: se alguém usar `/parar` (ou `/apagar`) e voltar a usar `/ligar` na própria hora das 10h, depois de já ter recebido o aviso, o registo é novo (sem data) e pode receber o aviso outra vez nesse dia. Se uma execução não acabar antes da seguinte (5 minutos), as duas podiam enviar à mesma pessoa; com 25 envios seguidos isso não costuma acontecer.
+Limites conhecidos: se alguém usar `/parar` (ou `/apagar`) e voltar a usar `/ligar` dentro da janela, depois de já ter recebido o aviso, o registo é novo (sem data) e pode receber o aviso outra vez nesse dia. Se a base de dados falhar duas vezes no fim de uma execução, quem teve um envio falhado fica marcado e só volta a receber no dia seguinte (nunca recebe duas vezes).
 
 ## Base de dados
 
@@ -122,10 +123,11 @@ Só existe linha para quem escreveu `/ligar`, e é apagada com `/parar`, `/apaga
 
 ## Segredos
 
-Este bot precisa de dois segredos:
+Este bot precisa de três segredos:
 
 - `BOT_TOKEN` — o token do bot, dado pelo Telegram (BotFather).
 - `WEBHOOK_SECRET` — uma palavra-passe escolhida por nós, para confirmar que quem chama o Worker é mesmo o Telegram.
+- `CHAVE_PAGINA` — outra palavra-passe escolhida por nós, para abrir a página de estado (`GET` com `?chave=`). Sem ela, a página responde sempre `404` (os avisos e os comandos continuam a funcionar).
 
 **Estes valores nunca devem aparecer no código nem em ficheiros do repositório.** Configuram-se apenas no cofre de segredos da Cloudflare (`wrangler secret put` ou painel). Nunca são escritos em logs nem em respostas.
 

@@ -8,11 +8,14 @@
 //  (c) num dia de curiosidade (dia ímpar) com imagem: sendPhoto com https://yoshicat.app/assets/..., o texto
 //      «🍇 Sabias que…» + frase + «Para parar: /parar» como legenda e o botão «▶️ Jogar» (web_app: abre o jogo como Mini App em https://yoshicat.app/);
 //  (d) num dia de curiosidade sem imagem: sendMessage com o mesmo texto e o botão;
-//  (e) se o sendPhoto falhar, envia só o texto (com o botão) e marca a pessoa como avisada; o resto do lote já vai
+//  (e) se o sendPhoto falhar, envia só o texto (com o botão) e a pessoa fica marcada como avisada; o resto do lote já vai
 //      só com texto (no máximo 1 + 25 + 1 pedidos ao Telegram); um 403 no sendPhoto apaga o registo sem repetir;
 //  (f) a escolha depende só da data de Lisboa: os dias alternam frase/curiosidade e, em 2 × N dias seguidos,
 //      saem as N curiosidades uma vez cada, pela ordem, uma por dia de curiosidade; nada novo é gravado na D1;
 //  (g) o botão do aviso é web_app (nunca uma ligação t.me ao bot) e os botões do canal (BOTOES_CANAL) continuam a ser ligações (url).
+//  (h) D9: envia das 10:00 às 11:59 de Lisboa (às 9h e às 12h não); procura quem nunca recebeu primeiro e depois ao acaso
+//      (ORDER BY ultimo_aviso_dia NULLS FIRST, random()); marca cada pessoa ANTES de enviar (se a marcação falhar não envia
+//      nada) e, se o envio falhar, desfaz a marca (volta ao valor de antes) para ser tentada outra vez.
 //
 // Uso: node scripts/verificar-bot-aviso.js
 // Sai com código 0 se estiver tudo OK e 1 se alguma verificação falhar.
@@ -64,7 +67,9 @@ function criarDB(chatIds) {
       return instrucao;
     },
     async batch(lista) {
-      registo.batches.push(lista.map((i) => ({ sql: i.sql, valores: i.valores })));
+      const b = lista.map((i) => ({ sql: i.sql, valores: i.valores }));
+      b.pedidosAntes = (globalThis.__pedidosAtuais || []).length; // quantos pedidos ao Telegram já tinham sido feitos
+      registo.batches.push(b);
       return [];
     },
   };
@@ -73,6 +78,7 @@ function criarDB(chatIds) {
 // fetch simulado: responde por método (ex.: { sendPhoto: 400 }), 200 por omissão.
 function simularTelegram(estados = {}) {
   const pedidos = [];
+  globalThis.__pedidosAtuais = pedidos;
   globalThis.fetch = async (url, opcoes) => {
     const metodo = String(url).split('/').pop();
     const corpo = JSON.parse(opcoes.body);
@@ -207,13 +213,15 @@ function diaSemana(data) {
     // sendPhoto 403: bloqueou o bot → apaga o registo e não tenta o texto.
     const { pedidos, db } = await correr(worker, diaComImagem, { estados: { sendPhoto: 403 } });
     verificar(pedidos.length === 1 && pedidos[0].metodo === 'sendPhoto', '(e) 403 no sendPhoto: não envia o texto');
-    verificar(db.batches.length === 1 && /^DELETE/.test(db.batches[0][0].sql), '(e) 403 no sendPhoto: apaga o registo');
+    verificar(db.batches.length === 2 && /^DELETE/.test(db.batches[1][0].sql), '(e) 403 no sendPhoto: apaga o registo');
   }
   {
     // Imagem e texto falham: não marca (volta a ser tentada na execução seguinte).
     const { pedidos, db } = await correr(worker, diaComImagem, { estados: { sendPhoto: 500, sendMessage: 500 } });
     verificar(pedidos.length === 2, '(e) imagem e texto falham: 2 pedidos');
-    verificar(db.batches.length === 0, '(e) imagem e texto falham: não marca ninguém');
+    const desfaz = db.batches[1] && db.batches[1][0];
+    verificar(db.batches.length === 2 && desfaz && /^UPDATE utilizadores SET ultimo_aviso_dia = \? WHERE chat_id = \? AND ultimo_aviso_dia = \?$/.test(desfaz.sql) &&
+      desfaz.valores[0] === null && desfaz.valores[1] === 111 && desfaz.valores[2] === diaComImagem, '(e) imagem e texto falham: desfaz a marca (volta ao valor de antes), para ser tentada outra vez');
   }
 
   // (f) Alternância e rotação ao longo de 2 × N + 2 dias.
@@ -240,6 +248,42 @@ function diaSemana(data) {
     verificar(primeiras.every((v, i) => i === 0 || v === (primeiras[i - 1] + 1) % N), '(f) avança uma curiosidade por dia de curiosidade');
     verificar(vistas[N] === vistas[0], '(f) depois de todas, recomeça pela mesma ordem');
     verificar(!gravacoesNovas, '(f) só grava ultimo_aviso_dia (nada novo na D1)');
+  }
+
+  // (h) D9: janela das 10:00 às 11:59, quem nunca recebeu primeiro e depois ao acaso, e marcar ANTES de enviar
+  {
+    const [h11] = [`${diaPar}T11:30:00Z`, `${diaPar}T10:30:00Z`].filter((iso) =>
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', hourCycle: 'h23' }).format(new DateReal(iso)) === '11');
+    const r11 = await correr(worker, diaPar, { iso: h11 });
+    verificar(r11.pedidos.length === 1, '(h) às 11h de Lisboa ainda envia (janela das 10:00 às 11:59)');
+    const [h12] = [`${diaPar}T12:05:00Z`, `${diaPar}T11:05:00Z`].filter((iso) =>
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', hourCycle: 'h23' }).format(new DateReal(iso)) === '12');
+    const r12 = await correr(worker, diaPar, { iso: h12 });
+    verificar(r12.pedidos.length === 0 && r12.db.selects === 0, '(h) às 12h já não faz nada');
+    const [h9] = [`${diaPar}T09:55:00Z`, `${diaPar}T08:55:00Z`].filter((iso) =>
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', hourCycle: 'h23' }).format(new DateReal(iso)) === '09');
+    const r9 = await correr(worker, diaPar, { iso: h9 });
+    verificar(r9.pedidos.length === 0 && r9.db.selects === 0, '(h) às 9h ainda não faz nada');
+
+    const chatIds = [201, 202, 203];
+    const { pedidos, db } = await correr(worker, diaPar, { chatIds });
+    const select = db.sql.find((x) => /^SELECT/.test(x));
+    verificar(/ORDER BY ultimo_aviso_dia NULLS FIRST, random\(\) LIMIT \?$/.test(select || ''), '(h) procura quem nunca recebeu primeiro e depois ao acaso: ' + select);
+    const marca = db.batches[0];
+    verificar(marca && marca.pedidosAntes === 0 && marca.length === 3 && marca.every((i, k) => /^UPDATE utilizadores SET ultimo_aviso_dia = \? WHERE chat_id = \?$/.test(i.sql) && i.valores[0] === diaPar && i.valores[1] === chatIds[k]),
+      '(h) marca as 3 pessoas ANTES do primeiro envio ao Telegram');
+    verificar(pedidos.length === 3 && db.batches.length === 1, '(h) tudo enviado: não há mais nada a gravar depois');
+  }
+  {
+    // A marcação falha: não envia a ninguém (para nunca enviar sem ter marcado).
+    fixarRelogio(dezHorasLisboa(diaPar));
+    const pedidos = simularTelegram();
+    const DB = criarDB([301, 302]);
+    DB.batch = async () => { throw new Error('D1 em baixo'); };
+    const consola = console.error;
+    console.error = () => {};
+    try { await worker.scheduled({}, { BOT_TOKEN: 't', WEBHOOK_SECRET: 'x', DB }, {}); } finally { console.error = consola; globalThis.Date = DateReal; }
+    verificar(pedidos.length === 0, '(h) se a marcação falhar, não envia nada');
   }
 
   // (g) o botão do aviso abre a Mini App; os do canal continuam a ser ligações
