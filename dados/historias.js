@@ -441,11 +441,11 @@ dadosAcrescentar('historias', {
     {
       foto: 'assets/ecras/yoshicat_chizo_no_cais_de_setubal.jpg',
       texto: {
-        pt: 'Aos 16 anos saiu daqui para estudar em Lisboa, e a vida levou-o até Macau.',
-        en: 'At 16 he left here to study in Lisbon, and life took him as far as Macau.',
-        es: 'A los 16 años salió de aquí para estudiar en Lisboa, y la vida lo llevó hasta Macao.',
-        fr: 'À 16 ans, il est parti d’ici pour étudier à Lisbonne, et la vie l’a mené jusqu’à Macao.',
-        de: 'Mit 16 Jahren verließ er den Ort, um in Lissabon zu studieren, und das Leben führte ihn bis nach Macau.', it: 'A 16 anni partì di qui per studiare a Lisbona, e la vita lo portò fino a Macao.', uk: 'У 16 років він поїхав звідси вчитися до Лісабона, а життя завело його аж до Макао.', ru: 'В 16 лет он уехал отсюда учиться в Лиссабон, а жизнь занесла его до самого Макао.', hi: '16 साल की उम्र में वे पढ़ने के लिए यहाँ से लिस्बन गए, और ज़िंदगी उन्हें मकाऊ तक ले गई।', ind: 'Pada umur 16 tahun dia pergi dari sini untuk belajar di Lisboa, dan hidup membawanya sampai ke Makau.', ar: 'في سن 16 غادر من هنا ليدرس في لشبونة، وأخذته الحياة حتى ماكاو.'
+        pt: 'Aos 16 anos assentou praça no regimento de Setúbal; em 1783 foi para Lisboa, e a vida levou-o até à Índia e a Macau.',
+        en: 'At 16 he joined the infantry regiment of Setúbal; in 1783 he went to Lisbon, and life took him as far as India and Macau.',
+        es: 'A los 16 años se alistó en el regimiento de infantería de Setúbal; en 1783 se fue a Lisboa, y la vida lo llevó hasta la India y Macao.',
+        fr: 'À 16 ans, il s’est engagé dans le régiment d’infanterie de Setúbal ; en 1783, il est parti pour Lisbonne, et la vie l’a mené jusqu’en Inde et à Macao.',
+        de: 'Mit 16 Jahren trat er in das Infanterieregiment von Setúbal ein; 1783 ging er nach Lissabon, und das Leben führte ihn bis nach Indien und Macau.', it: 'A 16 anni si arruolò nel reggimento di fanteria di Setúbal; nel 1783 andò a Lisbona, e la vita lo portò fino in India e a Macao.', uk: 'У 16 років він вступив до піхотного полку Setúbal; 1783 року поїхав до Лісабона, а життя завело його аж до Індії та Макао.', ru: 'В 16 лет он поступил в пехотный полк Сетубала; в 1783 году уехал в Лиссабон, а жизнь занесла его до самой Индии и Макао.', hi: '16 साल की उम्र में वे सेतुबाल की पैदल सेना रेजिमेंट में भर्ती हुए; 1783 में वे लिस्बन गए, और ज़िंदगी उन्हें भारत और मकाऊ तक ले गई।', ind: 'Pada umur 16 tahun dia masuk resimen infanteri Setúbal; pada 1783 dia pergi ke Lisboa, dan hidup membawanya sampai ke India dan Makau.', ar: 'في سن 16 انضم إلى فوج المشاة في سيتوبال؛ وفي سنة 1783 ذهب إلى لشبونة، وأخذته الحياة حتى الهند وماكاو.'
       }
     },
     {
