@@ -22,6 +22,9 @@ let somCaminhoAmbienteAtual = null;
 let somGainFonteAmbiente = null; // só existe quando o ambiente atual tem desvanecimento
 let somSairAmbienteS = 0;        // segundos de desvanecimento ao parar esse ambiente (0 = pára logo)
 const somFicheirosCache = {}; // caminho -> Promise<AudioBuffer|null>, para nunca descarregar o mesmo ficheiro duas vezes
+// Os sons de ambiente são longos (até ~2 min) e, já descodificados, ocupam muita memória (o mais longo ~21 MB).
+// Só o último ambiente fica na cache: ao mudar para outro, o anterior sai (ver iniciarSomAmbiente()).
+let somAmbienteEmCache = null;
 
 function somCriarContextoSePreciso() {
   if (somCtx) return;
@@ -354,6 +357,8 @@ function iniciarSomAmbiente(caminho, volume, desvanecer) {
   pararSomAmbiente();
   somCriarContextoSePreciso();
   if (!somPodeTocar()) return;
+  if (somAmbienteEmCache && somAmbienteEmCache !== caminho) delete somFicheirosCache[somAmbienteEmCache];
+  somAmbienteEmCache = caminho;
   somCaminhoAmbienteAtual = caminho;
   somCarregarFicheiro(caminho).then(function (buffer) {
     if (!buffer || somCaminhoAmbienteAtual !== caminho || !somPodeTocar()) return;

@@ -462,7 +462,7 @@ const MUTACOES = [
   ['aplicar em qualquer ecrã', [['return NUVEM_RELER_ECRAS_SEGUROS.indexOf(String(ativo.id).replace(/^screen-/, \'\')) !== -1;', 'return true;']]],
   ['não tentar na volta seguinte (esquecer o adiamento)', [['if (!nuvemRelerPodeAplicar()) { _nuvemRelerAdiada = true; return; }', 'if (!nuvemRelerPodeAplicar()) { _nuvemUltimaReleitura = Date.now(); return; }']]],
   ['aplicar uma resposta que chega depois de voltar a esconder', [["|| document.visibilityState === 'hidden') return;", ') return;'], ['volta !== _nuvemRelerVoltas', 'false']]],
-  ['a nuvem que ganha não junta as áreas leves', [['const levesJuntas = nuvemJuntarLeves(state, estadoLocalAntes);\n  NUVEM_LEVES_AREAS.forEach(function (k) { state[k] = levesJuntas[k]; });\n  localStorage', 'localStorage']]],
+  ['a nuvem que ganha não junta as áreas leves', [['const levesJuntas = nuvemJuntarLeves(state, estadoLocalAntes);\n  NUVEM_LEVES_AREAS.forEach(function (k) { state[k] = levesJuntas[k]; });\n  localGravarSemRebentar', 'localGravarSemRebentar']]],
   ['a nuvem que ganha não junta os capítulos', [['state.capitulos = nuvemJuntarCapitulos(capitulosLocais, state.capitulos);\n  state.caderno = nuvemJuntarCaderno(cadernoLocal, state.caderno);\n  const levesJuntas', 'const levesJuntas']]],
   ['reler mesmo sem a abertura ter respondido', [['if (apagando || !arranque.respondeu || _nuvemALer || _nuvemRelerEmCurso || !nuvemStorage()) return;', 'if (apagando || _nuvemALer || _nuvemRelerEmCurso || !nuvemStorage()) return;'], ['function nuvemReler() {\n  if (apagando || !arranque.respondeu || ', 'function nuvemReler() {\n  if (apagando || ']]]
 ];
