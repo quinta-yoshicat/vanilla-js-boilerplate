@@ -451,16 +451,42 @@ function encomendasEstado(estado) {
 // Combina o estado guardado com o estado por omissão, campo a campo,
 // para que novos campos introduzidos no jogo não se percam nem quebrem
 // saves antigos.
+// Junta um save (local ou da nuvem) ao estado por omissão. Valida os tipos contra o estado por omissão: um valor do
+// save só entra se for do mesmo tipo que o de omissão (número com número, texto com texto, sim/não com sim/não, lista
+// com lista, objeto com objeto) ou null (que o jogo já usava para "nada"). Com outro tipo (ex.: um texto onde devia
+// estar um objeto, vindo de um save estragado) fica o valor de omissão, em vez de o jogo rebentar mais à frente.
+// Chaves que o estado por omissão não tem (ou em que tem null) entram como vêm: são de versões mais novas ou mais
+// antigas, e os saves antigos continuam a abrir como antes. As chaves '__proto__', 'constructor' e 'prototype' ignoram-se.
+// Data de hoje neutra, 'AAAA-MM-DD' (dia de Lisboa, diaLisboaDeHoje() em js/tempo.js; sem ele, o dia do aparelho),
+// para guardar no save. Mostra-se formatada na língua do momento (ex.: dataGarrafaTexto() em js/perfil.js).
+function dataNeutraDeHoje() {
+  if (typeof diaLisboaDeHoje === 'function') { try { return diaLisboaDeHoje(); } catch (e) { /* segue */ } }
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function mergeDeepTipoDe(v) {
+  if (v === null) return 'null';
+  if (Array.isArray(v)) return 'lista';
+  return typeof v;
+}
+
 function mergeDeep(base, saved) {
   const result = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved) !== Array.isArray(base)) return result;
   for (const key in saved) {
+    if (!Object.prototype.hasOwnProperty.call(saved, key)) continue;
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
     const baseVal = base[key];
     const savedVal = saved[key];
-    if (savedVal && typeof savedVal === 'object' && !Array.isArray(savedVal) && baseVal && typeof baseVal === 'object') {
+    const tipoBase = mergeDeepTipoDe(baseVal);
+    const tipoSave = mergeDeepTipoDe(savedVal);
+    if (tipoBase === 'object' && tipoSave === 'object') {
       result[key] = mergeDeep(baseVal, savedVal);
-    } else {
+    } else if (baseVal === undefined || tipoBase === 'null' || tipoSave === 'null' || tipoBase === tipoSave) {
       result[key] = savedVal;
     }
+    // senão: tipo errado, fica o valor de omissão
   }
   return result;
 }
