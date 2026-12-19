@@ -58,9 +58,6 @@ jobs:
       FASE: ${{ inputs.fase }}
       MODELO: ${{ inputs.modelo }}
       LIMITE_CENTIMOS: ${{ inputs.limite_centimos }}
-      ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
-      GITHUB_ESCREVER: ${{ secrets.AGENTE_GITHUB_ESCREVERQUINTA }}
-      GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
       - name: Checkout
@@ -74,10 +71,16 @@ jobs:
         with:
           node-version: 22
 
+      # Sem nenhuma chave no ambiente: versão fixa e sem scripts de instalação.
       - name: Instalar o SDK da Anthropic
-        run: npm install --no-save @anthropic-ai/sdk
+        run: npm install --no-save --ignore-scripts @anthropic-ai/sdk@1.23.0
 
       - name: Agente (propor nível)
+        # As chaves só existem neste passo.
+        env:
+          ANTHROPIC_KEY: ${{ secrets.AGENTE_ANTHROPIC_KEY_CLAUDE_CODE }}
+          GITHUB_ESCREVER: ${{ secrets.AGENTE_GITHUB_ESCREVERQUINTA }}
+          GH_TOKEN: ${{ github.token }}
         run: node mestre/agente-propor.mjs
 
       # Cópia do que o agente respondeu, para o caso de a Issue ou a PR não abrirem.
