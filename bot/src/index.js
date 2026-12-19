@@ -1,8 +1,8 @@
 // Worker do bot do Telegram do YoshiCat.
 // Também publica no canal público uma foto enviada com /publicar, mas só se vier do dono ou de um administrador do canal.
 // Só fica registado quem escrever /ligar (chat_id + avisos_ligados na D1).
-// /parar e /apagar apagam o registo. O despertador (Cron) envia um aviso diário às 10h de Lisboa,
-// em lotes de até 25 pessoas por execução, e nunca duas vezes no mesmo dia (ultimo_aviso_dia).
+// /parar e /apagar apagam o registo. O despertador (Cron) envia um aviso diário entre as 10h e as 11h59 de Lisboa,
+// em lotes de até 25 pessoas por execução, e nunca duas vezes no mesmo dia (ultimo_aviso_dia, marcado antes de enviar).
 // Em dias alternados o aviso é uma curiosidade da Enciclopédia (curiosidades.js, gerado por scripts/gerar-curiosidades.js).
 
 import { CURIOSIDADES } from "./curiosidades.js";
@@ -56,6 +56,10 @@ const DIAS_SEMANA = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
 
 // Quantas pessoas recebem o aviso em cada execução do despertador (ver "Limite do plano grátis" no README).
 const TAMANHO_LOTE = 25;
+// Janela do aviso diário (horas de Lisboa): das 10:00 às 11:59. Com o despertador de 5 em 5 minutos são 24 execuções
+// por dia, de até TAMANHO_LOTE pessoas cada (600 por dia).
+const HORA_INICIO = 10;
+const HORA_FIM = 11;
 
 // Hora (0-23), dia da semana (segunda = 1 ... domingo = 7) e data (AAAA-MM-DD) em Lisboa.
 // Usa o fuso "Europe/Lisbon", por isso a mudança de hora é tratada sozinha.
@@ -154,15 +158,30 @@ async function enviarAviso(env, chatId, aviso, lote) {
   return pedidoDoAviso(env, "sendMessage", { chat_id: chatId, text: aviso.texto, ...teclado });
 }
 
+// Resposta a um comando. Regista os erros (só o código HTTP e a descrição do Telegram, nunca o chat_id nem o texto)
+// para se ver no registo do Worker quando as respostas não chegam.
 async function enviarMensagem(env, chatId, texto) {
   try {
-    await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+    const resposta = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: chatId, text: texto }),
     });
+    if (!resposta.ok) {
+      let descricao = "";
+      try {
+        const corpo = await resposta.json();
+        descricao = String((corpo && corpo.description) || "").slice(0, 100);
+      } catch {
+        /* sem corpo JSON */
+      }
+      console.error(`O Telegram recusou uma resposta (sendMessage, HTTP ${resposta.status})${descricao ? ": " + descricao : ""}`);
+      return false;
+    }
+    return true;
   } catch {
     console.error("Falha ao enviar mensagem ao Telegram");
+    return false;
   }
 }
 
@@ -335,17 +354,19 @@ async function tratarMensagem(env, mensagem) {
 
 export default {
   // Despertador: corre de 5 em 5 minutos (ver "triggers" no wrangler.jsonc).
-  // Só envia quando são 10h em Lisboa; em cada execução avisa até TAMANHO_LOTE pessoas que ainda não
-  // foram avisadas hoje. Pedidos externos por execução: 1 (procurar) + até 25 (Telegram, +1 se a imagem falhar)
-  // + 1 (batch, +1 se for repetido) = no máximo 29.
+  // Só envia entre as 10:00 e as 11:59 de Lisboa (HORA_INICIO a HORA_FIM); em cada execução avisa até TAMANHO_LOTE pessoas
+  // que ainda não foram avisadas hoje. Pedidos externos por execução: 1 (procurar) + 1 (marcar antes de enviar) + até 25
+  // (Telegram, +1 se a imagem falhar) + 1 (batch final, +1 se for repetido) = no máximo 30.
   async scheduled(event, env, ctx) {
     const { hora, diaSemana, hoje } = horaELisboa(new Date());
-    if (hora !== 10) return;
+    if (hora < HORA_INICIO || hora > HORA_FIM) return;
 
+    // Quem nunca recebeu (NULL) primeiro; depois por ordem aleatória, para uma falha repetida com alguém (ou uma
+    // execução que pare a meio) não deixar sempre as mesmas pessoas para o fim.
     let destinatarios;
     try {
       const resultado = await env.DB.prepare(
-        "SELECT chat_id FROM utilizadores WHERE avisos_ligados = 1 AND (ultimo_aviso_dia IS NULL OR ultimo_aviso_dia <> ?) LIMIT ?"
+        "SELECT chat_id, ultimo_aviso_dia FROM utilizadores WHERE avisos_ligados = 1 AND (ultimo_aviso_dia IS NULL OR ultimo_aviso_dia <> ?) ORDER BY ultimo_aviso_dia NULLS FIRST, random() LIMIT ?"
       )
         .bind(hoje, TAMANHO_LOTE)
         .all();
@@ -356,30 +377,48 @@ export default {
     }
     if (!destinatarios || destinatarios.length === 0) return;
 
+    // Marcar ANTES de enviar (1 pedido à D1): se esta execução parar a meio, ou se outra execução começar antes de
+    // esta acabar, ninguém recebe duas vezes no mesmo dia. Se a marcação falhar, não envia nada (tenta na próxima).
+    try {
+      await env.DB.batch(
+        destinatarios.map(({ chat_id }) =>
+          env.DB.prepare("UPDATE utilizadores SET ultimo_aviso_dia = ? WHERE chat_id = ?").bind(hoje, chat_id)
+        )
+      );
+    } catch {
+      console.error("Erro na base de dados ao marcar os avisos antes de enviar");
+      return;
+    }
+
     const aviso = avisoDoDia(diaSemana, hoje);
     const lote = { semImagem: false };
     const alteracoes = [];
-    for (const { chat_id } of destinatarios) {
+    for (const { chat_id, ultimo_aviso_dia } of destinatarios) {
       const estado = await enviarAviso(env, chat_id, aviso, lote);
-      if (estado === "enviado") {
-        alteracoes.push(
-          env.DB.prepare("UPDATE utilizadores SET ultimo_aviso_dia = ? WHERE chat_id = ?").bind(hoje, chat_id)
-        );
-      } else if (estado === "bloqueado") {
+      if (estado === "bloqueado") {
         alteracoes.push(env.DB.prepare("DELETE FROM utilizadores WHERE chat_id = ?").bind(chat_id));
+      } else if (estado === "falhou") {
+        // Não chegou: volta a data de antes, para a pessoa ser tentada outra vez numa execução seguinte (dentro da janela).
+        alteracoes.push(
+          env.DB.prepare("UPDATE utilizadores SET ultimo_aviso_dia = ? WHERE chat_id = ? AND ultimo_aviso_dia = ?").bind(
+            ultimo_aviso_dia ?? null,
+            chat_id,
+            hoje
+          )
+        );
       }
-      // "falhou": não se marca nada, por isso a pessoa volta a ser tentada na execução seguinte.
+      // "enviado": já ficou marcado antes do envio.
     }
     if (alteracoes.length === 0) return;
 
-    // Uma só operação em lote (1 pedido à D1) para marcar quem recebeu e apagar quem bloqueou o bot.
-    // Se falhar, tenta mais uma vez; senão estas pessoas voltariam a receber o aviso na execução seguinte.
+    // Uma só operação em lote (1 pedido à D1) para desfazer a marca de quem falhou e apagar quem bloqueou o bot.
+    // Se falhar, tenta mais uma vez; se voltar a falhar, quem falhou só volta a ser tentado amanhã (nunca recebe duas vezes).
     for (let tentativa = 1; tentativa <= 2; tentativa++) {
       try {
         await env.DB.batch(alteracoes);
         return;
       } catch {
-        console.error("Erro na base de dados ao marcar os avisos enviados");
+        console.error("Erro na base de dados ao atualizar os avisos que falharam");
       }
     }
   },
@@ -394,6 +433,12 @@ export default {
     }
 
     if (request.method === "GET") {
+      // A página de estado (e a reparação do webhook) só responde com ?chave=CHAVE_PAGINA (segredo da Cloudflare).
+      // Sem a chave certa, ou sem CHAVE_PAGINA configurada, é como se a página não existisse: não chama o Telegram.
+      const chave = new URL(request.url).searchParams.get("chave");
+      if (!env.CHAVE_PAGINA || !chave || !(await segredoValido(chave, env.CHAVE_PAGINA))) {
+        return new Response("Não encontrado", { status: 404 });
+      }
       return new Response(await verificarWebhook(env, request), {
         headers: { "Content-Type": "text/plain; charset=utf-8" },
       });
