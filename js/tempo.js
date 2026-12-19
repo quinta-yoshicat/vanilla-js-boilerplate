@@ -228,6 +228,12 @@ function guardarTempoCache(cache) {
   }
 }
 
+// Uma condição já calculada (ex.: cache.stale) tem números válidos? Sem isto, um null guardado mostrava «0 °C».
+function tempoCondicaoValida(c) {
+  return !!c && typeof c === 'object' && c.disponivel === true && typeof c.tempC === 'number' && Number.isFinite(c.tempC) &&
+    typeof c.ventoKmh === 'number' && Number.isFinite(c.ventoKmh) && typeof c.ceu === 'string';
+}
+
 // A entrada guardada tem dados de tempo utilizáveis? (ok e campos válidos)
 function tempoCacheComDados(cache) {
   return !!cache && typeof cache === 'object' && cache.ok === true &&
@@ -264,7 +270,8 @@ async function garantirTempoAtualizado() {
   const agora = Date.now();
 
   if (tempoCacheValida(cache, agora)) {
-    _tempoAtual = cache.ok ? condicaoDeTeste(cache.tempC, cache.ventoKmh, cache.ceu, cache.granizo === true) : (cache.stale || condicaoIndisponivel());
+    // Uma cache "ok" sem números válidos (ex.: temperatura null de uma versão antiga) não passa a 0 °C: fica sem dados.
+    _tempoAtual = tempoCacheComDados(cache) ? condicaoDeTeste(cache.tempC, cache.ventoKmh, cache.ceu, cache.granizo === true) : (cache.stale && !cache.ok && tempoCondicaoValida(cache.stale) ? cache.stale : condicaoIndisponivel());
     return;
   }
 
@@ -284,6 +291,9 @@ async function garantirTempoAtualizado() {
     const dados = await resposta.json();
     const tempC = dados.current.temperature_2m;
     const ventoKmh = dados.current.wind_speed_10m;
+    // A API pode mandar null (ou nada) num valor: Math.round(null) daria «0 °C» e null < frioForteC daria frio forte.
+    // Sem números válidos conta como falha (fica o tempo antigo, se havia).
+    if (typeof tempC !== 'number' || !Number.isFinite(tempC) || typeof ventoKmh !== 'number' || !Number.isFinite(ventoKmh)) throw new Error('tempo sem números');
     const ceu = classificarCeu(dados.current.weather_code, dados.current.is_day);
 
     const granizo = tempoCodigoComGranizo(dados.current.weather_code);
@@ -310,7 +320,7 @@ function atualizarLinhaTempoQuinta() {
   const el = document.getElementById('tempo-linha');
   if (!el) return;
   const tempo = tempoAtual();
-  if (!tempo.disponivel) {
+  if (!tempo.disponivel || typeof tempo.tempC !== 'number' || !Number.isFinite(tempo.tempC)) {
     el.textContent = '';
     return;
   }
