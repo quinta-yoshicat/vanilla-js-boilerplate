@@ -415,7 +415,7 @@ let _capitulosTesteMostrado = false;
 
 function capitulosParametrosTeste() {
   let params;
-  try { params = new URLSearchParams(location.search); } catch (e) { return null; }
+  try { params = parametrosDeTeste(); } catch (e) { return null; }
   // 1, 2, ... ou cap1, cap2, ... (sem zeros à esquerda); só vale se esse capítulo existir em CAPITULOS_CONFIG (abaixo).
   const m = /^(?:cap)?([1-9]\d*)$/i.exec(params.get('capitulo') || '');
   if (!m) return null;

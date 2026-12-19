@@ -22,7 +22,7 @@ function abrir(opcoes) {
   const sb = {
     console: { log() {}, warn() {}, error() {} },
     URLSearchParams: URLSearchParams,
-    location: { search: o.search },
+    location: { search: o.search }, parametrosDeTeste: function () { return new URLSearchParams(o.search); },
     document: { getElementById: function () { return { set innerHTML(v) { reg.html = v; }, get innerHTML() { return reg.html; } }; } },
     state: {
       uvas: 0, gotas: 0, reputacao: 0, conhecimento: 5, adega: { bagaco: 3 }, acesso: { jogadorAntigo: o.antigo },
