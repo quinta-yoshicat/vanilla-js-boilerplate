@@ -6,7 +6,7 @@ dadosAcrescentar('capitulos', {
   id: 'cap11',
   nivel: 11,
   criterio: [{ tipo: 'temIds', caminho: 'encyclopedia.unlocked', ids: ['arrabida_biosfera', 'arrabida_plantas', 'arrabida_mar'] }],
-  titulo: { pt: 'A Serra e o Mar', en: 'The Sierra and the Sea', es: 'La Sierra y el Mar', fr: 'La Montagne et la Mer', de: 'Das Gebirge und das Meer', it: 'La Serra e il Mare', uk: 'Гори й Море', ru: 'Горы и море', hi: 'पर्वत और समुद्र', ind: 'Pegunungan dan Laut', ar: 'الجبل والبحر' },
+  titulo: { pt: 'A Serra e o Mar', en: 'The Mountains and the Sea', es: 'La Sierra y el Mar', fr: 'La Montagne et la Mer', de: 'Das Gebirge und das Meer', it: 'La Serra e il Mare', uk: 'Гори й Море', ru: 'Горы и море', hi: 'पर्वत और समुद्र', ind: 'Pegunungan dan Laut', ar: 'الجبل والبحر' },
   objetivo: {
     pt: 'Descobre as 3 histórias da Arrábida na Enciclopédia.',
     en: 'Discover the 3 stories about the Arrábida in the Encyclopedia.',
@@ -15,7 +15,7 @@ dadosAcrescentar('capitulos', {
   },
   conclusao: {
     pt: 'Serra, mar e vinha na mesma paisagem. A Arrábida já faz parte da nossa história.',
-    en: 'Sierra, sea and vineyard in the same landscape. The Arrábida is now part of our story.',
+    en: 'Mountains, sea and vineyard in the same landscape. The Arrábida is now part of our story.',
     es: 'Sierra, mar y viña en el mismo paisaje. La Arrábida ya forma parte de nuestra historia.',
     fr: 'Montagne, mer et vigne dans le même paysage. L’Arrábida fait déjà partie de notre histoire.', de: 'Gebirge, Meer und Weinberg in derselben Landschaft. Die Arrábida ist jetzt Teil unserer Geschichte.', it: 'Serra, mare e vigna nello stesso paesaggio. L’Arrábida fa già parte della nostra storia.', uk: 'Гори, море й виноградник в одному краєвиді. Arrábida вже стала частиною нашої історії.', ru: 'Горы, море и виноградник в одном пейзаже. Аррабида уже часть нашей истории.', hi: 'पर्वत, समुद्र और अंगूर-बाग़ एक ही दृश्य में। अराबिदा अब हमारी कहानी का हिस्सा है।', ind: 'Pegunungan, laut, dan kebun anggur dalam satu pemandangan. Arrábida kini sudah menjadi bagian dari kisah kita.', ar: 'جبل وبحر وكرم في منظر واحد. صارت أرابيدا جزءا من قصتنا.'
   }

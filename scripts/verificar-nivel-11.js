@@ -42,12 +42,12 @@ const FALAS = [
   },
   {
     pt: 'A serra guarda mato mediterrânico, pinhais, grutas e um mar cheio de vida. Tem mais de 1400 espécies de plantas: cerca de 40% de toda a flora de Portugal.',
-    en: "The sierra holds Mediterranean scrubland, pine forests, caves and a sea full of life. It has over 1,400 plant species: about 40% of all of Portugal's flora.",
+    en: "The mountain range holds Mediterranean scrubland, pine forests, caves and a sea full of life. It has over 1,400 plant species: about 40% of all of Portugal's flora.",
     es: 'La sierra guarda matorral mediterráneo, pinares, cuevas y un mar lleno de vida. Tiene más de 1400 especies de plantas: cerca del 40% de toda la flora de Portugal.'
   },
   {
     pt: 'Em setembro de 2025, a UNESCO fez da Arrábida uma Reserva da Biosfera. E é aqui, entre a serra e o mar, que também nasce o Moscatel de Setúbal.',
-    en: 'In September 2025, UNESCO made the Arrábida a Biosphere Reserve. And it is here, between the sierra and the sea, that Moscatel de Setúbal is also born.',
+    en: 'In September 2025, UNESCO made the Arrábida a Biosphere Reserve. And it is here, between the mountains and the sea, that Moscatel de Setúbal is also born.',
     es: 'En septiembre de 2025, la UNESCO hizo de la Arrábida una Reserva de la Biosfera. Y es aquí, entre la sierra y el mar, donde también nace el Moscatel de Setúbal.'
   },
   {
@@ -80,18 +80,18 @@ const ENC = {
     }
   },
   arrabida_mar: {
-    titulo: { pt: 'Da Serra ao Mar', en: 'From Sierra to Sea', es: 'De la Sierra al Mar' },
+    titulo: { pt: 'Da Serra ao Mar', en: 'From the Mountains to the Sea', es: 'De la Sierra al Mar' },
     texto: {
       pt: 'A Reserva da Biosfera da Arrábida junta a serra e o mar: cerca de 200 espécies de vertebrados e mais de 2000 espécies marinhas. A pesca artesanal, a oliveira e o Moscatel de Setúbal fazem parte desta paisagem.',
-      en: 'The Arrábida Biosphere Reserve joins sierra and sea: about 200 vertebrate species and over 2,000 marine species. Artisanal fishing, the olive tree and Moscatel de Setúbal are part of this landscape.',
+      en: 'The Arrábida Biosphere Reserve brings together mountains and sea: about 200 vertebrate species and over 2,000 marine species. Artisanal fishing, the olive tree and Moscatel de Setúbal are part of this landscape.',
       es: 'La Reserva de la Biosfera de la Arrábida une sierra y mar: unas 200 especies de vertebrados y más de 2000 especies marinas. La pesca artesanal, el olivo y el Moscatel de Setúbal forman parte de este paisaje.'
     }
   }
 };
 const CAP = {
-  titulo: { pt: 'A Serra e o Mar', en: 'The Sierra and the Sea', es: 'La Sierra y el Mar' },
+  titulo: { pt: 'A Serra e o Mar', en: 'The Mountains and the Sea', es: 'La Sierra y el Mar' },
   objetivo: { pt: 'Descobre as 3 histórias da Arrábida na Enciclopédia.', en: 'Discover the 3 stories about the Arrábida in the Encyclopedia.', es: 'Descubre las 3 historias de la Arrábida en la Enciclopedia.' },
-  conclusao: { pt: 'Serra, mar e vinha na mesma paisagem. A Arrábida já faz parte da nossa história.', en: 'Sierra, sea and vineyard in the same landscape. The Arrábida is now part of our story.', es: 'Sierra, mar y viña en el mismo paisaje. La Arrábida ya forma parte de nuestra historia.' }
+  conclusao: { pt: 'Serra, mar e vinha na mesma paisagem. A Arrábida já faz parte da nossa história.', en: 'Mountains, sea and vineyard in the same landscape. The Arrábida is now part of our story.', es: 'Sierra, mar y viña en el mismo paisaje. La Arrábida ya forma parte de nuestra historia.' }
 };
 const LIMIARES = [0, 15, 50, 120, 300, 600, 1000, 1500, 2100, 2800, 3650];
 const REP_10 = 3649, REP_11 = 3650;
