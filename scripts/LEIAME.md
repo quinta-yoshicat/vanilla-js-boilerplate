@@ -437,3 +437,7 @@ Os totais da Enciclopédia subiram 1 em `verificar-enciclopedia-dados.js` (as 32
 `node scripts/verificar-bot-comandos.js` — os comandos do bot (`bot/src/index.js`, `fetch`), com o Telegram e uma D1 em memória simulados: `/ligar` regista (sem duplicar), `/estado` diz ligados/desligados sem gravar, `/parar` e `/apagar` apagam só o registo de quem escreveu; sem o segredo do webhook o POST dá 403 e nada muda; erro na D1 dá a mensagem genérica; o `GET` só responde com `?chave=` igual a `CHAVE_PAGINA` (senão 404, sem chamar o Telegram); e os erros do `sendMessage` ficam registados sem chat_id nem texto. `BOT_JS=ficheiro` testa outra versão do Worker.
 
 `node scripts/verificar-bot-aviso.js` passa também a provar (h): a janela das 10:00 às 11:59, a ordem `ORDER BY ultimo_aviso_dia NULLS FIRST, random()`, a marca antes de enviar (se falhar, não envia nada) e o desfazer da marca de quem teve o envio falhado.
+
+# Pequenos erros certos nos dados
+
+`node scripts/verificar-dados-pequenos-erros.js` — nenhum texto em inglês de `dados/*.js` e `js/*.js` usa «sierra» (a Serra da Arrábida diz-se «mountains» / «mountain range»; o espanhol continua com «sierra»); os textos do nível 11 que o tinham têm o texto novo; os 9 pacotes que já estão na master (`moscatel_*` e `mestre_20261206`) têm `"estado": "feita"`; e prova que a regra apanha o texto antigo.
