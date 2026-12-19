@@ -10,7 +10,7 @@ const CONVITES_ATIVOS = false;
 const LINK_CONVITE = 'https://t.me/YoshiCatQuintaBot';
 
 function convitesVisiveis() {
-  return CONVITES_ATIVOS || new URLSearchParams(location.search).get('convites') === 'teste';
+  return CONVITES_ATIVOS || parametrosDeTeste().get('convites') === 'teste';
 }
 
 // Ícones simples de traço (substituem os emojis 🍇💧⭐🍾📖🏅).

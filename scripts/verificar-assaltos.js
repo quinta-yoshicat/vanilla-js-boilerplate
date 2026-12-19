@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ctx = { URLSearchParams: URLSearchParams, location: { search: '' } };
+const ctx = { URLSearchParams: URLSearchParams, location: { search: '' }, parametrosDeTeste: function () { return new URLSearchParams(ctx.location.search); } };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'assaltos.js'), 'utf8'), ctx);
 const { alvoDosPorcosDoDia, textoDaPista, tipoDeProtegerPelaPista, iscoDoDia, iscoAlvoFixado, iscoPerguntar, alvoParaProteger, porcoDoAlvo } = ctx;
@@ -118,7 +118,7 @@ function abrirProteger(opcoes) {
   const sb = {
     console: { log() {}, warn() {}, error() {} },
     URLSearchParams: URLSearchParams,
-    location: { search: o.search },
+    location: { search: o.search }, parametrosDeTeste: function () { return new URLSearchParams(o.search); },
     document: { getElementById: function () { return { set innerHTML(v) { reg.html = v; }, get innerHTML() { return reg.html; } }; } },
     state: { adega: { bagaco: o.bagaco }, proteger: { isco: o.isco, vitoriasComPremioHoje: 0, diaVitoriasLisboa: HOJE } },
     saveState: function () { reg.saves++; },

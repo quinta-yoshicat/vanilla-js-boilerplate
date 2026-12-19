@@ -27,7 +27,7 @@ function assaltosHash(dia, indice) {
 
 function assaltosAlvoForcadoNoEndereco() {
   let valor;
-  try { valor = new URLSearchParams(location.search).get('pista'); } catch (e) { return null; }
+  try { valor = parametrosDeTeste().get('pista'); } catch (e) { return null; }
   return ASSALTOS_ALVOS.indexOf(valor) !== -1 ? valor : null;
 }
 

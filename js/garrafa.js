@@ -194,7 +194,7 @@ function preCarregarFotoAdega(chave) {
 // real. Aceita frações (?dias=0.5 = 4 h 30 min). Só se aplica
 // quando já existe mesmo um lote a descansar (state.adega.lote).
 function diasForcadosNoEndereco() {
-  const valor = new URLSearchParams(location.search).get('dias');
+  const valor = parametrosDeTeste().get('dias');
   if (valor === null) return null;
   const n = Number(valor);
   return Number.isFinite(n) && n >= 0 ? n : null;

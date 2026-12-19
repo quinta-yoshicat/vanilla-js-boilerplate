@@ -116,7 +116,7 @@ function suite(fontes) {
     const sb = {
       console: { log() {}, warn() {}, error() {} },
       URLSearchParams: URLSearchParams,
-      location: { search: o.search },
+      location: { search: o.search }, parametrosDeTeste: function () { return new URLSearchParams(o.search); },
       window: null,
       document: { getElementById: function (id) {
         if (id === 'proteger-container') return { set innerHTML(v) { reg.html = v; reg.elementos = {}; [0, 1, 2].forEach(function (i) { const e = elemento('barril-' + i); e.disabled = /id="barril-' + i + '"[^>]* disabled/.test(v) || / disabled /.test(v); e.classes = new Set(new RegExp('id="barril-' + i + '" class="barril-btn marcado"').test(v) ? ['marcado'] : []); }); }, get innerHTML() { return reg.html; } };
@@ -296,7 +296,7 @@ function suite(fontes) {
 
   // ---------------- 3. Textos, sons e ligações ----------------
   {
-    const cx = vm.createContext({ console: { log() {}, warn() {}, error() {} }, localStorage: { getItem: function () { return null; }, setItem: function () {} }, document: { querySelectorAll: function () { return []; }, getElementById: function () { return null; }, documentElement: {} }, navigator: { language: 'pt-PT' }, state: {}, location: { search: '' }, URLSearchParams: URLSearchParams });
+    const cx = vm.createContext({ console: { log() {}, warn() {}, error() {} }, localStorage: { getItem: function () { return null; }, setItem: function () {} }, document: { querySelectorAll: function () { return []; }, getElementById: function () { return null; }, documentElement: {} }, navigator: { language: 'pt-PT' }, state: {}, location: { search: '' }, parametrosDeTeste: function () { return new URLSearchParams(''); }, URLSearchParams: URLSearchParams });
     cx.window = cx;
     let T = null;
     try { vm.runInContext(fontes['i18n.js'], cx, { filename: 'i18n.js' }); T = vm.runInContext('JSON.parse(JSON.stringify(TRANSLATIONS))', cx); } catch (e) { falhas.push('não consegui carregar js/i18n.js: ' + e.message); }

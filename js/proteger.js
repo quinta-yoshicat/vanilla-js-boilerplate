@@ -1055,7 +1055,7 @@ const PROTEGER_GARRAFA_ESCURA_DIAS = 3;
 
 function garrafaEscuraForcadaNoEndereco() {
   let valor = null;
-  try { valor = new URLSearchParams(location.search).get('garrafaescura'); } catch (e) { return null; }
+  try { valor = parametrosDeTeste().get('garrafaescura'); } catch (e) { return null; }
   const n = Number(valor);
   return (valor !== null && (n === 3 || n === 4)) ? n : null;
 }

@@ -198,7 +198,7 @@ let _tempoForcadoCache; // undefined = ainda não calculado; null = sem forçar
 
 function tempoForcadoNoEndereco() {
   if (_tempoForcadoCache !== undefined) return _tempoForcadoCache;
-  const valor = new URLSearchParams(location.search).get('tempo');
+  const valor = parametrosDeTeste().get('tempo');
   const gerador = TEMPO_FORCADO_POR_PARAM[valor];
   _tempoForcadoCache = gerador ? gerador() : null;
   return _tempoForcadoCache;
@@ -398,7 +398,7 @@ function arcoIrisCondicoes(ceu, cache, agora) {
 
 // Devolve true se mostrou o aviso. Não mostra por cima de outra fala.
 function arcoIrisAvaliar() {
-  const teste = new URLSearchParams(location.search).get('arcoiris') === '1';
+  const teste = parametrosDeTeste().get('arcoiris') === '1';
   const balao = document.getElementById('app-dialogue');
   if (balao && !balao.hidden) return false;
   if (!teste) {

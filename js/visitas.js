@@ -140,7 +140,7 @@ const VISITAS_PARAMETROS_TESTE = ['estacao', 'festa', 'dia', 'dias', 'pista', 't
 
 function visitaEmModoTeste() {
   try {
-    const params = new URLSearchParams(location.search);
+    const params = parametrosDeTeste();
     return VISITAS_PARAMETROS_TESTE.some(function (p) { return params.has(p); });
   } catch (e) { return false; }
 }
@@ -348,7 +348,7 @@ function visitaTextoPorEscrever(visita) {
 // ?visita=id com um dos ids das visitas, ou null.
 function visitaDeTeste() {
   try {
-    const id = new URLSearchParams(location.search).get('visita');
+    const id = parametrosDeTeste().get('visita');
     return id ? visitaPorId(id) : null;
   } catch (e) { return null; }
 }

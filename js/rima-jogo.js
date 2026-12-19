@@ -31,7 +31,7 @@ function rimaDiaDeHoje() {
 
 // Modo de teste: ?rima=1 no endereço, ou o modo de teste geral (?visita=, ?dias=, ...: visitaEmModoTeste).
 function rimaModoTeste() {
-  try { if (new URLSearchParams(location.search).get('rima') === '1') return true; } catch (e) { /* sem endereço */ }
+  try { if (parametrosDeTeste().get('rima') === '1') return true; } catch (e) { /* sem endereço */ }
   return typeof visitaEmModoTeste === 'function' && visitaEmModoTeste() === true;
 }
 
