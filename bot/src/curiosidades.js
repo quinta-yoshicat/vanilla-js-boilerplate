@@ -50,7 +50,7 @@ export const CURIOSIDADES = [
   {"id":"arroz_consumo","texto":"Portugal é o país europeu que mais arroz come por pessoa, muito acima de qualquer outro.","imagem":null},
   {"id":"sobreiro_cortica","texto":"O sobreiro é a Árvore Nacional de Portugal desde 2011 e é protegido por lei.","imagem":null},
   {"id":"sobreiro_assobiador","texto":"Em Águas de Moura, em Palmela, vive o Assobiador, o sobreiro mais produtivo do mundo.","imagem":"https://yoshicat.app/assets/ecras/sobreiro_assobiador.jpg"},
-  {"id":"sobreiro_rolha","texto":"A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são mais de 70% do que Portugal exporta em cortiça.","imagem":"https://yoshicat.app/assets/ecras/cortica.jpg"},
+  {"id":"sobreiro_rolha","texto":"A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são cerca de 70% do que Portugal exporta em cortiça.","imagem":"https://yoshicat.app/assets/ecras/cortica.jpg"},
   {"id":"bocage_poeta","texto":"Manuel Maria Barbosa du Bocage nasceu em Setúbal em 1765.","imagem":null},
   {"id":"bocage_casa","texto":"Em Setúbal, a Casa Bocage é uma casa-museu com uma biblioteca sobre a vida e a obra do poeta e com o arquivo fotográfico da cidade.","imagem":"https://yoshicat.app/assets/ecras/casa_bocage.jpg"},
   {"id":"bocage_dia","texto":"15 de setembro é o dia do nascimento de Bocage e feriado municipal em Setúbal.","imagem":null},
