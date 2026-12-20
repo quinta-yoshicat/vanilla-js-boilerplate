@@ -61,9 +61,9 @@ correr({
     sobreiro_rolha: {
       titulo: { pt: 'A rolha', en: 'The Stopper', es: 'El tapón' },
       texto: {
-        pt: 'A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são mais de 70% do que Portugal exporta em cortiça.',
-        en: "Cork seals most of the world's wine bottles, and stoppers make up over 70% of what Portugal exports in cork.",
-        es: 'El corcho cierra la mayoría de las botellas de vino del mundo, y los tapones son más del 70 % de lo que Portugal exporta en corcho.'
+        pt: 'A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são cerca de 70% do que Portugal exporta em cortiça.',
+        en: "Cork seals most of the world's wine bottles, and stoppers make up around 70% of what Portugal exports in cork.",
+        es: 'El corcho cierra la mayoría de las botellas de vino del mundo, y los tapones son alrededor del 70 % de lo que Portugal exporta en corcho.'
       }
     }
   },

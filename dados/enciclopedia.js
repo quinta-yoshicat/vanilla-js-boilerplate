@@ -680,11 +680,11 @@ dadosAcrescentar('enciclopedia', {
   nivelMinimo: 19,
   titulo: { pt: 'A rolha', en: 'The Stopper', es: 'El tapón', fr: 'Le bouchon', de: 'Der Korken', it: 'Il tappo', uk: 'Корок для пляшок', ru: 'Пробка', hi: 'डाट', ind: 'Tutup botol', ar: 'السدادة' },
   texto: {
-    pt: 'A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são mais de 70% do que Portugal exporta em cortiça.',
-    en: "Cork seals most of the world's wine bottles, and stoppers make up over 70% of what Portugal exports in cork.",
-    es: 'El corcho cierra la mayoría de las botellas de vino del mundo, y los tapones son más del 70 % de lo que Portugal exporta en corcho.',
+    pt: 'A cortiça fecha a maioria das garrafas de vinho do mundo, e as rolhas são cerca de 70% do que Portugal exporta em cortiça.',
+    en: "Cork seals most of the world's wine bottles, and stoppers make up around 70% of what Portugal exports in cork.",
+    es: 'El corcho cierra la mayoría de las botellas de vino del mundo, y los tapones son alrededor del 70 % de lo que Portugal exporta en corcho.',
     fr: 'Le liège ferme la plupart des bouteilles de vin du monde, et les bouchons représentent plus de 70 % de ce que le Portugal exporte en liège.',
-    de: 'Kork verschließt die meisten Weinflaschen der Welt, und Korken machen über 70 % dessen aus, was Portugal an Kork ausführt.', it: 'Il sughero chiude la maggior parte delle bottiglie di vino del mondo, e i tappi sono più del 70% di ciò che il Portogallo esporta in sughero.', uk: 'Корок закриває більшість пляшок вина у світі, а корки становлять понад 70% усього корку, який вивозить Португалія.', ru: 'Пробка закрывает большинство винных бутылок в мире, а пробки составляют больше 70% того, что Португалия вывозит из пробковой коры.', hi: 'दुनिया की ज़्यादातर वाइन की बोतलें कॉर्क से बंद होती हैं, और पुर्तगाल जितना कॉर्क बाहर भेजता है, उसका 70% से ज़्यादा हिस्सा डाटें होती हैं।', ind: 'Gabus menutup sebagian besar botol anggur di dunia, dan tutup botol mencakup lebih dari 70% ekspor gabus Portugal.', ar: 'الفلين يسد معظم زجاجات النبيذ في العالم، والسدادات أكثر من 70% مما تصدره البرتغال من الفلين.'
+    de: 'Kork verschließt die meisten Weinflaschen der Welt, und Korken machen etwa 70 % dessen aus, was Portugal an Kork ausführt.', it: 'Il sughero chiude la maggior parte delle bottiglie di vino del mondo, e i tappi sono circa il 70% di ciò che il Portogallo esporta in sughero.', uk: 'Корок закриває більшість пляшок вина у світі, а корки становлять близько 70% усього корку, який вивозить Португалія.', ru: 'Пробка закрывает большинство винных бутылок в мире, а пробки составляют около 70% того, что Португалия вывозит из пробковой коры.', hi: 'दुनिया की ज़्यादातर वाइन की बोतलें कॉर्क से बंद होती हैं, और पुर्तगाल जितना कॉर्क बाहर भेजता है, उसका लगभग 70% हिस्सा डाटें होती हैं।', ind: 'Gabus menutup sebagian besar botol anggur di dunia, dan tutup botol mencakup sekitar 70% ekspor gabus Portugal.', ar: 'الفلين يسد معظم زجاجات النبيذ في العالم، والسدادات نحو 70% مما تصدره البرتغال من الفلين.'
   }
 });
 
