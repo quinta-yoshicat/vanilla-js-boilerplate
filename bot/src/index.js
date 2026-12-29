@@ -19,7 +19,7 @@ const MSG_PRIVACIDADE = [
   "Quanto tempo: até escreveres /parar ou /apagar (ou bloqueares o bot); pode ficar numa cópia de segurança até 7 dias.",
   "O progresso do jogo fica no teu telemóvel e na tua conta do Telegram, não no meu servidor.",
   "Tens de ter 18 anos ou mais.",
-  "Dúvidas: yoshicatquintadomoscatel@gmail.com",
+  "Dúvidas: contacto@yoshicat.app",
   "Responsável: Yoshi_Cat.",
   "Texto completo: https://yoshicat.app/privacidade.html",
 ].join("\n");
